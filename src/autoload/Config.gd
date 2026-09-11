@@ -1,0 +1,63 @@
+extends Node
+## Config — the single source of every tunable number in Bear Camp.
+##
+## Autoload name: Config (registered by the human in Project Settings -> Autoload).
+## Constants only. No logic, no state, no node access.
+##
+## One const Dictionary per system, in the order the systems appear in the game loop.
+## Sections belonging to later milestones exist but are empty; they are filled in
+## by the milestone that owns them. Do not read a key that is not declared here.
+
+
+## M0 — player controller (scenes/player/player.gd).
+## walk_speed is fixed by the save model in docs/02-architecture.md.
+## acceleration / deceleration / turn_speed are M0 placeholders (arcade-idle feel),
+## to be re-tuned by loop-auditor once the round trip is measurable.
+const PLAYER: Dictionary = {
+	"walk_speed": 4.5,            # m/s, top ground speed
+	"acceleration": 40.0,         # m/s^2 toward the joystick vector (~0.11 s to top speed)
+	"deceleration": 55.0,         # m/s^2 when the joystick is released (snappier than accel)
+	"turn_speed": 14.0,           # rad/s, yaw rotation toward the movement direction
+}
+
+## M0 — fixed tilted follow camera (src/ui/camera_rig.gd).
+## Behind-above, looking down at the player; never rotated by the user.
+## All values are M0 placeholders, framing is verified on a phone in portrait.
+## Geometry is self-consistent: atan(height / distance_behind) ~= pitch_deg.
+const CAMERA: Dictionary = {
+	"distance_behind": 7.0,       # m, horizontal offset behind the player on -Z
+	"height": 8.5,                # m, vertical offset above the player
+	"pitch_deg": 50.0,            # degrees below the horizon (rig applies it as -X rotation)
+	"follow_lerp_weight": 8.0,    # 1/s, exponential smoothing: 1.0 - exp(-weight * delta)
+}
+
+## M1 — bear field: pooling, wander, HP, death, respawn.
+const BEARS: Dictionary = {}
+
+## M1 — proximity scan, swing cadence, AOE resolve.
+const COMBAT: Dictionary = {}
+
+## M2/M3 — carried count, capacity, deposit.
+## start_capacity is fixed by docs/01-game-design.md ("Start at 5") and by the
+## save model default in docs/02-architecture.md. GameState reads it as its default.
+const CARRY: Dictionary = {
+	"start_capacity": 5,
+}
+
+## M4 — raw -> cooked timers, rack stock.
+const COOKING: Dictionary = {}
+
+## M4 — spawn cadence, queue slots, purchase, payout.
+const CUSTOMERS: Dictionary = {}
+
+## M7 — hauler / hunter state machines.
+const WORKERS: Dictionary = {}
+
+## M5 — buy pad ids, costs, drain rate, prerequisites.
+const PADS: Dictionary = {}
+
+## M6 — save schema. Only the schema version exists at M0; autosave interval,
+## offline-earnings window and rate land with SaveManager in M6.
+const SAVE: Dictionary = {
+	"version": 1,
+}

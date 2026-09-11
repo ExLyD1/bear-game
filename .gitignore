@@ -1,0 +1,25 @@
+# Godot
+.godot/
+*.import.tmp
+export/
+*.apk
+*.aab
+android/build/
+android/.build_version
+android/**/*.jar
+android/**/*.aar
+
+# Secrets — never commit
+*.keystore
+*.jks
+export_presets.cfg.local
+.env
+
+# Claude Code worktrees / local state
+.claude/worktrees/
+.claude/settings.local.json
+
+# OS / editor
+.DS_Store
+.vscode/*.log
+_to_delete/
