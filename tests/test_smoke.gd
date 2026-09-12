@@ -403,3 +403,88 @@ func test_gamestate_reset_to_defaults_restores_config_values() -> void:
 	assert_float(state.walk_speed).is_equal(float(constants["PLAYER"]["walk_speed"]))
 	assert_array(state.owned_pads).is_empty()
 	assert_dict(state.workers).is_equal({"hunter": 0, "hauler": 0})
+
+
+## --- SaveManager (M0 stub) -----------------------------------------------
+##
+## SaveManager is a stub this milestone: the only honest assertions are that the API
+## M6 will fill in already exists with the right names and arity, and that calling it
+## changes nothing. These tests must NOT be read as evidence that saving works.
+## The script is instantiated directly (auto_free'd), never the live singleton.
+
+const SaveManagerScript: GDScript = preload("res://src/autoload/SaveManager.gd")
+
+## Method name -> declared argument count. `load` is absent on purpose: it is a GDScript
+## global function, so the loader is named load_game().
+const EXPECTED_SAVE_METHODS: Dictionary = {
+	"load_game": 0,
+	"save_now": 0,
+	"_notification": 1,
+}
+
+
+func _save_manager() -> Node:
+	var manager: Node = SaveManagerScript.new()
+	auto_free(manager)
+	return manager
+
+
+func _save_manager_method_arg_counts() -> Dictionary:
+	var counts: Dictionary = {}
+	for method_info: Dictionary in SaveManagerScript.get_script_method_list():
+		var method_name: String = String(method_info.get("name", ""))
+		if method_name.begins_with("@") or method_name == "_init":
+			continue
+		counts[method_name] = (method_info.get("args", []) as Array).size()
+	return counts
+
+
+func test_savemanager_declares_the_m6_api_surface() -> void:
+	var counts: Dictionary = _save_manager_method_arg_counts()
+	for method_name: String in EXPECTED_SAVE_METHODS:
+		assert_bool(counts.has(method_name)) \
+			.override_failure_message("SaveManager is missing %s()" % method_name) \
+			.is_true()
+		assert_int(counts.get(method_name, -1)) \
+			.override_failure_message("SaveManager.%s() has the wrong argument count" % method_name) \
+			.is_equal(EXPECTED_SAVE_METHODS[method_name])
+	assert_bool(counts.has("load")) \
+		.override_failure_message("SaveManager must not declare load() — it shadows the GDScript global") \
+		.is_false()
+
+
+func test_savemanager_is_a_bare_node_with_no_state() -> void:
+	var manager: Node = _save_manager()
+	assert_object(manager).is_instanceof(Node)
+	var fields: Array[String] = []
+	for property_info: Dictionary in SaveManagerScript.get_script_property_list():
+		if int(property_info.get("usage", 0)) & PROPERTY_USAGE_SCRIPT_VARIABLE:
+			fields.append(String(property_info.get("name", "")))
+	assert_array(fields) \
+		.override_failure_message("The M0 stub must hold no state — it declares fields %s" % str(fields)) \
+		.is_empty()
+
+
+func test_savemanager_save_path_matches_the_architecture_doc() -> void:
+	var constants: Dictionary = SaveManagerScript.get_script_constant_map()
+	assert_str(String(constants.get("SAVE_PATH", ""))).is_equal("user://save.json")
+
+
+func test_savemanager_stub_calls_report_no_save_and_touch_no_file() -> void:
+	var manager: Node = _save_manager()
+	var path: String = String(SaveManagerScript.get_script_constant_map().get("SAVE_PATH", ""))
+	var existed_before: bool = FileAccess.file_exists(path)
+	assert_bool(manager.load_game()).is_false()
+	assert_bool(manager.save_now()).is_false()
+	assert_bool(FileAccess.file_exists(path)) \
+		.override_failure_message("The M0 stub must not create or delete %s" % path) \
+		.is_equal(existed_before)
+
+
+func test_savemanager_stub_calls_do_not_mutate_gamestate() -> void:
+	var manager: Node = _save_manager()
+	var before: Dictionary = GameState.to_dict()
+	manager.load_game()
+	manager.save_now()
+	manager.notification(NOTIFICATION_APPLICATION_PAUSED)
+	assert_dict(GameState.to_dict()).is_equal(before)

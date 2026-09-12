@@ -1,1 +1,0 @@
-- [Config excludes engine settings](project_config_engine_settings.md) — max_fps / physics ticks live in project.godot, not Config.gd; don't re-add them.

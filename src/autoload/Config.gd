@@ -25,7 +25,7 @@ const PLAYER: Dictionary = {
 ## All values are M0 placeholders, framing is verified on a phone in portrait.
 ## Geometry is self-consistent: atan(height / distance_behind) ~= pitch_deg.
 const CAMERA: Dictionary = {
-	"distance_behind": 7.0,       # m, horizontal offset behind the player on -Z
+	"distance_behind": 7.0,       # m, horizontal offset behind the player on +Z (forward is -Z)
 	"height": 8.5,                # m, vertical offset above the player
 	"pitch_deg": 50.0,            # degrees below the horizon (rig applies it as -X rotation)
 	"follow_lerp_weight": 8.0,    # 1/s, exponential smoothing: 1.0 - exp(-weight * delta)

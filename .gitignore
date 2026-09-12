@@ -23,3 +23,6 @@ export_presets.cfg.local
 .DS_Store
 .vscode/*.log
 _to_delete/
+
+# gdUnit4 test reports
+reports/

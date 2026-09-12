@@ -114,7 +114,9 @@ session (feels fair), but only fully bought pads are saved.
 - **ETC2** texture compression as baseline; ASTC only if we drop pre-Vulkan devices.
 - **Object pools** for bears, meat, floating labels, particles.
 - **Stagger NPC ticks**: process ¼ of NPCs per physics frame.
-- 60 fps cap (`Engine.max_fps = 60`), `physics_ticks_per_second = 30` unless a feel problem proves otherwise.
+- 60 fps cap and 60 Hz physics, both set in `project.godot` (NOT mirrored in `Config.gd` —
+  Godot owns them). Dropping physics to 30 Hz is a battery option to evaluate at M9, not a
+  default: without interpolation it introduces movement jitter that would corrupt the M3 feel test.
 - Profile with the Monitors tab before optimizing anything.
 
 ## The `.tscn` rule

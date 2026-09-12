@@ -14,6 +14,14 @@ config/name="Bear Camp"
 config/description="Arcade-idle bear hunting camp. Walk into bears, carry meat, build the camp."
 config/version="0.1.0"
 config/features=PackedStringArray("4.7", "Mobile")
+run/max_fps=60
+
+[autoload]
+
+Config="*uid://byiljjpqr6473"
+Events="*uid://b0iu2xmh5h6gu"
+GameState="*uid://bq1ejlmax6fqo"
+SaveManager="*uid://b1xk4gma12131"
 
 [display]
 
