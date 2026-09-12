@@ -55,7 +55,7 @@ Recorded so they are decisions, not forgotten bugs. Each names the milestone tha
 
 | # | Name | Status |
 |---|---|---|
-| M0 | Foundation + APK on device | **current** — code done & verified (31/31, import clean); scenes + Android export outstanding |
+| M0 | Foundation + APK on device | **current** — code verified (31/31, import clean), scenes built, capsule moves on desktop with keys + joystick. Android export outstanding. |
 | M1 | Bears exist and die | todo |
 | M2 | Meat drops and collects | todo |
 | M3 | Carry and deposit — the fun test (kill point) | todo |
