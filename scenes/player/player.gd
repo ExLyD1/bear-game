@@ -25,9 +25,32 @@ const ACTION_DOWN: StringName = &"ui_down"
 ## applies its own dead zone; this only guards against dividing by a zero vector.
 const INPUT_EPSILON: float = 0.0001
 
+## Dead zone passed to Input.get_vector. It MUST be an explicit 0.0: the default (-1.0)
+## averages the dead zones of the four actions, and Godot's built-in ui_* actions each
+## carry 0.5 — which would ignore the first half of the virtual stick's throw and
+## squeeze the analog range into the remaining half. Keyboard input is digital, so the
+## bug is invisible in the editor and only appears on the phone. The VirtualJoystick
+## node applies its own dead zone; that is the one that should be authoritative.
+const INPUT_DEADZONE: float = 0.0
+
+## Movement rates, cached from Config in _ready() so the per-tick path holds no
+## Dictionary lookups. walk_speed is deliberately NOT cached: buy pads raise it from
+## M5 onwards, so it is read live from GameState every tick.
+var _acceleration: float = 0.0
+var _deceleration: float = 0.0
+var _turn_speed: float = 0.0
+
+
+func _ready() -> void:
+	_acceleration = float(Config.PLAYER["acceleration"])
+	_deceleration = float(Config.PLAYER["deceleration"])
+	_turn_speed = float(Config.PLAYER["turn_speed"])
+
 
 func _physics_process(delta: float) -> void:
-	var input: Vector2 = Input.get_vector(ACTION_LEFT, ACTION_RIGHT, ACTION_UP, ACTION_DOWN)
+	var input: Vector2 = Input.get_vector(
+		ACTION_LEFT, ACTION_RIGHT, ACTION_UP, ACTION_DOWN, INPUT_DEADZONE
+	)
 	# Screen-up on the stick is -Z in the world, which is where the fixed camera looks.
 	var direction: Vector3 = Vector3(input.x, 0.0, input.y)
 
@@ -44,9 +67,9 @@ func _physics_process(delta: float) -> void:
 func _apply_ground_movement(direction: Vector3, delta: float) -> void:
 	var speed: float = float(GameState.walk_speed)
 	var target: Vector3 = direction * speed
-	var rate: float = float(Config.PLAYER["acceleration"])
+	var rate: float = _acceleration
 	if direction.length_squared() < INPUT_EPSILON:
-		rate = float(Config.PLAYER["deceleration"])
+		rate = _deceleration
 
 	var planar: Vector3 = Vector3(velocity.x, 0.0, velocity.z)
 	planar = planar.move_toward(target, rate * delta)
@@ -60,8 +83,7 @@ func _face_movement(direction: Vector3, delta: float) -> void:
 	if direction.length_squared() < INPUT_EPSILON:
 		return
 	var desired_yaw: float = atan2(direction.x, direction.z)
-	var turn_speed: float = float(Config.PLAYER["turn_speed"])
-	rotation.y = rotate_toward(rotation.y, desired_yaw, turn_speed * delta)
+	rotation.y = rotate_toward(rotation.y, desired_yaw, _turn_speed * delta)
 
 
 ## Keeps the capsule on the floor. The value is the project's own gravity setting,

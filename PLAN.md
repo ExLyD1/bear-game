@@ -40,11 +40,22 @@ Godot 4.7.2 · GDScript · Mobile renderer · Android (AAB, Play Store) · gdUni
 | `docs/05-shipping.md` | Anything touching Android export, Play Console, ads or analytics. |
 | `docs/06-agent-workflow.md` | Running sessions, using subagents, what parallelizes and what does not. |
 
+## Deferred items (raised and deliberately not built)
+
+Recorded so they are decisions, not forgotten bugs. Each names the milestone that should own it.
+
+| Item | Raised | Do at | Why not now |
+|---|---|---|---|
+| `Config.CAMERA` has no `fov` — FOV lives in `player.tscn` at 75, so the editor silently co-owns framing that Config claims. A real hard-rule-1 violation. | M0 | **M1** | Framing should be tuned against a real bear field, not an empty plane. Add `fov` to Config and have `camera_rig.gd` write it. |
+| Movement is bound to `ui_left/right/up/down`. Once the HUD has focusable `Button`s, the joystick will move UI focus under the player's thumb. | M0 | **M1** | Fix is dedicated `move_*` actions in the InputMap + the four constants in `player.gd` + the VirtualJoystick node's action properties. Cheap at M1 start; a confusing debugging session if left to M8. |
+| `GameState._apply_defaults()` runs in `_init()`, depending on `Config` being registered first. Correct today, but a wrong autoload order fails at construction with only a logcat line. | M0 | **M6** | Moving it to `_ready()` would change what the 16 direct-instantiation tests observe. Revisit when SaveManager owns the boot path. |
+| Mobile settings not yet tuned: `scaling_3d/scale` (3D renders at full native res), `directional_shadow/size.mobile` (2048), `msaa_3d`, 60 fps cap on 90/120 Hz panels, app icon. | M0 | **M9** | M9 is the hardening milestone and needs a real device to measure against. |
+
 ## Milestone status
 
 | # | Name | Status |
 |---|---|---|
-| M0 | Foundation + APK on device | **current** |
+| M0 | Foundation + APK on device | **current** — code done & verified (31/31, import clean); scenes + Android export outstanding |
 | M1 | Bears exist and die | todo |
 | M2 | Meat drops and collects | todo |
 | M3 | Carry and deposit — the fun test (kill point) | todo |

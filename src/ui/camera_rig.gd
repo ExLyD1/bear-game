@@ -48,6 +48,13 @@ func _ready() -> void:
 	# the global_position / rotation written below are the final word.
 	top_level = true
 
+	# Portrait phones range from 16:9 to 20:9. Camera3D defaults to KEEP_HEIGHT, which
+	# fixes the vertical FOV and lets the horizontal extent shrink as the screen gets
+	# taller — so a framing tuned on one phone shows a different amount of world on
+	# another. KEEP_WIDTH pins the horizontal extent instead: taller phones simply see
+	# more vertically, which is what stretch/aspect="expand" already does for the UI.
+	keep_aspect = Camera3D.KEEP_WIDTH
+
 	_target = _resolve_target()
 	if _target == null:
 		push_error(
@@ -86,9 +93,9 @@ func _cache_config() -> void:
 	_fixed_rotation = Vector3(-deg_to_rad(pitch_deg), 0.0, 0.0)
 
 
-## Visual smoothing runs at display rate, not at the 30 Hz physics tick the player
-## moves on: the damping below is exactly what hides that tick rate, so it has to
-## run on every drawn frame.
+## Visual smoothing runs at display rate, not on the physics tick the player moves
+## on (60 Hz, see docs/02-architecture.md): the damping below is what decouples the
+## camera from the tick rate, so it has to run on every drawn frame.
 func _process(delta: float) -> void:
 	# The offset is world-space, added to the target's position only. The target's
 	# basis is never consulted, so the player's yaw cannot reach the camera.
