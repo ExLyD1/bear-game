@@ -26,3 +26,13 @@ _to_delete/
 
 # gdUnit4 test reports
 reports/
+
+# Autonomous build
+.toolchain/
+.run/
+dist/
+__pycache__/
+*.pyc
+
+# The playable build handed to the owner
+!release/bear-camp.apk
