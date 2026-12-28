@@ -251,7 +251,8 @@ func _pine_blocked(pos: Vector3) -> bool:
 	if pos.z > 6.0:
 		return true
 	# Keep the north field and the gate approach open for bears.
-	if pos.z < -6.0 and pos.z > -18.5 and absf(pos.x) < 9.0:
+	var field_north: float = float(Config.MAP["field_a_min_z"]) - 1.5
+	if pos.z < -6.0 and pos.z > field_north and absf(pos.x) < 9.0:
 		return true
 	return false
 

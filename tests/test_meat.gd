@@ -23,7 +23,7 @@ func test_a_death_drops_two_pieces_that_settle() -> void:
 		for piece: Node3D in pool.pieces:
 			if piece.visible:
 				peak = maxf(peak, piece.global_position.y)
-	assert_float(peak).is_greater(0.4)
+	assert_float(peak).is_greater(1.8)
 	for piece: Node3D in pool.pieces:
 		if piece.visible:
 			assert_float(piece.global_position.y).is_less(0.12)

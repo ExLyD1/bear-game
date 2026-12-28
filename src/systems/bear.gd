@@ -6,8 +6,8 @@ enum State { WANDER, LOOK, DEAD, CLIMB, DYING }
 var hp: int = 3
 var alive: bool = true
 var state: int = State.WANDER
-var field_min: Vector3 = Vector3(-8, 0, -17)
-var field_max: Vector3 = Vector3(8, 0, -8)
+var field_min: Vector3 = Vector3(-8, 0, -22)
+var field_max: Vector3 = Vector3(8, 0, -13)
 var player: Node3D = null
 var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 var respawn_left: float = 0.0

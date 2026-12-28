@@ -59,7 +59,7 @@ func _process(_delta: float) -> bool:
 	if waited == 12:
 		_save_shot("first_second_%dx%d" % [width, height])
 	if waited == 14 and player != null:
-		player.global_position = Vector3(0.0, 0.0, -10.6)
+		player.global_position = Vector3(0.0, 0.0, -14.6)
 		player.rotation.y = PI
 		player.velocity = Vector3.ZERO
 		_snap_camera()
@@ -71,14 +71,14 @@ func _process(_delta: float) -> bool:
 		Input.action_release("move_up")
 		_save_contact_sheet("hunter_walk_%dx%d" % [width, height])
 	if waited == 78 and player != null:
-		player.global_position = Vector3(0.0, 0.0, -18.6)
+		player.global_position = Vector3(0.0, 0.0, -24.0)
 		player.rotation.y = PI
 		player.velocity = Vector3.ZERO
 		_snap_camera()
 	if waited == 82:
 		_save_shot("north_forest_%dx%d" % [width, height])
 	if waited == 90 and player != null:
-		player.global_position = Vector3(0.0, 0.0, -10.4)
+		player.global_position = Vector3(0.0, 0.0, -15.4)
 		player.rotation.y = PI
 		_snap_camera()
 	if waited == 92:
@@ -231,8 +231,8 @@ func _stage_swing() -> void:
 		other.visible = false
 		other.global_position = Vector3(-20.0 - float(i), -4.0, -20.0)
 	staged_bear = bear
-	bear.global_position = Vector3(-0.55, 0.0, -11.75)
-	player.global_position = Vector3(0.85, 0.0, -10.15)
+	bear.global_position = Vector3(-0.55, 0.0, -16.75)
+	player.global_position = Vector3(0.85, 0.0, -15.15)
 	player.rotation.y = PI
 	# Leave the field running so flash, squash and the death sink still step.
 	# _hold_swing_stage keeps this same bear in place.
@@ -256,7 +256,7 @@ func _kill_staged_bear() -> void:
 	if bear != null and bear.alive:
 		field.kill_bear(bear)
 	if player != null:
-		player.global_position = Vector3(-1.7, 0.0, -9.8)
+		player.global_position = Vector3(-1.7, 0.0, -14.8)
 		player.rotation.y = PI
 
 
@@ -274,7 +274,7 @@ func _clear_bears_for_carry() -> void:
 	for i: int in field.bears.size():
 		var bear: Node3D = field.bears[i]
 		bear.visible = false
-		bear.global_position = Vector3(-18.0 - float(i), -4.0, -18.0)
+		bear.global_position = Vector3(-18.0 - float(i), -4.0, -24.0)
 
 
 func _stand_on_meat() -> void:
@@ -435,7 +435,7 @@ func _swing_is_striking() -> bool:
 func _stand_for_sway() -> void:
 	if player == null:
 		return
-	player.global_position = Vector3(2.2, 0.0, -12.0)
+	player.global_position = Vector3(2.2, 0.0, -16.0)
 	player.rotation.y = -PI * 0.5
 	player.velocity = Vector3.ZERO
 
@@ -488,13 +488,13 @@ func _hold_swing_stage() -> void:
 	if staged_bear != null and staged_bear.alive:
 		if waited < 170:
 			staged_bear.hp = 99
-		staged_bear.global_position = Vector3(-0.55, 0.0, -11.75)
-		player.global_position = Vector3(0.85, 0.0, -10.15)
+		staged_bear.global_position = Vector3(-0.55, 0.0, -16.75)
+		player.global_position = Vector3(0.85, 0.0, -15.15)
 		player.rotation.y = PI
 		player.velocity = Vector3.ZERO
 		return
 	if player != null and waited < 244:
-		player.global_position = Vector3(-1.7, 0.0, -9.8)
+		player.global_position = Vector3(-1.7, 0.0, -14.8)
 		player.rotation.y = PI
 		player.velocity = Vector3.ZERO
 
