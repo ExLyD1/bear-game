@@ -7,3 +7,4 @@ Walk into bears → carry the meat on your back → cook and sell it → stand o
 - Start here: `PLAN.md` (index + status), then `docs/`.
 - Claude Code rules: `CLAUDE.md`. Run a milestone with `/milestone M<n>`.
 - Design is fixed in `docs/01-game-design.md`; architecture in `docs/02-architecture.md`.
+# bear-game
