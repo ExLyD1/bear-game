@@ -51,6 +51,24 @@ func test_world_border_hides_the_edge() -> void:
 	assert_object(main.get_node_or_null("Border/RockSnow")).is_not_null()
 
 
+func test_hunter_starts_facing_the_north_gate() -> void:
+	var packed: PackedScene = load("res://scenes/main.tscn") as PackedScene
+	var main: Node = packed.instantiate()
+	auto_free(main)
+	var player: Node3D = main.get_node("Player") as Node3D
+	assert_float(absf(player.rotation.y)).is_equal_approx(PI, 0.01)
+	assert_float(player.transform.basis.z.z).is_less(-0.9)
+
+
+func test_fence_rails_block_the_yard() -> void:
+	var packed: PackedScene = load("res://scenes/main.tscn") as PackedScene
+	var main: Node = packed.instantiate()
+	auto_free(main)
+	assert_object(main.get_node_or_null("Fence/BlockEast")).is_not_null()
+	assert_object(main.get_node_or_null("Fence/BlockSouth")).is_not_null()
+	assert_object(main.get_node_or_null("Fence/BlockWest")).is_not_null()
+
+
 func test_sun_matches_snow_light_values() -> void:
 	var packed: PackedScene = load("res://scenes/main.tscn") as PackedScene
 	var main: Node = packed.instantiate()

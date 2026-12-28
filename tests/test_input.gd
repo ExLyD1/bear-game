@@ -23,6 +23,7 @@ func test_joystick_is_dynamic_and_covers_the_lower_screen() -> void:
 	var stick: VirtualJoystick = main.get_node("HUD/Joystick") as VirtualJoystick
 	assert_object(stick).is_not_null()
 	assert_int(stick.joystick_mode).is_equal(VirtualJoystick.JOYSTICK_DYNAMIC)
+	assert_int(stick.visibility_mode).is_equal(VirtualJoystick.VISIBILITY_WHEN_TOUCHED)
 	assert_str(stick.action_left).is_equal("move_left")
 	assert_str(stick.action_up).is_equal("move_up")
 	assert_float(stick.joystick_size).is_equal_approx(float(Config.UI["joystick_base_px"]), 0.001)

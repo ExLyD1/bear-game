@@ -64,7 +64,7 @@ func _build_pools() -> void:
 	for i: int in nflakes:
 		_flake_pos[i] = _random_flake()
 	var print_mesh := BoxMesh.new()
-	print_mesh.size = Vector3(0.22, 0.015, 0.38)
+	print_mesh.size = Vector3(0.18, 0.02, 0.32)
 	_prints = _add_pool("Footprints", print_mesh, Color("#7e94a8"), _print_buf)
 	var puff_mesh := SphereMesh.new()
 	puff_mesh.radius = 0.22
@@ -73,10 +73,10 @@ func _build_pools() -> void:
 	puff_mesh.rings = 2
 	_puffs = _add_pool("Puffs", puff_mesh, Color("#e7f0f6"), _puff_buf)
 	var flake_mesh := SphereMesh.new()
-	flake_mesh.radius = 0.07
-	flake_mesh.height = 0.09
-	flake_mesh.radial_segments = 4
-	flake_mesh.rings = 2
+	flake_mesh.radius = 0.04
+	flake_mesh.height = 0.05
+	flake_mesh.radial_segments = 6
+	flake_mesh.rings = 3
 	_flakes = _add_pool("Flakes", flake_mesh, Color("#f4f8fb"), _flake_buf)
 
 
@@ -123,8 +123,8 @@ func _step_prints(delta: float) -> void:
 func _drop_print() -> void:
 	var forward := Vector3(sin(_player.rotation.y), 0.0, cos(_player.rotation.y))
 	var right := Vector3(forward.z, 0.0, -forward.x)
-	var pos: Vector3 = _player.global_position + right * _side * 0.16 - forward * 0.05
-	pos.y = 0.02
+	var pos: Vector3 = _player.global_position + right * _side * 0.28 - forward * 0.05
+	pos.y = 0.055
 	_side = -_side
 	var i: int = _cursor
 	_cursor = (_cursor + 1) % _print_age.size()
@@ -143,7 +143,7 @@ func _step_puffs(delta: float) -> void:
 		var i: int = _puff_cursor
 		_puff_cursor = (_puff_cursor + 1) % _puff_age.size()
 		_puff_age[i] = 0.0
-		_puff_pos[i] = _player.global_position + Vector3(0.0, 0.08, 0.0)
+		_puff_pos[i] = _player.global_position + Vector3(0.0, 0.06, 0.0)
 	for i: int in _puff_age.size():
 		if _puff_age[i] < 0.0:
 			continue
@@ -171,13 +171,12 @@ func _random_flake() -> Vector3:
 
 
 func _step_flakes(delta: float) -> void:
-	var floor_y: float = _player.global_position.y + 0.4
+	var floor_y: float = 0.12
 	var fall: float = float(Config.SNOW["flake_speed"]) * delta
 	for i: int in _flake_pos.size():
 		var p: Vector3 = _flake_pos[i]
 		p.y -= fall
-		p.z += fall * 0.15
-		if p.y < floor_y:
+		if p.y < floor_y or p.z > _player.global_position.z - 0.4:
 			p = _random_flake()
 		_flake_pos[i] = p
 		_write_scale(_flake_buf, i, p, 1.0)

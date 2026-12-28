@@ -29,7 +29,7 @@ from helpers import (
 out = sys.argv[-1]
 reset_scene()
 
-PARKA = material("parka", (0.18, 0.50, 0.82))
+PARKA = material("parka", (0.07, 0.20, 0.52))
 FUR = material("fur", (0.86, 0.90, 0.94))
 SKIN = material("skin", (0.86, 0.68, 0.52))
 DARK = material("dark", (0.08, 0.07, 0.07))
@@ -47,15 +47,15 @@ blob("nose", (0, -0.22, 1.30), (0.04, 0.05, 0.04), "head", SKIN, parts, subdiv=1
 for side in (-1, 1):
     blob("eye", (side * 0.07, -0.20, 1.36), (0.03, 0.02, 0.03), "head", DARK, parts, subdiv=1)
     arm = "arm_l" if side < 0 else "arm_r"
-    blob(arm, (side * 0.38, 0.00, 0.98), (0.10, 0.10, 0.28), arm, PARKA, parts)
-    blob(arm + "h", (side * 0.40, -0.04, 0.70), (0.08, 0.08, 0.08), arm, SKIN, parts, subdiv=1)
+    blob(arm, (side * 0.30, 0.00, 0.98), (0.14, 0.13, 0.30), arm, PARKA, parts)
+    blob(arm + "h", (side * 0.34, -0.04, 0.70), (0.09, 0.09, 0.09), arm, SKIN, parts, subdiv=1)
     leg = "leg_l" if side < 0 else "leg_r"
     blob(leg, (side * 0.12, 0.02, 0.34), (0.11, 0.12, 0.28), leg, PARKA, parts)
     blob(leg + "b", (side * 0.12, -0.04, 0.08), (0.12, 0.16, 0.08), leg, BOOT, parts)
 
 blob("pack", (0, 0.28, 1.00), (0.22, 0.12, 0.26), "spine", PACK, parts)
-box("spear", (0.42, -0.18, 1.05), (0.04, 0.04, 0.85), "arm_r", WOOD, parts)
-blob("spear_tip", (0.42, -0.18, 1.92), (0.05, 0.05, 0.10), "arm_r", DARK, parts, subdiv=1)
+box("spear", (0.36, -0.22, 1.15), (0.09, 0.09, 1.15), "arm_r", WOOD, parts)
+blob("spear_tip", (0.36, -0.22, 1.78), (0.08, 0.08, 0.14), "arm_r", DARK, parts, subdiv=1)
 
 mesh = join_parts(parts, "Hunter")
 arm, rig = make_armature()

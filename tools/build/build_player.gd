@@ -18,6 +18,8 @@ func _init() -> void:
 	var collision := CollisionShape3D.new()
 	collision.name = "CollisionShape3D"
 	collision.shape = shape
+	# Origin sits on the feet. The capsule is centred, so lift it by half its height.
+	collision.position = Vector3(0, 0.9, 0)
 	player.add_child(collision)
 
 	var hunter_scene: PackedScene = load("res://assets/models/hunter.glb") as PackedScene

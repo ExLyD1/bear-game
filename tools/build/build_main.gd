@@ -103,6 +103,11 @@ func _add_fence(main: Node3D) -> void:
 	var north_len: float = (max_x - min_x - float(Config.MAP["gate_width"])) * 0.5
 	_add_rail(fence, "RailNorthL", Vector3(min_x + north_len * 0.5, 0.7, min_z), Vector3(north_len, 0.12, 0.12))
 	_add_rail(fence, "RailNorthR", Vector3(max_x - north_len * 0.5, 0.7, min_z), Vector3(north_len, 0.12, 0.12))
+	_add_rail_body(fence, "BlockSouth", Vector3(0, 0.55, max_z), Vector3(max_x - min_x, 1.1, 0.28))
+	_add_rail_body(fence, "BlockWest", Vector3(min_x, 0.55, (min_z + max_z) * 0.5), Vector3(0.28, 1.1, max_z - min_z))
+	_add_rail_body(fence, "BlockEast", Vector3(max_x, 0.55, (min_z + max_z) * 0.5), Vector3(0.28, 1.1, max_z - min_z))
+	_add_rail_body(fence, "BlockNorthL", Vector3(min_x + north_len * 0.5, 0.55, min_z), Vector3(north_len, 1.1, 0.28))
+	_add_rail_body(fence, "BlockNorthR", Vector3(max_x - north_len * 0.5, 0.55, min_z), Vector3(north_len, 1.1, 0.28))
 
 	var gate := Node3D.new()
 	gate.name = "Gate"
@@ -152,6 +157,19 @@ func _add_post(parent: Node, post_name: String, pos: Vector3) -> void:
 	body.add_child(col)
 
 
+func _add_rail_body(parent: Node, body_name: String, pos: Vector3, size: Vector3) -> void:
+	var body := StaticBody3D.new()
+	body.name = body_name
+	body.position = pos
+	parent.add_child(body)
+	var shape := BoxShape3D.new()
+	shape.size = size
+	var col := CollisionShape3D.new()
+	col.name = "CollisionShape3D"
+	col.shape = shape
+	body.add_child(col)
+
+
 func _add_rail(parent: Node, rail_name: String, pos: Vector3, size: Vector3) -> void:
 	var mi := MeshInstance3D.new()
 	mi.name = rail_name
@@ -171,7 +189,8 @@ func _add_border(main: Node3D) -> void:
 	main.add_child(border)
 
 	# Invisible walls so the player cannot leave, and hills so the edge is never seen.
-	var half: float = float(Config.MAP["ground_size"]) * 0.5 - 1.0
+	# Keep the camera, which sits behind the player, over the floor at every wall.
+	var half: float = float(Config.MAP["ground_size"]) * 0.5 - float(Config.MAP["wall_inset"])
 	_add_wall(border, "WallN", Vector3(0, 2, -half), Vector3(half * 2.0, 4, 1))
 	_add_wall(border, "WallS", Vector3(0, 2, half), Vector3(half * 2.0, 4, 1))
 	_add_wall(border, "WallW", Vector3(-half, 2, 0), Vector3(1, 4, half * 2.0))
@@ -395,7 +414,8 @@ func _add_player(main: Node3D) -> void:
 	var player: Node = player_scene.instantiate()
 	player.name = "Player"
 	var start: Vector3 = Config.MAP["player_start"]
-	player.transform = Transform3D(Basis.IDENTITY, start)
+	# North is -Z. The hunter mesh faces +Z at yaw 0, so yaw PI faces the gate.
+	player.transform = Transform3D(Basis(Vector3.UP, PI), start)
 	main.add_child(player)
 
 
@@ -411,6 +431,7 @@ func _add_hud(main: Node3D) -> void:
 	stick.anchor_top = float(Config.UI["joystick_zone_top"])
 	stick.anchor_bottom = 1.0
 	stick.joystick_mode = VirtualJoystick.JOYSTICK_DYNAMIC
+	stick.visibility_mode = VirtualJoystick.VISIBILITY_WHEN_TOUCHED
 	stick.joystick_size = float(Config.UI["joystick_base_px"])
 	stick.tip_size = float(Config.UI["joystick_knob_px"])
 	stick.deadzone_ratio = 0.0

@@ -10,3 +10,4 @@ One line each: date, decision, reason.
 - 2026-12-28, JDK 21 from the cloud image is used instead of downloading Temurin 17, because SPEC.md 5 says an installed JDK 17 or 21 is fine.
 - 2026-12-28, scene builders fill MultiMesh buffers by hand, because headless Godot 4.7 leaves the buffer empty and pines never appear.
 - 2026-12-28, the sky ground colours match the snow and a light fog is on, because the default sky drew a dark band where the world ended.
+- 2026-12-28, phase 1 critic failed. Fixed facing, feet, fence collision, floor coverage, idle joystick, spear and coat. Left the stage-1 dirt yard and FOV 55, because SPEC 7 and 12 name both.
