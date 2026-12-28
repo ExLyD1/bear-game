@@ -76,7 +76,7 @@ func step(delta: float) -> void:
 
 func clear_loose() -> void:
 	for i: int in pieces.size():
-		if _flying[i] == 0:
+		if _live[i] == 1:
 			_hide(i)
 
 

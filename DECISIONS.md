@@ -39,3 +39,4 @@ One line each: date, decision, reason.
 - 2026-12-28, the hit flash is a little stronger again, because the lighter overlay was hard to see once the bear stayed readable.
 - 2026-12-28, stack shots wait until the pack is full and walk to each steak, because a wider burst left pieces outside the magnet.
 - 2026-12-28, the hit still waits until after the swing still, because both used to save on the same flash frame.
+- 2026-12-28, staged stills wait three frames before the grab, because the viewport texture lagged one software frame behind a hide or a flash.

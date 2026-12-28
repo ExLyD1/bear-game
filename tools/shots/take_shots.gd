@@ -24,6 +24,9 @@ var stack5_saved: bool = false
 var stack18_saved: bool = false
 var stack50_saved: bool = false
 var sway_started: bool = false
+var pending_stem: String = ""
+var pending_frames: int = 0
+var flash_held: int = 0
 
 
 func _init() -> void:
@@ -62,8 +65,19 @@ func _process(_delta: float) -> bool:
 	if main == null:
 		return false
 	waited += 1
+	if pending_frames > 0:
+		pending_frames -= 1
+		if waited > 96 and waited < 250:
+			_hold_swing_stage()
+		if pending_stem.begins_with("full_tag") or pending_stem.begins_with("stack_"):
+			_hide_loose_meat()
+		if pending_frames == 0:
+			_save_shot(pending_stem)
+			_mark_saved(pending_stem)
+			pending_stem = ""
+		return false
 	if waited == 12:
-		_save_shot("first_second_%dx%d" % [width, height])
+		_queue_shot("first_second_%dx%d" % [width, height])
 	if waited == 14 and player != null:
 		player.global_position = Vector3(0.0, 0.0, -16.6)
 		player.rotation.y = PI
@@ -82,99 +96,102 @@ func _process(_delta: float) -> bool:
 		player.velocity = Vector3.ZERO
 		_snap_camera()
 	if waited == 82:
-		_save_shot("north_forest_%dx%d" % [width, height])
+		_queue_shot("north_forest_%dx%d" % [width, height])
 	if waited == 90 and player != null:
 		player.global_position = Vector3(0.0, 0.0, -17.4)
 		player.rotation.y = PI
 		_snap_camera()
 	if waited == 92:
-		_save_shot("bear_field_%dx%d" % [width, height])
+		_queue_shot("bear_field_%dx%d" % [width, height])
+	if waited == 96:
 		_set_carry_active(false)
 		_stage_swing()
 		_snap_camera()
-	if waited > 92 and waited < 244:
+	if waited > 96 and waited < 250:
 		_hold_swing_stage()
-	if waited > 92 and waited < 170:
+	if waited > 96 and waited < 176:
 		_hide_loose_meat()
 	if waited >= 112 and waited <= 167 and (waited - 112) % 5 == 0:
 		_grab_sheet_frame(swing_frames)
+	if _staged_is_flashing():
+		flash_held += 1
+	else:
+		flash_held = 0
 	if not swing_saved and waited >= 112 and _swing_is_striking():
-		_save_shot("mid_swing_%dx%d" % [width, height])
+		_queue_shot("mid_swing_%dx%d" % [width, height])
 		swing_saved = true
 	if waited == 150 and not swing_saved:
-		_save_shot("mid_swing_%dx%d" % [width, height])
+		_queue_shot("mid_swing_%dx%d" % [width, height])
 		swing_saved = true
 	if waited == 168:
 		_save_contact_sheet_from(swing_frames, "hunter_swing_%dx%d" % [width, height])
-	if not hit_saved and swing_saved and waited >= 112 and _staged_is_flashing():
-		_save_shot("bear_hit_%dx%d" % [width, height])
+	if not hit_saved and swing_saved and waited >= 112 and flash_held >= 3:
+		_queue_shot("bear_hit_%dx%d" % [width, height])
 		hit_saved = true
 	if waited == 170:
 		if not hit_saved:
-			_save_shot("bear_hit_%dx%d" % [width, height])
+			_queue_shot("bear_hit_%dx%d" % [width, height])
 			hit_saved = true
+	if waited == 176:
 		_restage_if_dead()
 		_hide_loose_meat()
 		_kill_staged_bear()
 		_snap_camera()
 		swing_frames.clear()
-	if waited >= 170 and waited <= 225 and (waited - 170) % 5 == 0:
+	if waited >= 176 and waited <= 231 and (waited - 176) % 5 == 0:
 		_grab_sheet_frame(swing_frames)
-	if not death_saved and waited >= 176 and _staged_is_sinking():
-		_save_shot("bear_death_%dx%d" % [width, height])
+	if not death_saved and waited >= 182 and _staged_is_sinking():
+		_queue_shot("bear_death_%dx%d" % [width, height])
 		death_saved = true
-	if waited == 228:
+	if waited == 234:
 		if not death_saved:
-			_save_shot("bear_death_%dx%d" % [width, height])
+			_queue_shot("bear_death_%dx%d" % [width, height])
 			death_saved = true
 		_save_contact_sheet_from(swing_frames, "bear_death_%dx%d" % [width, height])
 		swing_frames.clear()
-	if not drop_saved and waited >= 171 and _meat_burst_is_clear():
-		_save_shot("meat_drop_%dx%d" % [width, height])
+	if not drop_saved and waited >= 177 and _meat_burst_is_clear():
+		_queue_shot("meat_drop_%dx%d" % [width, height])
 		drop_saved = true
-	if waited == 244:
+	if waited == 250:
 		if not drop_saved:
-			_save_shot("meat_drop_%dx%d" % [width, height])
+			_queue_shot("meat_drop_%dx%d" % [width, height])
 			drop_saved = true
 		_clear_bears_for_carry()
 		_set_carry_active(true)
 		_stand_near_meat()
 		_snap_camera()
-	if waited > 244 and waited < 290 and not pickup_saved:
+	if waited > 250 and waited < 296 and not pickup_saved:
 		_stand_near_meat()
-	if not pickup_saved and waited > 244 and _meat_is_mid_flight():
-		_save_shot("meat_pickup_%dx%d" % [width, height])
+	if not pickup_saved and waited > 250 and _meat_is_mid_flight():
+		_queue_shot("meat_pickup_%dx%d" % [width, height])
 		pickup_saved = true
-	if waited == 290:
+	if waited == 296:
 		if not pickup_saved:
-			_save_shot("meat_pickup_%dx%d" % [width, height])
+			_queue_shot("meat_pickup_%dx%d" % [width, height])
 			pickup_saved = true
+	if waited == 300:
 		_fill_the_stack()
-	if waited > 290 and not stack5_saved:
+	if waited > 300 and not stack5_saved:
 		_stand_on_next_meat()
 	if not full_tag_saved and waited >= 360 and (_stack_is_full() or waited >= 470):
 		_hide_loose_meat()
-		_save_shot("full_tag_%dx%d" % [width, height])
+		_queue_shot("full_tag_%dx%d" % [width, height])
 		full_tag_saved = true
-	if full_tag_saved and not stack5_saved:
+	if full_tag_saved and not stack5_saved and waited >= 368:
 		_hide_loose_meat()
-		_save_shot("stack_5_%dx%d" % [width, height])
+		_queue_shot("stack_5_%dx%d" % [width, height])
 		stack5_saved = true
-		_set_capacity(18)
-		_fill_the_stack()
 	if stack5_saved and not stack18_saved:
 		_stand_on_next_meat()
 	if stack5_saved and not stack18_saved and waited >= 500 and (_stack_is_full() or waited >= 640):
 		_hide_loose_meat()
-		_save_shot("stack_18_%dx%d" % [width, height])
+		_queue_shot("stack_18_%dx%d" % [width, height])
 		stack18_saved = true
-		_set_capacity(50)
-		_fill_the_stack()
 	if stack18_saved and not stack50_saved:
 		_stand_on_next_meat()
 	if stack18_saved and not stack50_saved and waited >= 700 and (_stack_is_full() or waited >= 900):
 		_hide_loose_meat()
-		_save_shot("stack_50_%dx%d" % [width, height])
+		_queue_shot("stack_50_%dx%d" % [width, height])
 		stack50_saved = true
 	if stack50_saved and not sway_started:
 		_hide_loose_meat()
@@ -198,13 +215,31 @@ func _process(_delta: float) -> bool:
 	if sway_started and waited > sway_started_at + 72:
 		_hold_deposit_stage()
 	if sway_started and not deposit_saved and waited >= sway_started_at + 76 and _pour_peak() > 1.6:
-		_save_shot("deposit_%dx%d" % [width, height])
+		_queue_shot("deposit_%dx%d" % [width, height])
 		deposit_saved = true
 	if sway_started and waited == sway_started_at + 112:
 		if not deposit_saved:
-			_save_shot("deposit_%dx%d" % [width, height])
+			_queue_shot("deposit_%dx%d" % [width, height])
+			deposit_saved = true
+		elif pending_frames == 0:
+			quit(1 if failed else 0)
+	if sway_started and deposit_saved and pending_frames == 0 and waited > sway_started_at + 112:
 		quit(1 if failed else 0)
 	return false
+
+
+func _queue_shot(stem: String) -> void:
+	pending_stem = stem
+	pending_frames = 3
+
+
+func _mark_saved(stem: String) -> void:
+	if stem.begins_with("stack_5_"):
+		_set_capacity(18)
+		_fill_the_stack()
+	elif stem.begins_with("stack_18_"):
+		_set_capacity(50)
+		_fill_the_stack()
 
 
 func _save_shot(stem: String) -> void:
@@ -537,14 +572,14 @@ func _hold_swing_stage() -> void:
 		other.visible = false
 		other.global_position = Vector3(-20.0 - float(i), -4.0, -20.0)
 	if staged_bear != null and staged_bear.alive:
-		if waited < 170:
+		if waited < 176:
 			staged_bear.hp = 99
 		staged_bear.global_position = Vector3(-0.55, 0.0, -18.75)
 		player.global_position = Vector3(0.85, 0.0, -17.15)
 		player.rotation.y = PI
 		player.velocity = Vector3.ZERO
 		return
-	if player != null and waited < 244:
+	if player != null and waited < 250:
 		player.global_position = Vector3(-1.7, 0.0, -16.8)
 		player.rotation.y = PI
 		player.velocity = Vector3.ZERO
