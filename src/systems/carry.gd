@@ -22,8 +22,9 @@ func _ready() -> void:
 	_tag.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	_tag.font_size = int(Config.CARRY["tag_font"])
 	_tag.outline_size = int(Config.CARRY["tag_outline"])
-	_tag.modulate = Color(1, 1, 1, 1)
-	_tag.outline_modulate = Color(0.12, 0.16, 0.22, 1)
+	_tag.pixel_size = float(Config.CARRY["tag_pixel"])
+	_tag.modulate = Color("#fff6e8")
+	_tag.outline_modulate = Color("#1b2430")
 	_tag.no_depth_test = true
 	_tag.visible = false
 	add_child(_tag)

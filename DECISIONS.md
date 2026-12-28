@@ -15,3 +15,5 @@ One line each: date, decision, reason.
 - 2026-12-28, the hunter swing sweeps the spear behind, then low and forward, and the spear is longer, because a vertical poke disappeared under the game camera.
 - 2026-12-28, a hit pushes a bear 0.08 m, because bears stand about 2.1 m away and a larger shove would put them outside the 2.2 m hit radius.
 - 2026-12-28, loose steaks are drawn at 1.7 times the model size, because at 1.0 they were hard to see on the snow from the game camera.
+- 2026-12-28, the carry tag is large cream text with a dark outline, because a small white FULL disappeared against the snow and the hunter.
+- 2026-12-28, the FULL sound waits for F9.1, because that feature owns every sound effect.

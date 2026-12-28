@@ -81,6 +81,7 @@ func _process(_delta: float) -> bool:
 		_save_shot("bear_death_%dx%d" % [width, height])
 	if waited == 130:
 		_save_shot("meat_drop_%dx%d" % [width, height])
+		_clear_bears_for_carry()
 		_stand_on_meat()
 	if waited > 130 and waited < 190:
 		_stand_on_meat()
@@ -126,6 +127,10 @@ func _stage_swing() -> void:
 	bear.global_position = Vector3(0.0, 0.0, -12.0)
 	player.global_position = Vector3(0.0, 0.0, -10.3)
 	player.rotation.y = PI
+	var combat: Node = player.get_node_or_null("Combat")
+	if combat != null:
+		combat.set_process(false)
+		combat.set_physics_process(false)
 	var field_node: Node = main.get_node_or_null("BearField")
 	if field_node != null:
 		field_node.set_process(false)
@@ -140,6 +145,23 @@ func _kill_staged_bear() -> void:
 	var bear: Node3D = _living_bear(field)
 	if bear != null:
 		field.kill_bear(bear)
+
+
+func _clear_bears_for_carry() -> void:
+	if player == null or main == null:
+		return
+	var combat: Node = player.get_node_or_null("Combat")
+	if combat != null:
+		combat.set_process(false)
+		combat.set_physics_process(false)
+	var field: Node = main.get_node_or_null("BearField")
+	if field == null:
+		return
+	field.set_process(false)
+	for i: int in field.bears.size():
+		var bear: Node3D = field.bears[i]
+		bear.visible = false
+		bear.global_position = Vector3(-18.0 - float(i), -4.0, -18.0)
 
 
 func _stand_on_meat() -> void:
