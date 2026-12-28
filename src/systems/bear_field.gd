@@ -24,6 +24,7 @@ func _ready() -> void:
 	_max = Vector3(float(Config.MAP["field_a_max_x"]), 0.0, float(Config.MAP["field_a_max_z"]))
 	_build_puffs()
 	_spawn_pool()
+	Events.bear_hit.connect(_on_bear_hit)
 
 
 func _process(delta: float) -> void:
@@ -44,6 +45,10 @@ func living_count() -> int:
 		if bear.alive:
 			n += 1
 	return n
+
+
+func _on_bear_hit(_bear: Node3D, pos: Vector3) -> void:
+	_burst(pos)
 
 
 func kill_bear(bear: Node3D) -> void:

@@ -107,6 +107,8 @@ func kill() -> void:
 	state = State.DYING
 	_sink = 0.0
 	_freeze = float(Config.BEARS["death_freeze"])
+	_flash = 0.0
+	_clear_flash()
 	_play("death")
 	_playing = "death"
 
@@ -160,7 +162,8 @@ func _ensure_flash() -> void:
 	if _flash_mat != null:
 		return
 	_flash_mat = StandardMaterial3D.new()
-	_flash_mat.albedo_color = Color(1, 1, 1)
+	_flash_mat.albedo_color = Color(1, 1, 1, 0.42)
+	_flash_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	_flash_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 
 
