@@ -31,6 +31,19 @@ const CAMERA: Dictionary = {
 	"follow_lerp_weight": 8.0,    # 1/s, exponential smoothing: 1.0 - exp(-weight * delta)
 }
 
+## F1.3 / section 7 — map metres. North is -Z.
+const MAP: Dictionary = {
+	"camp_min_x": -6.0,
+	"camp_max_x": 6.0,
+	"camp_min_z": -5.0,
+	"camp_max_z": 6.0,
+	"gate_width": 4.0,
+	"player_start": Vector3(0.0, 0.0, -3.0),
+	"ground_size": 80.0,
+	"fence_post_spacing": 1.5,
+	"fence_height": 1.35,
+}
+
 ## F1.1 — floating joystick. Sizes are in the 1080-wide layout (SPEC.md 11).
 const UI: Dictionary = {
 	"joystick_base_px": 260.0,

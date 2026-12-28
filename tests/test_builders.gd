@@ -31,3 +31,5 @@ func test_main_scene_instances_the_player_and_joystick() -> void:
 	assert_object(main.get_node_or_null("HUD/Joystick")).is_not_null()
 	assert_object(main.get_node_or_null("DirectionalLight3D")).is_not_null()
 	assert_object(main.get_node_or_null("WorldEnvironment")).is_not_null()
+	assert_object(main.get_node_or_null("Fence")).is_not_null()
+
