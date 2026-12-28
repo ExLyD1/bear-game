@@ -52,4 +52,4 @@ func _show_rack() -> void:
 		var piece: Node3D = _rack[i]
 		piece.visible = i < shown
 		if piece.visible:
-			piece.position = Vector3(0.55, 0.62 + float(i) * 0.08, 0.15)
+			piece.position = Vector3(0.95, 0.42 + float(i) * 0.10, 0.20)

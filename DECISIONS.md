@@ -54,3 +54,6 @@ One line each: date, decision, reason.
 - 2026-12-28, the deposit still starts with 18 steaks and waits for three airborne pieces, because a 3/5 mid-pour hid the tower-into-fire beat.
 - 2026-12-28, the stack starts at 1.58 m and 0.68 m behind the hunter, because the 1.25 hunter scale buried a five-steak tower in the hood.
 - 2026-12-28, the spear is 1.18 m long, because a longer shaft still crossed the bear and hid the parka.
+- 2026-12-28, the hunter is drawn at 1.45 scale and the spear hangs along the hip, because 1.25 still lost the hunting frame to the bears.
+- 2026-12-28, the first-second still is saved before the hunter is moved into Field A, and the north-forest still is taken off the fight line.
+- 2026-12-28, fire flame is larger and raw steaks sit beside the pit, because the deposit still hid the flame under meat.

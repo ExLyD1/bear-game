@@ -27,6 +27,7 @@ var sway_started: bool = false
 var pending_stem: String = ""
 var pending_frames: int = 0
 var flash_held: int = 0
+var first_saved: bool = false
 
 
 func _init() -> void:
@@ -77,9 +78,9 @@ func _process(_delta: float) -> bool:
 			_save_shot(pending_stem)
 			_mark_saved(pending_stem)
 			pending_stem = ""
-	if waited == 12:
+	if waited == 6:
 		_queue_shot("first_second_%dx%d" % [width, height])
-	if waited == 14 and player != null:
+	if waited == 14 and first_saved and player != null:
 		player.global_position = Vector3(0.0, 0.0, -16.6)
 		player.rotation.y = PI
 		player.velocity = Vector3.ZERO
@@ -92,7 +93,7 @@ func _process(_delta: float) -> bool:
 		Input.action_release("move_up")
 		_save_contact_sheet("hunter_walk_%dx%d" % [width, height])
 	if waited == 78 and player != null:
-		player.global_position = Vector3(0.0, 0.0, -22.6)
+		player.global_position = Vector3(4.2, 0.0, -20.4)
 		player.rotation.y = PI
 		player.velocity = Vector3.ZERO
 		_snap_camera()
@@ -235,7 +236,9 @@ func _queue_shot(stem: String) -> void:
 
 
 func _mark_saved(stem: String) -> void:
-	if stem.begins_with("mid_swing_"):
+	if stem.begins_with("first_second_"):
+		first_saved = true
+	elif stem.begins_with("mid_swing_"):
 		swing_saved = true
 	elif stem.begins_with("bear_hit_"):
 		hit_saved = true
@@ -292,8 +295,8 @@ func _stage_swing() -> void:
 		other.visible = false
 		other.global_position = Vector3(-20.0 - float(i), -4.0, -20.0)
 	staged_bear = bear
-	bear.global_position = Vector3(-0.55, 0.0, -18.75)
-	player.global_position = Vector3(1.50, 0.0, -18.75)
+	bear.global_position = Vector3(-0.70, 0.0, -18.75)
+	player.global_position = Vector3(1.55, 0.0, -18.75)
 	player.rotation.y = -PI * 0.5
 	# Leave the field running so flash, squash and the death sink still step.
 	# _hold_swing_stage keeps this same bear in place.
@@ -628,8 +631,8 @@ func _hold_swing_stage() -> void:
 	if staged_bear != null and staged_bear.alive:
 		if waited < 176:
 			staged_bear.hp = 99
-		staged_bear.global_position = Vector3(-0.55, 0.0, -18.75)
-		player.global_position = Vector3(1.50, 0.0, -18.75)
+		staged_bear.global_position = Vector3(-0.70, 0.0, -18.75)
+		player.global_position = Vector3(1.55, 0.0, -18.75)
 		player.rotation.y = -PI * 0.5
 		player.velocity = Vector3.ZERO
 		return

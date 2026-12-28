@@ -165,7 +165,8 @@ func _build_puffs() -> void:
 	mm.instance_count = count
 	mm.buffer = _puff_buf
 	var mat := StandardMaterial3D.new()
-	mat.albedo_color = Color("#e7f0f6")
+	mat.albedo_color = Color("#ffffff")
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	mat.roughness = 1.0
 	var inst := MultiMeshInstance3D.new()
 	inst.name = "RespawnPuffs"
@@ -180,7 +181,7 @@ func _burst(at: Vector3) -> void:
 	var i: int = _puff_cursor
 	_puff_cursor = (_puff_cursor + 1) % _puff_age.size()
 	_puff_age[i] = 0.0
-	_puff_pos[i] = Vector3(at.x, 0.35, at.z)
+	_puff_pos[i] = Vector3(at.x, 0.72, at.z)
 
 
 func _step_puffs(delta: float) -> void:
@@ -194,7 +195,7 @@ func _step_puffs(delta: float) -> void:
 			_puff_age[i] = -1.0
 			_hide_puff(i)
 			continue
-		var grow: float = lerpf(0.95, 1.85, t) * (1.0 - t * 0.28)
+		var grow: float = lerpf(1.25, 2.15, t) * (1.0 - t * 0.22)
 		_write_puff(i, grow)
 	if _puffs != null:
 		_puffs.buffer = _puff_buf

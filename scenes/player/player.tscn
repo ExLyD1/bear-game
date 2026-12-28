@@ -9,19 +9,19 @@
 radius = 0.4
 height = 1.8
 
-[node name="Player" type="CharacterBody3D" unique_id=1756609465]
+[node name="Player" type="CharacterBody3D" unique_id=537482590]
 script = ExtResource("1_lvxji")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=654674623]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1484553651]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
 shape = SubResource("CapsuleShape3D_qek5x")
 
-[node name="Hunter" type="Node3D" parent="." unique_id=2015763127 instance=ExtResource("2_p47bc")]
-transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, 0, 0, 1.25, 0, 0, 0)
+[node name="Hunter" type="Node3D" parent="." unique_id=1836073583 instance=ExtResource("2_p47bc")]
+transform = Transform3D(1.45, 0, 0, 0, 1.45, 0, 0, 0, 1.45, 0, 0, 0)
 
-[node name="Combat" type="Node" parent="." unique_id=1627143057]
+[node name="Combat" type="Node" parent="." unique_id=675765632]
 script = ExtResource("3_75vfm")
 
-[node name="CameraRig" type="Camera3D" parent="." unique_id=1976975119]
+[node name="CameraRig" type="Camera3D" parent="." unique_id=1545167571]
 current = true
 script = ExtResource("4_0owmy")
