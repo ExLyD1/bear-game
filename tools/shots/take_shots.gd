@@ -105,7 +105,7 @@ func _process(_delta: float) -> bool:
 		_stand_on_meat()
 	if waited == 520:
 		sheet_frames.clear()
-		Input.action_press("move_up", 1.0)
+		Input.action_press("move_down", 1.0)
 	if waited >= 522 and waited < 534:
 		var sway_img: Image = _grab()
 		if sway_img != null:

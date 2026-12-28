@@ -17,3 +17,4 @@ One line each: date, decision, reason.
 - 2026-12-28, loose steaks are drawn at 1.7 times the model size, because at 1.0 they were hard to see on the snow from the game camera.
 - 2026-12-28, the carry tag is large cream text with a dark outline, because a small white FULL disappeared against the snow and the hunter.
 - 2026-12-28, the FULL sound waits for F9.1, because that feature owns every sound effect.
+- 2026-12-28, a stack above 20 pieces draws 20 steaks stretched up to 1.55 times, because a taller tower left the screen and the FULL tag.

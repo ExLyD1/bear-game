@@ -3,7 +3,7 @@
 One line is one feature and at least one commit with its ID in square brackets. Tick a box only when
 `python3 tools/gate.py fast` is green and you saw the feature work. Details are in SPEC.md.
 
-**Next step:** F3.3. The swaying meat tower on the hunter's back, from 1 to 50 pieces. Phase gate waits until purchases and trips exist.
+**Next step:** F3.4. Drop zone and the first fire: standing in the zone pours the stack into the fire. Phase gate waits until purchases and trips exist.
 
 ## Phase 0: Foundation
 - [x] F0.1 `tools/setup.sh` installs the whole toolchain into `.toolchain/` (section 5)
@@ -31,7 +31,7 @@ One line is one feature and at least one commit with its ID in square brackets. 
 ## Phase 3: Meat
 - [x] F3.1 Meat bursts out, bounces, settles; pooled
 - [x] F3.2 Magnet pickup and capacity, with the "FULL" tag
-- [ ] F3.3 The swaying tower on the back, from 1 to 50 pieces
+- [x] F3.3 The swaying tower on the back, from 1 to 50 pieces
 - [ ] F3.4 Drop zone and first fire: the pouring deposit
 - [ ] F3.5 Core review: is hunting and carrying fun to watch? Improve until a critic agrees (section 17)
 
