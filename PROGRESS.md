@@ -3,7 +3,7 @@
 One line is one feature and at least one commit with its ID in square brackets. Tick a box only when
 `python3 tools/gate.py fast` is green and you saw the feature work. Details are in SPEC.md.
 
-**Next step:** F3.5. Core review of hunting and carrying. Improve until a critic agrees. Phase gate waits until purchases and trips exist.
+**Next step:** F3.5 is not done. The first critic failed. Swing, hit flash, stack of 5 and the bot trip were improved; reshoot, then a new critic must pass before the box is ticked. Phase gate waits until purchases and trips exist.
 
 ## Phase 0: Foundation
 - [x] F0.1 `tools/setup.sh` installs the whole toolchain into `.toolchain/` (section 5)
