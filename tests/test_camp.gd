@@ -41,6 +41,11 @@ func test_world_border_hides_the_edge() -> void:
 	var buf: PackedFloat32Array = pines.multimesh.buffer
 	var first := Vector3(buf[3], buf[7], buf[11])
 	assert_float(first.length()).is_greater(8.0)
+	var south: int = 0
+	for i: int in pines.multimesh.instance_count:
+		if buf[i * 12 + 11] > 6.0:
+			south += 1
+	assert_int(south).is_equal(0)
 	assert_object(main.get_node_or_null("Border/PineTrunks")).is_not_null()
 	assert_object(main.get_node_or_null("Border/PineCrowns")).is_not_null()
 	assert_object(main.get_node_or_null("Border/RockSnow")).is_not_null()

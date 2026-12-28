@@ -221,8 +221,9 @@ func _pine_spots() -> Array[Vector3]:
 
 
 func _pine_blocked(pos: Vector3) -> bool:
-	# SPEC 7: no trees between the camera and the play area south of the camp.
-	if pos.z > 8.0 and absf(pos.x) < 12.0:
+	# SPEC 7: nothing between the camera and the camp. The camera sits on +Z,
+	# so the whole southern wedge stays clear, not only the centre corridor.
+	if pos.z > 6.0:
 		return true
 	# Keep the north field and the gate approach open for bears.
 	if pos.z < -6.0 and pos.z > -18.5 and absf(pos.x) < 9.0:
