@@ -130,7 +130,7 @@ func _drive(_delta: float) -> void:
 		_release_move()
 		return
 	if mode == "smoke" or mode == "full":
-		_hunt()
+		_play_core()
 		return
 	var t: float = elapsed
 	if human:
@@ -150,6 +150,84 @@ func _drive(_delta: float) -> void:
 			Input.action_press(down, 0.85)
 		_:
 			Input.action_press(left, 0.85)
+
+
+var _trip_started_s: float = -1.0
+var _was_carrying: bool = false
+
+
+func _play_core() -> void:
+	if player == null:
+		_hunt()
+		return
+	var carry: Node = player.get_parent().get_node_or_null("Carry")
+	var carried: int = 0
+	var capacity: int = 5
+	if carry != null:
+		carried = int(carry.get("carried"))
+	var state: Node = root.get_node_or_null("GameState")
+	if state != null:
+		capacity = int(state.get("capacity"))
+	if carried > 0:
+		_was_carrying = true
+		if _trip_started_s < 0.0:
+			_trip_started_s = elapsed
+	if carried >= capacity or (carried > 0 and _nearest_bear_distance() > 6.0):
+		_walk_to(Vector3(0.0, 0.0, 0.0))
+		if carried == 0 and _was_carrying and _trip_started_s >= 0.0:
+			trip_samples.append(elapsed - _trip_started_s)
+			_trip_started_s = -1.0
+			_was_carrying = false
+		return
+	if carried == 0 and _was_carrying and _trip_started_s >= 0.0 and player.global_position.distance_to(Vector3(0.0, 0.0, 0.0)) < 1.6:
+		trip_samples.append(elapsed - _trip_started_s)
+		_trip_started_s = -1.0
+		_was_carrying = false
+	var meat: Vector3 = _nearest_meat()
+	if meat.y > -100.0 and player.global_position.distance_to(meat) < 4.0:
+		_walk_to(meat)
+		return
+	_hunt()
+
+
+func _nearest_bear_distance() -> float:
+	var field: Node = player.get_parent().get_node_or_null("BearField")
+	if field == null:
+		return 9999.0
+	var best: float = 9999.0
+	for bear: Node3D in field.bears:
+		if bear.alive:
+			best = minf(best, player.global_position.distance_to(bear.global_position))
+	return best
+
+
+func _nearest_meat() -> Vector3:
+	var pool: Node = player.get_parent().get_node_or_null("MeatPool")
+	if pool == null:
+		return Vector3(0.0, -999.0, 0.0)
+	var best: Vector3 = Vector3(0.0, -999.0, 0.0)
+	var best_d: float = 9999.0
+	for piece: Node3D in pool.pieces:
+		if not piece.visible:
+			continue
+		var dist: float = player.global_position.distance_to(piece.global_position)
+		if dist < best_d:
+			best_d = dist
+			best = piece.global_position
+	return best
+
+
+func _walk_to(target: Vector3) -> void:
+	_release_move()
+	var delta_pos: Vector3 = target - player.global_position
+	if delta_pos.z < -0.15:
+		Input.action_press("move_up", 1.0)
+	elif delta_pos.z > 0.15:
+		Input.action_press("move_down", 1.0)
+	if delta_pos.x > 0.15:
+		Input.action_press("move_right", 1.0)
+	elif delta_pos.x < -0.15:
+		Input.action_press("move_left", 1.0)
 
 
 func _hunt() -> void:

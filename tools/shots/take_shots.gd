@@ -77,8 +77,17 @@ func _process(_delta: float) -> bool:
 		_save_shot("bear_hit_%dx%d" % [width, height])
 	if waited == 78:
 		_kill_staged_bear()
-	if waited == 96:
+		swing_frames.clear()
+	if waited >= 80 and waited < 92:
+		var death_img: Image = _grab()
+		if death_img != null:
+			death_img.resize(270, int(270.0 * float(height) / float(width)), Image.INTERPOLATE_BILINEAR)
+			swing_frames.append(death_img)
+	if waited == 84:
 		_save_shot("bear_death_%dx%d" % [width, height])
+	if waited == 92:
+		_save_contact_sheet_from(swing_frames, "bear_death_%dx%d" % [width, height])
+		swing_frames.clear()
 	if waited == 130:
 		_save_shot("meat_drop_%dx%d" % [width, height])
 		_clear_bears_for_carry()
@@ -92,6 +101,7 @@ func _process(_delta: float) -> bool:
 		_stand_on_meat()
 	if waited == 280:
 		_save_shot("full_tag_%dx%d" % [width, height])
+		_hide_loose_meat()
 		_save_shot("stack_5_%dx%d" % [width, height])
 		_set_capacity(18)
 		_fill_the_stack()
@@ -117,7 +127,7 @@ func _process(_delta: float) -> bool:
 	if waited == 560:
 		_save_shot("stack_50_%dx%d" % [width, height])
 		_stage_deposit()
-	if waited == 640:
+	if waited == 568:
 		_save_shot("deposit_%dx%d" % [width, height])
 		quit(1 if failed else 0)
 	return false
@@ -154,10 +164,6 @@ func _stage_swing() -> void:
 	bear.global_position = Vector3(0.0, 0.0, -12.0)
 	player.global_position = Vector3(0.0, 0.0, -10.3)
 	player.rotation.y = PI
-	var combat: Node = player.get_node_or_null("Combat")
-	if combat != null:
-		combat.set_process(false)
-		combat.set_physics_process(false)
 	var field_node: Node = main.get_node_or_null("BearField")
 	if field_node != null:
 		field_node.set_process(false)
@@ -201,6 +207,16 @@ func _stand_on_meat() -> void:
 		if piece.visible:
 			player.global_position = Vector3(piece.global_position.x, player.global_position.y, piece.global_position.z)
 			return
+
+
+func _hide_loose_meat() -> void:
+	if main == null:
+		return
+	var pool: Node = main.get_node_or_null("MeatPool")
+	if pool == null:
+		return
+	for piece: Node3D in pool.pieces:
+		piece.visible = false
 
 
 func _stage_deposit() -> void:

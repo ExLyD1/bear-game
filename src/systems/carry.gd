@@ -48,7 +48,7 @@ func step(delta: float) -> void:
 	if _player == null or _pool == null:
 		return
 	_bob += delta * float(Config.CARRY["tag_bob_speed"])
-	var target: Vector3 = _player.global_position + Vector3(0.0, float(Config.CARRY["back_height"]), 0.0)
+	var target: Vector3 = _player.global_position + Vector3(0.0, _stack_top(), 0.0)
 	_pool.set("flight_target", target)
 	# Count landings before starting more flights. A landing clears the flying
 	# flag in the same step, so the other order would open a slot too early.
