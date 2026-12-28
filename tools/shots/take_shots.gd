@@ -72,6 +72,7 @@ func _process(_delta: float) -> bool:
 		if pending_stem.begins_with("full_tag") or pending_stem.begins_with("stack_"):
 			_hide_loose_meat()
 			_face_stack_to_camera()
+			_settle_stack()
 		if pending_frames == 0:
 			_save_shot(pending_stem)
 			_mark_saved(pending_stem)
@@ -149,39 +150,48 @@ func _process(_delta: float) -> bool:
 		if not drop_saved:
 			_queue_shot("meat_drop_%dx%d" % [width, height])
 		_clear_bears_for_carry()
-		_set_carry_active(true)
-		_stand_near_meat()
+		_set_carry_active(false)
+		_stand_near_meat(1.15)
 		_snap_camera()
-	if waited > 250 and waited < 296 and not pickup_saved:
-		_stand_near_meat()
-	if not pickup_saved and waited > 250 and _meat_is_mid_flight():
+	if waited == 268 and not pickup_saved:
+		_set_carry_active(true)
+		_stand_near_meat(1.15)
+		_snap_camera()
+	if waited > 268 and waited < 310 and not pickup_saved and not _meat_is_flying():
+		_stand_near_meat(1.15)
+	if not pickup_saved and waited > 268 and _meat_is_mid_flight():
 		_queue_shot("meat_pickup_%dx%d" % [width, height])
-	if waited == 296:
+	if waited == 310:
 		if not pickup_saved:
 			_queue_shot("meat_pickup_%dx%d" % [width, height])
-	if waited == 300:
+	if waited == 318:
+		_set_carry_active(true)
 		_fill_the_stack()
-	if waited > 300 and not stack5_saved:
+	if waited > 318 and not stack5_saved:
 		_stand_on_next_meat()
 	if not full_tag_saved and waited >= 360 and (_stack_is_full() or waited >= 470):
 		_hide_loose_meat()
 		_face_stack_to_camera()
+		_settle_stack()
 		_queue_shot("full_tag_%dx%d" % [width, height])
 	if full_tag_saved and not stack5_saved and waited >= 368:
 		_hide_loose_meat()
 		_face_stack_to_camera()
+		_settle_stack()
 		_queue_shot("stack_5_%dx%d" % [width, height])
 	if stack5_saved and not stack18_saved:
 		_stand_on_next_meat()
 	if stack5_saved and not stack18_saved and waited >= 500 and (_stack_is_full() or waited >= 640):
 		_hide_loose_meat()
 		_face_stack_to_camera()
+		_settle_stack()
 		_queue_shot("stack_18_%dx%d" % [width, height])
 	if stack18_saved and not stack50_saved:
 		_stand_on_next_meat()
 	if stack18_saved and not stack50_saved and waited >= 700 and (_stack_is_full() or waited >= 900):
 		_hide_loose_meat()
 		_face_stack_to_camera()
+		_settle_stack()
 		_queue_shot("stack_50_%dx%d" % [width, height])
 	if stack50_saved and not sway_started:
 		_hide_loose_meat()
@@ -280,9 +290,9 @@ func _stage_swing() -> void:
 		other.visible = false
 		other.global_position = Vector3(-20.0 - float(i), -4.0, -20.0)
 	staged_bear = bear
-	bear.global_position = Vector3(-0.55, 0.0, -18.75)
-	player.global_position = Vector3(0.85, 0.0, -17.15)
-	player.rotation.y = PI
+	bear.global_position = Vector3(-0.35, 0.0, -18.75)
+	player.global_position = Vector3(1.55, 0.0, -18.75)
+	player.rotation.y = -PI * 0.5
 	# Leave the field running so flash, squash and the death sink still step.
 	# _hold_swing_stage keeps this same bear in place.
 
@@ -501,6 +511,15 @@ func _swing_is_striking() -> bool:
 	return elapsed >= 0.20 and elapsed <= 0.34
 
 
+func _settle_stack() -> void:
+	if main == null:
+		return
+	var carry: Node = main.get_node_or_null("Carry")
+	if carry != null and carry.has_method("settle_stack"):
+		carry.call("settle_stack")
+		carry.call("step", 0.016)
+
+
 func _face_stack_to_camera() -> void:
 	if player == null:
 		return
@@ -565,9 +584,9 @@ func _hold_swing_stage() -> void:
 	if staged_bear != null and staged_bear.alive:
 		if waited < 176:
 			staged_bear.hp = 99
-		staged_bear.global_position = Vector3(-0.55, 0.0, -18.75)
-		player.global_position = Vector3(0.85, 0.0, -17.15)
-		player.rotation.y = PI
+		staged_bear.global_position = Vector3(-0.35, 0.0, -18.75)
+		player.global_position = Vector3(1.55, 0.0, -18.75)
+		player.rotation.y = -PI * 0.5
 		player.velocity = Vector3.ZERO
 		return
 	if player != null and waited < 250:

@@ -26,7 +26,7 @@ func _walk_over_loose_meat(main: Node) -> void:
 	for piece: Node3D in pool.pieces:
 		if piece.visible:
 			player.global_position = Vector3(piece.global_position.x, player.global_position.y, piece.global_position.z)
-			_step(main, 30)
+			_step(main, 55)
 
 
 func test_nearby_settled_meat_flies_to_the_hunter() -> void:
@@ -93,7 +93,7 @@ func test_a_landing_squashes_the_stack() -> void:
 			player.global_position = Vector3(piece_on_ground.global_position.x, player.global_position.y, piece_on_ground.global_position.z)
 			break
 	var landed: bool = false
-	for _i: int in 40:
+	for _i: int in 70:
 		_step(main, 1)
 		if carry.carried > 0:
 			landed = true

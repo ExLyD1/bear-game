@@ -43,3 +43,6 @@ One line each: date, decision, reason.
 - 2026-12-28, a pending still no longer skips the rest of the shot script, because that skip dropped the kill, the burst window and one contact-sheet frame.
 - 2026-12-28, stack stills turn the hunter north, because a hunter facing the camera hid the tower of 5 behind the coat.
 - 2026-12-28, the hit flash is stronger again, because alpha 0.55 on cream fur barely changed the bear.
+- 2026-12-28, pickup flight lasts 0.38 s, because a 0.22 s arc was gone before the pickup still could grab it.
+- 2026-12-28, staged hunt stills put the hunter beside the bear, because a swing toward the camera hid the spear.
+- 2026-12-28, stack stills settle the tower first, because teleporting onto meat whipped the column sideways.

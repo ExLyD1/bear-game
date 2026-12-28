@@ -90,6 +90,14 @@ func take_one() -> bool:
 	return true
 
 
+func settle_stack() -> void:
+	for i: int in _sway.size():
+		_sway[i] = Vector3.ZERO
+		_sway_vel[i] = Vector3.ZERO
+	if _player != null:
+		_prev_pos = _player.global_position
+
+
 func visible_stack_count() -> int:
 	var n: int = 0
 	for piece: Node3D in _stack:

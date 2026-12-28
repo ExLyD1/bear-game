@@ -150,7 +150,7 @@ const CARRY: Dictionary = {
 	"start_capacity": 5,
 	"magnet": 1.6,
 	"collect_after": 0.35,
-	"flight": 0.22,
+	"flight": 0.38,
 	"lifetime": 60.0,
 	"loose_limit": 120,
 	"pop_up_min": 7.8,
