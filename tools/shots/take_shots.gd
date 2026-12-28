@@ -215,14 +215,14 @@ func _process(_delta: float) -> bool:
 		_snap_camera()
 	if sway_started and waited > sway_started_at + 72:
 		_hold_deposit_stage()
-	if sway_started and not deposit_saved and waited >= sway_started_at + 76 and _pour_airborne() >= 3 and _pour_peak() > 1.6:
+	if sway_started and not deposit_saved and waited >= sway_started_at + 88 and _carried() <= 10 and _pour_airborne() >= 3 and _pour_peak() > 1.4:
 		_queue_shot("deposit_%dx%d" % [width, height])
-	if sway_started and waited == sway_started_at + 112:
+	if sway_started and waited == sway_started_at + 160:
 		if not deposit_saved:
 			_queue_shot("deposit_%dx%d" % [width, height])
 		elif pending_frames == 0:
 			quit(1 if failed else 0)
-	if sway_started and deposit_saved and pending_frames == 0 and waited > sway_started_at + 112:
+	if sway_started and deposit_saved and pending_frames == 0 and waited > sway_started_at + 160:
 		quit(1 if failed else 0)
 	return false
 
@@ -292,8 +292,8 @@ func _stage_swing() -> void:
 		other.visible = false
 		other.global_position = Vector3(-20.0 - float(i), -4.0, -20.0)
 	staged_bear = bear
-	bear.global_position = Vector3(-0.55, 0.0, -18.75)
-	player.global_position = Vector3(1.60, 0.0, -18.75)
+	bear.global_position = Vector3(-0.70, 0.0, -18.75)
+	player.global_position = Vector3(1.70, 0.0, -18.75)
 	player.rotation.y = -PI * 0.5
 	# Leave the field running so flash, squash and the death sink still step.
 	# _hold_swing_stage keeps this same bear in place.
@@ -628,8 +628,8 @@ func _hold_swing_stage() -> void:
 	if staged_bear != null and staged_bear.alive:
 		if waited < 176:
 			staged_bear.hp = 99
-		staged_bear.global_position = Vector3(-0.55, 0.0, -18.75)
-		player.global_position = Vector3(1.60, 0.0, -18.75)
+		staged_bear.global_position = Vector3(-0.70, 0.0, -18.75)
+		player.global_position = Vector3(1.70, 0.0, -18.75)
 		player.rotation.y = -PI * 0.5
 		player.velocity = Vector3.ZERO
 		return

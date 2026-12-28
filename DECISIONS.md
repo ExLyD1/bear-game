@@ -52,3 +52,5 @@ One line each: date, decision, reason.
 - 2026-12-28, stack lean is 0.32, because 0.50 made a full tower look like a rubber hose.
 - 2026-12-28, combat yaw turns at 18 rad/s toward the bear, because an instant snap made the swing sheet look stiff.
 - 2026-12-28, the deposit still starts with 18 steaks and waits for three airborne pieces, because a 3/5 mid-pour hid the tower-into-fire beat.
+- 2026-12-28, the stack starts at 1.58 m and 0.68 m behind the hunter, because the 1.25 hunter scale buried a five-steak tower in the hood.
+- 2026-12-28, the spear is 1.18 m long, because a longer shaft still crossed the bear and hid the parka.
