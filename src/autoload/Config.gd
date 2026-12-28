@@ -152,6 +152,7 @@ const CARRY: Dictionary = {
 	"pop_up_max": 4.0,
 	"pop_side_min": 1.0,
 	"pop_side_max": 2.0,
+	"gravity": 18.0,
 }
 
 ## M4 — raw -> cooked timers, rack stock.

@@ -1,0 +1,40 @@
+extends GdUnitTestSuite
+## F3.1: a dead polar bear drops two pooled steaks that bounce and settle.
+
+
+func _open() -> Node:
+	var packed: PackedScene = load("res://scenes/main.tscn") as PackedScene
+	var main: Node = packed.instantiate()
+	add_child(main)
+	auto_free(main)
+	await get_tree().process_frame
+	return main
+
+
+func test_a_death_drops_two_pieces_that_settle() -> void:
+	var main: Node = await _open()
+	var pool: Node = main.get_node("MeatPool")
+	var before: int = pool.get_child_count()
+	Events.bear_died.emit(Vector3(0.0, 0.0, -12.0))
+	assert_int(pool.living_count()).is_equal(2)
+	var peak: float = 0.0
+	for _step: int in 90:
+		pool.step(1.0 / 60.0)
+		for piece: Node3D in pool.pieces:
+			if piece.visible:
+				peak = maxf(peak, piece.global_position.y)
+	assert_float(peak).is_greater(0.4)
+	for piece: Node3D in pool.pieces:
+		if piece.visible:
+			assert_float(piece.global_position.y).is_less(0.12)
+	assert_int(pool.get_child_count()).is_equal(before)
+
+
+func test_the_pool_does_not_grow_past_its_limit() -> void:
+	var main: Node = await _open()
+	var pool: Node = main.get_node("MeatPool")
+	var before: int = pool.get_child_count()
+	for _i: int in 80:
+		Events.bear_died.emit(Vector3(1.0, 0.0, -11.0))
+	assert_int(pool.living_count()).is_less_equal(int(Config.CARRY["loose_limit"]))
+	assert_int(pool.get_child_count()).is_equal(before)

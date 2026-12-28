@@ -17,6 +17,7 @@ func _init() -> void:
 	_add_player(main)
 	_add_snow(main)
 	_add_bears(main)
+	_add_meat(main)
 	_add_hud(main)
 
 	lib.save_scene(main, "res://scenes/main.tscn")
@@ -397,6 +398,13 @@ func _add_lights(main: Node3D) -> void:
 	world.name = "WorldEnvironment"
 	world.environment = env
 	main.add_child(world)
+
+
+func _add_meat(main: Node3D) -> void:
+	var pool := Node3D.new()
+	pool.name = "MeatPool"
+	pool.set_script(load("res://src/systems/meat_pool.gd"))
+	main.add_child(pool)
 
 
 func _add_bears(main: Node3D) -> void:

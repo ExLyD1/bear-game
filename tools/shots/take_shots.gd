@@ -79,6 +79,8 @@ func _process(_delta: float) -> bool:
 		_kill_staged_bear()
 	if waited == 96:
 		_save_shot("bear_death_%dx%d" % [width, height])
+	if waited == 130:
+		_save_shot("meat_drop_%dx%d" % [width, height])
 		quit(1 if failed else 0)
 	return false
 
