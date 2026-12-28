@@ -3,7 +3,7 @@
 One line is one feature and at least one commit with its ID in square brackets. Tick a box only when
 `python3 tools/gate.py fast` is green and you saw the feature work. Details are in SPEC.md.
 
-**Next step:** F1.1. Replace `ui_*` movement with `move_*` actions and a floating joystick in the lower part of the screen.
+**Next step:** F1.2. Hunter model with parka, pack and spear, all clips; replace the capsule.
 
 ## Phase 0: Foundation
 - [x] F0.1 `tools/setup.sh` installs the whole toolchain into `.toolchain/` (section 5)
@@ -14,7 +14,7 @@ One line is one feature and at least one commit with its ID in square brackets. 
 - [x] F0.6 Screenshot tool, contact sheets and `stats.json` (16.3)
 
 ## Phase 1: World and hero
-- [ ] F1.1 `move_*` actions replace `ui_*`; floating joystick in the lower part of the screen (9.2, 11)
+- [x] F1.1 `move_*` actions replace `ui_*`; floating joystick in the lower part of the screen (9.2, 11)
 - [ ] F1.2 Hunter model with parka, pack and spear, and all clips; it replaces the capsule
 - [ ] F1.3 Camp stage 1: ground, fence, gate, light that shows shapes on snow (4.4, 7)
 - [ ] F1.4 Forest, rocks, hills and borders; the edge of the world is never visible

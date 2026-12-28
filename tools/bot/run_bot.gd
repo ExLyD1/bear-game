@@ -127,10 +127,10 @@ func _drive(_delta: float) -> void:
 		t += rng.randf_range(0.0, 0.25)
 	var phase: int = int(t / 2.0) % 4
 	_release_move()
-	var up: String = "move_up" if InputMap.has_action("move_up") else "ui_up"
-	var right: String = "move_right" if InputMap.has_action("move_right") else "ui_right"
-	var down: String = "move_down" if InputMap.has_action("move_down") else "ui_down"
-	var left: String = "move_left" if InputMap.has_action("move_left") else "ui_left"
+	var up: String = "move_up"
+	var right: String = "move_right"
+	var down: String = "move_down"
+	var left: String = "move_left"
 	match phase:
 		0:
 			Input.action_press(up, 0.85)

@@ -16,15 +16,15 @@ material = SubResource("StandardMaterial3D_p47bc")
 radius = 0.4
 height = 1.8
 
-[node name="Player" type="CharacterBody3D" unique_id=633756856]
+[node name="Player" type="CharacterBody3D" unique_id=78785422]
 script = ExtResource("1_dovo2")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=942904212]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=299708061]
 shape = SubResource("CapsuleShape3D_lvxji")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=549130478]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1994638469]
 mesh = SubResource("CapsuleMesh_75vfm")
 
-[node name="CameraRig" type="Camera3D" parent="." unique_id=599347357]
+[node name="CameraRig" type="Camera3D" parent="." unique_id=1837351336]
 current = true
 script = ExtResource("2_gmlin")

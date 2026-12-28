@@ -26,37 +26,43 @@ ambient_light_source = 2
 ambient_light_color = Color(0.6627451, 0.78431374, 0.9411765, 1)
 ambient_light_energy = 0.4
 
-[node name="Main" type="Node3D" unique_id=1090219237]
+[node name="Main" type="Node3D" unique_id=358888106]
 
-[node name="Floor" type="StaticBody3D" parent="." unique_id=590046861]
+[node name="Floor" type="StaticBody3D" parent="." unique_id=295871000]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=1741876530]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=2120617642]
 shape = SubResource("BoxShape3D_jyhfs")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor" unique_id=1956506005]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor" unique_id=441547643]
 mesh = SubResource("BoxMesh_tefeu")
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=11128835]
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=364554311]
 transform = Transform3D(0.81915206, 0.43938506, -0.36868784, 0, 0.64278764, 0.76604444, 0.57357645, -0.62750685, 0.5265408, 0, 0, 0)
 light_color = Color(1, 0.94509804, 0.8627451, 1)
 light_energy = 0.7
 shadow_enabled = true
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=110278811]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1600646602]
 environment = SubResource("Environment_85g3d")
 
-[node name="Player" type="CharacterBody3D" parent="." unique_id=633756856 instance=ExtResource("1_0wfyh")]
+[node name="Player" type="CharacterBody3D" parent="." unique_id=78785422 instance=ExtResource("1_0wfyh")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
 script = ExtResource("2_sugp2")
 
-[node name="HUD" type="CanvasLayer" parent="." unique_id=1429925109]
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1647034314]
 
-[node name="Joystick" type="VirtualJoystick" parent="HUD" unique_id=956489001]
-anchors_preset = 2
-anchor_top = 1.0
+[node name="Joystick" type="VirtualJoystick" parent="HUD" unique_id=1223232852]
+modulate = Color(1, 1, 1, 0.35)
+anchors_preset = -1
+anchor_top = 0.4
+anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 60.0
-offset_top = -320.0
-offset_right = 340.0
-offset_bottom = -60.0
+joystick_mode = 1
+joystick_size = 260.0
+tip_size = 120.0
+clampzone_ratio = 0.7
+action_left = &"move_left"
+action_right = &"move_right"
+action_up = &"move_up"
+action_down = &"move_down"

@@ -71,12 +71,24 @@ func _init() -> void:
 
 	var stick := VirtualJoystick.new()
 	stick.name = "Joystick"
-	stick.anchor_top = 1.0
+	stick.anchor_left = 0.0
+	stick.anchor_right = 1.0
+	stick.anchor_top = float(Config.UI["joystick_zone_top"])
 	stick.anchor_bottom = 1.0
-	stick.offset_left = 60.0
-	stick.offset_top = -320.0
-	stick.offset_right = 340.0
-	stick.offset_bottom = -60.0
+	stick.offset_left = 0.0
+	stick.offset_top = 0.0
+	stick.offset_right = 0.0
+	stick.offset_bottom = 0.0
+	stick.joystick_mode = VirtualJoystick.JOYSTICK_DYNAMIC
+	stick.joystick_size = float(Config.UI["joystick_base_px"])
+	stick.tip_size = float(Config.UI["joystick_knob_px"])
+	stick.deadzone_ratio = 0.0
+	stick.clampzone_ratio = float(Config.UI["joystick_full_throw"])
+	stick.action_left = "move_left"
+	stick.action_right = "move_right"
+	stick.action_up = "move_up"
+	stick.action_down = "move_down"
+	stick.modulate = Color(1, 1, 1, float(Config.UI["joystick_opacity"]))
 	hud.add_child(stick)
 
 	lib.save_scene(main, "res://scenes/main.tscn")

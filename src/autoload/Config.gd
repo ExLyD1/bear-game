@@ -31,6 +31,15 @@ const CAMERA: Dictionary = {
 	"follow_lerp_weight": 8.0,    # 1/s, exponential smoothing: 1.0 - exp(-weight * delta)
 }
 
+## F1.1 — floating joystick. Sizes are in the 1080-wide layout (SPEC.md 11).
+const UI: Dictionary = {
+	"joystick_base_px": 260.0,
+	"joystick_knob_px": 120.0,
+	"joystick_opacity": 0.35,
+	"joystick_full_throw": 0.70,  # full speed at 70% of the throw
+	"joystick_zone_top": 0.40,    # lower 60% of the screen
+}
+
 ## M1 — bear field: pooling, wander, HP, death, respawn.
 const BEARS: Dictionary = {}
 

@@ -8,6 +8,7 @@ if [[ -f "$ROOT/.toolchain/env.sh" ]]; then
   . "$ROOT/.toolchain/env.sh"
 fi
 GODOT="${GODOT:-godot}"
+"$GODOT" --headless --path "$ROOT" -s tools/build/build_input.gd
 "$GODOT" --headless --path "$ROOT" -s tools/build/build_player.gd
 "$GODOT" --headless --path "$ROOT" -s tools/build/build_main.gd
 "$GODOT" --headless --path "$ROOT" --import

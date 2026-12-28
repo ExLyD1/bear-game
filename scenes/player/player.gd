@@ -16,10 +16,10 @@ extends CharacterBody3D
 ## InputMap actions the movement reads. These are Godot's built-in UI actions, so
 ## they exist in a fresh project with no InputMap work, and the arrow keys drive
 ## the capsule in the editor. The VirtualJoystick node is pointed at the same four.
-const ACTION_LEFT: StringName = &"ui_left"
-const ACTION_RIGHT: StringName = &"ui_right"
-const ACTION_UP: StringName = &"ui_up"
-const ACTION_DOWN: StringName = &"ui_down"
+const ACTION_LEFT: StringName = &"move_left"
+const ACTION_RIGHT: StringName = &"move_right"
+const ACTION_UP: StringName = &"move_up"
+const ACTION_DOWN: StringName = &"move_down"
 
 ## Squared-length threshold below which the stick counts as centred. The joystick
 ## applies its own dead zone; this only guards against dividing by a zero vector.

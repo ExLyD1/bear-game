@@ -8,7 +8,7 @@ const ConfigScript: GDScript = preload("res://src/autoload/Config.gd")
 const EventsScript: GDScript = preload("res://src/autoload/Events.gd")
 
 const SECTION_NAMES: Array[String] = [
-	"PLAYER", "CAMERA", "BEARS", "COMBAT", "CARRY",
+	"PLAYER", "CAMERA", "UI", "BEARS", "COMBAT", "CARRY",
 	"COOKING", "CUSTOMERS", "WORKERS", "PADS", "SAVE",
 ]
 
