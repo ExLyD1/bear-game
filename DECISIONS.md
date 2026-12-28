@@ -29,3 +29,5 @@ One line each: date, decision, reason.
 - 2026-12-28, contact sheets take 12 frames across one second, because SPEC 16.3 asks for that span and 12 neighbour frames hid the swing and the sway.
 - 2026-12-28, the staged hunt puts the bear beside the hunter and the hit flash is lighter, because a bear on the camera axis and a white overlay hid the swing.
 - 2026-12-28, the stack sway sheet starts on open field snow, because a one-second walk from the tall-stack shot ran into the trees.
+- 2026-12-28, the swing starts from the idle spear pose and stays laid across the body, because interpolating from a zero arm rotation stood the spear up under the game camera.
+- 2026-12-28, the walk sheet is staged on field snow, because a one-second walk from the gate ran into the forest.

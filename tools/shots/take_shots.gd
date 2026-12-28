@@ -58,6 +58,10 @@ func _process(_delta: float) -> bool:
 	waited += 1
 	if waited == 12:
 		_save_shot("first_second_%dx%d" % [width, height])
+	if waited == 14 and player != null:
+		player.global_position = Vector3(0.0, 0.0, -10.6)
+		player.rotation.y = PI
+		player.velocity = Vector3.ZERO
 	if waited == 16:
 		Input.action_press("move_up", 1.0)
 	if waited >= 16 and waited <= 71 and (waited - 16) % 5 == 0:
@@ -65,6 +69,11 @@ func _process(_delta: float) -> bool:
 	if waited == 76:
 		Input.action_release("move_up")
 		_save_contact_sheet("hunter_walk_%dx%d" % [width, height])
+	if waited == 78 and player != null:
+		player.global_position = Vector3(0.0, 0.0, -18.6)
+		player.rotation.y = PI
+		player.velocity = Vector3.ZERO
+	if waited == 82:
 		_save_shot("north_forest_%dx%d" % [width, height])
 	if waited == 90 and player != null:
 		player.global_position = Vector3(0.0, 0.0, -10.4)

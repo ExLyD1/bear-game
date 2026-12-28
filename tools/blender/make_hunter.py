@@ -90,30 +90,26 @@ def run(t: float) -> None:
 
 
 def swing(t: float) -> None:
-    # Poses chosen so the spear tip travels behind, then low and forward, then out to the side.
-    windup = (-2.3, -1.1, -2.1)
-    strike = (2.1, 0.5, 1.7)
-    follow = (0.5, -1.0, 2.3)
-    if t < 0.36:
-        k = t / 0.36
-        _arm(windup, k)
-        pose["spine"].rotation_euler.y = 0.4 * k
-    elif t < 0.58:
-        k = (t - 0.36) / 0.22
+    # Start from the idle carry of the spear, laid across the body, so the game
+    # camera never sees a vertical stick. Then wind up, strike across, follow through.
+    rest = (1.05, 0.0, -0.70)
+    windup = (1.45, -1.15, -2.05)
+    strike = (1.55, 1.05, 0.85)
+    follow = (1.25, 0.20, 1.35)
+    if t < 0.34:
+        k = t / 0.34
+        _arm_lerp(rest, windup, k)
+        pose["spine"].rotation_euler.y = 0.45 * k
+    elif t < 0.56:
+        k = (t - 0.34) / 0.22
         _arm_lerp(windup, strike, k)
-        pose["spine"].rotation_euler.y = 0.4 - 0.9 * k
+        pose["spine"].rotation_euler.y = 0.45 - 1.05 * k
     else:
-        k = (t - 0.58) / 0.42
-        _arm_lerp(strike, follow, min(k * 1.6, 1.0))
-        if k > 0.62:
-            _arm_lerp(follow, (0.0, 0.0, 0.0), (k - 0.62) / 0.38)
-        pose["spine"].rotation_euler.y = -0.5 * (1.0 - k)
-
-
-def _arm(rot: tuple[float, float, float], k: float) -> None:
-    pose["arm_r"].rotation_euler.x = rot[0] * k
-    pose["arm_r"].rotation_euler.y = rot[1] * k
-    pose["arm_r"].rotation_euler.z = rot[2] * k
+        k = (t - 0.56) / 0.44
+        _arm_lerp(strike, follow, min(k * 1.5, 1.0))
+        if k > 0.58:
+            _arm_lerp(follow, rest, (k - 0.58) / 0.42)
+        pose["spine"].rotation_euler.y = -0.55 * (1.0 - k)
 
 
 def _arm_lerp(a: tuple[float, float, float], b: tuple[float, float, float], k: float) -> None:
@@ -146,7 +142,7 @@ def hire_wave(t: float) -> None:
 
 add_clip(rig, "idle", 48, idle)
 add_clip(rig, "run", 24, run)
-add_clip(rig, "swing", 12, swing, step=1)
+add_clip(rig, "swing", 18, swing, step=1)
 add_clip(rig, "carry_idle", 48, carry_idle)
 add_clip(rig, "carry_run", 24, carry_run)
 add_clip(rig, "hire_wave", 24, hire_wave)
