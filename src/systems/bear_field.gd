@@ -155,8 +155,8 @@ func _build_puffs() -> void:
 		_puff_age[i] = -1.0
 		_hide_puff(i)
 	var mesh := SphereMesh.new()
-	mesh.radius = 0.55
-	mesh.height = 0.7
+	mesh.radius = 0.82
+	mesh.height = 1.05
 	mesh.radial_segments = 8
 	mesh.rings = 3
 	var mm := MultiMesh.new()

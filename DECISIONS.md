@@ -47,3 +47,6 @@ One line each: date, decision, reason.
 - 2026-12-28, staged hunt stills put the hunter beside the bear, because a swing toward the camera hid the spear.
 - 2026-12-28, stack stills settle the tower first, because teleporting onto meat whipped the column sideways.
 - 2026-12-28, the pickup still freezes the flying steak, because the software viewport grabbed the frame after the piece had already landed.
+- 2026-12-28, the hunter is drawn at 1.25 scale, because the blue coat lost the portrait frame to the bears and the snow.
+- 2026-12-28, the spear is shorter and the swing sweeps farther, because a 2 m plank poked through the bear and hid the strike.
+- 2026-12-28, stack lean is 0.32, because 0.50 made a full tower look like a rubber hose.

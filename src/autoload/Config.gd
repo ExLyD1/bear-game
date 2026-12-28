@@ -179,7 +179,7 @@ const CARRY: Dictionary = {
 	"stack_base": 1.28,
 	"stack_spring": 11.0,
 	"stack_damp": 5.5,
-	"stack_lean": 0.50,
+	"stack_lean": 0.32,
 	"stack_squash": 0.82,
 	"stack_squash_time": 0.12,
 	"stack_yaw": 0.4,

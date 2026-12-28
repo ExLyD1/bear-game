@@ -3,7 +3,7 @@
 One line is one feature and at least one commit with its ID in square brackets. Tick a box only when
 `python3 tools/gate.py fast` is green and you saw the feature work. Details are in SPEC.md.
 
-**Next step:** F3.5 is not done. The last stills missed the burst, the pickup and two contact sheets. Reshoot after the pending-grab fix, then a new critic must pass before the box is ticked.
+**Next step:** F3.5 is not done. The latest critic failed the swing, the spear clip and the small hunter. Fix those, reshoot, then a new critic must pass before the box is ticked.
 
 ## Phase 0: Foundation
 - [x] F0.1 `tools/setup.sh` installs the whole toolchain into `.toolchain/` (section 5)
