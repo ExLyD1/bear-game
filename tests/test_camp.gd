@@ -26,6 +26,26 @@ func test_player_starts_inside_the_north_gate() -> void:
 	assert_float(player.position.z).is_equal_approx(start.z, 0.01)
 
 
+func test_world_border_hides_the_edge() -> void:
+	var packed: PackedScene = load("res://scenes/main.tscn") as PackedScene
+	var main: Node = packed.instantiate()
+	auto_free(main)
+	assert_object(main.get_node_or_null("Border/Pines")).is_not_null()
+	assert_object(main.get_node_or_null("Border/Rocks")).is_not_null()
+	assert_object(main.get_node_or_null("Border/Hills")).is_not_null()
+	assert_object(main.get_node_or_null("Border/WallN")).is_not_null()
+	var pines: MultiMeshInstance3D = main.get_node("Border/Pines") as MultiMeshInstance3D
+	assert_int(pines.multimesh.instance_count).is_greater(20)
+	assert_int(pines.multimesh.buffer.size()).is_equal(pines.multimesh.instance_count * 12)
+	# Headless Godot does not decode MultiMesh transforms; the origin lives in the buffer.
+	var buf: PackedFloat32Array = pines.multimesh.buffer
+	var first := Vector3(buf[3], buf[7], buf[11])
+	assert_float(first.length()).is_greater(8.0)
+	assert_object(main.get_node_or_null("Border/PineTrunks")).is_not_null()
+	assert_object(main.get_node_or_null("Border/PineCrowns")).is_not_null()
+	assert_object(main.get_node_or_null("Border/RockSnow")).is_not_null()
+
+
 func test_sun_matches_snow_light_values() -> void:
 	var packed: PackedScene = load("res://scenes/main.tscn") as PackedScene
 	var main: Node = packed.instantiate()

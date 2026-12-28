@@ -13,3 +13,5 @@ func test_shot_tools_exist() -> void:
 	var shots: String = FileAccess.get_file_as_string("res://tools/shots/take_shots.gd")
 	assert_str(shots).contains("1080")
 	assert_str(shots).contains("sheet")
+	assert_str(shots).contains("north_forest")
+	assert_str(shots).contains("move_up")

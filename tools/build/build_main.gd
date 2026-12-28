@@ -12,6 +12,7 @@ func _init() -> void:
 	_add_ground(main)
 	_add_camp_earth(main)
 	_add_fence(main)
+	_add_border(main)
 	_add_lights(main)
 	_add_player(main)
 	_add_hud(main)
@@ -163,6 +164,185 @@ func _add_rail(parent: Node, rail_name: String, pos: Vector3, size: Vector3) -> 
 	parent.add_child(mi)
 
 
+func _add_border(main: Node3D) -> void:
+	var border := Node3D.new()
+	border.name = "Border"
+	main.add_child(border)
+
+	# Invisible walls so the player cannot leave, and hills so the edge is never seen.
+	var half: float = float(Config.MAP["ground_size"]) * 0.5 - 1.0
+	_add_wall(border, "WallN", Vector3(0, 2, -half), Vector3(half * 2.0, 4, 1))
+	_add_wall(border, "WallS", Vector3(0, 2, half), Vector3(half * 2.0, 4, 1))
+	_add_wall(border, "WallW", Vector3(-half, 2, 0), Vector3(1, 4, half * 2.0))
+	_add_wall(border, "WallE", Vector3(half, 2, 0), Vector3(1, 4, half * 2.0))
+
+	_add_multimesh_pines(border)
+	_add_multimesh_rocks(border)
+	_add_hills(border)
+
+
+func _add_wall(parent: Node, wall_name: String, pos: Vector3, size: Vector3) -> void:
+	var body := StaticBody3D.new()
+	body.name = wall_name
+	body.position = pos
+	parent.add_child(body)
+	var shape := BoxShape3D.new()
+	shape.size = size
+	var col := CollisionShape3D.new()
+	col.shape = shape
+	body.add_child(col)
+
+
+func _pine_spots() -> Array[Vector3]:
+	var spots: Array[Vector3] = []
+	var inner: float = float(Config.MAP["border_inner"])
+	var outer: float = float(Config.MAP["border_outer"])
+	# Two rings so the forest wraps the world instead of sitting in one hedge.
+	for ring: int in 2:
+		var radius: float = inner + float(ring) * 7.5
+		var count: int = 28 + ring * 8
+		for i: int in count:
+			var ang: float = float(i) / float(count) * TAU + float(ring) * 0.11
+			var jitter: float = float((i * 3 + ring) % 5) * 0.35
+			var pos := Vector3(cos(ang) * (radius + jitter), 0.0, sin(ang) * (radius + jitter) - 7.0)
+			if _pine_blocked(pos):
+				continue
+			spots.append(pos)
+	var extra: int = int(Config.MAP["pine_count"])
+	for i: int in extra:
+		var ang: float = float(i) * 2.399963
+		var t: float = float(i % 5) / 4.0
+		var radius: float = inner + 2.0 + t * (outer - inner - 2.0)
+		var pos := Vector3(cos(ang) * radius, 0.0, sin(ang) * radius - 6.0)
+		if _pine_blocked(pos):
+			continue
+		spots.append(pos)
+	return spots
+
+
+func _pine_blocked(pos: Vector3) -> bool:
+	# SPEC 7: no trees between the camera and the play area south of the camp.
+	if pos.z > 8.0 and absf(pos.x) < 12.0:
+		return true
+	# Keep the north field and the gate approach open for bears.
+	if pos.z < -6.0 and pos.z > -18.5 and absf(pos.x) < 9.0:
+		return true
+	return false
+
+
+func _add_multimesh_pines(parent: Node) -> void:
+	var lib: GDScript = load("res://tools/build/builder_lib.gd") as GDScript
+	var spots: Array[Vector3] = _pine_spots()
+	var trunk_xforms: Array[Transform3D] = []
+	var leaf_xforms: Array[Transform3D] = []
+	var crown_xforms: Array[Transform3D] = []
+	var snow_xforms: Array[Transform3D] = []
+	for i: int in spots.size():
+		var pos: Vector3 = spots[i]
+		var variant: int = i % 3
+		var height: float = 4.2 + float(variant) * 1.15 + float(i % 2) * 0.35
+		var width: float = 1.25 + float(variant) * 0.28
+		var yaw: float = float(i) * 0.7
+		var basis := Basis(Vector3.UP, yaw)
+		trunk_xforms.append(Transform3D(basis.scaled(Vector3(1.15, height * 0.32, 1.15)), pos + Vector3(0, height * 0.16, 0)))
+		leaf_xforms.append(Transform3D(basis.scaled(Vector3(width, height * 0.48, width)), pos + Vector3(0, height * 0.48, 0)))
+		crown_xforms.append(Transform3D(basis.scaled(Vector3(width * 0.72, height * 0.38, width * 0.72)), pos + Vector3(0, height * 0.74, 0)))
+		snow_xforms.append(Transform3D(basis.scaled(Vector3(width * 0.42, height * 0.16, width * 0.42)), pos + Vector3(0, height * 0.96, 0)))
+
+	var trunk := CylinderMesh.new()
+	trunk.top_radius = 0.12
+	trunk.bottom_radius = 0.18
+	trunk.height = 1.0
+	trunk.radial_segments = 5
+	_add_mm(parent, "PineTrunks", trunk, Color("#6b4428"), trunk_xforms, lib)
+
+	var leaf := CylinderMesh.new()
+	leaf.top_radius = 0.04
+	leaf.bottom_radius = 1.0
+	leaf.height = 1.0
+	leaf.radial_segments = 6
+	_add_mm(parent, "Pines", leaf, Color("#2f5d52"), leaf_xforms, lib)
+	_add_mm(parent, "PineCrowns", leaf, Color("#3f6f63"), crown_xforms, lib)
+
+	var cap := CylinderMesh.new()
+	cap.top_radius = 0.02
+	cap.bottom_radius = 0.7
+	cap.height = 1.0
+	cap.radial_segments = 6
+	_add_mm(parent, "PineSnow", cap, Color("#e3edf4"), snow_xforms, lib)
+
+
+func _add_mm(parent: Node, node_name: String, mesh: Mesh, color: Color, xforms: Array[Transform3D], lib: GDScript) -> void:
+	var mm := MultiMesh.new()
+	mm.mesh = mesh
+	lib.fill_multimesh(mm, xforms)
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = color
+	mat.roughness = 0.9
+	var inst := MultiMeshInstance3D.new()
+	inst.name = node_name
+	inst.multimesh = mm
+	inst.material_override = mat
+	parent.add_child(inst)
+
+
+func _add_multimesh_rocks(parent: Node) -> void:
+	var lib: GDScript = load("res://tools/build/builder_lib.gd") as GDScript
+	var rock := SphereMesh.new()
+	rock.radius = 1.15
+	rock.height = 1.45
+	rock.radial_segments = 6
+	rock.rings = 3
+	var snow := SphereMesh.new()
+	snow.radius = 0.55
+	snow.height = 0.35
+	snow.radial_segments = 6
+	snow.rings = 2
+	var spots: Array[Vector3] = [
+		Vector3(-14.5, 0.0, -11.0), Vector3(15.2, 0.0, -10.4), Vector3(-17.5, 0.0, 1.5),
+		Vector3(17.0, 0.0, 3.2), Vector3(-13.0, 0.0, -20.5), Vector3(12.4, 0.0, -21.8),
+		Vector3(-20.5, 0.0, -7.0), Vector3(20.2, 0.0, -5.5), Vector3(-16.0, 0.0, 8.5),
+		Vector3(16.5, 0.0, 9.0), Vector3(-22.0, 0.0, -16.0), Vector3(22.5, 0.0, -14.0),
+		Vector3(-11.5, 0.0, -24.0), Vector3(10.8, 0.0, -25.5), Vector3(-19.0, 0.0, 14.0),
+		Vector3(19.5, 0.0, 13.5), Vector3(-24.0, 0.0, 2.0), Vector3(24.0, 0.0, -1.0),
+	]
+	var rock_x: Array[Transform3D] = []
+	var snow_x: Array[Transform3D] = []
+	for i: int in spots.size():
+		var s: float = 1.15 + float(i % 4) * 0.28
+		var basis := Basis.IDENTITY.scaled(Vector3(s * 1.35, s * 0.75, s))
+		rock_x.append(Transform3D(basis, spots[i] + Vector3(0, 0.38 * s, 0)))
+		snow_x.append(Transform3D(Basis.IDENTITY.scaled(Vector3(s * 0.9, s * 0.7, s * 0.9)), spots[i] + Vector3(0, 0.85 * s, 0)))
+	_add_mm(parent, "Rocks", rock, Color("#7d868f"), rock_x, lib)
+	_add_mm(parent, "RockSnow", snow, Color("#e3edf4"), snow_x, lib)
+
+
+func _add_hills(parent: Node) -> void:
+	var hills := Node3D.new()
+	hills.name = "Hills"
+	parent.add_child(hills)
+	var ring: float = float(Config.MAP["hill_radius"])
+	var i: int = 0
+	for k: int in 16:
+		var ang: float = float(k) / 16.0 * TAU
+		var pos := Vector3(cos(ang) * ring, -2.8, sin(ang) * ring - 4.0)
+		var mi := MeshInstance3D.new()
+		mi.name = "Hill_%d" % i
+		var mesh := SphereMesh.new()
+		mesh.radius = 13.5 + float(k % 3) * 1.8
+		mesh.height = 12.0 + float(k % 2) * 2.4
+		mesh.radial_segments = 8
+		mesh.rings = 4
+		var mat := StandardMaterial3D.new()
+		mat.albedo_color = Color("#9eb4c6")
+		mat.roughness = 0.95
+		mesh.material = mat
+		mi.mesh = mesh
+		mi.position = pos
+		hills.add_child(mi)
+		i += 1
+
+
 func _add_lights(main: Node3D) -> void:
 	var sun := DirectionalLight3D.new()
 	sun.name = "DirectionalLight3D"
@@ -176,6 +356,8 @@ func _add_lights(main: Node3D) -> void:
 	var sky_mat := ProceduralSkyMaterial.new()
 	sky_mat.sky_top_color = Color("#a9c8e0")
 	sky_mat.sky_horizon_color = Color("#c5d8ea")
+	sky_mat.ground_bottom_color = Color("#b9cfe0")
+	sky_mat.ground_horizon_color = Color("#c5d8ea")
 	var sky := Sky.new()
 	sky.sky_material = sky_mat
 	var env := Environment.new()
@@ -185,6 +367,10 @@ func _add_lights(main: Node3D) -> void:
 	env.ambient_light_color = Color("#a9c8f0")
 	env.ambient_light_energy = 0.40
 	env.tonemap_mode = Environment.TONE_MAPPER_LINEAR
+	env.fog_enabled = true
+	env.fog_light_color = Color("#c5d8ea")
+	env.fog_density = float(Config.MAP["fog_density"])
+	env.fog_aerial_perspective = 0.35
 	var world := WorldEnvironment.new()
 	world.name = "WorldEnvironment"
 	world.environment = env

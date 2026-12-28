@@ -42,6 +42,12 @@ const MAP: Dictionary = {
 	"ground_size": 80.0,
 	"fence_post_spacing": 1.5,
 	"fence_height": 1.35,
+	"border_inner": 13.5,
+	"border_outer": 34.0,
+	"hill_radius": 38.0,
+	"pine_count": 72,
+	"rock_count": 18,
+	"fog_density": 0.006,
 }
 
 ## F1.1 — floating joystick. Sizes are in the 1080-wide layout (SPEC.md 11).

@@ -5,12 +5,11 @@ extends SceneTree
 var width: int = 1080
 var height: int = 1920
 var out_dir: String = "res://reports/shots"
-var frames_to_wait: int = 12
 var waited: int = 0
 var main: Node = null
-var shots: Array[Dictionary] = [
-	{"name": "first_second", "wait": 8},
-]
+var player: CharacterBody3D = null
+var sheet_frames: Array[Image] = []
+var failed: bool = false
 
 
 func _init() -> void:
@@ -38,6 +37,7 @@ func _boot() -> void:
 		return
 	main = packed.instantiate()
 	root.add_child(main)
+	player = main.get_node_or_null("Player") as CharacterBody3D
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(out_dir))
 
 
@@ -45,43 +45,50 @@ func _process(_delta: float) -> bool:
 	if main == null:
 		return false
 	waited += 1
-	if waited == 10:
+	if waited == 12:
 		_save_shot("first_second_%dx%d" % [width, height])
-	if waited == 22:
-		_save_contact_sheet("capsule_walk_%dx%d" % [width, height])
-		quit(0)
+	if waited == 16:
+		Input.action_press("move_up", 1.0)
+	if waited >= 20 and waited < 32:
+		var img: Image = _grab()
+		if img != null:
+			img.resize(270, int(270.0 * float(height) / float(width)), Image.INTERPOLATE_BILINEAR)
+			sheet_frames.append(img)
+	if waited == 32:
+		Input.action_release("move_up")
+		_save_contact_sheet("hunter_walk_%dx%d" % [width, height])
+		_save_shot("north_forest_%dx%d" % [width, height])
+		quit(1 if failed else 0)
 	return false
 
 
 func _save_shot(stem: String) -> void:
 	var img: Image = _grab()
 	if img == null:
+		failed = true
 		return
 	var path: String = "%s/%s.png" % [out_dir, stem]
-	img.save_png(path)
+	var err: int = img.save_png(path)
+	if err != OK:
+		push_error("take_shots.gd: could not write %s" % path)
+		failed = true
+		return
 	print("shot ", path)
 
 
 func _save_contact_sheet(stem: String) -> void:
-	# 12 frames over ~1 s, laid out 4 x 3.
-	var tiles: Array[Image] = []
-	for _i: int in 12:
-		var img: Image = _grab()
-		if img != null:
-			img.resize(270, int(270.0 * float(height) / float(width)), Image.INTERPOLATE_BILINEAR)
-			tiles.append(img)
-		# Busy-wait a few frames between samples by spinning; contact sheet is best-effort.
-		OS.delay_msec(80)
-	if tiles.is_empty():
+	if sheet_frames.size() < 12:
+		push_error("take_shots.gd: contact sheet needs 12 frames, got %d" % sheet_frames.size())
+		failed = true
 		return
-	var tw: int = tiles[0].get_width()
-	var th: int = tiles[0].get_height()
-	var sheet := Image.create(tw * 4, th * 3, false, tiles[0].get_format())
+	var tw: int = sheet_frames[0].get_width()
+	var th: int = sheet_frames[0].get_height()
+	var sheet := Image.create(tw * 4, th * 3, false, sheet_frames[0].get_format())
 	sheet.fill(Color(0.1, 0.1, 0.12))
-	for i: int in tiles.size():
+	for i: int in sheet_frames.size():
 		var x: int = (i % 4) * tw
 		var y: int = int(i / 4) * th
-		sheet.blit_rect(tiles[i], Rect2i(0, 0, tw, th), Vector2i(x, y))
+		sheet.blit_rect(sheet_frames[i], Rect2i(0, 0, tw, th), Vector2i(x, y))
 	var path: String = "%s/%s_sheet.png" % [out_dir, stem]
 	sheet.save_png(path)
 	print("sheet ", path)

@@ -8,14 +8,14 @@
 radius = 0.4
 height = 1.8
 
-[node name="Player" type="CharacterBody3D" unique_id=1400409717]
+[node name="Player" type="CharacterBody3D" unique_id=68350245]
 script = ExtResource("1_gmlin")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=173847284]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1540406293]
 shape = SubResource("CapsuleShape3D_75vfm")
 
 [node name="Hunter" type="Node3D" parent="." unique_id=1362608422 instance=ExtResource("2_lvxji")]
 
-[node name="CameraRig" type="Camera3D" parent="." unique_id=1311952123]
+[node name="CameraRig" type="Camera3D" parent="." unique_id=258204681]
 current = true
 script = ExtResource("3_p47bc")
