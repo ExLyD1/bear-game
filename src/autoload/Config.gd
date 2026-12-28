@@ -44,6 +44,9 @@ const MAP: Dictionary = {
 	"camp_max_z": 6.0,
 	"gate_width": 4.0,
 	"player_start": Vector3(0.0, 0.0, -3.0),
+	"drop_zone": Vector3(0.0, 0.0, 0.0),
+	"drop_radius": 1.5,
+	"fire_1": Vector3(-2.0, 0.0, -2.2),
 	"ground_size": 120.0,
 	"fence_post_spacing": 1.5,
 	"fence_height": 1.35,
@@ -183,6 +186,12 @@ const CARRY: Dictionary = {
 ## M4 — raw -> cooked timers, rack stock.
 const COOKING: Dictionary = {
 	"raw_limit": 40,
+	"deposit_slow": 0.08,
+	"deposit_fast": 0.02,
+	"deposit_flight": 0.28,
+	"deposit_arc": 1.1,
+	"deposit_pool": 8,
+	"rack_shown": 8,
 }
 
 ## M4 — spawn cadence, queue slots, purchase, payout.

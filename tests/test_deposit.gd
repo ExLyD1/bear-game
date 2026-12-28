@@ -1,0 +1,62 @@
+extends GdUnitTestSuite
+## F3.4: standing in the drop zone pours the stack into the first fire.
+
+
+func _open() -> Node:
+	GameState.set_capacity(int(Config.CARRY["start_capacity"]))
+	var packed: PackedScene = load("res://scenes/main.tscn") as PackedScene
+	var main: Node = packed.instantiate()
+	add_child(main)
+	auto_free(main)
+	await get_tree().process_frame
+	return main
+
+
+func _fill_stack(main: Node) -> void:
+	var player: Node3D = main.get_node("Player") as Node3D
+	var pool: Node = main.get_node("MeatPool")
+	var carry: Node = main.get_node("Carry")
+	Events.bear_died.emit(player.global_position)
+	Events.bear_died.emit(player.global_position)
+	Events.bear_died.emit(player.global_position)
+	for _i: int in 90:
+		pool.step(1.0 / 60.0)
+		carry.step(1.0 / 60.0)
+	for piece: Node3D in pool.pieces:
+		if piece.visible:
+			player.global_position = Vector3(piece.global_position.x, player.global_position.y, piece.global_position.z)
+			for _j: int in 30:
+				pool.step(1.0 / 60.0)
+				carry.step(1.0 / 60.0)
+
+
+func test_standing_in_the_drop_zone_pours_meat_into_the_fire() -> void:
+	var main: Node = await _open()
+	_fill_stack(main)
+	var carry: Node = main.get_node("Carry")
+	var fire: Node = main.get_node("Fire1")
+	var deposit: Node = main.get_node("Deposit")
+	var player: Node3D = main.get_node("Player") as Node3D
+	assert_int(carry.carried).is_greater(0)
+	var before: int = carry.carried
+	player.global_position = Config.MAP["drop_zone"]
+	for _i: int in 90:
+		deposit.step(1.0 / 60.0)
+		carry.step(1.0 / 60.0)
+	assert_int(carry.carried).is_equal(0)
+	assert_int(fire.raw).is_equal(before)
+
+
+func test_standing_outside_the_drop_zone_keeps_the_stack() -> void:
+	var main: Node = await _open()
+	_fill_stack(main)
+	var carry: Node = main.get_node("Carry")
+	var fire: Node = main.get_node("Fire1")
+	var deposit: Node = main.get_node("Deposit")
+	var player: Node3D = main.get_node("Player") as Node3D
+	var before: int = carry.carried
+	player.global_position = Vector3(4.0, 0.0, 4.0)
+	for _i: int in 60:
+		deposit.step(1.0 / 60.0)
+	assert_int(carry.carried).is_equal(before)
+	assert_int(fire.raw).is_equal(0)

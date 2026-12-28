@@ -80,6 +80,14 @@ func _update_tag() -> void:
 	_tag.global_position = _player.global_position + _stack_side() + Vector3(0.0, height, 0.0)
 
 
+func take_one() -> bool:
+	if carried <= 0:
+		return false
+	carried -= 1
+	Events.stack_changed.emit(carried, GameState.capacity)
+	return true
+
+
 func visible_stack_count() -> int:
 	var n: int = 0
 	for piece: Node3D in _stack:

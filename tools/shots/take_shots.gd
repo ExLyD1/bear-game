@@ -116,6 +116,9 @@ func _process(_delta: float) -> bool:
 		_save_contact_sheet("stack_sway_%dx%d" % [width, height])
 	if waited == 560:
 		_save_shot("stack_50_%dx%d" % [width, height])
+		_stage_deposit()
+	if waited == 640:
+		_save_shot("deposit_%dx%d" % [width, height])
 		quit(1 if failed else 0)
 	return false
 
@@ -198,6 +201,22 @@ func _stand_on_meat() -> void:
 		if piece.visible:
 			player.global_position = Vector3(piece.global_position.x, player.global_position.y, piece.global_position.z)
 			return
+
+
+func _stage_deposit() -> void:
+	if player == null or main == null:
+		return
+	var state: Node = root.get_node_or_null("GameState")
+	if state != null:
+		state.call("set_capacity", 5)
+	var carry: Node = main.get_node_or_null("Carry")
+	var events: Node = root.get_node_or_null("Events")
+	if events != null:
+		for _i: int in 4:
+			events.call("emit_signal", "bear_died", player.global_position)
+	player.global_position = Vector3(0.0, 0.0, 0.0)
+	if carry != null:
+		carry.set("carried", 5)
 
 
 func _set_capacity(value: int) -> void:

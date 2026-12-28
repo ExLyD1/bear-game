@@ -19,6 +19,8 @@ func _init() -> void:
 	_add_bears(main)
 	_add_meat(main)
 	_add_carry(main)
+	_add_fire(main)
+	_add_deposit(main)
 	_add_hud(main)
 
 	lib.save_scene(main, "res://scenes/main.tscn")
@@ -399,6 +401,45 @@ func _add_lights(main: Node3D) -> void:
 	world.name = "WorldEnvironment"
 	world.environment = env
 	main.add_child(world)
+
+
+func _add_fire(main: Node3D) -> void:
+	var fire := Node3D.new()
+	fire.name = "Fire1"
+	fire.set_script(load("res://src/systems/fire.gd"))
+	var spot: Vector3 = Config.MAP["fire_1"]
+	fire.transform = Transform3D(Basis.IDENTITY, spot)
+	var packed: PackedScene = load("res://assets/models/fire.glb") as PackedScene
+	if packed != null:
+		var model: Node = packed.instantiate()
+		model.name = "Model"
+		fire.add_child(model)
+	main.add_child(fire)
+
+
+func _add_deposit(main: Node3D) -> void:
+	var zone := Node3D.new()
+	zone.name = "Deposit"
+	zone.set_script(load("res://src/systems/deposit.gd"))
+	zone.set("player_path", NodePath("../Player"))
+	zone.set("carry_path", NodePath("../Carry"))
+	zone.set("fire_path", NodePath("../Fire1"))
+	main.add_child(zone)
+
+	var mark := MeshInstance3D.new()
+	mark.name = "DropMark"
+	var mesh := CylinderMesh.new()
+	mesh.top_radius = float(Config.MAP["drop_radius"])
+	mesh.bottom_radius = float(Config.MAP["drop_radius"])
+	mesh.height = 0.04
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = Color(0.95, 0.95, 0.92, 0.55)
+	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	mesh.material = mat
+	mark.mesh = mesh
+	var spot: Vector3 = Config.MAP["drop_zone"]
+	mark.transform = Transform3D(Basis.IDENTITY, Vector3(spot.x, 0.03, spot.z))
+	zone.add_child(mark)
 
 
 func _add_carry(main: Node3D) -> void:
