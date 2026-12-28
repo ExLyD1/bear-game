@@ -46,3 +46,4 @@ One line each: date, decision, reason.
 - 2026-12-28, pickup flight lasts 0.38 s, because a 0.22 s arc was gone before the pickup still could grab it.
 - 2026-12-28, staged hunt stills put the hunter beside the bear, because a swing toward the camera hid the spear.
 - 2026-12-28, stack stills settle the tower first, because teleporting onto meat whipped the column sideways.
+- 2026-12-28, the pickup still freezes the flying steak, because the software viewport grabbed the frame after the piece had already landed.

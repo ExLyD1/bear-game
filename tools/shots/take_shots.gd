@@ -160,6 +160,7 @@ func _process(_delta: float) -> bool:
 	if waited > 268 and waited < 310 and not pickup_saved and not _meat_is_flying():
 		_stand_near_meat(1.15)
 	if not pickup_saved and waited > 268 and _meat_is_mid_flight():
+		_freeze_pickup_flight()
 		_queue_shot("meat_pickup_%dx%d" % [width, height])
 	if waited == 310:
 		if not pickup_saved:
@@ -244,6 +245,7 @@ func _mark_saved(stem: String) -> void:
 		drop_saved = true
 	elif stem.begins_with("meat_pickup_"):
 		pickup_saved = true
+		_unfreeze_pickup_flight()
 	elif stem.begins_with("full_tag_"):
 		full_tag_saved = true
 	elif stem.begins_with("stack_5_"):
@@ -498,7 +500,7 @@ func _meat_is_airborne() -> bool:
 func _meat_is_mid_flight() -> bool:
 	if not _meat_is_flying() or player == null:
 		return false
-	return _meat_peak() > 0.70
+	return _meat_peak() > 0.45
 
 
 func _swing_is_striking() -> bool:
@@ -509,6 +511,28 @@ func _swing_is_striking() -> bool:
 		return false
 	var elapsed: float = float(combat.get("_elapsed"))
 	return elapsed >= 0.20 and elapsed <= 0.34
+
+
+func _freeze_pickup_flight() -> void:
+	if main == null:
+		return
+	var pool: Node = main.get_node_or_null("MeatPool")
+	var carry: Node = main.get_node_or_null("Carry")
+	if pool != null:
+		pool.set_process(false)
+	if carry != null:
+		carry.set_process(false)
+
+
+func _unfreeze_pickup_flight() -> void:
+	if main == null:
+		return
+	var pool: Node = main.get_node_or_null("MeatPool")
+	var carry: Node = main.get_node_or_null("Carry")
+	if pool != null:
+		pool.set_process(true)
+	if carry != null:
+		carry.set_process(true)
 
 
 func _settle_stack() -> void:
