@@ -25,3 +25,5 @@ One line each: date, decision, reason.
 - 2026-12-28, meat pops higher and falls a little slower, because the burst was already on the snow before the drop shot.
 - 2026-12-28, the hunter rests the spear across the body, because a vertical shaft disappeared under the game camera.
 - 2026-12-28, the FULL tag is smaller than before, because a label larger than the hunter hid the player SPEC 12.1 asks the eye to find first.
+- 2026-12-28, pickup arcs, stack lean and the deposit flight are larger, because the game camera hid the old motion.
+- 2026-12-28, contact sheets take 12 frames across one second, because SPEC 16.3 asks for that span and 12 neighbour frames hid the swing and the sway.
