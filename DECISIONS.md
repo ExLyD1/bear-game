@@ -18,3 +18,4 @@ One line each: date, decision, reason.
 - 2026-12-28, the carry tag is large cream text with a dark outline, because a small white FULL disappeared against the snow and the hunter.
 - 2026-12-28, the FULL sound waits for F9.1, because that feature owns every sound effect.
 - 2026-12-28, a stack above 20 pieces draws 20 steaks stretched up to 1.55 times, because a taller tower left the screen and the FULL tag.
+- 2026-12-28, deposited meat waits as a visible stack on the first fire, because cooking starts in F4.1 and the pour still has to show where the meat went.
