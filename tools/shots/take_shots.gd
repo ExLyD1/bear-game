@@ -292,8 +292,8 @@ func _stage_swing() -> void:
 		other.visible = false
 		other.global_position = Vector3(-20.0 - float(i), -4.0, -20.0)
 	staged_bear = bear
-	bear.global_position = Vector3(-0.70, 0.0, -18.75)
-	player.global_position = Vector3(1.70, 0.0, -18.75)
+	bear.global_position = Vector3(-0.55, 0.0, -18.75)
+	player.global_position = Vector3(1.50, 0.0, -18.75)
 	player.rotation.y = -PI * 0.5
 	# Leave the field running so flash, squash and the death sink still step.
 	# _hold_swing_stage keeps this same bear in place.
@@ -628,8 +628,8 @@ func _hold_swing_stage() -> void:
 	if staged_bear != null and staged_bear.alive:
 		if waited < 176:
 			staged_bear.hp = 99
-		staged_bear.global_position = Vector3(-0.70, 0.0, -18.75)
-		player.global_position = Vector3(1.70, 0.0, -18.75)
+		staged_bear.global_position = Vector3(-0.55, 0.0, -18.75)
+		player.global_position = Vector3(1.50, 0.0, -18.75)
 		player.rotation.y = -PI * 0.5
 		player.velocity = Vector3.ZERO
 		return
