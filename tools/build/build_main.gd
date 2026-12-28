@@ -403,6 +403,7 @@ func _add_bears(main: Node3D) -> void:
 	var field := Node3D.new()
 	field.name = "BearField"
 	field.set_script(load("res://src/systems/bear_field.gd"))
+	field.set("player_path", NodePath("../Player"))
 	main.add_child(field)
 
 

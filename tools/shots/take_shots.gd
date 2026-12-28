@@ -58,6 +58,8 @@ func _process(_delta: float) -> bool:
 		Input.action_release("move_up")
 		_save_contact_sheet("hunter_walk_%dx%d" % [width, height])
 		_save_shot("north_forest_%dx%d" % [width, height])
+	if waited == 48:
+		_save_shot("bear_field_%dx%d" % [width, height])
 		quit(1 if failed else 0)
 	return false
 

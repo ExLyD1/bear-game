@@ -70,6 +70,7 @@ func test_config_economy_sections_are_filled() -> void:
 const EXPECTED_SIGNALS: Dictionary = {
 	"bear_hit": 2,
 	"bear_died": 1,
+	"bear_spawned": 2,
 	"meat_spawned": 1,
 	"meat_collected": 1,
 	"meat_deposited": 1,
@@ -116,7 +117,7 @@ func test_events_declares_every_architecture_signal() -> void:
 func test_events_declares_no_extra_signals() -> void:
 	var counts: Dictionary = _event_signal_arg_counts()
 	assert_int(counts.size()) \
-		.override_failure_message("Events declares %s, expected exactly the 13 documented signals" % str(counts.keys())) \
+		.override_failure_message("Events declares %s, expected exactly the documented signals" % str(counts.keys())) \
 		.is_equal(EXPECTED_SIGNALS.size())
 	for signal_name: String in counts:
 		assert_bool(EXPECTED_SIGNALS.has(signal_name)) \

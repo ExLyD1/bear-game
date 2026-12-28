@@ -1,33 +1,87 @@
 extends GdUnitTestSuite
-## F2.2: field A holds a pool of wandering polar bears.
+## F2.2: field A holds a pool of wandering polar bears that look and respawn.
+
+
+func _open_field() -> Node:
+	var packed: PackedScene = load("res://scenes/main.tscn") as PackedScene
+	var main: Node = packed.instantiate()
+	add_child(main)
+	auto_free(main)
+	await get_tree().process_frame
+	return main.get_node("BearField")
 
 
 func test_field_a_spawns_six_bears_inside_the_field() -> void:
-	var packed: PackedScene = load("res://scenes/main.tscn") as PackedScene
-	var main: Node = packed.instantiate()
-	add_child(main)
-	auto_free(main)
-	await get_tree().process_frame
-	var field: Node = main.get_node("BearField")
+	var field: Node = await _open_field()
 	assert_int(field.living_count()).is_equal(int(Config.BEARS["field_a_count"]))
 	assert_int(field.bears.size()).is_equal(6)
-	for bear: Node3D in field.bears:
+	var gap: float = float(Config.BEARS["spawn_gap"]) - 0.05
+	for i: int in field.bears.size():
+		var bear: Node3D = field.bears[i]
 		assert_float(bear.global_position.x).is_between(float(Config.MAP["field_a_min_x"]), float(Config.MAP["field_a_max_x"]))
 		assert_float(bear.global_position.z).is_between(float(Config.MAP["field_a_min_z"]), float(Config.MAP["field_a_max_z"]))
 		assert_int(bear.hp).is_equal(3)
+		for j: int in range(i + 1, field.bears.size()):
+			var other: Node3D = field.bears[j]
+			var dx: float = bear.global_position.x - other.global_position.x
+			var dz: float = bear.global_position.z - other.global_position.z
+			assert_float(sqrt(dx * dx + dz * dz)).is_greater_equal(gap)
 
 
 func test_bears_stay_inside_the_field_while_wandering() -> void:
-	var packed: PackedScene = load("res://scenes/main.tscn") as PackedScene
-	var main: Node = packed.instantiate()
-	add_child(main)
-	auto_free(main)
-	await get_tree().process_frame
-	var field: Node = main.get_node("BearField")
+	var field: Node = await _open_field()
 	for _step: int in 40:
-		for bear: Node3D in field.bears:
-			bear._process(0.2)
+		field.step(0.2)
 	for bear: Node3D in field.bears:
 		assert_float(bear.global_position.x).is_between(float(Config.MAP["field_a_min_x"]) - 0.01, float(Config.MAP["field_a_max_x"]) + 0.01)
 		assert_float(bear.global_position.z).is_between(float(Config.MAP["field_a_min_z"]) - 0.01, float(Config.MAP["field_a_max_z"]) + 0.01)
+	assert_int(field.living_count()).is_equal(6)
+	assert_int(field.living_count()).is_less_equal(int(Config.BEARS["field_a_count"]))
+
+
+func test_a_near_bear_turns_to_look_at_the_hunter() -> void:
+	var field: Node = await _open_field()
+	var bear: Node3D = field.bears[0]
+	bear.global_position = Vector3(0.0, 0.0, -8.2)
+	bear.rotation.y = PI
+	for _step: int in 20:
+		bear.step(0.1, field.bears)
+	assert_int(bear.state).is_equal(bear.State.LOOK)
+	assert_float(bear.global_transform.basis.z.z).is_greater(0.85)
+
+
+func test_a_killed_bear_climbs_back_between_six_and_eight_seconds() -> void:
+	var field: Node = await _open_field()
+	var before: int = field.get_child_count()
+	var bear: Node3D = field.bears[0]
+	field.kill_bear(bear)
+	assert_bool(bear.alive).is_false()
+	assert_int(field.living_count()).is_equal(5)
+	field.step(5.9)
+	assert_bool(bear.alive).is_false()
+	field.step(2.2)
+	assert_bool(bear.alive).is_true()
+	assert_int(field.living_count()).is_equal(6)
+	assert_int(field.get_child_count()).is_equal(before)
+
+
+func test_the_field_returns_to_two_living_bears_within_three_seconds() -> void:
+	var field: Node = await _open_field()
+	for i: int in 5:
+		field.kill_bear(field.bears[i])
+	assert_int(field.living_count()).is_equal(1)
+	field.step(3.05)
+	assert_int(field.living_count()).is_greater_equal(2)
+
+
+func test_two_hundred_deaths_create_no_new_nodes() -> void:
+	var field: Node = await _open_field()
+	var before: int = field.get_child_count()
+	for _round: int in 40:
+		for bear: Node3D in field.bears:
+			field.kill_bear(bear)
+		field.step(8.2)
+		field.step(0.8)
+	assert_int(field.get_child_count()).is_equal(before)
+	assert_int(field.bears.size()).is_equal(6)
 	assert_int(field.living_count()).is_equal(6)

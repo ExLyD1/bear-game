@@ -7,8 +7,7 @@ extends Node
 ##
 ## Systems never hold a reference to another system and never get_node() across the
 ## tree — every cross-system message goes through one of the signals below.
-## The full list is fixed by the Events row of the autoload table in
-## docs/02-architecture.md. Do not add a signal that is not in that document.
+## SPEC.md 9.3 is the list. Add a signal here and in tests/test_smoke.gd together.
 ##
 ## Signals for later milestones are declared now and stay unused until their
 ## milestone lands; a declared-but-unemitted signal costs nothing.
@@ -21,6 +20,9 @@ signal bear_hit(bear: Node3D, pos: Vector3)
 
 ## Emitted once per bear death, at the bear's world position (meat spawn origin).
 signal bear_died(pos: Vector3)
+
+## Emitted when a pooled bear appears or climbs back out. kind is "polar", "scarred" or "giant".
+signal bear_spawned(kind: String, pos: Vector3)
 
 
 ## M2/M3 — meat pickups and the carry stack (src/systems/carry.gd).
