@@ -21,5 +21,6 @@ One line each: date, decision, reason.
 - 2026-12-28, deposited meat waits as a visible stack on the first fire, because cooking starts in F4.1 and the pour still has to show where the meat went.
 - 2026-12-28, field A stays at the SPEC 7 start, z -8 to -17, because moving it north put the hunt inside the trees.
 - 2026-12-28, a bot trip starts when the empty-handed hunter leaves camp, because the walk out is part of the loop and the old timer began only after the first pickup.
+- 2026-12-28, meat pops higher and falls a little slower, because the burst was already on the snow before the drop shot.
 - 2026-12-28, the hunter rests the spear across the body, because a vertical shaft disappeared under the game camera.
 - 2026-12-28, the FULL tag is smaller than before, because a label larger than the hunter hid the player SPEC 12.1 asks the eye to find first.

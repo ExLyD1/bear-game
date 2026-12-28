@@ -89,6 +89,7 @@ func _process(_delta: float) -> bool:
 		if not hit_saved:
 			_save_shot("bear_hit_%dx%d" % [width, height])
 			hit_saved = true
+		_restage_if_dead()
 		_kill_staged_bear()
 		swing_frames.clear()
 	if waited >= 80 and waited < 92:
@@ -136,15 +137,16 @@ func _process(_delta: float) -> bool:
 		_fill_the_stack()
 	if waited > 282 and waited < 400:
 		_stand_on_meat()
-		_hide_loose_meat()
 	if waited == 400:
 		_hide_loose_meat()
 		_save_shot("stack_18_%dx%d" % [width, height])
 		_set_capacity(50)
 		_fill_the_stack()
-	if waited > 400 and waited < 520:
+	if waited > 400 and waited < 518:
 		_stand_on_meat()
+	if waited == 518:
 		_hide_loose_meat()
+		_save_shot("stack_50_%dx%d" % [width, height])
 	if waited == 520:
 		sheet_frames.clear()
 		Input.action_press("move_down", 1.0)
@@ -157,8 +159,6 @@ func _process(_delta: float) -> bool:
 		Input.action_release("move_down")
 		_save_contact_sheet("stack_sway_%dx%d" % [width, height])
 	if waited == 560:
-		_hide_loose_meat()
-		_save_shot("stack_50_%dx%d" % [width, height])
 		_stage_deposit()
 	if not deposit_saved and waited > 560 and _pour_in_air():
 		_save_shot("deposit_%dx%d" % [width, height])
@@ -204,6 +204,12 @@ func _stage_swing() -> void:
 	player.rotation.y = PI
 	# Leave the field running so flash, squash and the death sink still step.
 	# _hold_swing_stage keeps this same bear in place.
+
+
+func _restage_if_dead() -> void:
+	if staged_bear != null and staged_bear.alive:
+		return
+	_stage_swing()
 
 
 func _kill_staged_bear() -> void:
