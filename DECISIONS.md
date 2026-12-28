@@ -31,3 +31,4 @@ One line each: date, decision, reason.
 - 2026-12-28, the stack sway sheet starts on open field snow, because a one-second walk from the tall-stack shot ran into the trees.
 - 2026-12-28, the swing starts from the idle spear pose and stays laid across the body, because interpolating from a zero arm rotation stood the spear up under the game camera.
 - 2026-12-28, the walk sheet is staged on field snow, because a one-second walk from the gate ran into the forest.
+- 2026-12-28, screenshot runs use --fixed-fps 60, because a slow software frame made a one-second walk cover the whole field.

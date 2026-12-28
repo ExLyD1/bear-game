@@ -17,7 +17,7 @@ run_shot() {
   local driver="${4:-vulkan}"
   xvfb-run -a -s "-screen 0 1280x2600x24" \
     "$GODOT" --path "$ROOT" --windowed --resolution "${w}x${h}" \
-    --rendering-method "$method" --rendering-driver "$driver" \
+    --fixed-fps 60 --rendering-method "$method" --rendering-driver "$driver" \
     -s tools/shots/take_shots.gd -- "width=${w}" "height=${h}"
 }
 

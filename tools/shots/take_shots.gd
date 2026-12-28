@@ -1,6 +1,6 @@
 extends SceneTree
 ## Windowed screenshot tool. Headless cannot draw (SPEC.md 16.3).
-##   xvfb-run ... godot --path . -s tools/shots/take_shots.gd -- width=1080 height=1920
+##   xvfb-run ... godot --path . --fixed-fps 60 -s tools/shots/take_shots.gd -- width=1080 height=1920
 
 var width: int = 1080
 var height: int = 1920
