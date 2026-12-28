@@ -37,3 +37,5 @@ One line each: date, decision, reason.
 - 2026-12-28, field A sits at z -15 to -24, because a trip from z -13 to -22 still had a 14.3 s median and SPEC 6.2 asks for 15 to 30.
 - 2026-12-28, meat pops to about 2.3 to 3.2 m, because the old burst peaked near 1.5 m and the drop shot saved after the steaks had settled.
 - 2026-12-28, the hit flash is a little stronger again, because the lighter overlay was hard to see once the bear stayed readable.
+- 2026-12-28, stack shots wait until the pack is full and walk to each steak, because a wider burst left pieces outside the magnet.
+- 2026-12-28, the hit still waits until after the swing still, because both used to save on the same flash frame.

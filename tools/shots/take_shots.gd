@@ -18,6 +18,12 @@ var drop_saved: bool = false
 var pickup_saved: bool = false
 var deposit_saved: bool = false
 var swing_saved: bool = false
+var sway_started_at: int = 0
+var full_tag_saved: bool = false
+var stack5_saved: bool = false
+var stack18_saved: bool = false
+var stack50_saved: bool = false
+var sway_started: bool = false
 
 
 func _init() -> void:
@@ -71,7 +77,7 @@ func _process(_delta: float) -> bool:
 		Input.action_release("move_up")
 		_save_contact_sheet("hunter_walk_%dx%d" % [width, height])
 	if waited == 78 and player != null:
-		player.global_position = Vector3(0.0, 0.0, -26.0)
+		player.global_position = Vector3(0.0, 0.0, -22.6)
 		player.rotation.y = PI
 		player.velocity = Vector3.ZERO
 		_snap_camera()
@@ -100,7 +106,7 @@ func _process(_delta: float) -> bool:
 		swing_saved = true
 	if waited == 168:
 		_save_contact_sheet_from(swing_frames, "hunter_swing_%dx%d" % [width, height])
-	if not hit_saved and waited >= 112 and _staged_is_flashing():
+	if not hit_saved and swing_saved and waited >= 112 and _staged_is_flashing():
 		_save_shot("bear_hit_%dx%d" % [width, height])
 		hit_saved = true
 	if waited == 170:
@@ -123,7 +129,7 @@ func _process(_delta: float) -> bool:
 			death_saved = true
 		_save_contact_sheet_from(swing_frames, "bear_death_%dx%d" % [width, height])
 		swing_frames.clear()
-	if not drop_saved and waited >= 171 and _meat_peak() > 1.8:
+	if not drop_saved and waited >= 171 and _meat_burst_is_clear():
 		_save_shot("meat_drop_%dx%d" % [width, height])
 		drop_saved = true
 	if waited == 244:
@@ -144,57 +150,57 @@ func _process(_delta: float) -> bool:
 			_save_shot("meat_pickup_%dx%d" % [width, height])
 			pickup_saved = true
 		_fill_the_stack()
-	if waited > 290 and waited < 400:
-		_stand_on_meat()
-	if waited == 398:
-		_hide_loose_meat()
-	if waited == 400:
+	if waited > 290 and not stack5_saved:
+		_stand_on_next_meat()
+	if not full_tag_saved and waited >= 360 and (_stack_is_full() or waited >= 470):
 		_hide_loose_meat()
 		_save_shot("full_tag_%dx%d" % [width, height])
-	if waited == 402:
+		full_tag_saved = true
+	if full_tag_saved and not stack5_saved:
 		_hide_loose_meat()
 		_save_shot("stack_5_%dx%d" % [width, height])
+		stack5_saved = true
 		_set_capacity(18)
 		_fill_the_stack()
-	if waited > 402 and waited < 520:
-		_stand_on_meat()
-	if waited == 518:
-		_hide_loose_meat()
-	if waited == 520:
+	if stack5_saved and not stack18_saved:
+		_stand_on_next_meat()
+	if stack5_saved and not stack18_saved and waited >= 500 and (_stack_is_full() or waited >= 640):
 		_hide_loose_meat()
 		_save_shot("stack_18_%dx%d" % [width, height])
+		stack18_saved = true
 		_set_capacity(50)
 		_fill_the_stack()
-	if waited > 520 and waited < 638:
-		_stand_on_meat()
-	if waited == 636:
-		_hide_loose_meat()
-	if waited == 638:
+	if stack18_saved and not stack50_saved:
+		_stand_on_next_meat()
+	if stack18_saved and not stack50_saved and waited >= 700 and (_stack_is_full() or waited >= 900):
 		_hide_loose_meat()
 		_save_shot("stack_50_%dx%d" % [width, height])
-	if waited == 640:
+		stack50_saved = true
+	if stack50_saved and not sway_started:
 		_hide_loose_meat()
 		sheet_frames.clear()
 		_stand_for_sway()
 		_snap_camera()
-	if waited == 644:
+		sway_started = true
+		sway_started_at = waited
+	if sway_started and waited == sway_started_at + 4:
 		_stand_for_sway()
 		_snap_camera()
 		Input.action_press("move_left", 1.0)
-	if waited >= 646 and waited <= 701 and (waited - 646) % 5 == 0:
+	if sway_started and waited >= sway_started_at + 6 and waited <= sway_started_at + 61 and (waited - sway_started_at - 6) % 5 == 0:
 		_grab_sheet_frame(sheet_frames)
-	if waited == 702:
+	if sway_started and waited == sway_started_at + 62:
 		Input.action_release("move_left")
 		_save_contact_sheet("stack_sway_%dx%d" % [width, height])
-	if waited == 712:
+	if sway_started and waited == sway_started_at + 72:
 		_stage_deposit()
 		_snap_camera()
-	if waited > 712:
+	if sway_started and waited > sway_started_at + 72:
 		_hold_deposit_stage()
-	if not deposit_saved and waited >= 716 and _pour_peak() > 1.6:
+	if sway_started and not deposit_saved and waited >= sway_started_at + 76 and _pour_peak() > 1.6:
 		_save_shot("deposit_%dx%d" % [width, height])
 		deposit_saved = true
-	if waited == 752:
+	if sway_started and waited == sway_started_at + 112:
 		if not deposit_saved:
 			_save_shot("deposit_%dx%d" % [width, height])
 		quit(1 if failed else 0)
@@ -281,16 +287,29 @@ func _stand_on_meat() -> void:
 	_stand_near_meat(0.0)
 
 
+func _stand_on_next_meat() -> void:
+	_stand_near_meat(0.35)
+
+
 func _stand_near_meat(gap: float = 1.45) -> void:
 	if player == null or main == null:
 		return
 	var pool: Node = main.get_node_or_null("MeatPool")
 	if pool == null:
 		return
+	var best: Node3D = null
+	var best_d: float = INF
 	for piece: Node3D in pool.pieces:
-		if piece.visible:
-			player.global_position = Vector3(piece.global_position.x, player.global_position.y, piece.global_position.z + gap)
-			return
+		if not piece.visible:
+			continue
+		var dx: float = piece.global_position.x - player.global_position.x
+		var dz: float = piece.global_position.z - player.global_position.z
+		var d: float = dx * dx + dz * dz
+		if d < best_d:
+			best_d = d
+			best = piece
+	if best != null:
+		player.global_position = Vector3(best.global_position.x, player.global_position.y, best.global_position.z + gap)
 
 
 func _hide_loose_meat() -> void:
@@ -375,6 +394,38 @@ func _staged_is_flashing() -> bool:
 
 func _staged_is_sinking() -> bool:
 	return staged_bear != null and not staged_bear.alive and staged_bear.position.y < -0.22
+
+
+func _carried() -> int:
+	if main == null:
+		return 0
+	var carry: Node = main.get_node_or_null("Carry")
+	if carry == null:
+		return 0
+	return int(carry.get("carried"))
+
+
+func _stack_is_full() -> bool:
+	var state: Node = root.get_node_or_null("GameState")
+	if state == null:
+		return false
+	return _carried() >= int(state.get("capacity"))
+
+
+func _meat_burst_is_clear() -> bool:
+	if _meat_peak() <= 2.0 or staged_bear == null or main == null:
+		return false
+	var pool: Node = main.get_node_or_null("MeatPool")
+	if pool == null:
+		return false
+	for piece: Node3D in pool.pieces:
+		if not piece.visible or piece.global_position.y < 1.8:
+			continue
+		var dx: float = piece.global_position.x - staged_bear.global_position.x
+		var dz: float = piece.global_position.z - staged_bear.global_position.z
+		if dx * dx + dz * dz > 0.64:
+			return true
+	return false
 
 
 func _meat_peak() -> float:
