@@ -11,6 +11,12 @@ var player: CharacterBody3D = null
 var sheet_frames: Array[Image] = []
 var swing_frames: Array[Image] = []
 var failed: bool = false
+var staged_bear: Node3D = null
+var hit_saved: bool = false
+var death_saved: bool = false
+var drop_saved: bool = false
+var pickup_saved: bool = false
+var deposit_saved: bool = false
 
 
 func _init() -> void:
@@ -59,6 +65,9 @@ func _process(_delta: float) -> bool:
 		Input.action_release("move_up")
 		_save_contact_sheet("hunter_walk_%dx%d" % [width, height])
 		_save_shot("north_forest_%dx%d" % [width, height])
+	if waited == 46 and player != null:
+		player.global_position = Vector3(0.0, 0.0, -16.2)
+		player.rotation.y = PI
 	if waited == 48:
 		_save_shot("bear_field_%dx%d" % [width, height])
 		_stage_swing()
@@ -73,9 +82,13 @@ func _process(_delta: float) -> bool:
 		_save_shot("mid_swing_%dx%d" % [width, height])
 	if waited == 64:
 		_save_contact_sheet_from(swing_frames, "hunter_swing_%dx%d" % [width, height])
-	if waited == 66:
+	if not hit_saved and waited >= 52 and _staged_is_flashing():
 		_save_shot("bear_hit_%dx%d" % [width, height])
+		hit_saved = true
 	if waited == 78:
+		if not hit_saved:
+			_save_shot("bear_hit_%dx%d" % [width, height])
+			hit_saved = true
 		_kill_staged_bear()
 		swing_frames.clear()
 	if waited >= 80 and waited < 92:
@@ -83,21 +96,35 @@ func _process(_delta: float) -> bool:
 		if death_img != null:
 			death_img.resize(270, int(270.0 * float(height) / float(width)), Image.INTERPOLATE_BILINEAR)
 			swing_frames.append(death_img)
-	if waited == 84:
+	if not death_saved and waited >= 82 and _staged_is_sinking():
 		_save_shot("bear_death_%dx%d" % [width, height])
+		death_saved = true
 	if waited == 92:
+		if not death_saved:
+			_save_shot("bear_death_%dx%d" % [width, height])
+			death_saved = true
 		_save_contact_sheet_from(swing_frames, "bear_death_%dx%d" % [width, height])
 		swing_frames.clear()
-	if waited == 130:
+	if not drop_saved and waited >= 80 and _meat_peak() > 1.15:
 		_save_shot("meat_drop_%dx%d" % [width, height])
+		drop_saved = true
+	if waited == 130:
+		if not drop_saved:
+			_save_shot("meat_drop_%dx%d" % [width, height])
+			drop_saved = true
 		_clear_bears_for_carry()
-		_stand_on_meat()
-	if waited > 130 and waited < 190:
-		_stand_on_meat()
-	if waited == 190:
+		_stand_near_meat()
+	if waited > 130 and waited < 175:
+		_stand_near_meat()
+	if not pickup_saved and waited > 130 and _meat_is_flying():
 		_save_shot("meat_pickup_%dx%d" % [width, height])
+		pickup_saved = true
+	if waited == 175:
+		if not pickup_saved:
+			_save_shot("meat_pickup_%dx%d" % [width, height])
+			pickup_saved = true
 		_fill_the_stack()
-	if waited > 190 and waited < 280:
+	if waited > 175 and waited < 280:
 		_stand_on_meat()
 	if waited == 280:
 		_save_shot("full_tag_%dx%d" % [width, height])
@@ -107,30 +134,38 @@ func _process(_delta: float) -> bool:
 		_save_shot("stack_5_%dx%d" % [width, height])
 		_set_capacity(18)
 		_fill_the_stack()
-	if waited > 280 and waited < 400:
+	if waited > 282 and waited < 400:
 		_stand_on_meat()
+		_hide_loose_meat()
 	if waited == 400:
+		_hide_loose_meat()
 		_save_shot("stack_18_%dx%d" % [width, height])
 		_set_capacity(50)
 		_fill_the_stack()
 	if waited > 400 and waited < 520:
 		_stand_on_meat()
+		_hide_loose_meat()
 	if waited == 520:
 		sheet_frames.clear()
 		Input.action_press("move_down", 1.0)
-	if waited >= 522 and waited < 534:
+	if waited >= 528 and waited < 540:
 		var sway_img: Image = _grab()
 		if sway_img != null:
 			sway_img.resize(270, int(270.0 * float(height) / float(width)), Image.INTERPOLATE_BILINEAR)
 			sheet_frames.append(sway_img)
-	if waited == 534:
+	if waited == 540:
 		Input.action_release("move_down")
 		_save_contact_sheet("stack_sway_%dx%d" % [width, height])
 	if waited == 560:
+		_hide_loose_meat()
 		_save_shot("stack_50_%dx%d" % [width, height])
 		_stage_deposit()
-	if waited == 563:
+	if not deposit_saved and waited > 560 and _pour_in_air():
 		_save_shot("deposit_%dx%d" % [width, height])
+		deposit_saved = true
+	if waited == 590:
+		if not deposit_saved:
+			_save_shot("deposit_%dx%d" % [width, height])
 		quit(1 if failed else 0)
 	return false
 
@@ -163,11 +198,12 @@ func _stage_swing() -> void:
 		if other == bear or not other.alive:
 			continue
 		other.global_position = Vector3(-6.5 + float(i) * 0.4, 0.0, -16.2)
-	bear.global_position = Vector3(0.0, 0.0, -12.0)
-	player.global_position = Vector3(0.0, 0.0, -10.3)
+	staged_bear = bear
+	bear.global_position = Vector3(0.0, 0.0, -18.4)
+	player.global_position = Vector3(0.0, 0.0, -16.2)
 	player.rotation.y = PI
 	# Leave the field running so flash, squash and the death sink still step.
-	# _hold_swing_stage keeps the staged bear in place.
+	# _hold_swing_stage keeps this same bear in place.
 
 
 func _kill_staged_bear() -> void:
@@ -176,9 +212,14 @@ func _kill_staged_bear() -> void:
 	var field: Node = main.get_node_or_null("BearField")
 	if field == null:
 		return
-	var bear: Node3D = _living_bear(field)
-	if bear != null:
+	var bear: Node3D = staged_bear
+	if bear == null:
+		bear = _living_bear(field)
+	if bear != null and bear.alive:
 		field.kill_bear(bear)
+	if player != null:
+		player.global_position = Vector3(-1.7, 0.0, -16.0)
+		player.rotation.y = PI
 
 
 func _clear_bears_for_carry() -> void:
@@ -199,6 +240,10 @@ func _clear_bears_for_carry() -> void:
 
 
 func _stand_on_meat() -> void:
+	_stand_near_meat(0.0)
+
+
+func _stand_near_meat(gap: float = 1.15) -> void:
 	if player == null or main == null:
 		return
 	var pool: Node = main.get_node_or_null("MeatPool")
@@ -206,7 +251,7 @@ func _stand_on_meat() -> void:
 		return
 	for piece: Node3D in pool.pieces:
 		if piece.visible:
-			player.global_position = Vector3(piece.global_position.x, player.global_position.y, piece.global_position.z)
+			player.global_position = Vector3(piece.global_position.x, player.global_position.y, piece.global_position.z + gap)
 			return
 
 
@@ -261,6 +306,62 @@ func _fill_the_stack() -> void:
 		events.call("emit_signal", "bear_died", player.global_position)
 
 
+func _staged_is_flashing() -> bool:
+	if staged_bear == null:
+		return false
+	var mesh: MeshInstance3D = _first_mesh(staged_bear)
+	return mesh != null and mesh.material_overlay != null
+
+
+func _staged_is_sinking() -> bool:
+	return staged_bear != null and not staged_bear.alive and staged_bear.position.y < -0.05
+
+
+func _meat_peak() -> float:
+	if main == null:
+		return 0.0
+	var pool: Node = main.get_node_or_null("MeatPool")
+	if pool == null:
+		return 0.0
+	var peak: float = 0.0
+	for piece: Node3D in pool.pieces:
+		if piece.visible:
+			peak = maxf(peak, piece.global_position.y)
+	return peak
+
+
+func _meat_is_flying() -> bool:
+	if main == null:
+		return false
+	var pool: Node = main.get_node_or_null("MeatPool")
+	if pool == null:
+		return false
+	return int(pool.call("flying_count")) > 0
+
+
+func _pour_in_air() -> bool:
+	if main == null:
+		return false
+	var deposit: Node = main.get_node_or_null("Deposit")
+	if deposit == null:
+		return false
+	for child: Node in deposit.get_children():
+		var piece: Node3D = child as Node3D
+		if piece != null and piece.visible and piece.name.begins_with("Pour_") and piece.global_position.y > 0.7:
+			return true
+	return false
+
+
+func _first_mesh(node: Node) -> MeshInstance3D:
+	if node is MeshInstance3D:
+		return node as MeshInstance3D
+	for child: Node in node.get_children():
+		var found: MeshInstance3D = _first_mesh(child)
+		if found != null:
+			return found
+	return null
+
+
 func _living_bear(field: Node) -> Node3D:
 	for bear: Node3D in field.bears:
 		if bear.alive and bear.state != bear.State.CLIMB:
@@ -274,14 +375,21 @@ func _hold_swing_stage() -> void:
 	var field: Node = main.get_node_or_null("BearField")
 	if field == null or field.bears.is_empty():
 		return
-	var bear: Node3D = _living_bear(field)
-	if bear == null:
+	for i: int in field.bears.size():
+		var other: Node3D = field.bears[i]
+		if other == staged_bear:
+			continue
+		other.global_position = Vector3(-6.5 + float(i) * 0.4, 0.0, -24.2)
+	if staged_bear != null and staged_bear.alive:
+		staged_bear.global_position = Vector3(0.0, 0.0, -18.4)
+		player.global_position = Vector3(0.0, 0.0, -16.2)
+		player.rotation.y = PI
+		player.velocity = Vector3.ZERO
 		return
-	bear.global_position = Vector3(0.0, 0.0, -12.0)
-	player.global_position = Vector3(0.0, 0.0, -10.3)
-	player.rotation.y = PI
-	player.velocity = Vector3.ZERO
-	player.velocity = Vector3.ZERO
+	if player != null and waited < 130:
+		player.global_position = Vector3(-1.7, 0.0, -16.0)
+		player.rotation.y = PI
+		player.velocity = Vector3.ZERO
 
 
 func _save_contact_sheet(stem: String) -> void:

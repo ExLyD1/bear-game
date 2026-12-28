@@ -174,7 +174,7 @@ func _play_core() -> void:
 		if _trip_started_s < 0.0:
 			_trip_started_s = elapsed
 	if carried >= capacity:
-		_walk_to(Vector3(0.0, 0.0, 0.0))
+		_walk_to(_through_gate(Vector3(0.0, 0.0, 0.0)))
 		if carried == 0 and _was_carrying and _trip_started_s >= 0.0:
 			trip_samples.append(elapsed - _trip_started_s)
 			_trip_started_s = -1.0
@@ -186,7 +186,7 @@ func _play_core() -> void:
 		_was_carrying = false
 	var meat: Vector3 = _nearest_meat()
 	if meat.y > -100.0 and player.global_position.distance_to(meat) < 4.0:
-		_walk_to(meat)
+		_walk_to(_through_gate(meat))
 		return
 	_hunt()
 
@@ -200,6 +200,25 @@ func _nearest_bear_distance() -> float:
 		if bear.alive:
 			best = minf(best, player.global_position.distance_to(bear.global_position))
 	return best
+
+
+func _through_gate(target: Vector3) -> Vector3:
+	if player == null:
+		return target
+	var here_north: bool = player.global_position.z < -5.6
+	var goal_north: bool = target.z < -5.6
+	if here_north == goal_north:
+		return target
+	if absf(player.global_position.x) > 1.4:
+		return Vector3(0.0, 0.0, -5.2)
+	return target
+
+
+func _nearest_meat_distance() -> float:
+	var meat: Vector3 = _nearest_meat()
+	if meat.y < -100.0 or player == null:
+		return 9999.0
+	return player.global_position.distance_to(meat)
 
 
 func _nearest_meat() -> Vector3:
@@ -249,7 +268,8 @@ func _hunt() -> void:
 			best = bear
 	if best == null:
 		return
-	var delta_pos: Vector3 = best.global_position - player.global_position
+	var goal: Vector3 = _through_gate(best.global_position)
+	var delta_pos: Vector3 = goal - player.global_position
 	if human:
 		delta_pos = delta_pos.rotated(Vector3.UP, deg_to_rad(rng.randf_range(-15.0, 15.0)))
 	if delta_pos.z < -0.15:
@@ -276,6 +296,8 @@ func _watch_progress() -> void:
 		last_pos = pos
 		last_progress_s = elapsed
 	elif _nearest_bear_distance() <= 2.4 or pos.distance_to(Vector3(0.0, 0.0, 0.0)) <= 1.5:
+		last_progress_s = elapsed
+	elif _nearest_meat_distance() <= 2.2:
 		last_progress_s = elapsed
 	elif elapsed - last_progress_s >= 10.0:
 		stuck_events += 1

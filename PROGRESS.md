@@ -3,7 +3,7 @@
 One line is one feature and at least one commit with its ID in square brackets. Tick a box only when
 `python3 tools/gate.py fast` is green and you saw the feature work. Details are in SPEC.md.
 
-**Next step:** F3.5 is not done. Two critics failed. Keep BearField stepping during staged shots so flash and death sink, soften the hit flash, reshoot, and run a new critic. Do not tick F3.5 until that critic passes. Phase gate waits until purchases and trips exist.
+**Next step:** F3.5 is not done. Two critics failed. Staging now keeps the killed bear, shots wait for flash, burst, pickup flight and the deposit arc, the spear rests across the body, and field A is farther so trips last longer. Reshoot, rerun smoke, then a new critic must pass before the box is ticked.
 
 ## Phase 0: Foundation
 - [x] F0.1 `tools/setup.sh` installs the whole toolchain into `.toolchain/` (section 5)

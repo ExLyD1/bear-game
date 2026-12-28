@@ -89,6 +89,8 @@ func _launch() -> void:
 		_fly_from[i] = _player.global_position + Vector3(0.0, float(Config.CARRY["stack_base"]), 0.0)
 		_bits[i].visible = true
 		_bits[i].global_position = _fly_from[i]
+		if _fire.has_method("flare"):
+			_fire.call("flare")
 		return
 	# Pool is busy: the piece still counts, it just skips the arc.
 	_fire.call("add_raw")

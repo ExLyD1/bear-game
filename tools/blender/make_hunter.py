@@ -54,8 +54,8 @@ for side in (-1, 1):
     blob(leg + "b", (side * 0.12, -0.04, 0.08), (0.12, 0.16, 0.08), leg, BOOT, parts)
 
 blob("pack", (0, 0.28, 1.00), (0.22, 0.12, 0.26), "spine", PACK, parts)
-box("spear", (0.40, -0.30, 1.15), (0.14, 0.14, 1.85), "arm_r", WOOD, parts)
-blob("spear_tip", (0.40, -0.30, 2.12), (0.12, 0.12, 0.20), "arm_r", DARK, parts, subdiv=1)
+box("spear", (0.42, -0.34, 1.18), (0.20, 0.20, 2.05), "arm_r", WOOD, parts)
+blob("spear_tip", (0.42, -0.34, 2.28), (0.16, 0.16, 0.26), "arm_r", DARK, parts, subdiv=1)
 
 mesh = join_parts(parts, "Hunter")
 arm, rig = make_armature()
@@ -74,23 +74,26 @@ def idle(t: float) -> None:
     pose["head"].rotation_euler.z = 0.08 * sine(t)
     pose["spine"].rotation_euler.x = 0.03 * sine(t)
     pose["arm_l"].rotation_euler.x = 0.06 * sine(t)
-    pose["arm_r"].rotation_euler.x = 0.06 * sine(t + 0.5)
+    # Rest the spear across the body so the game camera sees a shaft, not a stick.
+    pose["arm_r"].rotation_euler.x = 1.05 + 0.04 * sine(t + 0.5)
+    pose["arm_r"].rotation_euler.z = -0.70
 
 
 def run(t: float) -> None:
     pose["leg_l"].rotation_euler.x = 0.55 * sine(t)
     pose["leg_r"].rotation_euler.x = 0.55 * sine(t + 0.5)
     pose["arm_l"].rotation_euler.x = 0.45 * sine(t + 0.5)
-    pose["arm_r"].rotation_euler.x = 0.35 * sine(t)
+    pose["arm_r"].rotation_euler.x = 1.05 + 0.20 * sine(t)
+    pose["arm_r"].rotation_euler.z = -0.70
     pose["root"].location.z = 0.04 * abs(sine(2 * t))
     pose["spine"].rotation_euler.x = 0.08
 
 
 def swing(t: float) -> None:
     # Poses chosen so the spear tip travels behind, then low and forward, then out to the side.
-    windup = (-1.6, -0.6, -1.6)
-    strike = (1.4, 0.0, 0.8)
-    follow = (0.0, -0.6, 1.4)
+    windup = (-2.3, -1.1, -2.1)
+    strike = (2.1, 0.5, 1.7)
+    follow = (0.5, -1.0, 2.3)
     if t < 0.36:
         k = t / 0.36
         _arm(windup, k)
@@ -123,14 +126,16 @@ def carry_idle(t: float) -> None:
     idle(t)
     pose["spine"].rotation_euler.x = -0.12
     pose["arm_l"].rotation_euler.x = 0.35
-    pose["arm_r"].rotation_euler.x = 0.35
+    pose["arm_r"].rotation_euler.x = 1.15
+    pose["arm_r"].rotation_euler.z = -0.55
 
 
 def carry_run(t: float) -> None:
     run(t)
     pose["spine"].rotation_euler.x = -0.10
     pose["arm_l"].rotation_euler.x = 0.40
-    pose["arm_r"].rotation_euler.x = 0.40
+    pose["arm_r"].rotation_euler.x = 1.15
+    pose["arm_r"].rotation_euler.z = -0.55
 
 
 def hire_wave(t: float) -> None:

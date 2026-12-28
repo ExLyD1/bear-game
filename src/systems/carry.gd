@@ -17,6 +17,7 @@ var _sway: PackedVector3Array = PackedVector3Array()
 var _sway_vel: PackedVector3Array = PackedVector3Array()
 var _prev_pos: Vector3 = Vector3.ZERO
 var _stack_rng := RandomNumberGenerator.new()
+var _squash: float = 0.0
 
 
 func _ready() -> void:
@@ -57,6 +58,7 @@ func step(delta: float) -> void:
 		carried += arrived
 		Events.meat_collected.emit(carried)
 		Events.stack_changed.emit(carried, GameState.capacity)
+		_squash = float(Config.CARRY["stack_squash_time"])
 		if carried >= GameState.capacity:
 			Events.stack_full.emit()
 	var room: int = GameState.capacity - carried - int(_pool.call("flying_count"))
@@ -153,6 +155,11 @@ func _update_stack(delta: float) -> void:
 	var spring: float = float(Config.CARRY["stack_spring"])
 	var damp: float = float(Config.CARRY["stack_damp"])
 	var lean: float = float(Config.CARRY["stack_lean"])
+	if _squash > 0.0:
+		_squash = maxf(_squash - delta, 0.0)
+	var squash: float = 1.0
+	if _squash > 0.0:
+		squash = float(Config.CARRY["stack_squash"])
 	for i: int in _stack.size():
 		var piece: Node3D = _stack[i]
 		if i >= drawn:
@@ -163,7 +170,7 @@ func _update_stack(delta: float) -> void:
 		var tall: float = 1.0
 		if carried > drawn and drawn > 0:
 			tall = minf(float(carried) / float(drawn), float(Config.CARRY["stack_tall_max"]))
-		piece.scale = Vector3(meat_scale, meat_scale * tall, meat_scale)
+		piece.scale = Vector3(meat_scale, meat_scale * tall * squash, meat_scale)
 		var lag: float = float(i + 1) / float(maxi(drawn, 1))
 		var target: Vector3 = -vel * lean * lag
 		var sway: Vector3 = _sway[i]

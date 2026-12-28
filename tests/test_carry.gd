@@ -79,3 +79,26 @@ func test_the_stack_shows_one_piece_per_carried_steak() -> void:
 	_walk_over_loose_meat(main)
 	assert_int(carry.carried).is_equal(2)
 	assert_int(carry.visible_stack_count()).is_equal(2)
+
+
+func test_a_landing_squashes_the_stack() -> void:
+	var main: Node = await _open()
+	var player: Node3D = main.get_node("Player") as Node3D
+	var carry: Node = main.get_node("Carry")
+	Events.bear_died.emit(player.global_position)
+	_step(main, 90)
+	var pool: Node = main.get_node("MeatPool")
+	for piece_on_ground: Node3D in pool.pieces:
+		if piece_on_ground.visible:
+			player.global_position = Vector3(piece_on_ground.global_position.x, player.global_position.y, piece_on_ground.global_position.z)
+			break
+	var landed: bool = false
+	for _i: int in 40:
+		_step(main, 1)
+		if carry.carried > 0:
+			landed = true
+			break
+	assert_bool(landed).is_true()
+	var piece: Node3D = carry.get_node("Stack_0") as Node3D
+	assert_bool(piece.visible).is_true()
+	assert_float(piece.scale.y).is_less(float(Config.CARRY["stack_scale"]))

@@ -16,6 +16,21 @@ func test_hunter_glb_has_all_clips() -> void:
 			.is_true()
 
 
+func test_carrying_uses_the_carry_clips() -> void:
+	var packed: PackedScene = load("res://scenes/main.tscn") as PackedScene
+	var main: Node = packed.instantiate()
+	add_child(main)
+	auto_free(main)
+	await get_tree().process_frame
+	var player: Node = main.get_node("Player")
+	Events.stack_changed.emit(2, 5)
+	player.call("_update_locomotion_clip")
+	assert_bool(bool(player.get("carrying"))).is_true()
+	var anim: AnimationPlayer = _find_player(player.get_node("Hunter"))
+	assert_object(anim).is_not_null()
+	assert_str(anim.current_animation).is_equal("carry_idle")
+
+
 func test_player_scene_uses_hunter_not_capsule_mesh() -> void:
 	var packed: PackedScene = load("res://scenes/player/player.tscn") as PackedScene
 	var player: Node = packed.instantiate()

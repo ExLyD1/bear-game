@@ -4,6 +4,7 @@ extends Node3D
 var raw: int = 0
 
 var _rack: Array[Node3D] = []
+var _flare: float = 0.0
 
 
 func _ready() -> void:
@@ -19,6 +20,19 @@ func _ready() -> void:
 		piece.scale = Vector3(meat_scale, meat_scale, meat_scale)
 		add_child(piece)
 		_rack.append(piece)
+
+
+func _process(delta: float) -> void:
+	if _flare <= 0.0:
+		scale = Vector3.ONE
+		return
+	_flare = maxf(_flare - delta, 0.0)
+	var pulse: float = 1.0 + 0.28 * (_flare / 0.22)
+	scale = Vector3(pulse, pulse, pulse)
+
+
+func flare() -> void:
+	_flare = 0.22
 
 
 func can_accept() -> bool:

@@ -42,6 +42,7 @@ var _turn_speed: float = 0.0
 var _anim: AnimationPlayer = null
 var _playing: String = ""
 var swinging: bool = false
+var carrying: bool = false
 
 
 func _ready() -> void:
@@ -50,6 +51,7 @@ func _ready() -> void:
 	_turn_speed = float(Config.PLAYER["turn_speed"])
 	_anim = _find_player(get_node_or_null("Hunter"))
 	_play_clip("idle")
+	Events.stack_changed.connect(_on_stack_changed)
 
 
 func _find_player(node: Node) -> AnimationPlayer:
@@ -91,10 +93,20 @@ func _update_locomotion_clip() -> void:
 	if swinging:
 		return
 	var planar: float = Vector2(velocity.x, velocity.z).length()
+	if carrying:
+		if planar > 0.35:
+			_play_clip("carry_run")
+		else:
+			_play_clip("carry_idle")
+		return
 	if planar > 0.35:
 		_play_clip("run")
 	else:
 		_play_clip("idle")
+
+
+func _on_stack_changed(count: int, _capacity: int) -> void:
+	carrying = count > 0
 
 
 ## Accelerates toward the stick direction and decelerates to a stop when it is
