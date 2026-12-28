@@ -62,12 +62,14 @@ func _process(_delta: float) -> bool:
 	if waited == 48:
 		_save_shot("bear_field_%dx%d" % [width, height])
 		_stage_swing()
+	if waited > 48:
+		_hold_swing_stage()
 	if waited >= 52 and waited < 64:
 		var swing_img: Image = _grab()
 		if swing_img != null:
 			swing_img.resize(270, int(270.0 * float(height) / float(width)), Image.INTERPOLATE_BILINEAR)
 			swing_frames.append(swing_img)
-	if waited == 58:
+	if waited == 60:
 		_save_shot("mid_swing_%dx%d" % [width, height])
 	if waited == 64:
 		_save_contact_sheet_from(swing_frames, "hunter_swing_%dx%d" % [width, height])
@@ -96,8 +98,30 @@ func _stage_swing() -> void:
 	if field == null or field.bears.is_empty():
 		return
 	var bear: Node3D = field.bears[0]
-	player.global_position = bear.global_position + Vector3(0.0, 0.0, 1.7)
+	for i: int in field.bears.size():
+		var other: Node3D = field.bears[i]
+		if other == bear:
+			continue
+		other.global_position = Vector3(-6.5 + float(i) * 0.4, 0.0, -16.2)
+	bear.global_position = Vector3(0.0, 0.0, -12.0)
+	player.global_position = Vector3(0.0, 0.0, -10.3)
 	player.rotation.y = PI
+	var field_node: Node = main.get_node_or_null("BearField")
+	if field_node != null:
+		field_node.set_process(false)
+
+
+func _hold_swing_stage() -> void:
+	if player == null or main == null:
+		return
+	var field: Node = main.get_node_or_null("BearField")
+	if field == null or field.bears.is_empty():
+		return
+	var bear: Node3D = field.bears[0]
+	bear.global_position = Vector3(0.0, 0.0, -12.0)
+	player.global_position = Vector3(0.0, 0.0, -10.3)
+	player.rotation.y = PI
+	player.velocity = Vector3.ZERO
 	player.velocity = Vector3.ZERO
 
 
