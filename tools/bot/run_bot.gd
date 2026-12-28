@@ -169,13 +169,13 @@ func _play_core() -> void:
 	var state: Node = root.get_node_or_null("GameState")
 	if state != null:
 		capacity = int(state.get("capacity"))
-	if carried == 0 and player.global_position.z < -5.0 and _trip_started_s < 0.0:
+	var drop: Vector3 = Vector3(0.0, 0.0, 0.0)
+	if carried == 0 and player.global_position.distance_to(drop) > 1.6 and _trip_started_s < 0.0:
 		_trip_started_s = elapsed
 	if carried > 0:
 		_was_carrying = true
 		if _trip_started_s < 0.0:
 			_trip_started_s = elapsed
-	var drop: Vector3 = Vector3(0.0, 0.0, 0.0)
 	if carried > 0 and player.global_position.distance_to(drop) <= 1.5:
 		_release_move()
 		return
