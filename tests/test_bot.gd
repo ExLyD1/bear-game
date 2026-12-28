@@ -11,6 +11,8 @@ func test_bot_script_exists_and_declares_report_keys() -> void:
 	]:
 		assert_str(text).contains(key)
 	assert_str(text).contains("mode=smoke")
+	assert_str(text).contains("_hunt")
+	assert_str(text).contains("bear_died")
 	assert_bool(text.contains("Engine.time_scale")).is_false()
 
 

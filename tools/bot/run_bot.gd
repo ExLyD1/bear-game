@@ -99,6 +99,9 @@ func _boot() -> void:
 	player = main.get_node_or_null("Player") as CharacterBody3D
 	if player != null:
 		last_pos = player.global_position
+	var events: Node = root.get_node_or_null("Events")
+	if events != null:
+		events.bear_died.connect(_on_bear_died)
 	started = true
 	print("bot start mode=%s seed=%d minutes=%.2f" % [mode, seed_value, minutes])
 
@@ -117,10 +120,17 @@ func _process(delta: float) -> bool:
 	return false
 
 
+func _on_bear_died(_pos: Vector3) -> void:
+	if first_kill_s < 0.0:
+		first_kill_s = elapsed
+
+
 func _drive(_delta: float) -> void:
-	# Skeleton: walk a seeded square so the report is not empty. Later modes hunt.
 	if mode == "idle":
 		_release_move()
+		return
+	if mode == "smoke" or mode == "full":
+		_hunt()
 		return
 	var t: float = elapsed
 	if human:
@@ -140,6 +150,37 @@ func _drive(_delta: float) -> void:
 			Input.action_press(down, 0.85)
 		_:
 			Input.action_press(left, 0.85)
+
+
+func _hunt() -> void:
+	_release_move()
+	if player == null:
+		return
+	var field: Node = player.get_parent().get_node_or_null("BearField")
+	if field == null:
+		return
+	var best: Node3D = null
+	var best_d: float = 9999.0
+	for bear: Node3D in field.bears:
+		if not bear.alive:
+			continue
+		var dist: float = player.global_position.distance_to(bear.global_position)
+		if dist < best_d:
+			best_d = dist
+			best = bear
+	if best == null:
+		return
+	var delta_pos: Vector3 = best.global_position - player.global_position
+	if human:
+		delta_pos = delta_pos.rotated(Vector3.UP, deg_to_rad(rng.randf_range(-15.0, 15.0)))
+	if delta_pos.z < -0.15:
+		Input.action_press("move_up", 1.0)
+	elif delta_pos.z > 0.15:
+		Input.action_press("move_down", 1.0)
+	if delta_pos.x > 0.15:
+		Input.action_press("move_right", 1.0)
+	elif delta_pos.x < -0.15:
+		Input.action_press("move_left", 1.0)
 
 
 func _release_move() -> void:
