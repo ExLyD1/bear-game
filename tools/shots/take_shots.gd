@@ -137,7 +137,7 @@ func _process(_delta: float) -> bool:
 		swing_frames.clear()
 	if waited >= 176 and waited <= 231 and (waited - 176) % 5 == 0:
 		_grab_sheet_frame(swing_frames)
-	if not death_saved and waited >= 186 and (_staged_is_sinking() or _meat_peak() > 1.6):
+	if not death_saved and waited >= 182 and (_staged_is_popping() or _meat_peak() > 1.6):
 		_queue_shot("bear_death_%dx%d" % [width, height])
 	if waited == 234:
 		if not death_saved:
@@ -215,7 +215,7 @@ func _process(_delta: float) -> bool:
 		_snap_camera()
 	if sway_started and waited > sway_started_at + 72:
 		_hold_deposit_stage()
-	if sway_started and not deposit_saved and waited >= sway_started_at + 76 and _pour_peak() > 1.6:
+	if sway_started and not deposit_saved and waited >= sway_started_at + 76 and _pour_airborne() >= 3 and _pour_peak() > 1.6:
 		_queue_shot("deposit_%dx%d" % [width, height])
 	if sway_started and waited == sway_started_at + 112:
 		if not deposit_saved:
@@ -380,7 +380,7 @@ func _stage_deposit() -> void:
 		return
 	var state: Node = root.get_node_or_null("GameState")
 	if state != null:
-		state.call("set_capacity", 5)
+		state.call("set_capacity", 18)
 	var carry: Node = main.get_node_or_null("Carry")
 	player.global_position = Vector3(0.0, 0.0, 0.0)
 	player.velocity = Vector3.ZERO
@@ -388,11 +388,11 @@ func _stage_deposit() -> void:
 	if pool != null and pool.has_method("clear_loose"):
 		pool.call("clear_loose")
 	if carry != null:
-		carry.set("carried", 5)
+		carry.set("carried", 18)
 		carry.call("step", 0.016)
 		var events: Node = root.get_node_or_null("Events")
 		if events != null:
-			events.stack_changed.emit(5, 5)
+			events.stack_changed.emit(18, 18)
 	var deposit: Node = main.get_node_or_null("Deposit")
 	if deposit != null:
 		deposit.set_process(true)
@@ -417,6 +417,20 @@ func _pour_peak() -> float:
 		if piece != null and piece.visible and piece.name.begins_with("Pour_"):
 			peak = maxf(peak, piece.global_position.y)
 	return peak
+
+
+func _pour_airborne() -> int:
+	if main == null:
+		return 0
+	var deposit: Node = main.get_node_or_null("Deposit")
+	if deposit == null:
+		return 0
+	var count: int = 0
+	for child: Node in deposit.get_children():
+		var piece: Node3D = child as Node3D
+		if piece != null and piece.visible and piece.name.begins_with("Pour_") and piece.global_position.y > 0.55:
+			count += 1
+	return count
 
 
 func _set_capacity(value: int) -> void:
@@ -449,6 +463,12 @@ func _staged_is_flashing() -> bool:
 
 func _staged_is_sinking() -> bool:
 	return staged_bear != null and not staged_bear.alive and staged_bear.position.y < -0.22
+
+
+func _staged_is_popping() -> bool:
+	if staged_bear == null or staged_bear.alive:
+		return false
+	return staged_bear.scale.y < 0.92 and staged_bear.scale.y > 0.35
 
 
 func _carried() -> int:

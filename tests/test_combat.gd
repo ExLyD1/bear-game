@@ -85,6 +85,23 @@ func test_two_bears_in_reach_are_both_hit() -> void:
 	assert_int(right.hp).is_equal(2)
 
 
+func test_combat_facing_turns_toward_the_bear() -> void:
+	var main: Node = await _open()
+	var field: Node = main.get_node("BearField")
+	var combat: Node = main.get_node("Player/Combat")
+	var player: Node3D = main.get_node("Player") as Node3D
+	var bear: Node3D = field.bears[0]
+	player.global_position = bear.global_position + Vector3(0.0, 0.0, 1.6)
+	player.rotation.y = 0.0
+	combat.step(0.01)
+	assert_int(combat.swing_count).is_equal(1)
+	var after_one: float = absf(wrapf(player.rotation.y - PI, -PI, PI))
+	assert_float(after_one).is_less(PI - 0.05)
+	assert_float(after_one).is_greater(0.4)
+	combat.step(0.16)
+	assert_float(absf(wrapf(player.rotation.y - PI, -PI, PI))).is_less(0.12)
+
+
 func test_swing_rate_does_not_depend_on_frame_rate() -> void:
 	var slow: int = await _swings_in_one_second(1.0 / 30.0)
 	var fast: int = await _swings_in_one_second(1.0 / 60.0)

@@ -123,18 +123,20 @@ def _arm_lerp(a: tuple[float, float, float], b: tuple[float, float, float], k: f
 
 def carry_idle(t: float) -> None:
     idle(t)
-    pose["spine"].rotation_euler.x = -0.12
-    pose["arm_l"].rotation_euler.x = 0.35
-    pose["arm_r"].rotation_euler.x = 1.15
-    pose["arm_r"].rotation_euler.z = -0.55
+    pose["spine"].rotation_euler.x = -0.28
+    pose["arm_l"].rotation_euler.x = 0.85
+    pose["arm_l"].rotation_euler.z = 0.35
+    pose["arm_r"].rotation_euler.x = 1.05
+    pose["arm_r"].rotation_euler.z = -0.40
 
 
 def carry_run(t: float) -> None:
     run(t)
-    pose["spine"].rotation_euler.x = -0.10
-    pose["arm_l"].rotation_euler.x = 0.40
-    pose["arm_r"].rotation_euler.x = 1.15
-    pose["arm_r"].rotation_euler.z = -0.55
+    pose["spine"].rotation_euler.x = -0.24
+    pose["arm_l"].rotation_euler.x = 0.80
+    pose["arm_l"].rotation_euler.z = 0.30
+    pose["arm_r"].rotation_euler.x = 1.05
+    pose["arm_r"].rotation_euler.z = -0.40
 
 
 def hire_wave(t: float) -> None:

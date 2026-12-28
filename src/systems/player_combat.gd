@@ -31,6 +31,9 @@ func step(delta: float) -> void:
 	_cooldown = maxf(_cooldown - delta, 0.0)
 	if swinging:
 		_elapsed += delta
+		var live: Node3D = _nearest_in_start_range()
+		if live != null:
+			_face_target(live, delta)
 		if not _struck and _elapsed >= float(Config.COMBAT["damage_at"]):
 			_struck = true
 			_resolve_hits()
@@ -43,17 +46,17 @@ func step(delta: float) -> void:
 	var target: Node3D = _nearest_in_start_range()
 	if target == null:
 		return
-	_begin_swing(target)
+	_begin_swing(target, delta)
 
 
-func _begin_swing(target: Node3D) -> void:
+func _begin_swing(target: Node3D, delta: float) -> void:
 	swinging = true
 	_struck = false
 	_elapsed = 0.0
 	_cooldown = float(Config.COMBAT["swing_interval"])
 	swing_count += 1
 	_player.set("swinging", true)
-	_face_target(target)
+	_face_target(target, delta)
 	_play_swing()
 	Events.swing_started.emit()
 
@@ -94,11 +97,13 @@ func _nearest_in_start_range() -> Node3D:
 	return best
 
 
-func _face_target(target: Node3D) -> void:
+func _face_target(target: Node3D, delta: float) -> void:
 	var flat := Vector3(target.global_position.x - _player.global_position.x, 0.0, target.global_position.z - _player.global_position.z)
 	if flat.length_squared() < 0.0001:
 		return
-	_player.rotation.y = atan2(flat.x, flat.z)
+	var desired: float = atan2(flat.x, flat.z)
+	var speed: float = float(Config.COMBAT["face_speed"])
+	_player.rotation.y = rotate_toward(_player.rotation.y, desired, speed * maxf(delta, 0.0))
 
 
 func _play_swing() -> void:

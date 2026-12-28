@@ -50,3 +50,5 @@ One line each: date, decision, reason.
 - 2026-12-28, the hunter is drawn at 1.25 scale, because the blue coat lost the portrait frame to the bears and the snow.
 - 2026-12-28, the spear is shorter and the swing sweeps farther, because a 2 m plank poked through the bear and hid the strike.
 - 2026-12-28, stack lean is 0.32, because 0.50 made a full tower look like a rubber hose.
+- 2026-12-28, combat yaw turns at 18 rad/s toward the bear, because an instant snap made the swing sheet look stiff.
+- 2026-12-28, the deposit still starts with 18 steaks and waits for three airborne pieces, because a 3/5 mid-pour hid the tower-into-fire beat.

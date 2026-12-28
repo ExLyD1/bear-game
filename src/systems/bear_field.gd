@@ -194,7 +194,7 @@ func _step_puffs(delta: float) -> void:
 			_puff_age[i] = -1.0
 			_hide_puff(i)
 			continue
-		var grow: float = lerpf(0.4, 1.6, t) * (1.0 - t * 0.35)
+		var grow: float = lerpf(0.95, 1.85, t) * (1.0 - t * 0.28)
 		_write_puff(i, grow)
 	if _puffs != null:
 		_puffs.buffer = _puff_buf

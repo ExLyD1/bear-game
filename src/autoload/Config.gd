@@ -141,6 +141,7 @@ const COMBAT: Dictionary = {
 	"start_range": 2.4,
 	"hit_radius": 2.2,
 	"hit_arc_deg": 200.0,
+	"face_speed": 18.0,           # rad/s, yaw toward the bear while a swing is live
 }
 
 ## M2/M3 — carried count, capacity, deposit.
