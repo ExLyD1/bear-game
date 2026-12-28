@@ -25,7 +25,7 @@ One line is one feature and at least one commit with its ID in square brackets. 
 - [x] F2.1 Economy tables from section 8 in Config, with a test that keeps them equal to `econ_sim.py`
 - [x] F2.2 Field A: pooled bears that wander, look and come back out of the snow
 - [x] F2.3 Automatic area attack with a readable swing
-- [ ] F2.4 Hit and death feedback: flash, squash, push, pop
+- [x] F2.4 Hit and death feedback: flash, squash, push, pop
 - [ ] F2.5 The bot hunts; the `smoke` report has real kill times
 
 ## Phase 3: Meat
