@@ -1,30 +1,21 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://scenes/player/player.gd" id="1_dovo2"]
-[ext_resource type="Script" path="res://src/ui/camera_rig.gd" id="2_gmlin"]
+[ext_resource type="Script" path="res://scenes/player/player.gd" id="1_gmlin"]
+[ext_resource type="PackedScene" path="res://assets/models/hunter.glb" id="2_lvxji"]
+[ext_resource type="Script" path="res://src/ui/camera_rig.gd" id="3_p47bc"]
 
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_lvxji"]
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_75vfm"]
 radius = 0.4
 height = 1.8
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_p47bc"]
-albedo_color = Color(0.36078432, 0.41960785, 0.47843137, 1)
-roughness = 0.9
+[node name="Player" type="CharacterBody3D" unique_id=1400409717]
+script = ExtResource("1_gmlin")
 
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_75vfm"]
-material = SubResource("StandardMaterial3D_p47bc")
-radius = 0.4
-height = 1.8
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=173847284]
+shape = SubResource("CapsuleShape3D_75vfm")
 
-[node name="Player" type="CharacterBody3D" unique_id=78785422]
-script = ExtResource("1_dovo2")
+[node name="Hunter" type="Node3D" parent="." unique_id=1362608422 instance=ExtResource("2_lvxji")]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=299708061]
-shape = SubResource("CapsuleShape3D_lvxji")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1994638469]
-mesh = SubResource("CapsuleMesh_75vfm")
-
-[node name="CameraRig" type="Camera3D" parent="." unique_id=1837351336]
+[node name="CameraRig" type="Camera3D" parent="." unique_id=1311952123]
 current = true
-script = ExtResource("2_gmlin")
+script = ExtResource("3_p47bc")

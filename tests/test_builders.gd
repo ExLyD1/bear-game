@@ -16,7 +16,7 @@ func test_player_scene_loads_with_required_nodes() -> void:
 	auto_free(player)
 	assert_object(player).is_instanceof(CharacterBody3D)
 	assert_object(player.get_node_or_null("CollisionShape3D")).is_not_null()
-	assert_object(player.get_node_or_null("MeshInstance3D")).is_not_null()
+	assert_object(player.get_node_or_null("Hunter")).is_not_null()
 	assert_object(player.get_node_or_null("CameraRig")).is_not_null()
 	assert_object(player.get_script()).is_not_null()
 

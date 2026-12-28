@@ -1,0 +1,133 @@
+"""Bear Camp hunter / worker body. Usage:
+  .toolchain/venv/bin/python tools/blender/make_hunter.py assets/models/hunter.glb
+Clips: idle, run, swing, carry_idle, carry_run, hire_wave. Faces +Z in Godot.
+"""
+from __future__ import annotations
+
+import math
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from helpers import (
+    add_bone,
+    add_clip,
+    bind_mesh,
+    blob,
+    box,
+    export_glb,
+    join_parts,
+    make_armature,
+    material,
+    reset_scene,
+    sine,
+    triangle_count,
+    unmute_nla,
+)
+
+out = sys.argv[-1]
+reset_scene()
+
+PARKA = material("parka", (0.18, 0.50, 0.82))
+FUR = material("fur", (0.86, 0.90, 0.94))
+SKIN = material("skin", (0.86, 0.68, 0.52))
+DARK = material("dark", (0.08, 0.07, 0.07))
+WOOD = material("wood", (0.54, 0.35, 0.20))
+PACK = material("pack", (0.22, 0.28, 0.38))
+BOOT = material("boot", (0.16, 0.12, 0.10))
+parts: list = []
+
+# Faces -Y in Blender.
+blob("torso", (0, 0.02, 0.95), (0.28, 0.20, 0.34), "spine", PARKA, parts)
+blob("hips", (0, 0.04, 0.62), (0.24, 0.18, 0.16), "spine", PARKA, parts)
+blob("hood", (0, 0.02, 1.38), (0.26, 0.24, 0.22), "head", FUR, parts)
+blob("head", (0, -0.06, 1.32), (0.18, 0.18, 0.18), "head", SKIN, parts)
+blob("nose", (0, -0.22, 1.30), (0.04, 0.05, 0.04), "head", SKIN, parts, subdiv=1)
+for side in (-1, 1):
+    blob("eye", (side * 0.07, -0.20, 1.36), (0.03, 0.02, 0.03), "head", DARK, parts, subdiv=1)
+    arm = "arm_l" if side < 0 else "arm_r"
+    blob(arm, (side * 0.38, 0.00, 0.98), (0.10, 0.10, 0.28), arm, PARKA, parts)
+    blob(arm + "h", (side * 0.40, -0.04, 0.70), (0.08, 0.08, 0.08), arm, SKIN, parts, subdiv=1)
+    leg = "leg_l" if side < 0 else "leg_r"
+    blob(leg, (side * 0.12, 0.02, 0.34), (0.11, 0.12, 0.28), leg, PARKA, parts)
+    blob(leg + "b", (side * 0.12, -0.04, 0.08), (0.12, 0.16, 0.08), leg, BOOT, parts)
+
+blob("pack", (0, 0.28, 1.00), (0.22, 0.12, 0.26), "spine", PACK, parts)
+box("spear", (0.42, -0.18, 1.05), (0.04, 0.04, 0.85), "arm_r", WOOD, parts)
+blob("spear_tip", (0.42, -0.18, 1.92), (0.05, 0.05, 0.10), "arm_r", DARK, parts, subdiv=1)
+
+mesh = join_parts(parts, "Hunter")
+arm, rig = make_armature()
+add_bone(arm, "root", (0, 0, 0), (0, 0, 0.2))
+add_bone(arm, "spine", (0, 0, 0.55), (0, 0, 1.15), "root")
+add_bone(arm, "head", (0, 0, 1.15), (0, -0.1, 1.50), "spine")
+add_bone(arm, "arm_l", (-0.22, 0, 1.10), (-0.42, 0, 0.70), "spine")
+add_bone(arm, "arm_r", (0.22, 0, 1.10), (0.42, 0, 0.70), "spine")
+add_bone(arm, "leg_l", (-0.12, 0, 0.55), (-0.12, 0, 0.05), "root")
+add_bone(arm, "leg_r", (0.12, 0, 0.55), (0.12, 0, 0.05), "root")
+bind_mesh(mesh, rig)
+pose = rig.pose.bones
+
+
+def idle(t: float) -> None:
+    pose["head"].rotation_euler.z = 0.08 * sine(t)
+    pose["spine"].rotation_euler.x = 0.03 * sine(t)
+    pose["arm_l"].rotation_euler.x = 0.06 * sine(t)
+    pose["arm_r"].rotation_euler.x = 0.06 * sine(t + 0.5)
+
+
+def run(t: float) -> None:
+    pose["leg_l"].rotation_euler.x = 0.55 * sine(t)
+    pose["leg_r"].rotation_euler.x = 0.55 * sine(t + 0.5)
+    pose["arm_l"].rotation_euler.x = 0.45 * sine(t + 0.5)
+    pose["arm_r"].rotation_euler.x = 0.35 * sine(t)
+    pose["root"].location.z = 0.04 * abs(sine(2 * t))
+    pose["spine"].rotation_euler.x = 0.08
+
+
+def swing(t: float) -> None:
+    # Windup, fast strike, follow-through.
+    if t < 0.35:
+        k = t / 0.35
+        pose["arm_r"].rotation_euler.x = -1.1 * k
+        pose["spine"].rotation_euler.y = 0.25 * k
+    elif t < 0.55:
+        k = (t - 0.35) / 0.20
+        pose["arm_r"].rotation_euler.x = -1.1 + 2.3 * k
+        pose["spine"].rotation_euler.y = 0.25 - 0.55 * k
+    else:
+        k = (t - 0.55) / 0.45
+        pose["arm_r"].rotation_euler.x = 1.2 * (1.0 - k)
+        pose["spine"].rotation_euler.y = -0.30 * (1.0 - k)
+
+
+def carry_idle(t: float) -> None:
+    idle(t)
+    pose["spine"].rotation_euler.x = -0.12
+    pose["arm_l"].rotation_euler.x = 0.35
+    pose["arm_r"].rotation_euler.x = 0.35
+
+
+def carry_run(t: float) -> None:
+    run(t)
+    pose["spine"].rotation_euler.x = -0.10
+    pose["arm_l"].rotation_euler.x = 0.40
+    pose["arm_r"].rotation_euler.x = 0.40
+
+
+def hire_wave(t: float) -> None:
+    pose["arm_r"].rotation_euler.z = -1.4
+    pose["arm_r"].rotation_euler.x = 0.4 * sine(t * 2.0)
+    pose["head"].rotation_euler.z = 0.1 * sine(t)
+
+
+add_clip(rig, "idle", 48, idle)
+add_clip(rig, "run", 24, run)
+add_clip(rig, "swing", 18, swing, step=1)
+add_clip(rig, "carry_idle", 48, carry_idle)
+add_clip(rig, "carry_run", 24, carry_run)
+add_clip(rig, "hire_wave", 24, hire_wave)
+unmute_nla(rig)
+print("TRIS", triangle_count(mesh))
+export_glb(out)

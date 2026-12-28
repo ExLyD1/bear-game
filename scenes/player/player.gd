@@ -39,12 +39,36 @@ const INPUT_DEADZONE: float = 0.0
 var _acceleration: float = 0.0
 var _deceleration: float = 0.0
 var _turn_speed: float = 0.0
+var _anim: AnimationPlayer = null
+var _playing: String = ""
 
 
 func _ready() -> void:
 	_acceleration = float(Config.PLAYER["acceleration"])
 	_deceleration = float(Config.PLAYER["deceleration"])
 	_turn_speed = float(Config.PLAYER["turn_speed"])
+	_anim = _find_player(get_node_or_null("Hunter"))
+	_play_clip("idle")
+
+
+func _find_player(node: Node) -> AnimationPlayer:
+	if node == null:
+		return null
+	if node is AnimationPlayer:
+		return node as AnimationPlayer
+	for child: Node in node.get_children():
+		var found: AnimationPlayer = _find_player(child)
+		if found != null:
+			return found
+	return null
+
+
+func _play_clip(clip_name: String) -> void:
+	if _anim == null or _playing == clip_name:
+		return
+	if _anim.has_animation(clip_name):
+		_anim.play(clip_name)
+		_playing = clip_name
 
 
 func _physics_process(delta: float) -> void:
@@ -57,8 +81,17 @@ func _physics_process(delta: float) -> void:
 	_apply_ground_movement(direction, delta)
 	_face_movement(direction, delta)
 	_apply_gravity(delta)
+	_update_locomotion_clip()
 
 	move_and_slide()
+
+
+func _update_locomotion_clip() -> void:
+	var planar: float = Vector2(velocity.x, velocity.z).length()
+	if planar > 0.35:
+		_play_clip("run")
+	else:
+		_play_clip("idle")
 
 
 ## Accelerates toward the stick direction and decelerates to a stop when it is

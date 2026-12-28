@@ -20,19 +20,14 @@ func _init() -> void:
 	collision.shape = shape
 	player.add_child(collision)
 
-	var material := StandardMaterial3D.new()
-	material.albedo_color = Color(0.36078432, 0.41960785, 0.47843137, 1)
-	material.roughness = 0.9
-
-	var mesh := CapsuleMesh.new()
-	mesh.radius = 0.4
-	mesh.height = 1.8
-	mesh.material = material
-
-	var mesh_instance := MeshInstance3D.new()
-	mesh_instance.name = "MeshInstance3D"
-	mesh_instance.mesh = mesh
-	player.add_child(mesh_instance)
+	var hunter_scene: PackedScene = load("res://assets/models/hunter.glb") as PackedScene
+	if hunter_scene == null:
+		push_error("build_player.gd: hunter.glb is missing. Run tools/blender/build_models.sh.")
+		quit(1)
+		return
+	var hunter: Node = hunter_scene.instantiate()
+	hunter.name = "Hunter"
+	player.add_child(hunter)
 
 	var camera := Camera3D.new()
 	camera.name = "CameraRig"

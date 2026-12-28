@@ -26,33 +26,32 @@ ambient_light_source = 2
 ambient_light_color = Color(0.6627451, 0.78431374, 0.9411765, 1)
 ambient_light_energy = 0.4
 
-[node name="Main" type="Node3D" unique_id=358888106]
+[node name="Main" type="Node3D" unique_id=633932278]
 
-[node name="Floor" type="StaticBody3D" parent="." unique_id=295871000]
+[node name="Floor" type="StaticBody3D" parent="." unique_id=1211568179]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=2120617642]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=1939150845]
 shape = SubResource("BoxShape3D_jyhfs")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor" unique_id=441547643]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor" unique_id=95412067]
 mesh = SubResource("BoxMesh_tefeu")
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=364554311]
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1620543176]
 transform = Transform3D(0.81915206, 0.43938506, -0.36868784, 0, 0.64278764, 0.76604444, 0.57357645, -0.62750685, 0.5265408, 0, 0, 0)
 light_color = Color(1, 0.94509804, 0.8627451, 1)
 light_energy = 0.7
 shadow_enabled = true
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1600646602]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1142554381]
 environment = SubResource("Environment_85g3d")
 
-[node name="Player" type="CharacterBody3D" parent="." unique_id=78785422 instance=ExtResource("1_0wfyh")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+[node name="Player" type="CharacterBody3D" parent="." unique_id=1400409717 instance=ExtResource("1_0wfyh")]
 script = ExtResource("2_sugp2")
 
-[node name="HUD" type="CanvasLayer" parent="." unique_id=1647034314]
+[node name="HUD" type="CanvasLayer" parent="." unique_id=809114623]
 
-[node name="Joystick" type="VirtualJoystick" parent="HUD" unique_id=1223232852]
+[node name="Joystick" type="VirtualJoystick" parent="HUD" unique_id=588443538]
 modulate = Color(1, 1, 1, 0.35)
 anchors_preset = -1
 anchor_top = 0.4

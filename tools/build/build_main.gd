@@ -62,7 +62,7 @@ func _init() -> void:
 		return
 	var player: Node = player_scene.instantiate()
 	player.name = "Player"
-	player.transform = Transform3D(Basis.IDENTITY, Vector3(0, 0.9, 0))
+	player.transform = Transform3D(Basis.IDENTITY, Vector3(0, 0, 0))
 	main.add_child(player)
 
 	var hud := CanvasLayer.new()
