@@ -16,6 +16,7 @@ func _init() -> void:
 	_add_lights(main)
 	_add_player(main)
 	_add_snow(main)
+	_add_bears(main)
 	_add_hud(main)
 
 	lib.save_scene(main, "res://scenes/main.tscn")
@@ -396,6 +397,13 @@ func _add_lights(main: Node3D) -> void:
 	world.name = "WorldEnvironment"
 	world.environment = env
 	main.add_child(world)
+
+
+func _add_bears(main: Node3D) -> void:
+	var field := Node3D.new()
+	field.name = "BearField"
+	field.set_script(load("res://src/systems/bear_field.gd"))
+	main.add_child(field)
 
 
 func _add_snow(main: Node3D) -> void:
