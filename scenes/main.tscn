@@ -1,54 +1,59 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene format=3]
 
-[ext_resource type="PackedScene" uid="uid://dxypv84u6ow5l" path="res://scenes/player/player.tscn" id="1_player"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="1_0wfyh"]
+[ext_resource type="Script" path="res://scenes/player/player.gd" id="2_sugp2"]
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_floor"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_jyhfs"]
 size = Vector3(100, 1, 100)
 
-[sub_resource type="BoxMesh" id="BoxMesh_floor"]
-size = Vector3(100, 1, 100)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_floor"]
-albedo_color = Color(0.909804, 0.933333, 0.949020, 1)
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tbgi4"]
+albedo_color = Color(0.725, 0.812, 0.878, 1)
 roughness = 0.9
 
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sky"]
+[sub_resource type="BoxMesh" id="BoxMesh_tefeu"]
+material = SubResource("StandardMaterial3D_tbgi4")
+size = Vector3(100, 1, 100)
 
-[sub_resource type="Sky" id="Sky_main"]
-sky_material = SubResource("ProceduralSkyMaterial_sky")
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_o6xl0"]
 
-[sub_resource type="Environment" id="Environment_main"]
+[sub_resource type="Sky" id="Sky_tipki"]
+sky_material = SubResource("ProceduralSkyMaterial_o6xl0")
+
+[sub_resource type="Environment" id="Environment_85g3d"]
 background_mode = 2
-sky = SubResource("Sky_main")
-ambient_light_source = 3
-reflected_light_source = 2
+sky = SubResource("Sky_tipki")
+ambient_light_source = 2
+ambient_light_color = Color(0.6627451, 0.78431374, 0.9411765, 1)
+ambient_light_energy = 0.4
 
-[node name="Main" type="Node3D"]
+[node name="Main" type="Node3D" unique_id=1090219237]
 
-[node name="Floor" type="StaticBody3D" parent="."]
+[node name="Floor" type="StaticBody3D" parent="." unique_id=590046861]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor"]
-shape = SubResource("BoxShape3D_floor")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=1741876530]
+shape = SubResource("BoxShape3D_jyhfs")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor"]
-mesh = SubResource("BoxMesh_floor")
-surface_material_override/0 = SubResource("StandardMaterial3D_floor")
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor" unique_id=1956506005]
+mesh = SubResource("BoxMesh_tefeu")
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
-transform = Transform3D(0.866025, 0.383022, -0.321394, 0, 0.642788, 0.766044, 0.5, -0.663414, 0.556670, 0, 20, 0)
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=11128835]
+transform = Transform3D(0.81915206, 0.43938506, -0.36868784, 0, 0.64278764, 0.76604444, 0.57357645, -0.62750685, 0.5265408, 0, 0, 0)
+light_color = Color(1, 0.94509804, 0.8627451, 1)
+light_energy = 0.7
 shadow_enabled = true
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
-environment = SubResource("Environment_main")
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=110278811]
+environment = SubResource("Environment_85g3d")
 
-[node name="Player" parent="." instance=ExtResource("1_player")]
+[node name="Player" type="CharacterBody3D" parent="." unique_id=633756856 instance=ExtResource("1_0wfyh")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+script = ExtResource("2_sugp2")
 
-[node name="HUD" type="CanvasLayer" parent="."]
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1429925109]
 
-[node name="Joystick" type="VirtualJoystick" parent="HUD"]
-anchors_preset = -1
+[node name="Joystick" type="VirtualJoystick" parent="HUD" unique_id=956489001]
+anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
 offset_left = 60.0
