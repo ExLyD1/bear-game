@@ -71,6 +71,7 @@ func _ready() -> void:
 
 	_target = _resolve_target()
 	Events.bear_hit.connect(_on_bear_hit)
+	Events.stack_changed.connect(_on_stack_changed)
 	if _target == null:
 		push_error(
 			"camera_rig.gd: no follow target. Set the 'target_path' export on '%s' "
@@ -147,3 +148,10 @@ func _process(delta: float) -> void:
 
 func _on_bear_hit(_bear: Node3D, _pos: Vector3) -> void:
 	_nudge = 0.08
+
+
+func _on_stack_changed(count: int, capacity: int) -> void:
+	if capacity <= 0:
+		stack_ratio = 0.0
+		return
+	stack_ratio = clampf(float(count) / float(capacity), 0.0, 1.0)

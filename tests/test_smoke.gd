@@ -74,6 +74,8 @@ const EXPECTED_SIGNALS: Dictionary = {
 	"swing_started": 0,
 	"meat_spawned": 1,
 	"meat_collected": 1,
+	"stack_changed": 2,
+	"stack_full": 0,
 	"meat_deposited": 1,
 	"money_changed": 1,
 	"capacity_changed": 2,

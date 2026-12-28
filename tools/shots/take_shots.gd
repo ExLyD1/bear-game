@@ -81,6 +81,16 @@ func _process(_delta: float) -> bool:
 		_save_shot("bear_death_%dx%d" % [width, height])
 	if waited == 130:
 		_save_shot("meat_drop_%dx%d" % [width, height])
+		_stand_on_meat()
+	if waited > 130 and waited < 190:
+		_stand_on_meat()
+	if waited == 190:
+		_save_shot("meat_pickup_%dx%d" % [width, height])
+		_fill_the_stack()
+	if waited > 190 and waited < 280:
+		_stand_on_meat()
+	if waited == 280:
+		_save_shot("full_tag_%dx%d" % [width, height])
 		quit(1 if failed else 0)
 	return false
 
@@ -130,6 +140,28 @@ func _kill_staged_bear() -> void:
 	var bear: Node3D = _living_bear(field)
 	if bear != null:
 		field.kill_bear(bear)
+
+
+func _stand_on_meat() -> void:
+	if player == null or main == null:
+		return
+	var pool: Node = main.get_node_or_null("MeatPool")
+	if pool == null:
+		return
+	for piece: Node3D in pool.pieces:
+		if piece.visible:
+			player.global_position = Vector3(piece.global_position.x, player.global_position.y, piece.global_position.z)
+			return
+
+
+func _fill_the_stack() -> void:
+	if player == null:
+		return
+	var events: Node = root.get_node_or_null("Events")
+	if events == null:
+		return
+	for _i: int in 6:
+		events.call("emit_signal", "bear_died", player.global_position)
 
 
 func _living_bear(field: Node) -> Node3D:

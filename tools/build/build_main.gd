@@ -18,6 +18,7 @@ func _init() -> void:
 	_add_snow(main)
 	_add_bears(main)
 	_add_meat(main)
+	_add_carry(main)
 	_add_hud(main)
 
 	lib.save_scene(main, "res://scenes/main.tscn")
@@ -398,6 +399,15 @@ func _add_lights(main: Node3D) -> void:
 	world.name = "WorldEnvironment"
 	world.environment = env
 	main.add_child(world)
+
+
+func _add_carry(main: Node3D) -> void:
+	var carry := Node3D.new()
+	carry.name = "Carry"
+	carry.set_script(load("res://src/systems/carry.gd"))
+	carry.set("player_path", NodePath("../Player"))
+	carry.set("pool_path", NodePath("../MeatPool"))
+	main.add_child(carry)
 
 
 func _add_meat(main: Node3D) -> void:

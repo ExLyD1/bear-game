@@ -35,6 +35,12 @@ signal meat_spawned(meat: Node3D)
 ## count is the new carried total after the pickup, not the delta.
 signal meat_collected(count: int)
 
+## count is the carried total, capacity is the current carry limit.
+signal stack_changed(count: int, capacity: int)
+
+## The stack just reached capacity. Meat on the ground stays there.
+signal stack_full
+
 ## count is how many pieces were handed over at the campfire in this deposit.
 signal meat_deposited(count: int)
 

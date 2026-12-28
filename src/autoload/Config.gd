@@ -160,6 +160,13 @@ const CARRY: Dictionary = {
 	"slide": 0.55,
 	"spin": 1.4,
 	"fade_time": 0.6,
+	"flight_arc": 0.85,
+	"back_height": 1.35,
+	"tag_height": 2.35,
+	"tag_bob": 0.12,
+	"tag_bob_speed": 3.4,
+	"tag_font": 64,
+	"tag_outline": 10,
 }
 
 ## M4 — raw -> cooked timers, rack stock.
