@@ -3,7 +3,7 @@
 One line is one feature and at least one commit with its ID in square brackets. Tick a box only when
 `python3 tools/gate.py fast` is green and you saw the feature work. Details are in SPEC.md.
 
-**Next step:** F3.1. Meat bursts out, bounces, settles; pooled. Phase gate waits until purchases and trips exist.
+**Next step:** F3.2. Magnet pickup within 1.6 m, capacity, and the bobbing FULL tag. Phase gate waits until purchases and trips exist.
 
 ## Phase 0: Foundation
 - [x] F0.1 `tools/setup.sh` installs the whole toolchain into `.toolchain/` (section 5)
@@ -29,7 +29,7 @@ One line is one feature and at least one commit with its ID in square brackets. 
 - [x] F2.5 The bot hunts; the `smoke` report has real kill times
 
 ## Phase 3: Meat
-- [ ] F3.1 Meat bursts out, bounces, settles; pooled
+- [x] F3.1 Meat bursts out, bounces, settles; pooled
 - [ ] F3.2 Magnet pickup and capacity, with the "FULL" tag
 - [ ] F3.3 The swaying tower on the back, from 1 to 50 pieces
 - [ ] F3.4 Drop zone and first fire: the pouring deposit

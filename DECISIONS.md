@@ -14,3 +14,4 @@ One line each: date, decision, reason.
 - 2026-12-28, bear look range is 7.5 m, because the front row stands about 6.4 m from the hunter at the gate and should already be looking at him.
 - 2026-12-28, the hunter swing sweeps the spear behind, then low and forward, and the spear is longer, because a vertical poke disappeared under the game camera.
 - 2026-12-28, a hit pushes a bear 0.08 m, because bears stand about 2.1 m away and a larger shove would put them outside the 2.2 m hit radius.
+- 2026-12-28, loose steaks are drawn at 1.7 times the model size, because at 1.0 they were hard to see on the snow from the game camera.

@@ -154,6 +154,12 @@ const CARRY: Dictionary = {
 	"pop_side_max": 2.0,
 	"gravity": 18.0,
 	"piece_scale": 1.7,
+	"spawn_y": 0.4,
+	"rest_y": 0.06,
+	"bounce": 0.38,
+	"slide": 0.55,
+	"spin": 1.4,
+	"fade_time": 0.6,
 }
 
 ## M4 — raw -> cooked timers, rack stock.

@@ -22,29 +22,40 @@ func _process(delta: float) -> void:
 
 
 func step(delta: float) -> void:
-	var gravity: float = float(Config.CARRY.get("gravity", 18.0))
+	var gravity: float = float(Config.CARRY["gravity"])
+	var lifetime: float = float(Config.CARRY["lifetime"])
+	var fade_time: float = float(Config.CARRY["fade_time"])
+	var rest_y: float = float(Config.CARRY["rest_y"])
+	var bounce: float = float(Config.CARRY["bounce"])
+	var slide: float = float(Config.CARRY["slide"])
+	var spin: float = float(Config.CARRY["spin"])
+	var meat_scale: float = float(Config.CARRY["piece_scale"])
 	for i: int in pieces.size():
 		if _live[i] == 0:
 			continue
 		_age[i] += delta
-		if _age[i] >= float(Config.CARRY["lifetime"]):
+		if _age[i] >= lifetime:
 			_hide(i)
 			continue
 		var piece: Node3D = pieces[i]
 		var vel: Vector3 = _vel[i]
 		vel.y -= gravity * delta
 		piece.global_position += vel * delta
-		if piece.global_position.y <= 0.06 and vel.y < 0.0:
-			piece.global_position.y = 0.06
+		if piece.global_position.y <= rest_y and vel.y < 0.0:
+			piece.global_position.y = rest_y
 			if _bounces[i] == 0:
-				vel.y = -vel.y * 0.38
-				vel.x *= 0.55
-				vel.z *= 0.55
+				vel.y = -vel.y * bounce
+				vel.x *= slide
+				vel.z *= slide
 				_bounces[i] = 1
 			else:
 				vel = Vector3.ZERO
 		_vel[i] = vel
-		piece.rotation.y += delta * 1.4
+		piece.rotation.y += delta * spin
+		var fade_left: float = lifetime - _age[i]
+		if fade_left < fade_time:
+			var shown: float = meat_scale * maxf(fade_left / fade_time, 0.0)
+			piece.scale = Vector3(shown, shown, shown)
 
 
 func living_count() -> int:
@@ -88,8 +99,10 @@ func _burst(pos: Vector3) -> void:
 	if _live[i] == 1:
 		_hide(i)
 	var piece: Node3D = pieces[i]
+	var meat_scale: float = float(Config.CARRY["piece_scale"])
+	piece.scale = Vector3(meat_scale, meat_scale, meat_scale)
 	piece.visible = true
-	piece.global_position = Vector3(pos.x, 0.4, pos.z)
+	piece.global_position = Vector3(pos.x, float(Config.CARRY["spawn_y"]), pos.z)
 	var side: float = _rng.randf_range(float(Config.CARRY["pop_side_min"]), float(Config.CARRY["pop_side_max"]))
 	var angle: float = _rng.randf_range(0.0, TAU)
 	_vel[i] = Vector3(cos(angle) * side, _rng.randf_range(float(Config.CARRY["pop_up_min"]), float(Config.CARRY["pop_up_max"])), sin(angle) * side)
@@ -103,3 +116,5 @@ func _hide(i: int) -> void:
 	_live[i] = 0
 	pieces[i].visible = false
 	_vel[i] = Vector3.ZERO
+	var meat_scale: float = float(Config.CARRY["piece_scale"])
+	pieces[i].scale = Vector3(meat_scale, meat_scale, meat_scale)

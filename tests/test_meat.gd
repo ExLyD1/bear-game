@@ -30,6 +30,25 @@ func test_a_death_drops_two_pieces_that_settle() -> void:
 	assert_int(pool.get_child_count()).is_equal(before)
 
 
+func test_leftover_meat_fades_and_leaves_after_its_lifetime() -> void:
+	var main: Node = await _open()
+	var pool: Node = main.get_node("MeatPool")
+	Events.bear_died.emit(Vector3(0.0, 0.0, -12.0))
+	var lifetime: float = float(Config.CARRY["lifetime"])
+	var fade_time: float = float(Config.CARRY["fade_time"])
+	var steps: int = int((lifetime - fade_time * 0.5) * 60.0)
+	for _step: int in steps:
+		pool.step(1.0 / 60.0)
+	var shrinking: bool = false
+	for piece: Node3D in pool.pieces:
+		if piece.visible and piece.scale.x < float(Config.CARRY["piece_scale"]):
+			shrinking = true
+	assert_bool(shrinking).is_true()
+	for _step: int in int(fade_time * 60.0) + 2:
+		pool.step(1.0 / 60.0)
+	assert_int(pool.living_count()).is_equal(0)
+
+
 func test_the_pool_does_not_grow_past_its_limit() -> void:
 	var main: Node = await _open()
 	var pool: Node = main.get_node("MeatPool")
