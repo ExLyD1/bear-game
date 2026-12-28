@@ -32,3 +32,5 @@ One line each: date, decision, reason.
 - 2026-12-28, the swing starts from the idle spear pose and stays laid across the body, because interpolating from a zero arm rotation stood the spear up under the game camera.
 - 2026-12-28, the walk sheet is staged on field snow, because a one-second walk from the gate ran into the forest.
 - 2026-12-28, screenshot runs use --fixed-fps 60, because a slow software frame made a one-second walk cover the whole field.
+- 2026-12-28, staged hunt shots turn pickup off until the kill is photographed, because meat was flying onto the stack before the burst and death frames.
+- 2026-12-28, the hit flash also emits light, because a pale overlay on cream fur disappeared in the game camera.

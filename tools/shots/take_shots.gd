@@ -62,6 +62,7 @@ func _process(_delta: float) -> bool:
 		player.global_position = Vector3(0.0, 0.0, -10.6)
 		player.rotation.y = PI
 		player.velocity = Vector3.ZERO
+		_snap_camera()
 	if waited == 16:
 		Input.action_press("move_up", 1.0)
 	if waited >= 16 and waited <= 71 and (waited - 16) % 5 == 0:
@@ -73,117 +74,127 @@ func _process(_delta: float) -> bool:
 		player.global_position = Vector3(0.0, 0.0, -18.6)
 		player.rotation.y = PI
 		player.velocity = Vector3.ZERO
+		_snap_camera()
 	if waited == 82:
 		_save_shot("north_forest_%dx%d" % [width, height])
 	if waited == 90 and player != null:
 		player.global_position = Vector3(0.0, 0.0, -10.4)
 		player.rotation.y = PI
+		_snap_camera()
 	if waited == 92:
 		_save_shot("bear_field_%dx%d" % [width, height])
+		_set_carry_active(false)
 		_stage_swing()
-	if waited > 92 and waited < 230:
+		_snap_camera()
+	if waited > 92 and waited < 244:
 		_hold_swing_stage()
-	if waited > 92 and waited < 156:
+	if waited > 92 and waited < 170:
 		_hide_loose_meat()
-	if waited >= 96 and waited <= 151 and (waited - 96) % 5 == 0:
+	if waited >= 112 and waited <= 167 and (waited - 112) % 5 == 0:
 		_grab_sheet_frame(swing_frames)
-	if not swing_saved and waited >= 96 and _swing_is_striking():
+	if not swing_saved and waited >= 112 and _swing_is_striking():
 		_save_shot("mid_swing_%dx%d" % [width, height])
 		swing_saved = true
-	if waited == 140 and not swing_saved:
+	if waited == 150 and not swing_saved:
 		_save_shot("mid_swing_%dx%d" % [width, height])
 		swing_saved = true
-	if waited == 152:
+	if waited == 168:
 		_save_contact_sheet_from(swing_frames, "hunter_swing_%dx%d" % [width, height])
-	if not hit_saved and waited >= 96 and _staged_is_flashing():
+	if not hit_saved and waited >= 112 and _staged_is_flashing():
 		_save_shot("bear_hit_%dx%d" % [width, height])
 		hit_saved = true
-	if waited == 156:
+	if waited == 170:
 		if not hit_saved:
 			_save_shot("bear_hit_%dx%d" % [width, height])
 			hit_saved = true
 		_restage_if_dead()
 		_hide_loose_meat()
 		_kill_staged_bear()
+		_snap_camera()
 		swing_frames.clear()
-	if waited >= 156 and waited <= 211 and (waited - 156) % 5 == 0:
+	if waited >= 170 and waited <= 225 and (waited - 170) % 5 == 0:
 		_grab_sheet_frame(swing_frames)
-	if not death_saved and waited >= 160 and _staged_is_sinking():
+	if not death_saved and waited >= 176 and _staged_is_sinking():
 		_save_shot("bear_death_%dx%d" % [width, height])
 		death_saved = true
-	if waited == 214:
+	if waited == 228:
 		if not death_saved:
 			_save_shot("bear_death_%dx%d" % [width, height])
 			death_saved = true
 		_save_contact_sheet_from(swing_frames, "bear_death_%dx%d" % [width, height])
 		swing_frames.clear()
-	if not drop_saved and waited >= 157 and _meat_peak() > 1.8:
+	if not drop_saved and waited >= 171 and _meat_peak() > 1.8:
 		_save_shot("meat_drop_%dx%d" % [width, height])
 		drop_saved = true
-	if waited == 230:
+	if waited == 244:
 		if not drop_saved:
 			_save_shot("meat_drop_%dx%d" % [width, height])
 			drop_saved = true
 		_clear_bears_for_carry()
+		_set_carry_active(true)
 		_stand_near_meat()
-	if waited > 230 and waited < 275 and not pickup_saved:
+		_snap_camera()
+	if waited > 244 and waited < 290 and not pickup_saved:
 		_stand_near_meat()
-	if not pickup_saved and waited > 230 and _meat_is_airborne():
+	if not pickup_saved and waited > 244 and _meat_is_mid_flight():
 		_save_shot("meat_pickup_%dx%d" % [width, height])
 		pickup_saved = true
-	if waited == 275:
+	if waited == 290:
 		if not pickup_saved:
 			_save_shot("meat_pickup_%dx%d" % [width, height])
 			pickup_saved = true
 		_fill_the_stack()
-	if waited > 275 and waited < 380:
+	if waited > 290 and waited < 400:
 		_stand_on_meat()
-	if waited == 378:
+	if waited == 398:
 		_hide_loose_meat()
-	if waited == 380:
+	if waited == 400:
 		_hide_loose_meat()
 		_save_shot("full_tag_%dx%d" % [width, height])
-	if waited == 382:
+	if waited == 402:
 		_hide_loose_meat()
 		_save_shot("stack_5_%dx%d" % [width, height])
 		_set_capacity(18)
 		_fill_the_stack()
-	if waited > 382 and waited < 500:
+	if waited > 402 and waited < 520:
 		_stand_on_meat()
-	if waited == 498:
+	if waited == 518:
 		_hide_loose_meat()
-	if waited == 500:
+	if waited == 520:
 		_hide_loose_meat()
 		_save_shot("stack_18_%dx%d" % [width, height])
 		_set_capacity(50)
 		_fill_the_stack()
-	if waited > 500 and waited < 618:
+	if waited > 520 and waited < 638:
 		_stand_on_meat()
-	if waited == 616:
+	if waited == 636:
 		_hide_loose_meat()
-	if waited == 618:
+	if waited == 638:
 		_hide_loose_meat()
 		_save_shot("stack_50_%dx%d" % [width, height])
-	if waited == 620:
+	if waited == 640:
 		_hide_loose_meat()
 		sheet_frames.clear()
 		_stand_for_sway()
-	if waited == 622:
+		_snap_camera()
+	if waited == 644:
 		_stand_for_sway()
+		_snap_camera()
 		Input.action_press("move_left", 1.0)
-	if waited >= 624 and waited <= 679 and (waited - 624) % 5 == 0:
+	if waited >= 646 and waited <= 701 and (waited - 646) % 5 == 0:
 		_grab_sheet_frame(sheet_frames)
-	if waited == 680:
+	if waited == 702:
 		Input.action_release("move_left")
 		_save_contact_sheet("stack_sway_%dx%d" % [width, height])
-	if waited == 690:
+	if waited == 712:
 		_stage_deposit()
-	if waited > 690:
+		_snap_camera()
+	if waited > 712:
 		_hold_deposit_stage()
-	if not deposit_saved and waited >= 693 and _pour_peak() > 1.6:
+	if not deposit_saved and waited >= 716 and _pour_peak() > 1.6:
 		_save_shot("deposit_%dx%d" % [width, height])
 		deposit_saved = true
-	if waited == 730:
+	if waited == 752:
 		if not deposit_saved:
 			_save_shot("deposit_%dx%d" % [width, height])
 		quit(1 if failed else 0)
@@ -270,7 +281,7 @@ func _stand_on_meat() -> void:
 	_stand_near_meat(0.0)
 
 
-func _stand_near_meat(gap: float = 1.35) -> void:
+func _stand_near_meat(gap: float = 1.45) -> void:
 	if player == null or main == null:
 		return
 	var pool: Node = main.get_node_or_null("MeatPool")
@@ -363,7 +374,7 @@ func _staged_is_flashing() -> bool:
 
 
 func _staged_is_sinking() -> bool:
-	return staged_bear != null and not staged_bear.alive and staged_bear.position.y < -0.05
+	return staged_bear != null and not staged_bear.alive and staged_bear.position.y < -0.22
 
 
 func _meat_peak() -> float:
@@ -392,6 +403,25 @@ func _meat_is_airborne() -> bool:
 	return _meat_is_flying() and _meat_peak() > 0.55
 
 
+func _meat_is_mid_flight() -> bool:
+	if not _meat_is_flying() or player == null or main == null:
+		return false
+	var pool: Node = main.get_node_or_null("MeatPool")
+	if pool == null:
+		return false
+	for piece: Node3D in pool.pieces:
+		if not piece.visible:
+			continue
+		var y: float = piece.global_position.y
+		if y < 0.55 or y > 1.55:
+			continue
+		var dx: float = piece.global_position.x - player.global_position.x
+		var dz: float = piece.global_position.z - player.global_position.z
+		if dx * dx + dz * dz > 0.20:
+			return true
+	return false
+
+
 func _swing_is_striking() -> bool:
 	if player == null:
 		return false
@@ -408,6 +438,22 @@ func _stand_for_sway() -> void:
 	player.global_position = Vector3(2.2, 0.0, -12.0)
 	player.rotation.y = -PI * 0.5
 	player.velocity = Vector3.ZERO
+
+
+func _snap_camera() -> void:
+	if player == null:
+		return
+	var cam: Node = player.get_node_or_null("CameraRig")
+	if cam != null:
+		cam.set("_placed", false)
+
+
+func _set_carry_active(on: bool) -> void:
+	if main == null:
+		return
+	var carry: Node = main.get_node_or_null("Carry")
+	if carry != null:
+		carry.set_process(on)
 
 
 func _first_mesh(node: Node) -> MeshInstance3D:
@@ -440,14 +486,14 @@ func _hold_swing_stage() -> void:
 		other.visible = false
 		other.global_position = Vector3(-20.0 - float(i), -4.0, -20.0)
 	if staged_bear != null and staged_bear.alive:
-		if waited < 156:
+		if waited < 170:
 			staged_bear.hp = 99
 		staged_bear.global_position = Vector3(-0.55, 0.0, -11.75)
 		player.global_position = Vector3(0.85, 0.0, -10.15)
 		player.rotation.y = PI
 		player.velocity = Vector3.ZERO
 		return
-	if player != null and waited < 230:
+	if player != null and waited < 244:
 		player.global_position = Vector3(-1.7, 0.0, -9.8)
 		player.rotation.y = PI
 		player.velocity = Vector3.ZERO

@@ -165,6 +165,9 @@ func _ensure_flash() -> void:
 	_flash_mat.albedo_color = Color(1, 1, 1, float(Config.BEARS["flash_alpha"]))
 	_flash_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	_flash_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	_flash_mat.emission_enabled = true
+	_flash_mat.emission = Color(1, 1, 1)
+	_flash_mat.emission_energy_multiplier = float(Config.BEARS["flash_emit"])
 
 
 func _show_flash() -> void:
