@@ -3,7 +3,7 @@
 One line is one feature and at least one commit with its ID in square brackets. Tick a box only when
 `python3 tools/gate.py fast` is green and you saw the feature work. Details are in SPEC.md.
 
-**Next step:** F3.5 is not done. Field A moved north so a trip lasts 15 s, meat bursts higher, and the hit flash is stronger. Reshoot both sizes, rerun smoke, then a new critic must pass before the box is ticked.
+**Next step:** F3.5 is not done. Field A is at z -15 to -24 so a trip can last 15 s, meat bursts higher, and the hit flash is stronger. Reshoot both sizes, rerun smoke, then a new critic must pass before the box is ticked.
 
 ## Phase 0: Foundation
 - [x] F0.1 `tools/setup.sh` installs the whole toolchain into `.toolchain/` (section 5)

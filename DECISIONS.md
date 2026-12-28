@@ -34,6 +34,6 @@ One line each: date, decision, reason.
 - 2026-12-28, screenshot runs use --fixed-fps 60, because a slow software frame made a one-second walk cover the whole field.
 - 2026-12-28, staged hunt shots turn pickup off until the kill is photographed, because meat was flying onto the stack before the burst and death frames.
 - 2026-12-28, the hit flash also emits light, because a pale overlay on cream fur disappeared in the game camera.
-- 2026-12-28, field A sits at z -13 to -22, because a trip from the old field stayed under 15 s and SPEC 6.2 asks for 15 to 30.
+- 2026-12-28, field A sits at z -15 to -24, because a trip from z -13 to -22 still had a 14.3 s median and SPEC 6.2 asks for 15 to 30.
 - 2026-12-28, meat pops to about 2.3 to 3.2 m, because the old burst peaked near 1.5 m and the drop shot saved after the steaks had settled.
 - 2026-12-28, the hit flash is a little stronger again, because the lighter overlay was hard to see once the bear stayed readable.
