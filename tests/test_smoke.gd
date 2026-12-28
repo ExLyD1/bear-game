@@ -8,7 +8,7 @@ const ConfigScript: GDScript = preload("res://src/autoload/Config.gd")
 const EventsScript: GDScript = preload("res://src/autoload/Events.gd")
 
 const SECTION_NAMES: Array[String] = [
-	"PLAYER", "CAMERA", "MAP", "UI", "BEARS", "COMBAT", "CARRY",
+	"PLAYER", "CAMERA", "MAP", "UI", "SNOW", "LEVELS", "BEARS", "COMBAT", "CARRY",
 	"COOKING", "CUSTOMERS", "WORKERS", "PADS", "SAVE",
 ]
 
@@ -51,13 +51,13 @@ func test_config_m0_carry_and_save_values() -> void:
 	assert_int(save_section.get("version", 0)).is_equal(1)
 
 
-func test_config_later_milestone_sections_are_empty() -> void:
+func test_config_economy_sections_are_filled() -> void:
 	var constants: Dictionary = _config_constants()
-	for section_name: String in ["BEARS", "COMBAT", "COOKING", "CUSTOMERS", "WORKERS", "PADS"]:
-		var section: Dictionary = constants.get(section_name, {"not": "empty"})
+	for section_name: String in ["LEVELS", "BEARS", "COMBAT", "COOKING", "CUSTOMERS", "WORKERS", "PADS"]:
+		var section: Dictionary = constants.get(section_name, {})
 		assert_int(section.size()) \
-			.override_failure_message("Config.%s should stay empty until its milestone" % section_name) \
-			.is_equal(0)
+			.override_failure_message("Config.%s should hold the section 8 numbers" % section_name) \
+			.is_greater(0)
 
 
 ## --- Events signal bus ---------------------------------------------------

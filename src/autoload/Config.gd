@@ -78,30 +78,119 @@ const SNOW: Dictionary = {
 	"move_threshold": 0.4,
 }
 
-## M1 — bear field: pooling, wander, HP, death, respawn.
-const BEARS: Dictionary = {}
+## F2.1 / SPEC 8. Levels stay equal to tools/econ_sim.py. A test checks that.
+const LEVELS: Dictionary = {
+	"capacity": [5, 8, 12, 18, 26, 36, 50],
+	"damage": [1, 2, 3, 5, 8],
+	"speed": [4.5, 5.2, 5.9, 6.6],
+	"price": [5, 8, 12, 18, 27, 40],
+	"cook_seconds": [1.2, 0.8, 0.5],
+}
 
-## M1 — proximity scan, swing cadence, AOE resolve.
-const COMBAT: Dictionary = {}
+## M1 — bear field: pooling, wander, HP, death, respawn. SPEC 6.4 and 8.3.
+const BEARS: Dictionary = {
+	"field_a_count": 6,
+	"field_b_count": 6,
+	"field_c_count": 1,
+	"polar_hp": 3,
+	"polar_meat": 2,
+	"scarred_hp": 8,
+	"scarred_meat": 5,
+	"giant_hp": 60,
+	"giant_meat": 40,
+	"wander_speed": 0.8,
+	"respawn_min": 6.0,
+	"respawn_max": 8.0,
+	"giant_respawn": 25.0,
+	"prime_chance": 0.06,
+	"golden_chance": 0.005,
+	"golden_pity": 150,
+}
+
+## M1 — proximity scan, swing cadence, AOE resolve. SPEC 8.3.
+const COMBAT: Dictionary = {
+	"swing_interval": 0.5,
+	"damage_at": 0.18,
+	"start_range": 2.4,
+	"hit_radius": 2.2,
+	"hit_arc_deg": 200.0,
+}
 
 ## M2/M3 — carried count, capacity, deposit.
 ## start_capacity is fixed by docs/01-game-design.md ("Start at 5") and by the
 ## save model default in docs/02-architecture.md. GameState reads it as its default.
 const CARRY: Dictionary = {
 	"start_capacity": 5,
+	"magnet": 1.6,
+	"collect_after": 0.35,
+	"flight": 0.22,
+	"lifetime": 60.0,
+	"loose_limit": 120,
+	"pop_up_min": 2.5,
+	"pop_up_max": 4.0,
+	"pop_side_min": 1.0,
+	"pop_side_max": 2.0,
 }
 
 ## M4 — raw -> cooked timers, rack stock.
-const COOKING: Dictionary = {}
+const COOKING: Dictionary = {
+	"raw_limit": 40,
+}
 
 ## M4 — spawn cadence, queue slots, purchase, payout.
-const CUSTOMERS: Dictionary = {}
+const CUSTOMERS: Dictionary = {
+	"spawn_interval": 1.6,
+	"serve_time": 1.6,
+	"walk_speed": 2.2,
+	"order_min": 1,
+	"order_max": 3,
+	"queue_limit": 5,
+}
 
 ## M7 — hauler / hunter state machines.
-const WORKERS: Dictionary = {}
+const WORKERS: Dictionary = {
+	"walk_speed": 3.0,
+	"boots_bonus": 0.25,
+	"hauler_carry": 6,
+	"hunter_swing": 1.25,
+}
 
-## M5 — buy pad ids, costs, drain rate, prerequisites.
-const PADS: Dictionary = {}
+## M5 — buy pad ids, costs, drain rate, prerequisites. Order matches econ_sim.py.
+const PADS: Dictionary = {
+	"dwell": 0.25,
+	"dwell_speed": 0.4,
+	"fill_time": 1.2,
+	"fill_max": 1.5,
+	"visible_limit": 3,
+	"order": [
+		"cap_1", "spear_1", "cap_2", "speed_1", "fire_2", "price_1", "fence_1", "cap_3",
+		"hauler_1", "hunter_1", "spear_2", "counter_2", "price_2", "cook_1", "cap_4", "speed_2",
+		"cashier", "hunter_2", "hauler_2", "price_3", "fire_3", "spear_3", "cap_5", "fence_2",
+		"counter_3", "cook_2", "price_4", "speed_3", "hunter_3", "hauler_3", "cap_6", "spear_4",
+		"price_5", "lodge",
+	],
+	"cost": {
+		"cap_1": 19, "spear_1": 46, "cap_2": 68, "speed_1": 98, "fire_2": 130, "price_1": 150,
+		"fence_1": 300, "cap_3": 300, "hauler_1": 430, "hunter_1": 460, "spear_2": 800,
+		"counter_2": 850, "price_2": 950, "cook_1": 1400, "cap_4": 1500, "speed_2": 1800,
+		"cashier": 2000, "hunter_2": 2300, "hauler_2": 2300, "price_3": 3500, "fire_3": 5300,
+		"spear_3": 5700, "cap_5": 5800, "fence_2": 6800, "counter_3": 6300, "cook_2": 7700,
+		"price_4": 8200, "speed_3": 12000, "hunter_3": 15000, "hauler_3": 15000, "cap_6": 19000,
+		"spear_4": 20000, "price_5": 22000, "lodge": 45000,
+	},
+	"needs": {
+		"cap_2": ["cap_1"], "cap_3": ["cap_2"], "hauler_1": ["fence_1"], "hunter_1": ["hauler_1"],
+		"spear_2": ["spear_1"], "price_2": ["price_1"], "cap_4": ["cap_3"], "speed_2": ["speed_1"],
+		"cashier": ["counter_2", "fence_1"], "hunter_2": ["hunter_1"], "hauler_2": ["hauler_1"],
+		"price_3": ["price_2"], "fire_3": ["fence_1"], "spear_3": ["spear_2"], "cap_5": ["cap_4"],
+		"fence_2": ["fence_1"], "counter_3": ["counter_2"], "cook_2": ["cook_1"], "price_4": ["price_3"],
+		"speed_3": ["speed_2"], "hunter_3": ["hunter_2", "fence_2"], "hauler_3": ["hauler_2", "fence_2"],
+		"cap_6": ["cap_5"], "spear_4": ["spear_3"], "price_5": ["price_4"],
+		"lodge": ["fence_2"],
+	},
+	"valley_income": 1.5,
+	"valley_price": 1.35,
+}
 
 ## M6 — save schema. Only the schema version exists at M0; autosave interval,
 ## offline-earnings window and rate land with SaveManager in M6.

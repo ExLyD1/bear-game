@@ -3,7 +3,7 @@
 One line is one feature and at least one commit with its ID in square brackets. Tick a box only when
 `python3 tools/gate.py fast` is green and you saw the feature work. Details are in SPEC.md.
 
-**Next step:** F2.1. Copy economy tables from SPEC section 8 into Config and match econ_sim.py.
+**Next step:** F2.2. Field A pooled polar bears that wander, look at the hunter and climb back out of the snow.
 
 ## Phase 0: Foundation
 - [x] F0.1 `tools/setup.sh` installs the whole toolchain into `.toolchain/` (section 5)
@@ -22,7 +22,7 @@ One line is one feature and at least one commit with its ID in square brackets. 
 - [x] F1.6 Footprints, snow puffs and falling snow
 
 ## Phase 2: Bears
-- [ ] F2.1 Economy tables from section 8 in Config, with a test that keeps them equal to `econ_sim.py`
+- [x] F2.1 Economy tables from section 8 in Config, with a test that keeps them equal to `econ_sim.py`
 - [ ] F2.2 Field A: pooled bears that wander, look and come back out of the snow
 - [ ] F2.3 Automatic area attack with a readable swing
 - [ ] F2.4 Hit and death feedback: flash, squash, push, pop
