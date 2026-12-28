@@ -3,7 +3,7 @@
 One line is one feature and at least one commit with its ID in square brackets. Tick a box only when
 `python3 tools/gate.py fast` is green and you saw the feature work. Details are in SPEC.md.
 
-**Next step:** Phase 2 gate, critic review, APK. Then F3.1 meat bursts out, bounces and settles.
+**Next step:** F3.1. Meat bursts out, bounces, settles; pooled. Phase gate waits until purchases and trips exist.
 
 ## Phase 0: Foundation
 - [x] F0.1 `tools/setup.sh` installs the whole toolchain into `.toolchain/` (section 5)
