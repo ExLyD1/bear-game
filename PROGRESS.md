@@ -3,7 +3,7 @@
 One line is one feature and at least one commit with its ID in square brackets. Tick a box only when
 `python3 tools/gate.py fast` is green and you saw the feature work. Details are in SPEC.md.
 
-**Next step:** F2.3. Automatic area attack with a readable swing.
+**Next step:** F2.4. Hit and death feedback: flash, squash, push, pop.
 
 ## Phase 0: Foundation
 - [x] F0.1 `tools/setup.sh` installs the whole toolchain into `.toolchain/` (section 5)
@@ -24,7 +24,7 @@ One line is one feature and at least one commit with its ID in square brackets. 
 ## Phase 2: Bears
 - [x] F2.1 Economy tables from section 8 in Config, with a test that keeps them equal to `econ_sim.py`
 - [x] F2.2 Field A: pooled bears that wander, look and come back out of the snow
-- [ ] F2.3 Automatic area attack with a readable swing
+- [x] F2.3 Automatic area attack with a readable swing
 - [ ] F2.4 Hit and death feedback: flash, squash, push, pop
 - [ ] F2.5 The bot hunts; the `smoke` report has real kill times
 

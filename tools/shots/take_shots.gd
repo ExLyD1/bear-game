@@ -97,10 +97,12 @@ func _stage_swing() -> void:
 	var field: Node = main.get_node_or_null("BearField")
 	if field == null or field.bears.is_empty():
 		return
-	var bear: Node3D = field.bears[0]
+	var bear: Node3D = _living_bear(field)
+	if bear == null:
+		return
 	for i: int in field.bears.size():
 		var other: Node3D = field.bears[i]
-		if other == bear:
+		if other == bear or not other.alive:
 			continue
 		other.global_position = Vector3(-6.5 + float(i) * 0.4, 0.0, -16.2)
 	bear.global_position = Vector3(0.0, 0.0, -12.0)
@@ -111,13 +113,22 @@ func _stage_swing() -> void:
 		field_node.set_process(false)
 
 
+func _living_bear(field: Node) -> Node3D:
+	for bear: Node3D in field.bears:
+		if bear.alive and bear.state != bear.State.CLIMB:
+			return bear
+	return null
+
+
 func _hold_swing_stage() -> void:
 	if player == null or main == null:
 		return
 	var field: Node = main.get_node_or_null("BearField")
 	if field == null or field.bears.is_empty():
 		return
-	var bear: Node3D = field.bears[0]
+	var bear: Node3D = _living_bear(field)
+	if bear == null:
+		return
 	bear.global_position = Vector3(0.0, 0.0, -12.0)
 	player.global_position = Vector3(0.0, 0.0, -10.3)
 	player.rotation.y = PI
