@@ -123,6 +123,7 @@ func _process(delta: float) -> bool:
 func _on_bear_died(_pos: Vector3) -> void:
 	if first_kill_s < 0.0:
 		first_kill_s = elapsed
+	last_progress_s = elapsed
 
 
 func _drive(_delta: float) -> void:
@@ -172,7 +173,7 @@ func _play_core() -> void:
 		_was_carrying = true
 		if _trip_started_s < 0.0:
 			_trip_started_s = elapsed
-	if carried >= capacity or (carried > 0 and _nearest_bear_distance() > 6.0):
+	if carried >= capacity:
 		_walk_to(Vector3(0.0, 0.0, 0.0))
 		if carried == 0 and _was_carrying and _trip_started_s >= 0.0:
 			trip_samples.append(elapsed - _trip_started_s)
@@ -273,6 +274,8 @@ func _watch_progress() -> void:
 	var pos: Vector3 = player.global_position
 	if pos.distance_to(last_pos) > 0.15:
 		last_pos = pos
+		last_progress_s = elapsed
+	elif _nearest_bear_distance() <= 2.4 or pos.distance_to(Vector3(0.0, 0.0, 0.0)) <= 1.5:
 		last_progress_s = elapsed
 	elif elapsed - last_progress_s >= 10.0:
 		stuck_events += 1

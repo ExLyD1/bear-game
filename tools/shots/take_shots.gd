@@ -127,7 +127,7 @@ func _process(_delta: float) -> bool:
 	if waited == 560:
 		_save_shot("stack_50_%dx%d" % [width, height])
 		_stage_deposit()
-	if waited == 568:
+	if waited == 563:
 		_save_shot("deposit_%dx%d" % [width, height])
 		quit(1 if failed else 0)
 	return false
