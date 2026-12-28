@@ -1054,680 +1054,680 @@ fog_light_color = Color(0.77254903, 0.84705883, 0.91764706, 1)
 fog_density = 0.006
 fog_aerial_perspective = 0.35
 
-[node name="Main" type="Node3D" unique_id=1079016106]
+[node name="Main" type="Node3D" unique_id=1157867001]
 
-[node name="Floor" type="StaticBody3D" parent="." unique_id=1108405646]
+[node name="Floor" type="StaticBody3D" parent="." unique_id=1170665508]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=248533726]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=42597831]
 shape = SubResource("BoxShape3D_tipki")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor" unique_id=1432902882]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor" unique_id=2145595929]
 mesh = SubResource("BoxMesh_choun")
 
-[node name="CampEarth" type="MeshInstance3D" parent="." unique_id=20608274]
+[node name="CampEarth" type="MeshInstance3D" parent="." unique_id=358332594]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0.5)
 mesh = SubResource("BoxMesh_eb6dy")
 
-[node name="Fence" type="Node3D" parent="." unique_id=864765470]
+[node name="Fence" type="Node3D" parent="." unique_id=945285185]
 
-[node name="Post_0" type="StaticBody3D" parent="Fence" unique_id=1006147395]
+[node name="Post_0" type="StaticBody3D" parent="Fence" unique_id=1427964946]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -5)
 
-[node name="Mesh" type="MeshInstance3D" parent="Fence/Post_0" unique_id=1266261241]
+[node name="Mesh" type="MeshInstance3D" parent="Fence/Post_0" unique_id=52289819]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
 mesh = SubResource("CylinderMesh_a8y0u")
 
-[node name="Snow" type="MeshInstance3D" parent="Fence/Post_0" unique_id=1803798700]
+[node name="Snow" type="MeshInstance3D" parent="Fence/Post_0" unique_id=992316288]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.37, 0)
 mesh = SubResource("SphereMesh_jbj1t")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence/Post_0" unique_id=1779480714]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence/Post_0" unique_id=1699888518]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
 shape = SubResource("CylinderShape3D_muem4")
 
-[node name="Post_1" type="StaticBody3D" parent="Fence" unique_id=595814801]
+[node name="Post_1" type="StaticBody3D" parent="Fence" unique_id=1165967119]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 6)
 
-[node name="Mesh" type="MeshInstance3D" parent="Fence/Post_1" unique_id=1028105910]
+[node name="Mesh" type="MeshInstance3D" parent="Fence/Post_1" unique_id=1222192039]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
 mesh = SubResource("CylinderMesh_0ld40")
 
-[node name="Snow" type="MeshInstance3D" parent="Fence/Post_1" unique_id=2061943341]
+[node name="Snow" type="MeshInstance3D" parent="Fence/Post_1" unique_id=1248602452]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.37, 0)
 mesh = SubResource("SphereMesh_yc10j")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence/Post_1" unique_id=1827615114]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence/Post_1" unique_id=1945181150]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
 shape = SubResource("CylinderShape3D_jscy8")
 
-[node name="Post_2" type="StaticBody3D" parent="Fence" unique_id=1041725610]
+[node name="Post_2" type="StaticBody3D" parent="Fence" unique_id=682406855]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0, -5)
 
-[node name="Mesh" type="MeshInstance3D" parent="Fence/Post_2" unique_id=1275295315]
+[node name="Mesh" type="MeshInstance3D" parent="Fence/Post_2" unique_id=580267984]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
 mesh = SubResource("CylinderMesh_y6deb")
 
-[node name="Snow" type="MeshInstance3D" parent="Fence/Post_2" unique_id=206870908]
+[node name="Snow" type="MeshInstance3D" parent="Fence/Post_2" unique_id=68555423]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.37, 0)
 mesh = SubResource("SphereMesh_2wyq8")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence/Post_2" unique_id=405669471]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence/Post_2" unique_id=2005566480]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
 shape = SubResource("CylinderShape3D_vxglm")
 
-[node name="Post_3" type="StaticBody3D" parent="Fence" unique_id=1653214150]
+[node name="Post_3" type="StaticBody3D" parent="Fence" unique_id=552491417]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0, 6)
 
-[node name="Mesh" type="MeshInstance3D" parent="Fence/Post_3" unique_id=895223786]
+[node name="Mesh" type="MeshInstance3D" parent="Fence/Post_3" unique_id=2018947237]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
 mesh = SubResource("CylinderMesh_yq6so")
 
-[node name="Snow" type="MeshInstance3D" parent="Fence/Post_3" unique_id=1984860285]
+[node name="Snow" type="MeshInstance3D" parent="Fence/Post_3" unique_id=1251273412]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.37, 0)
 mesh = SubResource("SphereMesh_tel4y")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence/Post_3" unique_id=892228040]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence/Post_3" unique_id=309142361]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
 shape = SubResource("CylinderShape3D_qkpxi")
 
-[node name="Post_4" type="StaticBody3D" parent="Fence" unique_id=1880760365]
+[node name="Post_4" type="StaticBody3D" parent="Fence" unique_id=1516293452]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -5)
 
-[node name="Mesh" type="MeshInstance3D" parent="Fence/Post_4" unique_id=233373049]
+[node name="Mesh" type="MeshInstance3D" parent="Fence/Post_4" unique_id=1247428013]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
 mesh = SubResource("CylinderMesh_dgi5k")
 
-[node name="Snow" type="MeshInstance3D" parent="Fence/Post_4" unique_id=5104271]
+[node name="Snow" type="MeshInstance3D" parent="Fence/Post_4" unique_id=399695840]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.37, 0)
 mesh = SubResource("SphereMesh_kmb1v")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence/Post_4" unique_id=612982032]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence/Post_4" unique_id=1048927154]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
 shape = SubResource("CylinderShape3D_fuf3a")
 
-[node name="Post_5" type="StaticBody3D" parent="Fence" unique_id=882530303]
+[node name="Post_5" type="StaticBody3D" parent="Fence" unique_id=1003026754]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, 6)
 
-[node name="Mesh" type="MeshInstance3D" parent="Fence/Post_5" unique_id=617823061]
+[node name="Mesh" type="MeshInstance3D" parent="Fence/Post_5" unique_id=1234292546]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
 mesh = SubResource("CylinderMesh_c6pm6")
 
-[node name="Snow" type="MeshInstance3D" parent="Fence/Post_5" unique_id=911076878]
+[node name="Snow" type="MeshInstance3D" parent="Fence/Post_5" unique_id=284968649]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.37, 0)
 mesh = SubResource("SphereMesh_5poiv")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence/Post_5" unique_id=1205614772]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence/Post_5" unique_id=769870263]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
 shape = SubResource("CylinderShape3D_2cjbq")
 
-[node name="Post_6" type="StaticBody3D" parent="Fence" unique_id=1743958013]
+[node name="Post_6" type="StaticBody3D" parent="Fence" unique_id=805556034]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 6)
 
-[node name="Mesh" type="MeshInstance3D" parent="Fence/Post_6" unique_id=739576872]
+[node name="Mesh" type="MeshInstance3D" parent="Fence/Post_6" unique_id=1155453667]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
 mesh = SubResource("CylinderMesh_cjqg0")
 
-[node name="Snow" type="MeshInstance3D" parent="Fence/Post_6" unique_id=731844539]
+[node name="Snow" type="MeshInstance3D" parent="Fence/Post_6" unique_id=2023708519]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.37, 0)
 mesh = SubResource("SphereMesh_txyw0")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence/Post_6" unique_id=183877323]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence/Post_6" unique_id=752117704]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
 shape = SubResource("CylinderShape3D_vc5cj")
 
-[node name="Post_7" type="StaticBody3D" parent="Fence" unique_id=492832319]
+[node name="Post_7" type="StaticBody3D" parent="Fence" unique_id=81169769]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 6)
 
-[node name="Mesh" type="MeshInstance3D" parent="Fence/Post_7" unique_id=1365165091]
+[node name="Mesh" type="MeshInstance3D" parent="Fence/Post_7" unique_id=230534341]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
 mesh = SubResource("CylinderMesh_ty1g6")
 
-[node name="Snow" type="MeshInstance3D" parent="Fence/Post_7" unique_id=1897729773]
+[node name="Snow" type="MeshInstance3D" parent="Fence/Post_7" unique_id=1505062173]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.37, 0)
 mesh = SubResource("SphereMesh_bjg73")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence/Post_7" unique_id=442511957]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence/Post_7" unique_id=1370642883]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
 shape = SubResource("CylinderShape3D_bu4jf")
 
-[node name="Post_8" type="StaticBody3D" parent="Fence" unique_id=587589116]
+[node name="Post_8" type="StaticBody3D" parent="Fence" unique_id=893632119]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, 6)
 
-[node name="Mesh" type="MeshInstance3D" parent="Fence/Post_8" unique_id=1779870475]
+[node name="Mesh" type="MeshInstance3D" parent="Fence/Post_8" unique_id=1995863059]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
 mesh = SubResource("CylinderMesh_0loja")
 
-[node name="Snow" type="MeshInstance3D" parent="Fence/Post_8" unique_id=2094130400]
+[node name="Snow" type="MeshInstance3D" parent="Fence/Post_8" unique_id=1314549361]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.37, 0)
 mesh = SubResource("SphereMesh_dnhof")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence/Post_8" unique_id=996793382]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence/Post_8" unique_id=727351679]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
 shape = SubResource("CylinderShape3D_1v6qk")
 
-[node name="Post_9" type="StaticBody3D" parent="Fence" unique_id=885447976]
+[node name="Post_9" type="StaticBody3D" parent="Fence" unique_id=1292564370]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -5)
 
-[node name="Mesh" type="MeshInstance3D" parent="Fence/Post_9" unique_id=1254665447]
+[node name="Mesh" type="MeshInstance3D" parent="Fence/Post_9" unique_id=3496017]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
 mesh = SubResource("CylinderMesh_tm6hj")
 
-[node name="Snow" type="MeshInstance3D" parent="Fence/Post_9" unique_id=1478938447]
+[node name="Snow" type="MeshInstance3D" parent="Fence/Post_9" unique_id=6427694]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.37, 0)
 mesh = SubResource("SphereMesh_t5ykj")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence/Post_9" unique_id=802818548]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence/Post_9" unique_id=532786209]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
 shape = SubResource("CylinderShape3D_e755i")
 
-[node name="Post_10" type="StaticBody3D" parent="Fence" unique_id=152916136]
+[node name="Post_10" type="StaticBody3D" parent="Fence" unique_id=215616269]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 6)
 
-[node name="Mesh" type="MeshInstance3D" parent="Fence/Post_10" unique_id=634967952]
+[node name="Mesh" type="MeshInstance3D" parent="Fence/Post_10" unique_id=1513373175]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
 mesh = SubResource("CylinderMesh_od4ux")
 
-[node name="Snow" type="MeshInstance3D" parent="Fence/Post_10" unique_id=251176152]
+[node name="Snow" type="MeshInstance3D" parent="Fence/Post_10" unique_id=2091220816]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.37, 0)
 mesh = SubResource("SphereMesh_1epgm")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence/Post_10" unique_id=1885060509]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence/Post_10" unique_id=82481279]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
 shape = SubResource("CylinderShape3D_152kg")
 
-[node name="Post_11" type="StaticBody3D" parent="Fence" unique_id=1016379016]
+[node name="Post_11" type="StaticBody3D" parent="Fence" unique_id=770941844]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0, -5)
 
-[node name="Mesh" type="MeshInstance3D" parent="Fence/Post_11" unique_id=1414498811]
+[node name="Mesh" type="MeshInstance3D" parent="Fence/Post_11" unique_id=910273041]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
 mesh = SubResource("CylinderMesh_y57op")
 
-[node name="Snow" type="MeshInstance3D" parent="Fence/Post_11" unique_id=2017392468]
+[node name="Snow" type="MeshInstance3D" parent="Fence/Post_11" unique_id=166743980]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.37, 0)
 mesh = SubResource("SphereMesh_a82wo")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence/Post_11" unique_id=2098343925]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence/Post_11" unique_id=1065611704]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
 shape = SubResource("CylinderShape3D_gdvew")
 
-[node name="Post_12" type="StaticBody3D" parent="Fence" unique_id=1062017249]
+[node name="Post_12" type="StaticBody3D" parent="Fence" unique_id=2077205674]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0, 6)
 
-[node name="Mesh" type="MeshInstance3D" parent="Fence/Post_12" unique_id=1192407351]
+[node name="Mesh" type="MeshInstance3D" parent="Fence/Post_12" unique_id=1956665025]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
 mesh = SubResource("CylinderMesh_xrs0c")
 
-[node name="Snow" type="MeshInstance3D" parent="Fence/Post_12" unique_id=1325859768]
+[node name="Snow" type="MeshInstance3D" parent="Fence/Post_12" unique_id=427234943]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.37, 0)
 mesh = SubResource("SphereMesh_j4bwh")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence/Post_12" unique_id=780740848]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence/Post_12" unique_id=649198952]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
 shape = SubResource("CylinderShape3D_ksmap")
 
-[node name="Post_13" type="StaticBody3D" parent="Fence" unique_id=1026440329]
+[node name="Post_13" type="StaticBody3D" parent="Fence" unique_id=1643680231]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -5)
 
-[node name="Mesh" type="MeshInstance3D" parent="Fence/Post_13" unique_id=653310799]
+[node name="Mesh" type="MeshInstance3D" parent="Fence/Post_13" unique_id=926201912]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
 mesh = SubResource("CylinderMesh_2s0kr")
 
-[node name="Snow" type="MeshInstance3D" parent="Fence/Post_13" unique_id=984182208]
+[node name="Snow" type="MeshInstance3D" parent="Fence/Post_13" unique_id=1522506869]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.37, 0)
 mesh = SubResource("SphereMesh_ndrjj")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence/Post_13" unique_id=1653029728]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence/Post_13" unique_id=242823953]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
 shape = SubResource("CylinderShape3D_ih3m7")
 
-[node name="Post_14" type="StaticBody3D" parent="Fence" unique_id=672932452]
+[node name="Post_14" type="StaticBody3D" parent="Fence" unique_id=290239744]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 6)
 
-[node name="Mesh" type="MeshInstance3D" parent="Fence/Post_14" unique_id=1955581636]
+[node name="Mesh" type="MeshInstance3D" parent="Fence/Post_14" unique_id=354544222]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
 mesh = SubResource("CylinderMesh_b6ruc")
 
-[node name="Snow" type="MeshInstance3D" parent="Fence/Post_14" unique_id=1252760450]
+[node name="Snow" type="MeshInstance3D" parent="Fence/Post_14" unique_id=2083274174]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.37, 0)
 mesh = SubResource("SphereMesh_vtx2l")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence/Post_14" unique_id=1219011104]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence/Post_14" unique_id=998836515]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
 shape = SubResource("CylinderShape3D_63lxy")
 
-[node name="Post_15" type="StaticBody3D" parent="Fence" unique_id=1602868326]
+[node name="Post_15" type="StaticBody3D" parent="Fence" unique_id=1600809798]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -3.5)
 
-[node name="Mesh" type="MeshInstance3D" parent="Fence/Post_15" unique_id=868181265]
+[node name="Mesh" type="MeshInstance3D" parent="Fence/Post_15" unique_id=1439713223]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
 mesh = SubResource("CylinderMesh_bfu41")
 
-[node name="Snow" type="MeshInstance3D" parent="Fence/Post_15" unique_id=1871834860]
+[node name="Snow" type="MeshInstance3D" parent="Fence/Post_15" unique_id=259694007]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.37, 0)
 mesh = SubResource("SphereMesh_v0wtd")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence/Post_15" unique_id=1617438417]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence/Post_15" unique_id=1110268829]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
 shape = SubResource("CylinderShape3D_sgvw8")
 
-[node name="Post_16" type="StaticBody3D" parent="Fence" unique_id=1638314647]
+[node name="Post_16" type="StaticBody3D" parent="Fence" unique_id=910398173]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -3.5)
 
-[node name="Mesh" type="MeshInstance3D" parent="Fence/Post_16" unique_id=1413396251]
+[node name="Mesh" type="MeshInstance3D" parent="Fence/Post_16" unique_id=1324596105]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
 mesh = SubResource("CylinderMesh_4ue30")
 
-[node name="Snow" type="MeshInstance3D" parent="Fence/Post_16" unique_id=1449509600]
+[node name="Snow" type="MeshInstance3D" parent="Fence/Post_16" unique_id=1759928186]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.37, 0)
 mesh = SubResource("SphereMesh_gr8w0")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence/Post_16" unique_id=1500645651]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence/Post_16" unique_id=237092740]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
 shape = SubResource("CylinderShape3D_673bd")
 
-[node name="Post_17" type="StaticBody3D" parent="Fence" unique_id=746356307]
+[node name="Post_17" type="StaticBody3D" parent="Fence" unique_id=396810554]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -2)
 
-[node name="Mesh" type="MeshInstance3D" parent="Fence/Post_17" unique_id=728705267]
+[node name="Mesh" type="MeshInstance3D" parent="Fence/Post_17" unique_id=811544726]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
 mesh = SubResource("CylinderMesh_vrx01")
 
-[node name="Snow" type="MeshInstance3D" parent="Fence/Post_17" unique_id=720491551]
+[node name="Snow" type="MeshInstance3D" parent="Fence/Post_17" unique_id=2034735643]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.37, 0)
 mesh = SubResource("SphereMesh_tc087")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence/Post_17" unique_id=1398830617]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence/Post_17" unique_id=47063594]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
 shape = SubResource("CylinderShape3D_73205")
 
-[node name="Post_18" type="StaticBody3D" parent="Fence" unique_id=108562945]
+[node name="Post_18" type="StaticBody3D" parent="Fence" unique_id=1496598456]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -2)
 
-[node name="Mesh" type="MeshInstance3D" parent="Fence/Post_18" unique_id=1296843898]
+[node name="Mesh" type="MeshInstance3D" parent="Fence/Post_18" unique_id=921435498]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
 mesh = SubResource("CylinderMesh_mgpkq")
 
-[node name="Snow" type="MeshInstance3D" parent="Fence/Post_18" unique_id=1473149053]
+[node name="Snow" type="MeshInstance3D" parent="Fence/Post_18" unique_id=997559887]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.37, 0)
 mesh = SubResource("SphereMesh_wvlrk")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence/Post_18" unique_id=1919879966]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence/Post_18" unique_id=1823197589]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
 shape = SubResource("CylinderShape3D_engxj")
 
-[node name="Post_19" type="StaticBody3D" parent="Fence" unique_id=1769102218]
+[node name="Post_19" type="StaticBody3D" parent="Fence" unique_id=717270952]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -0.5)
 
-[node name="Mesh" type="MeshInstance3D" parent="Fence/Post_19" unique_id=1886317057]
+[node name="Mesh" type="MeshInstance3D" parent="Fence/Post_19" unique_id=301105850]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
 mesh = SubResource("CylinderMesh_roort")
 
-[node name="Snow" type="MeshInstance3D" parent="Fence/Post_19" unique_id=803683607]
+[node name="Snow" type="MeshInstance3D" parent="Fence/Post_19" unique_id=1495617871]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.37, 0)
 mesh = SubResource("SphereMesh_07pt3")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence/Post_19" unique_id=1135656577]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence/Post_19" unique_id=1693007534]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
 shape = SubResource("CylinderShape3D_37xlc")
 
-[node name="Post_20" type="StaticBody3D" parent="Fence" unique_id=1036337152]
+[node name="Post_20" type="StaticBody3D" parent="Fence" unique_id=623867912]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -0.5)
 
-[node name="Mesh" type="MeshInstance3D" parent="Fence/Post_20" unique_id=862610098]
+[node name="Mesh" type="MeshInstance3D" parent="Fence/Post_20" unique_id=1888343871]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
 mesh = SubResource("CylinderMesh_vny5k")
 
-[node name="Snow" type="MeshInstance3D" parent="Fence/Post_20" unique_id=1741942760]
+[node name="Snow" type="MeshInstance3D" parent="Fence/Post_20" unique_id=2086067960]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.37, 0)
 mesh = SubResource("SphereMesh_ga3rw")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence/Post_20" unique_id=2027471938]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence/Post_20" unique_id=320142857]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
 shape = SubResource("CylinderShape3D_f5chs")
 
-[node name="Post_21" type="StaticBody3D" parent="Fence" unique_id=608560264]
+[node name="Post_21" type="StaticBody3D" parent="Fence" unique_id=781240835]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 1)
 
-[node name="Mesh" type="MeshInstance3D" parent="Fence/Post_21" unique_id=790738539]
+[node name="Mesh" type="MeshInstance3D" parent="Fence/Post_21" unique_id=1541063854]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
 mesh = SubResource("CylinderMesh_joh2r")
 
-[node name="Snow" type="MeshInstance3D" parent="Fence/Post_21" unique_id=941306703]
+[node name="Snow" type="MeshInstance3D" parent="Fence/Post_21" unique_id=1532611440]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.37, 0)
 mesh = SubResource("SphereMesh_4ahvx")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence/Post_21" unique_id=1814531318]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence/Post_21" unique_id=1258134331]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
 shape = SubResource("CylinderShape3D_2cr71")
 
-[node name="Post_22" type="StaticBody3D" parent="Fence" unique_id=1930358873]
+[node name="Post_22" type="StaticBody3D" parent="Fence" unique_id=179649457]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 1)
 
-[node name="Mesh" type="MeshInstance3D" parent="Fence/Post_22" unique_id=1531937040]
+[node name="Mesh" type="MeshInstance3D" parent="Fence/Post_22" unique_id=620419760]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
 mesh = SubResource("CylinderMesh_m4o51")
 
-[node name="Snow" type="MeshInstance3D" parent="Fence/Post_22" unique_id=913176746]
+[node name="Snow" type="MeshInstance3D" parent="Fence/Post_22" unique_id=1615984683]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.37, 0)
 mesh = SubResource("SphereMesh_esrwe")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence/Post_22" unique_id=306332942]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence/Post_22" unique_id=41060934]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
 shape = SubResource("CylinderShape3D_4b36k")
 
-[node name="Post_23" type="StaticBody3D" parent="Fence" unique_id=1202175732]
+[node name="Post_23" type="StaticBody3D" parent="Fence" unique_id=2096530407]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 2.5)
 
-[node name="Mesh" type="MeshInstance3D" parent="Fence/Post_23" unique_id=787146102]
+[node name="Mesh" type="MeshInstance3D" parent="Fence/Post_23" unique_id=1303951237]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
 mesh = SubResource("CylinderMesh_683hg")
 
-[node name="Snow" type="MeshInstance3D" parent="Fence/Post_23" unique_id=160954172]
+[node name="Snow" type="MeshInstance3D" parent="Fence/Post_23" unique_id=1399114366]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.37, 0)
 mesh = SubResource("SphereMesh_hj4tt")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence/Post_23" unique_id=46563396]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence/Post_23" unique_id=590786500]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
 shape = SubResource("CylinderShape3D_kqx4a")
 
-[node name="Post_24" type="StaticBody3D" parent="Fence" unique_id=765326408]
+[node name="Post_24" type="StaticBody3D" parent="Fence" unique_id=279235460]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 2.5)
 
-[node name="Mesh" type="MeshInstance3D" parent="Fence/Post_24" unique_id=1736103715]
+[node name="Mesh" type="MeshInstance3D" parent="Fence/Post_24" unique_id=957396704]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
 mesh = SubResource("CylinderMesh_50d7c")
 
-[node name="Snow" type="MeshInstance3D" parent="Fence/Post_24" unique_id=1268954452]
+[node name="Snow" type="MeshInstance3D" parent="Fence/Post_24" unique_id=2033352782]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.37, 0)
 mesh = SubResource("SphereMesh_la3dr")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence/Post_24" unique_id=1607017146]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence/Post_24" unique_id=2007692303]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
 shape = SubResource("CylinderShape3D_hcsi8")
 
-[node name="Post_25" type="StaticBody3D" parent="Fence" unique_id=749414602]
+[node name="Post_25" type="StaticBody3D" parent="Fence" unique_id=702624254]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 4)
 
-[node name="Mesh" type="MeshInstance3D" parent="Fence/Post_25" unique_id=1499780736]
+[node name="Mesh" type="MeshInstance3D" parent="Fence/Post_25" unique_id=2027467736]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
 mesh = SubResource("CylinderMesh_o7pr5")
 
-[node name="Snow" type="MeshInstance3D" parent="Fence/Post_25" unique_id=1988428763]
+[node name="Snow" type="MeshInstance3D" parent="Fence/Post_25" unique_id=542969098]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.37, 0)
 mesh = SubResource("SphereMesh_vuqay")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence/Post_25" unique_id=806765097]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence/Post_25" unique_id=1630150658]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
 shape = SubResource("CylinderShape3D_wfmv0")
 
-[node name="Post_26" type="StaticBody3D" parent="Fence" unique_id=753042870]
+[node name="Post_26" type="StaticBody3D" parent="Fence" unique_id=426468278]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 4)
 
-[node name="Mesh" type="MeshInstance3D" parent="Fence/Post_26" unique_id=713374002]
+[node name="Mesh" type="MeshInstance3D" parent="Fence/Post_26" unique_id=243716769]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
 mesh = SubResource("CylinderMesh_n756u")
 
-[node name="Snow" type="MeshInstance3D" parent="Fence/Post_26" unique_id=66341514]
+[node name="Snow" type="MeshInstance3D" parent="Fence/Post_26" unique_id=334480406]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.37, 0)
 mesh = SubResource("SphereMesh_2cjf7")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence/Post_26" unique_id=1880180227]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence/Post_26" unique_id=1186792240]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
 shape = SubResource("CylinderShape3D_4e8e3")
 
-[node name="Post_27" type="StaticBody3D" parent="Fence" unique_id=1272278732]
+[node name="Post_27" type="StaticBody3D" parent="Fence" unique_id=1676608690]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 5.5)
 
-[node name="Mesh" type="MeshInstance3D" parent="Fence/Post_27" unique_id=1768041937]
+[node name="Mesh" type="MeshInstance3D" parent="Fence/Post_27" unique_id=382011784]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
 mesh = SubResource("CylinderMesh_407df")
 
-[node name="Snow" type="MeshInstance3D" parent="Fence/Post_27" unique_id=704242435]
+[node name="Snow" type="MeshInstance3D" parent="Fence/Post_27" unique_id=1766365425]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.37, 0)
 mesh = SubResource("SphereMesh_w6a6y")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence/Post_27" unique_id=1920493817]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence/Post_27" unique_id=767576355]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
 shape = SubResource("CylinderShape3D_knlx5")
 
-[node name="Post_28" type="StaticBody3D" parent="Fence" unique_id=1983898400]
+[node name="Post_28" type="StaticBody3D" parent="Fence" unique_id=1246937590]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 5.5)
 
-[node name="Mesh" type="MeshInstance3D" parent="Fence/Post_28" unique_id=1564668434]
+[node name="Mesh" type="MeshInstance3D" parent="Fence/Post_28" unique_id=1659892216]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
 mesh = SubResource("CylinderMesh_s5e0g")
 
-[node name="Snow" type="MeshInstance3D" parent="Fence/Post_28" unique_id=362359171]
+[node name="Snow" type="MeshInstance3D" parent="Fence/Post_28" unique_id=1118979612]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.37, 0)
 mesh = SubResource("SphereMesh_2tiby")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence/Post_28" unique_id=1698438007]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence/Post_28" unique_id=1192289525]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
 shape = SubResource("CylinderShape3D_1m7le")
 
-[node name="RailSouth" type="MeshInstance3D" parent="Fence" unique_id=1568794094]
+[node name="RailSouth" type="MeshInstance3D" parent="Fence" unique_id=110202135]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 6)
 mesh = SubResource("BoxMesh_qr8e4")
 
-[node name="RailWest" type="MeshInstance3D" parent="Fence" unique_id=177073983]
+[node name="RailWest" type="MeshInstance3D" parent="Fence" unique_id=338914809]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.7, 0.5)
 mesh = SubResource("BoxMesh_avynn")
 
-[node name="RailEast" type="MeshInstance3D" parent="Fence" unique_id=2102124199]
+[node name="RailEast" type="MeshInstance3D" parent="Fence" unique_id=1982108643]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.7, 0.5)
 mesh = SubResource("BoxMesh_j5vj0")
 
-[node name="RailNorthL" type="MeshInstance3D" parent="Fence" unique_id=380140671]
+[node name="RailNorthL" type="MeshInstance3D" parent="Fence" unique_id=1036911526]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.7, -5)
 mesh = SubResource("BoxMesh_jgau6")
 
-[node name="RailNorthR" type="MeshInstance3D" parent="Fence" unique_id=616293496]
+[node name="RailNorthR" type="MeshInstance3D" parent="Fence" unique_id=445281553]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.7, -5)
 mesh = SubResource("BoxMesh_xhrfq")
 
-[node name="BlockSouth" type="StaticBody3D" parent="Fence" unique_id=1302414180]
+[node name="BlockSouth" type="StaticBody3D" parent="Fence" unique_id=2008739954]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 6)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence/BlockSouth" unique_id=1507429111]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence/BlockSouth" unique_id=1006875470]
 shape = SubResource("BoxShape3D_2xesh")
 
-[node name="BlockWest" type="StaticBody3D" parent="Fence" unique_id=176800742]
+[node name="BlockWest" type="StaticBody3D" parent="Fence" unique_id=919835194]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.55, 0.5)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence/BlockWest" unique_id=894990887]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence/BlockWest" unique_id=682592754]
 shape = SubResource("BoxShape3D_jexbj")
 
-[node name="BlockEast" type="StaticBody3D" parent="Fence" unique_id=541020685]
+[node name="BlockEast" type="StaticBody3D" parent="Fence" unique_id=1972864653]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.55, 0.5)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence/BlockEast" unique_id=16854256]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence/BlockEast" unique_id=1370553257]
 shape = SubResource("BoxShape3D_0n3pv")
 
-[node name="BlockNorthL" type="StaticBody3D" parent="Fence" unique_id=651551341]
+[node name="BlockNorthL" type="StaticBody3D" parent="Fence" unique_id=1977020673]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.55, -5)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence/BlockNorthL" unique_id=96718013]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence/BlockNorthL" unique_id=1548274482]
 shape = SubResource("BoxShape3D_lgnnt")
 
-[node name="BlockNorthR" type="StaticBody3D" parent="Fence" unique_id=566137752]
+[node name="BlockNorthR" type="StaticBody3D" parent="Fence" unique_id=818517760]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.55, -5)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence/BlockNorthR" unique_id=1832008913]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence/BlockNorthR" unique_id=939135658]
 shape = SubResource("BoxShape3D_6r4by")
 
-[node name="Gate" type="Node3D" parent="." unique_id=1337681298]
+[node name="Gate" type="Node3D" parent="." unique_id=1466045467]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -5)
 
-[node name="GateL" type="StaticBody3D" parent="Gate" unique_id=792809545]
+[node name="GateL" type="StaticBody3D" parent="Gate" unique_id=375954763]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 0)
 
-[node name="Mesh" type="MeshInstance3D" parent="Gate/GateL" unique_id=1802481519]
+[node name="Mesh" type="MeshInstance3D" parent="Gate/GateL" unique_id=1832483462]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
 mesh = SubResource("CylinderMesh_oh722")
 
-[node name="Snow" type="MeshInstance3D" parent="Gate/GateL" unique_id=538417010]
+[node name="Snow" type="MeshInstance3D" parent="Gate/GateL" unique_id=943935177]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.37, 0)
 mesh = SubResource("SphereMesh_redio")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Gate/GateL" unique_id=1308570542]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Gate/GateL" unique_id=20386529]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
 shape = SubResource("CylinderShape3D_aiee3")
 
-[node name="GateR" type="StaticBody3D" parent="Gate" unique_id=561333959]
+[node name="GateR" type="StaticBody3D" parent="Gate" unique_id=844324505]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
 
-[node name="Mesh" type="MeshInstance3D" parent="Gate/GateR" unique_id=1343203716]
+[node name="Mesh" type="MeshInstance3D" parent="Gate/GateR" unique_id=2056859145]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
 mesh = SubResource("CylinderMesh_kmcm6")
 
-[node name="Snow" type="MeshInstance3D" parent="Gate/GateR" unique_id=198437539]
+[node name="Snow" type="MeshInstance3D" parent="Gate/GateR" unique_id=911293285]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.37, 0)
 mesh = SubResource("SphereMesh_ybi5g")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Gate/GateR" unique_id=780116108]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Gate/GateR" unique_id=453298109]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
 shape = SubResource("CylinderShape3D_f4wrh")
 
-[node name="Border" type="Node3D" parent="." unique_id=1061547337]
+[node name="Border" type="Node3D" parent="." unique_id=1370267359]
 
-[node name="WallN" type="StaticBody3D" parent="Border" unique_id=1836132901]
+[node name="WallN" type="StaticBody3D" parent="Border" unique_id=1945049098]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -44)
 
-[node name="@CollisionShape3D@2" type="CollisionShape3D" parent="Border/WallN" unique_id=1091043612]
+[node name="@CollisionShape3D@2" type="CollisionShape3D" parent="Border/WallN" unique_id=810705148]
 shape = SubResource("BoxShape3D_smy15")
 
-[node name="WallS" type="StaticBody3D" parent="Border" unique_id=727022813]
+[node name="WallS" type="StaticBody3D" parent="Border" unique_id=606678031]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 44)
 
-[node name="@CollisionShape3D@3" type="CollisionShape3D" parent="Border/WallS" unique_id=1268763458]
+[node name="@CollisionShape3D@3" type="CollisionShape3D" parent="Border/WallS" unique_id=46406004]
 shape = SubResource("BoxShape3D_d51im")
 
-[node name="WallW" type="StaticBody3D" parent="Border" unique_id=222827144]
+[node name="WallW" type="StaticBody3D" parent="Border" unique_id=194328731]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44, 2, 0)
 
-[node name="@CollisionShape3D@4" type="CollisionShape3D" parent="Border/WallW" unique_id=314075421]
+[node name="@CollisionShape3D@4" type="CollisionShape3D" parent="Border/WallW" unique_id=270478380]
 shape = SubResource("BoxShape3D_og54j")
 
-[node name="WallE" type="StaticBody3D" parent="Border" unique_id=621156673]
+[node name="WallE" type="StaticBody3D" parent="Border" unique_id=1990790431]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44, 2, 0)
 
-[node name="@CollisionShape3D@5" type="CollisionShape3D" parent="Border/WallE" unique_id=1665901112]
+[node name="@CollisionShape3D@5" type="CollisionShape3D" parent="Border/WallE" unique_id=14612637]
 shape = SubResource("BoxShape3D_404go")
 
-[node name="PineTrunks" type="MultiMeshInstance3D" parent="Border" unique_id=214549258]
+[node name="PineTrunks" type="MultiMeshInstance3D" parent="Border" unique_id=740317840]
 material_override = SubResource("StandardMaterial3D_54fa5")
 multimesh = SubResource("MultiMesh_41mld")
 
-[node name="Pines" type="MultiMeshInstance3D" parent="Border" unique_id=381540674]
+[node name="Pines" type="MultiMeshInstance3D" parent="Border" unique_id=1242129327]
 material_override = SubResource("StandardMaterial3D_j842w")
 multimesh = SubResource("MultiMesh_avkep")
 
-[node name="PineCrowns" type="MultiMeshInstance3D" parent="Border" unique_id=352271797]
+[node name="PineCrowns" type="MultiMeshInstance3D" parent="Border" unique_id=75826654]
 material_override = SubResource("StandardMaterial3D_sxhm0")
 multimesh = SubResource("MultiMesh_cx1dt")
 
-[node name="PineSnow" type="MultiMeshInstance3D" parent="Border" unique_id=373975486]
+[node name="PineSnow" type="MultiMeshInstance3D" parent="Border" unique_id=2115247713]
 material_override = SubResource("StandardMaterial3D_y5dkp")
 multimesh = SubResource("MultiMesh_gq2if")
 
-[node name="Rocks" type="MultiMeshInstance3D" parent="Border" unique_id=1717778088]
+[node name="Rocks" type="MultiMeshInstance3D" parent="Border" unique_id=1079527311]
 material_override = SubResource("StandardMaterial3D_lwxg6")
 multimesh = SubResource("MultiMesh_hkub5")
 
-[node name="RockSnow" type="MultiMeshInstance3D" parent="Border" unique_id=1035340456]
+[node name="RockSnow" type="MultiMeshInstance3D" parent="Border" unique_id=1358554946]
 material_override = SubResource("StandardMaterial3D_b6g1r")
 multimesh = SubResource("MultiMesh_b7yds")
 
-[node name="Hills" type="Node3D" parent="Border" unique_id=433791232]
+[node name="Hills" type="Node3D" parent="Border" unique_id=1604009947]
 
-[node name="Hill_0" type="MeshInstance3D" parent="Border/Hills" unique_id=1415499705]
+[node name="Hill_0" type="MeshInstance3D" parent="Border/Hills" unique_id=1581785826]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52, -2.8, -4)
 mesh = SubResource("SphereMesh_jjh0s")
 
-[node name="Hill_1" type="MeshInstance3D" parent="Border/Hills" unique_id=490434591]
+[node name="Hill_1" type="MeshInstance3D" parent="Border/Hills" unique_id=1223441960]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48.041737, -2.8, 15.899538)
 mesh = SubResource("SphereMesh_5eoch")
 
-[node name="Hill_2" type="MeshInstance3D" parent="Border/Hills" unique_id=1843392909]
+[node name="Hill_2" type="MeshInstance3D" parent="Border/Hills" unique_id=1764091009]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.769554, -2.8, 32.769554)
 mesh = SubResource("SphereMesh_1nfnm")
 
-[node name="Hill_3" type="MeshInstance3D" parent="Border/Hills" unique_id=339026613]
+[node name="Hill_3" type="MeshInstance3D" parent="Border/Hills" unique_id=590571398]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.899538, -2.8, 44.041737)
 mesh = SubResource("SphereMesh_2yqmv")
 
-[node name="Hill_4" type="MeshInstance3D" parent="Border/Hills" unique_id=1261465419]
+[node name="Hill_4" type="MeshInstance3D" parent="Border/Hills" unique_id=1546651915]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1840818e-15, -2.8, 48)
 mesh = SubResource("SphereMesh_888ul")
 
-[node name="Hill_5" type="MeshInstance3D" parent="Border/Hills" unique_id=1116754088]
+[node name="Hill_5" type="MeshInstance3D" parent="Border/Hills" unique_id=1862378701]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.899538, -2.8, 44.041737)
 mesh = SubResource("SphereMesh_v41q3")
 
-[node name="Hill_6" type="MeshInstance3D" parent="Border/Hills" unique_id=264098219]
+[node name="Hill_6" type="MeshInstance3D" parent="Border/Hills" unique_id=1598871174]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.769554, -2.8, 32.769554)
 mesh = SubResource("SphereMesh_svame")
 
-[node name="Hill_7" type="MeshInstance3D" parent="Border/Hills" unique_id=907048991]
+[node name="Hill_7" type="MeshInstance3D" parent="Border/Hills" unique_id=2076393948]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -48.041737, -2.8, 15.899538)
 mesh = SubResource("SphereMesh_0bdy2")
 
-[node name="Hill_8" type="MeshInstance3D" parent="Border/Hills" unique_id=1776802891]
+[node name="Hill_8" type="MeshInstance3D" parent="Border/Hills" unique_id=911957298]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -52, -2.8, -4)
 mesh = SubResource("SphereMesh_3lxtv")
 
-[node name="Hill_9" type="MeshInstance3D" parent="Border/Hills" unique_id=1285580247]
+[node name="Hill_9" type="MeshInstance3D" parent="Border/Hills" unique_id=749349071]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -48.041737, -2.8, -23.899538)
 mesh = SubResource("SphereMesh_mpoam")
 
-[node name="Hill_10" type="MeshInstance3D" parent="Border/Hills" unique_id=1247876751]
+[node name="Hill_10" type="MeshInstance3D" parent="Border/Hills" unique_id=1777726750]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.769554, -2.8, -40.769554)
 mesh = SubResource("SphereMesh_fqh02")
 
-[node name="Hill_11" type="MeshInstance3D" parent="Border/Hills" unique_id=958091451]
+[node name="Hill_11" type="MeshInstance3D" parent="Border/Hills" unique_id=889565370]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.899538, -2.8, -52.041737)
 mesh = SubResource("SphereMesh_210f5")
 
-[node name="Hill_12" type="MeshInstance3D" parent="Border/Hills" unique_id=1633299657]
+[node name="Hill_12" type="MeshInstance3D" parent="Border/Hills" unique_id=1740717518]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.552245e-15, -2.8, -56)
 mesh = SubResource("SphereMesh_8eaj3")
 
-[node name="Hill_13" type="MeshInstance3D" parent="Border/Hills" unique_id=1889566459]
+[node name="Hill_13" type="MeshInstance3D" parent="Border/Hills" unique_id=869999428]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.899538, -2.8, -52.041737)
 mesh = SubResource("SphereMesh_isevc")
 
-[node name="Hill_14" type="MeshInstance3D" parent="Border/Hills" unique_id=218645991]
+[node name="Hill_14" type="MeshInstance3D" parent="Border/Hills" unique_id=520387434]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.769554, -2.8, -40.769554)
 mesh = SubResource("SphereMesh_8am62")
 
-[node name="Hill_15" type="MeshInstance3D" parent="Border/Hills" unique_id=1215395227]
+[node name="Hill_15" type="MeshInstance3D" parent="Border/Hills" unique_id=1692035063]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48.041737, -2.8, -23.899538)
 mesh = SubResource("SphereMesh_ktd2c")
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1793598126]
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=563241815]
 transform = Transform3D(0.81915206, 0.43938506, -0.36868784, 0, 0.64278764, 0.76604444, 0.57357645, -0.62750685, 0.5265408, 0, 0, 0)
 light_color = Color(1, 0.94509804, 0.8627451, 1)
 light_energy = 0.7
 shadow_enabled = true
 directional_shadow_max_distance = 35.0
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=465073660]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1156584262]
 environment = SubResource("Environment_sm1xq")
 
 [node name="Player" type="CharacterBody3D" parent="." unique_id=671285036 instance=ExtResource("1_jyhfs")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, -3)
 script = ExtResource("2_tbgi4")
 
-[node name="Snow" type="Node3D" parent="." unique_id=904048241]
+[node name="Snow" type="Node3D" parent="." unique_id=1733769530]
 script = ExtResource("3_tefeu")
 
-[node name="BearField" type="Node3D" parent="." unique_id=322975323]
+[node name="BearField" type="Node3D" parent="." unique_id=2130033504]
 script = ExtResource("4_o6xl0")
 
-[node name="HUD" type="CanvasLayer" parent="." unique_id=1412050037]
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1129448042]
 
-[node name="Joystick" type="VirtualJoystick" parent="HUD" unique_id=480207856]
+[node name="Joystick" type="VirtualJoystick" parent="HUD" unique_id=1456965217]
 modulate = Color(1, 1, 1, 0.35)
 anchors_preset = -1
 anchor_top = 0.4

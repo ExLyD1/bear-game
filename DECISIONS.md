@@ -11,4 +11,4 @@ One line each: date, decision, reason.
 - 2026-12-28, scene builders fill MultiMesh buffers by hand, because headless Godot 4.7 leaves the buffer empty and pines never appear.
 - 2026-12-28, the sky ground colours match the snow and a light fog is on, because the default sky drew a dark band where the world ended.
 - 2026-12-28, phase 1 critic failed. Fixed facing, feet, fence collision, floor coverage, idle joystick, spear and coat. Left the stage-1 dirt yard and FOV 55, because SPEC 7 and 12 name both.
-- 2026-12-28, bear look range is 6 m, because the hunter at the gate is 5 m from the field edge and the nearest bears should notice him.
+- 2026-12-28, bear look range is 7.5 m, because the front row stands about 6.4 m from the hunter at the gate and should already be looking at him.

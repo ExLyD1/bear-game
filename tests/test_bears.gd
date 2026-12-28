@@ -50,6 +50,19 @@ func test_a_near_bear_turns_to_look_at_the_hunter() -> void:
 	assert_float(bear.global_transform.basis.z.z).is_greater(0.85)
 
 
+func test_a_bear_steps_aside_when_the_hunter_stands_on_it() -> void:
+	var field: Node = await _open_field()
+	var main: Node = field.get_parent()
+	var player: Node3D = main.get_node("Player") as Node3D
+	var bear: Node3D = field.bears[0]
+	player.global_position = Vector3(0.0, 0.0, -10.0)
+	bear.global_position = Vector3(0.1, 0.0, -10.0)
+	bear.step(0.1, field.bears)
+	var dx: float = bear.global_position.x - player.global_position.x
+	var dz: float = bear.global_position.z - player.global_position.z
+	assert_float(sqrt(dx * dx + dz * dz)).is_greater_equal(float(Config.BEARS["player_gap"]) - 0.02)
+
+
 func test_a_killed_bear_climbs_back_between_six_and_eight_seconds() -> void:
 	var field: Node = await _open_field()
 	var before: int = field.get_child_count()

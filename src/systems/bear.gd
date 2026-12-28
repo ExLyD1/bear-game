@@ -31,6 +31,7 @@ func setup(seed_value: int, min_corner: Vector3, max_corner: Vector3, who: Node3
 	scale = Vector3.ONE
 	position.y = 0.0
 	_anim = _find_player(self)
+	rotation.y = 0.0
 	_pick_target()
 	_play("idle")
 
@@ -47,6 +48,7 @@ func step(delta: float, neighbours: Array[Node3D]) -> void:
 		_face(player.global_position, delta)
 		_play("idle")
 		_separate(neighbours)
+		_keep_off_player()
 		return
 	state = State.WANDER
 	_wait -= delta
@@ -56,6 +58,7 @@ func step(delta: float, neighbours: Array[Node3D]) -> void:
 		_pick_target()
 		_play("idle")
 		_separate(neighbours)
+		_keep_off_player()
 		return
 	var speed: float = float(Config.BEARS["wander_speed"])
 	var step_vec: Vector3 = to_target.normalized() * speed * delta
@@ -64,6 +67,7 @@ func step(delta: float, neighbours: Array[Node3D]) -> void:
 	_face(global_position + step_vec, delta)
 	_play("walk")
 	_separate(neighbours)
+	_keep_off_player()
 
 
 func kill() -> void:
@@ -113,6 +117,18 @@ func _separate(neighbours: Array[Node3D]) -> void:
 		if dist < 0.001 or dist >= gap:
 			continue
 		global_position += push / dist * (gap - dist) * 0.5
+	_clamp_to_field()
+
+
+func _keep_off_player() -> void:
+	if player == null:
+		return
+	var gap: float = float(Config.BEARS["player_gap"])
+	var away := Vector3(global_position.x - player.global_position.x, 0.0, global_position.z - player.global_position.z)
+	var dist: float = away.length()
+	if dist < 0.001 or dist >= gap:
+		return
+	global_position += away / dist * (gap - dist)
 	_clamp_to_field()
 
 
