@@ -162,7 +162,7 @@ func _ensure_flash() -> void:
 	if _flash_mat != null:
 		return
 	_flash_mat = StandardMaterial3D.new()
-	_flash_mat.albedo_color = Color(1, 1, 1, 0.72)
+	_flash_mat.albedo_color = Color(1, 1, 1, 0.48)
 	_flash_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	_flash_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 

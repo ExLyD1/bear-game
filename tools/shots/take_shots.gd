@@ -102,6 +102,8 @@ func _process(_delta: float) -> bool:
 	if waited == 280:
 		_save_shot("full_tag_%dx%d" % [width, height])
 		_hide_loose_meat()
+	if waited == 282:
+		_hide_loose_meat()
 		_save_shot("stack_5_%dx%d" % [width, height])
 		_set_capacity(18)
 		_fill_the_stack()
@@ -164,9 +166,8 @@ func _stage_swing() -> void:
 	bear.global_position = Vector3(0.0, 0.0, -12.0)
 	player.global_position = Vector3(0.0, 0.0, -10.3)
 	player.rotation.y = PI
-	var field_node: Node = main.get_node_or_null("BearField")
-	if field_node != null:
-		field_node.set_process(false)
+	# Leave the field running so flash, squash and the death sink still step.
+	# _hold_swing_stage keeps the staged bear in place.
 
 
 func _kill_staged_bear() -> void:
