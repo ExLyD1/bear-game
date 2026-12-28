@@ -39,4 +39,7 @@ One line each: date, decision, reason.
 - 2026-12-28, the hit flash is a little stronger again, because the lighter overlay was hard to see once the bear stayed readable.
 - 2026-12-28, stack shots wait until the pack is full and walk to each steak, because a wider burst left pieces outside the magnet.
 - 2026-12-28, the hit still waits until after the swing still, because both used to save on the same flash frame.
-- 2026-12-28, staged stills wait three frames before the grab, because the viewport texture lagged one software frame behind a hide or a flash.
+- 2026-12-28, staged stills wait five frames before the grab, because the viewport texture lagged behind a hide or a flash.
+- 2026-12-28, a pending still no longer skips the rest of the shot script, because that skip dropped the kill, the burst window and one contact-sheet frame.
+- 2026-12-28, stack stills turn the hunter north, because a hunter facing the camera hid the tower of 5 behind the coat.
+- 2026-12-28, the hit flash is stronger again, because alpha 0.55 on cream fur barely changed the bear.

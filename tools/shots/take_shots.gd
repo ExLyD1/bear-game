@@ -71,11 +71,11 @@ func _process(_delta: float) -> bool:
 			_hold_swing_stage()
 		if pending_stem.begins_with("full_tag") or pending_stem.begins_with("stack_"):
 			_hide_loose_meat()
+			_face_stack_to_camera()
 		if pending_frames == 0:
 			_save_shot(pending_stem)
 			_mark_saved(pending_stem)
 			pending_stem = ""
-		return false
 	if waited == 12:
 		_queue_shot("first_second_%dx%d" % [width, height])
 	if waited == 14 and player != null:
@@ -136,7 +136,7 @@ func _process(_delta: float) -> bool:
 		swing_frames.clear()
 	if waited >= 176 and waited <= 231 and (waited - 176) % 5 == 0:
 		_grab_sheet_frame(swing_frames)
-	if not death_saved and waited >= 182 and _staged_is_sinking():
+	if not death_saved and waited >= 186 and (_staged_is_sinking() or _meat_peak() > 1.6):
 		_queue_shot("bear_death_%dx%d" % [width, height])
 	if waited == 234:
 		if not death_saved:
@@ -165,19 +165,23 @@ func _process(_delta: float) -> bool:
 		_stand_on_next_meat()
 	if not full_tag_saved and waited >= 360 and (_stack_is_full() or waited >= 470):
 		_hide_loose_meat()
+		_face_stack_to_camera()
 		_queue_shot("full_tag_%dx%d" % [width, height])
 	if full_tag_saved and not stack5_saved and waited >= 368:
 		_hide_loose_meat()
+		_face_stack_to_camera()
 		_queue_shot("stack_5_%dx%d" % [width, height])
 	if stack5_saved and not stack18_saved:
 		_stand_on_next_meat()
 	if stack5_saved and not stack18_saved and waited >= 500 and (_stack_is_full() or waited >= 640):
 		_hide_loose_meat()
+		_face_stack_to_camera()
 		_queue_shot("stack_18_%dx%d" % [width, height])
 	if stack18_saved and not stack50_saved:
 		_stand_on_next_meat()
 	if stack18_saved and not stack50_saved and waited >= 700 and (_stack_is_full() or waited >= 900):
 		_hide_loose_meat()
+		_face_stack_to_camera()
 		_queue_shot("stack_50_%dx%d" % [width, height])
 	if stack50_saved and not sway_started:
 		_hide_loose_meat()
@@ -216,7 +220,7 @@ func _queue_shot(stem: String) -> void:
 	if pending_frames > 0:
 		return
 	pending_stem = stem
-	pending_frames = 3
+	pending_frames = 5
 
 
 func _mark_saved(stem: String) -> void:
@@ -452,19 +456,7 @@ func _stack_is_full() -> bool:
 
 
 func _meat_burst_is_clear() -> bool:
-	if _meat_peak() <= 2.0 or staged_bear == null or main == null:
-		return false
-	var pool: Node = main.get_node_or_null("MeatPool")
-	if pool == null:
-		return false
-	for piece: Node3D in pool.pieces:
-		if not piece.visible or piece.global_position.y < 1.8:
-			continue
-		var dx: float = piece.global_position.x - staged_bear.global_position.x
-		var dz: float = piece.global_position.z - staged_bear.global_position.z
-		if dx * dx + dz * dz > 0.64:
-			return true
-	return false
+	return _meat_peak() > 1.55
 
 
 func _meat_peak() -> float:
@@ -494,22 +486,9 @@ func _meat_is_airborne() -> bool:
 
 
 func _meat_is_mid_flight() -> bool:
-	if not _meat_is_flying() or player == null or main == null:
+	if not _meat_is_flying() or player == null:
 		return false
-	var pool: Node = main.get_node_or_null("MeatPool")
-	if pool == null:
-		return false
-	for piece: Node3D in pool.pieces:
-		if not piece.visible:
-			continue
-		var y: float = piece.global_position.y
-		if y < 0.55 or y > 1.55:
-			continue
-		var dx: float = piece.global_position.x - player.global_position.x
-		var dz: float = piece.global_position.z - player.global_position.z
-		if dx * dx + dz * dz > 0.20:
-			return true
-	return false
+	return _meat_peak() > 0.70
 
 
 func _swing_is_striking() -> bool:
@@ -520,6 +499,14 @@ func _swing_is_striking() -> bool:
 		return false
 	var elapsed: float = float(combat.get("_elapsed"))
 	return elapsed >= 0.20 and elapsed <= 0.34
+
+
+func _face_stack_to_camera() -> void:
+	if player == null:
+		return
+	# Yaw 0 faces north, so the camera on +Z sees the tower on the hunter's back.
+	player.rotation.y = 0.0
+	player.velocity = Vector3.ZERO
 
 
 func _stand_for_sway() -> void:

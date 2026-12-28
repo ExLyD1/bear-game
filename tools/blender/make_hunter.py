@@ -93,9 +93,9 @@ def swing(t: float) -> None:
     # Start from the idle carry of the spear, laid across the body, so the game
     # camera never sees a vertical stick. Then wind up, strike across, follow through.
     rest = (1.05, 0.0, -0.70)
-    windup = (1.45, -1.15, -2.05)
-    strike = (1.55, 1.05, 0.85)
-    follow = (1.25, 0.20, 1.35)
+    windup = (1.62, -1.55, -2.45)
+    strike = (1.28, 1.45, 1.25)
+    follow = (1.18, 0.35, 1.55)
     if t < 0.34:
         k = t / 0.34
         _arm_lerp(rest, windup, k)

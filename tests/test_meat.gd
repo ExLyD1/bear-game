@@ -49,6 +49,17 @@ func test_leftover_meat_fades_and_leaves_after_its_lifetime() -> void:
 	assert_int(pool.living_count()).is_equal(0)
 
 
+func test_clear_loose_hides_every_live_piece() -> void:
+	var main: Node = await _open()
+	var pool: Node = main.get_node("MeatPool")
+	Events.bear_died.emit(Vector3(0.0, 0.0, -12.0))
+	assert_int(pool.living_count()).is_equal(2)
+	pool.clear_loose()
+	assert_int(pool.living_count()).is_equal(0)
+	for piece: Node3D in pool.pieces:
+		assert_bool(piece.visible).is_false()
+
+
 func test_the_pool_does_not_grow_past_its_limit() -> void:
 	var main: Node = await _open()
 	var pool: Node = main.get_node("MeatPool")
