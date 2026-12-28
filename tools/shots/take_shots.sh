@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+# Windowed screenshots under xvfb, then statistics. SPEC.md 5 and 16.3.
+set -euo pipefail
+ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
+cd "$ROOT"
+if [[ -f "$ROOT/.toolchain/env.sh" ]]; then
+  # shellcheck disable=SC1091
+  . "$ROOT/.toolchain/env.sh"
+fi
+GODOT="${GODOT:-godot}"
+PY="${BEAR_CAMP_PYTHON:-python3}"
+mkdir -p "$ROOT/reports/shots"
+
+run_shot() {
+  local w="$1" h="$2"
+  local method="${3:-mobile}"
+  local driver="${4:-vulkan}"
+  xvfb-run -a -s "-screen 0 1280x2600x24" \
+    "$GODOT" --path "$ROOT" --windowed --resolution "${w}x${h}" \
+    --rendering-method "$method" --rendering-driver "$driver" \
+    -s tools/shots/take_shots.gd -- "width=${w}" "height=${h}"
+}
+
+if ! run_shot 1080 1920 mobile vulkan; then
+  echo "Mobile/Vulkan screenshots failed; falling back to Compatibility" | tee -a "$ROOT/DECISIONS.md"
+  run_shot 1080 1920 gl_compatibility opengl3
+fi
+if ! run_shot 1080 2400 mobile vulkan; then
+  run_shot 1080 2400 gl_compatibility opengl3
+fi
+
+"$PY" "$ROOT/tools/shots/stats.py"
+echo "screenshots done"
