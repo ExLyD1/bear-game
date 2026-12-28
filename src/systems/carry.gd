@@ -76,8 +76,8 @@ func _update_tag() -> void:
 	else:
 		_tag.text = "%d/%d" % [carried, GameState.capacity]
 	var height: float = float(Config.CARRY["tag_height"]) + sin(_bob) * float(Config.CARRY["tag_bob"])
-	height = maxf(height, _stack_top() + 0.7)
-	_tag.global_position = _player.global_position + Vector3(0.0, height, 0.0)
+	height = maxf(height, _stack_top() + 0.55)
+	_tag.global_position = _player.global_position + _stack_side() + Vector3(0.0, height, 0.0)
 
 
 func visible_stack_count() -> int:
@@ -117,8 +117,12 @@ func _piece_gap() -> float:
 	var drawn: int = _drawn_count()
 	var gap: float = float(Config.CARRY["stack_piece_h"])
 	if carried > drawn and drawn > 0:
-		gap *= float(carried) / float(drawn)
+		gap *= minf(float(carried) / float(drawn), float(Config.CARRY["stack_tall_max"]))
 	return gap
+
+
+func _stack_side() -> Vector3:
+	return Vector3(0.85, 0.0, 0.0)
 
 
 func _stack_top() -> float:
@@ -147,6 +151,11 @@ func _update_stack(delta: float) -> void:
 			piece.visible = false
 			continue
 		piece.visible = true
+		var meat_scale: float = float(Config.CARRY["stack_scale"])
+		var tall: float = 1.0
+		if carried > drawn and drawn > 0:
+			tall = minf(float(carried) / float(drawn), float(Config.CARRY["stack_tall_max"]))
+		piece.scale = Vector3(meat_scale, meat_scale * tall, meat_scale)
 		var lag: float = float(i + 1) / float(maxi(drawn, 1))
 		var target: Vector3 = -vel * lean * lag
 		var sway: Vector3 = _sway[i]

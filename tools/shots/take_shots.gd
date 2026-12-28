@@ -62,7 +62,7 @@ func _process(_delta: float) -> bool:
 	if waited == 48:
 		_save_shot("bear_field_%dx%d" % [width, height])
 		_stage_swing()
-	if waited > 48:
+	if waited > 48 and waited < 130:
 		_hold_swing_stage()
 	if waited >= 52 and waited < 64:
 		var swing_img: Image = _grab()
@@ -101,8 +101,19 @@ func _process(_delta: float) -> bool:
 		_save_shot("stack_18_%dx%d" % [width, height])
 		_set_capacity(50)
 		_fill_the_stack()
-	if waited > 400 and waited < 560:
+	if waited > 400 and waited < 520:
 		_stand_on_meat()
+	if waited == 520:
+		sheet_frames.clear()
+		Input.action_press("move_up", 1.0)
+	if waited >= 522 and waited < 534:
+		var sway_img: Image = _grab()
+		if sway_img != null:
+			sway_img.resize(270, int(270.0 * float(height) / float(width)), Image.INTERPOLATE_BILINEAR)
+			sheet_frames.append(sway_img)
+	if waited == 534:
+		Input.action_release("move_down")
+		_save_contact_sheet("stack_sway_%dx%d" % [width, height])
 	if waited == 560:
 		_save_shot("stack_50_%dx%d" % [width, height])
 		quit(1 if failed else 0)

@@ -169,14 +169,15 @@ const CARRY: Dictionary = {
 	"tag_outline": 18,
 	"tag_pixel": 0.016,
 	"stack_drawn": 20,
-	"stack_piece_h": 0.13,
-	"stack_back": 0.34,
-	"stack_base": 1.02,
+	"stack_piece_h": 0.16,
+	"stack_back": 0.38,
+	"stack_base": 1.18,
 	"stack_spring": 14.0,
 	"stack_damp": 7.5,
 	"stack_lean": 0.045,
 	"stack_yaw": 0.4,
 	"stack_scale": 1.15,
+	"stack_tall_max": 1.55,
 }
 
 ## M4 — raw -> cooked timers, rack stock.
