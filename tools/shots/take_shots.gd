@@ -161,7 +161,7 @@ func _process(_delta: float) -> bool:
 		_stage_deposit()
 	if waited > 690:
 		_hold_deposit_stage()
-	if not deposit_saved and waited >= 696 and _pour_peak() > 1.6:
+	if not deposit_saved and waited >= 693 and _pour_peak() > 1.6:
 		_save_shot("deposit_%dx%d" % [width, height])
 		deposit_saved = true
 	if waited == 730:
@@ -399,6 +399,8 @@ func _hold_swing_stage() -> void:
 		other.visible = false
 		other.global_position = Vector3(-20.0 - float(i), -4.0, -20.0)
 	if staged_bear != null and staged_bear.alive:
+		if waited < 156:
+			staged_bear.hp = 99
 		staged_bear.global_position = Vector3(0.0, 0.0, -12.2)
 		player.global_position = Vector3(0.0, 0.0, -10.0)
 		player.rotation.y = PI
@@ -441,7 +443,6 @@ func _grab_sheet_frame(frames: Array[Image]) -> void:
 
 
 func _grab() -> Image:
-	RenderingServer.force_draw()
 	var tex: ViewportTexture = root.get_viewport().get_texture()
 	if tex == null:
 		push_error("take_shots.gd: viewport texture missing (headless?)")
