@@ -31,6 +31,11 @@ func _init() -> void:
 	hunter.name = "Hunter"
 	player.add_child(hunter)
 
+	var combat := Node.new()
+	combat.name = "Combat"
+	combat.set_script(load("res://src/systems/player_combat.gd"))
+	player.add_child(combat)
+
 	var camera := Camera3D.new()
 	camera.name = "CameraRig"
 	camera.current = true

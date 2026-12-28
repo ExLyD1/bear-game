@@ -70,6 +70,14 @@ func step(delta: float, neighbours: Array[Node3D]) -> void:
 	_keep_off_player()
 
 
+func take_hit(damage: int) -> void:
+	if not alive or state == State.CLIMB:
+		return
+	hp = maxi(hp - damage, 0)
+	_play("flinch")
+	_playing = "flinch"
+
+
 func kill() -> void:
 	if not alive:
 		return

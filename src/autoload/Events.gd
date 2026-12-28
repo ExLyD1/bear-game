@@ -24,6 +24,9 @@ signal bear_died(pos: Vector3)
 ## Emitted when a pooled bear appears or climbs back out. kind is "polar", "scarred" or "giant".
 signal bear_spawned(kind: String, pos: Vector3)
 
+## Emitted when the hunter starts an automatic swing.
+signal swing_started
+
 
 ## M2/M3 — meat pickups and the carry stack (src/systems/carry.gd).
 ## meat_spawned carries the pooled meat node that was just made visible.

@@ -41,6 +41,7 @@ var _deceleration: float = 0.0
 var _turn_speed: float = 0.0
 var _anim: AnimationPlayer = null
 var _playing: String = ""
+var swinging: bool = false
 
 
 func _ready() -> void:
@@ -87,6 +88,8 @@ func _physics_process(delta: float) -> void:
 
 
 func _update_locomotion_clip() -> void:
+	if swinging:
+		return
 	var planar: float = Vector2(velocity.x, velocity.z).length()
 	if planar > 0.35:
 		_play_clip("run")

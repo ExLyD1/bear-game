@@ -87,19 +87,25 @@ def run(t: float) -> None:
 
 
 def swing(t: float) -> None:
-    # Windup, fast strike, follow-through.
-    if t < 0.35:
-        k = t / 0.35
-        pose["arm_r"].rotation_euler.x = -1.1 * k
-        pose["spine"].rotation_euler.y = 0.25 * k
-    elif t < 0.55:
-        k = (t - 0.35) / 0.20
-        pose["arm_r"].rotation_euler.x = -1.1 + 2.3 * k
-        pose["spine"].rotation_euler.y = 0.25 - 0.55 * k
+    # Windup, fast strike, follow-through. Timed so the strike lands near 0.18 s of a 0.5 s clip.
+    if t < 0.36:
+        k = t / 0.36
+        pose["arm_r"].rotation_euler.x = -1.7 * k
+        pose["arm_r"].rotation_euler.z = -0.45 * k
+        pose["spine"].rotation_euler.y = 0.45 * k
+        pose["spine"].rotation_euler.x = -0.12 * k
+    elif t < 0.58:
+        k = (t - 0.36) / 0.22
+        pose["arm_r"].rotation_euler.x = -1.7 + 3.4 * k
+        pose["arm_r"].rotation_euler.z = -0.45 + 0.7 * k
+        pose["spine"].rotation_euler.y = 0.45 - 0.95 * k
+        pose["spine"].rotation_euler.x = -0.12 + 0.28 * k
     else:
-        k = (t - 0.55) / 0.45
-        pose["arm_r"].rotation_euler.x = 1.2 * (1.0 - k)
-        pose["spine"].rotation_euler.y = -0.30 * (1.0 - k)
+        k = (t - 0.58) / 0.42
+        pose["arm_r"].rotation_euler.x = 1.7 * (1.0 - k)
+        pose["arm_r"].rotation_euler.z = 0.25 * (1.0 - k)
+        pose["spine"].rotation_euler.y = -0.50 * (1.0 - k)
+        pose["spine"].rotation_euler.x = 0.16 * (1.0 - k)
 
 
 def carry_idle(t: float) -> None:
@@ -124,7 +130,7 @@ def hire_wave(t: float) -> None:
 
 add_clip(rig, "idle", 48, idle)
 add_clip(rig, "run", 24, run)
-add_clip(rig, "swing", 18, swing, step=1)
+add_clip(rig, "swing", 12, swing, step=1)
 add_clip(rig, "carry_idle", 48, carry_idle)
 add_clip(rig, "carry_run", 24, carry_run)
 add_clip(rig, "hire_wave", 24, hire_wave)

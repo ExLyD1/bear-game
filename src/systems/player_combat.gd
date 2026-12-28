@@ -1,0 +1,125 @@
+extends Node
+## Automatic area attack. The player keeps moving. SPEC 6.4, 8.3 and 9.4.
+
+@export var field_path: NodePath = NodePath("../../BearField")
+
+var swinging: bool = false
+var swing_count: int = 0
+
+var _player: CharacterBody3D = null
+var _field: Node = null
+var _anim: AnimationPlayer = null
+var _cooldown: float = 0.0
+var _elapsed: float = 0.0
+var _struck: bool = false
+
+
+func _ready() -> void:
+	_player = get_parent() as CharacterBody3D
+	_field = get_node_or_null(field_path)
+	if _player != null:
+		_anim = _find_anim(_player.get_node_or_null("Hunter"))
+
+
+func _physics_process(delta: float) -> void:
+	step(delta)
+
+
+func step(delta: float) -> void:
+	if _player == null or _field == null:
+		return
+	_cooldown = maxf(_cooldown - delta, 0.0)
+	if swinging:
+		_elapsed += delta
+		if not _struck and _elapsed >= float(Config.COMBAT["damage_at"]):
+			_struck = true
+			_resolve_hits()
+		if _elapsed >= float(Config.COMBAT["swing_interval"]):
+			swinging = false
+			_player.set("swinging", false)
+		return
+	if _cooldown > 0.0:
+		return
+	var target: Node3D = _nearest_in_start_range()
+	if target == null:
+		return
+	_begin_swing(target)
+
+
+func _begin_swing(target: Node3D) -> void:
+	swinging = true
+	_struck = false
+	_elapsed = 0.0
+	_cooldown = float(Config.COMBAT["swing_interval"])
+	swing_count += 1
+	_player.set("swinging", true)
+	_face_target(target)
+	_play_swing()
+	Events.swing_started.emit()
+
+
+func _resolve_hits() -> void:
+	var damage: int = int(Config.LEVELS["damage"][0])
+	var radius: float = float(Config.COMBAT["hit_radius"])
+	var half_arc: float = deg_to_rad(float(Config.COMBAT["hit_arc_deg"]) * 0.5)
+	var forward := Vector3(sin(_player.rotation.y), 0.0, cos(_player.rotation.y))
+	var bears: Array = _field.bears
+	for bear: Node3D in bears:
+		if not bear.alive or bear.state == bear.State.CLIMB:
+			continue
+		var offset := Vector3(bear.global_position.x - _player.global_position.x, 0.0, bear.global_position.z - _player.global_position.z)
+		var dist: float = offset.length()
+		if dist > radius or dist < 0.001:
+			continue
+		var angle: float = forward.angle_to(offset / dist)
+		if angle > half_arc:
+			continue
+		bear.take_hit(damage)
+		Events.bear_hit.emit(bear, bear.global_position)
+		if bear.hp <= 0:
+			_field.kill_bear(bear)
+
+
+func _nearest_in_start_range() -> Node3D:
+	var best: Node3D = null
+	var best_d: float = float(Config.COMBAT["start_range"])
+	var bears: Array = _field.bears
+	for bear: Node3D in bears:
+		if not bear.alive or bear.state == bear.State.CLIMB:
+			continue
+		var dist: float = _player.global_position.distance_to(bear.global_position)
+		if dist <= best_d:
+			best_d = dist
+			best = bear
+	return best
+
+
+func _face_target(target: Node3D) -> void:
+	var flat := Vector3(target.global_position.x - _player.global_position.x, 0.0, target.global_position.z - _player.global_position.z)
+	if flat.length_squared() < 0.0001:
+		return
+	_player.rotation.y = atan2(flat.x, flat.z)
+
+
+func _play_swing() -> void:
+	if _anim == null or not _anim.has_animation("swing"):
+		return
+	var clip: Animation = _anim.get_animation("swing")
+	var interval: float = float(Config.COMBAT["swing_interval"])
+	var speed: float = 1.0
+	if clip != null and clip.length > 0.0 and interval > 0.0:
+		speed = clip.length / interval
+	_anim.play("swing", -1.0, speed)
+	_player.set("_playing", "swing")
+
+
+func _find_anim(node: Node) -> AnimationPlayer:
+	if node == null:
+		return null
+	if node is AnimationPlayer:
+		return node as AnimationPlayer
+	for child: Node in node.get_children():
+		var found: AnimationPlayer = _find_anim(child)
+		if found != null:
+			return found
+	return null

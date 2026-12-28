@@ -1,0 +1,108 @@
+extends GdUnitTestSuite
+## F2.3: automatic swings hit a front arc and kill a polar bear in three hits.
+
+
+func _open() -> Node:
+	var packed: PackedScene = load("res://scenes/main.tscn") as PackedScene
+	var main: Node = packed.instantiate()
+	add_child(main)
+	auto_free(main)
+	await get_tree().process_frame
+	var combat: Node = main.get_node("Player/Combat")
+	combat.set_physics_process(false)
+	return main
+
+
+func _stand_by(main: Node, bear: Node3D, offset: Vector3) -> void:
+	var player: Node3D = main.get_node("Player") as Node3D
+	player.global_position = bear.global_position + offset
+	player.rotation.y = atan2(-offset.x, -offset.z)
+
+
+func test_no_swing_without_a_target() -> void:
+	var main: Node = await _open()
+	var combat: Node = main.get_node("Player/Combat")
+	var player: Node3D = main.get_node("Player") as Node3D
+	player.global_position = Vector3(0.0, 0.0, 4.0)
+	for _i: int in 20:
+		combat.step(0.05)
+	assert_int(combat.swing_count).is_equal(0)
+
+
+func test_three_hits_kill_a_polar_bear() -> void:
+	var main: Node = await _open()
+	var field: Node = main.get_node("BearField")
+	var combat: Node = main.get_node("Player/Combat")
+	var bear: Node3D = field.bears[0]
+	_stand_by(main, bear, Vector3(0.0, 0.0, 1.6))
+	for _hit: int in 3:
+		combat.step(0.01)
+		combat.step(0.20)
+		combat.step(0.30)
+	assert_bool(bear.alive).is_false()
+	assert_int(combat.swing_count).is_equal(3)
+
+
+func test_the_arc_and_radius_include_and_exclude() -> void:
+	var main: Node = await _open()
+	var field: Node = main.get_node("BearField")
+	var combat: Node = main.get_node("Player/Combat")
+	var player: Node3D = main.get_node("Player") as Node3D
+	var front: Node3D = field.bears[0]
+	var behind: Node3D = field.bears[1]
+	var far: Node3D = field.bears[2]
+	player.global_position = Vector3(0.0, 0.0, -12.0)
+	player.rotation.y = 0.0
+	front.global_position = Vector3(0.0, 0.0, -10.5)
+	behind.global_position = Vector3(0.0, 0.0, -14.0)
+	far.global_position = Vector3(0.0, 0.0, -9.4)
+	var front_hp: int = front.hp
+	var behind_hp: int = behind.hp
+	var far_hp: int = far.hp
+	combat.step(0.01)
+	player.rotation.y = 0.0
+	combat.step(0.20)
+	assert_int(front.hp).is_equal(front_hp - 1)
+	assert_int(behind.hp).is_equal(behind_hp)
+	assert_int(far.hp).is_equal(far_hp)
+
+
+func test_two_bears_in_reach_are_both_hit() -> void:
+	var main: Node = await _open()
+	var field: Node = main.get_node("BearField")
+	var combat: Node = main.get_node("Player/Combat")
+	var player: Node3D = main.get_node("Player") as Node3D
+	var left: Node3D = field.bears[0]
+	var right: Node3D = field.bears[1]
+	player.global_position = Vector3(0.0, 0.0, -12.0)
+	player.rotation.y = 0.0
+	left.global_position = Vector3(-0.8, 0.0, -10.6)
+	right.global_position = Vector3(0.8, 0.0, -10.6)
+	combat.step(0.01)
+	player.rotation.y = 0.0
+	combat.step(0.20)
+	assert_int(left.hp).is_equal(2)
+	assert_int(right.hp).is_equal(2)
+
+
+func test_swing_rate_does_not_depend_on_frame_rate() -> void:
+	var slow: int = await _swings_in_one_second(1.0 / 30.0)
+	var fast: int = await _swings_in_one_second(1.0 / 60.0)
+	assert_int(slow).is_equal(fast)
+	assert_int(slow).is_equal(2)
+
+
+func _swings_in_one_second(delta: float) -> int:
+	var main: Node = await _open()
+	var field: Node = main.get_node("BearField")
+	var combat: Node = main.get_node("Player/Combat")
+	var bear: Node3D = field.bears[0]
+	_stand_by(main, bear, Vector3(0.0, 0.0, 1.6))
+	var steps: int = int(round(0.75 / delta))
+	for _i: int in steps:
+		combat.step(delta)
+		bear.global_position = (main.get_node("Player") as Node3D).global_position + Vector3(0.0, 0.0, -1.6)
+	var count: int = combat.swing_count
+	main.queue_free()
+	await get_tree().process_frame
+	return count

@@ -71,6 +71,7 @@ const EXPECTED_SIGNALS: Dictionary = {
 	"bear_hit": 2,
 	"bear_died": 1,
 	"bear_spawned": 2,
+	"swing_started": 0,
 	"meat_spawned": 1,
 	"meat_collected": 1,
 	"meat_deposited": 1,

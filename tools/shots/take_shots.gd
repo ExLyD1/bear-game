@@ -9,6 +9,7 @@ var waited: int = 0
 var main: Node = null
 var player: CharacterBody3D = null
 var sheet_frames: Array[Image] = []
+var swing_frames: Array[Image] = []
 var failed: bool = false
 
 
@@ -60,6 +61,16 @@ func _process(_delta: float) -> bool:
 		_save_shot("north_forest_%dx%d" % [width, height])
 	if waited == 48:
 		_save_shot("bear_field_%dx%d" % [width, height])
+		_stage_swing()
+	if waited >= 52 and waited < 64:
+		var swing_img: Image = _grab()
+		if swing_img != null:
+			swing_img.resize(270, int(270.0 * float(height) / float(width)), Image.INTERPOLATE_BILINEAR)
+			swing_frames.append(swing_img)
+	if waited == 58:
+		_save_shot("mid_swing_%dx%d" % [width, height])
+	if waited == 64:
+		_save_contact_sheet_from(swing_frames, "hunter_swing_%dx%d" % [width, height])
 		quit(1 if failed else 0)
 	return false
 
@@ -78,19 +89,35 @@ func _save_shot(stem: String) -> void:
 	print("shot ", path)
 
 
+func _stage_swing() -> void:
+	if player == null or main == null:
+		return
+	var field: Node = main.get_node_or_null("BearField")
+	if field == null or field.bears.is_empty():
+		return
+	var bear: Node3D = field.bears[0]
+	player.global_position = bear.global_position + Vector3(0.0, 0.0, 1.7)
+	player.rotation.y = PI
+	player.velocity = Vector3.ZERO
+
+
 func _save_contact_sheet(stem: String) -> void:
-	if sheet_frames.size() < 12:
-		push_error("take_shots.gd: contact sheet needs 12 frames, got %d" % sheet_frames.size())
+	_save_contact_sheet_from(sheet_frames, stem)
+
+
+func _save_contact_sheet_from(frames: Array[Image], stem: String) -> void:
+	if frames.size() < 12:
+		push_error("take_shots.gd: contact sheet needs 12 frames, got %d" % frames.size())
 		failed = true
 		return
-	var tw: int = sheet_frames[0].get_width()
-	var th: int = sheet_frames[0].get_height()
-	var sheet := Image.create(tw * 4, th * 3, false, sheet_frames[0].get_format())
+	var tw: int = frames[0].get_width()
+	var th: int = frames[0].get_height()
+	var sheet := Image.create(tw * 4, th * 3, false, frames[0].get_format())
 	sheet.fill(Color(0.1, 0.1, 0.12))
-	for i: int in sheet_frames.size():
+	for i: int in frames.size():
 		var x: int = (i % 4) * tw
 		var y: int = int(i / 4) * th
-		sheet.blit_rect(sheet_frames[i], Rect2i(0, 0, tw, th), Vector2i(x, y))
+		sheet.blit_rect(frames[i], Rect2i(0, 0, tw, th), Vector2i(x, y))
 	var path: String = "%s/%s_sheet.png" % [out_dir, stem]
 	sheet.save_png(path)
 	print("sheet ", path)

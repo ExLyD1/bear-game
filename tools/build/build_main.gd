@@ -426,6 +426,9 @@ func _add_player(main: Node3D) -> void:
 	# North is -Z. The hunter mesh faces +Z at yaw 0, so yaw PI faces the gate.
 	player.transform = Transform3D(Basis(Vector3.UP, PI), start)
 	main.add_child(player)
+	var combat: Node = player.get_node_or_null("Combat")
+	if combat != null:
+		combat.set("field_path", NodePath("../../BearField"))
 
 
 func _add_hud(main: Node3D) -> void:
