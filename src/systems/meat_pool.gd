@@ -75,6 +75,8 @@ func _build_pool() -> void:
 		var piece: Node3D = packed.instantiate() as Node3D
 		piece.name = "Meat_%d" % i
 		piece.visible = false
+		var meat_scale: float = float(Config.CARRY["piece_scale"])
+		piece.scale = Vector3(meat_scale, meat_scale, meat_scale)
 		add_child(piece)
 		pieces.append(piece)
 		_live[i] = 0
