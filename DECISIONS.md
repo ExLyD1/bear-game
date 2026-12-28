@@ -27,3 +27,5 @@ One line each: date, decision, reason.
 - 2026-12-28, the FULL tag is smaller than before, because a label larger than the hunter hid the player SPEC 12.1 asks the eye to find first.
 - 2026-12-28, pickup arcs, stack lean and the deposit flight are larger, because the game camera hid the old motion.
 - 2026-12-28, contact sheets take 12 frames across one second, because SPEC 16.3 asks for that span and 12 neighbour frames hid the swing and the sway.
+- 2026-12-28, the staged hunt puts the bear beside the hunter and the hit flash is lighter, because a bear on the camera axis and a white overlay hid the swing.
+- 2026-12-28, the stack sway sheet starts on open field snow, because a one-second walk from the tall-stack shot ran into the trees.
