@@ -66,7 +66,7 @@ func _process(_delta: float) -> bool:
 		_save_contact_sheet("hunter_walk_%dx%d" % [width, height])
 		_save_shot("north_forest_%dx%d" % [width, height])
 	if waited == 46 and player != null:
-		player.global_position = Vector3(0.0, 0.0, -16.2)
+		player.global_position = Vector3(0.0, 0.0, -10.4)
 		player.rotation.y = PI
 	if waited == 48:
 		_save_shot("bear_field_%dx%d" % [width, height])
@@ -199,8 +199,8 @@ func _stage_swing() -> void:
 			continue
 		other.global_position = Vector3(-6.5 + float(i) * 0.4, 0.0, -16.2)
 	staged_bear = bear
-	bear.global_position = Vector3(0.0, 0.0, -18.4)
-	player.global_position = Vector3(0.0, 0.0, -16.2)
+	bear.global_position = Vector3(0.0, 0.0, -12.2)
+	player.global_position = Vector3(0.0, 0.0, -10.0)
 	player.rotation.y = PI
 	# Leave the field running so flash, squash and the death sink still step.
 	# _hold_swing_stage keeps this same bear in place.
@@ -218,7 +218,7 @@ func _kill_staged_bear() -> void:
 	if bear != null and bear.alive:
 		field.kill_bear(bear)
 	if player != null:
-		player.global_position = Vector3(-1.7, 0.0, -16.0)
+		player.global_position = Vector3(-1.7, 0.0, -9.8)
 		player.rotation.y = PI
 
 
@@ -259,10 +259,8 @@ func _hide_loose_meat() -> void:
 	if main == null:
 		return
 	var pool: Node = main.get_node_or_null("MeatPool")
-	if pool == null:
-		return
-	for piece: Node3D in pool.pieces:
-		piece.visible = false
+	if pool != null and pool.has_method("clear_loose"):
+		pool.call("clear_loose")
 
 
 func _stage_deposit() -> void:
@@ -272,17 +270,13 @@ func _stage_deposit() -> void:
 	if state != null:
 		state.call("set_capacity", 5)
 	var carry: Node = main.get_node_or_null("Carry")
-	var events: Node = root.get_node_or_null("Events")
-	if events != null:
-		for _i: int in 4:
-			events.call("emit_signal", "bear_died", player.global_position)
 	player.global_position = Vector3(0.0, 0.0, 0.0)
+	var pool: Node = main.get_node_or_null("MeatPool")
+	if pool != null and pool.has_method("clear_loose"):
+		pool.call("clear_loose")
 	if carry != null:
 		carry.set("carried", 5)
-	var pool: Node = main.get_node_or_null("MeatPool")
-	if pool != null:
-		for piece: Node3D in pool.pieces:
-			piece.visible = false
+		carry.call("step", 0.016)
 
 
 func _set_capacity(value: int) -> void:
@@ -379,15 +373,15 @@ func _hold_swing_stage() -> void:
 		var other: Node3D = field.bears[i]
 		if other == staged_bear:
 			continue
-		other.global_position = Vector3(-6.5 + float(i) * 0.4, 0.0, -24.2)
+		other.global_position = Vector3(-6.5 + float(i) * 0.4, 0.0, -16.4)
 	if staged_bear != null and staged_bear.alive:
-		staged_bear.global_position = Vector3(0.0, 0.0, -18.4)
-		player.global_position = Vector3(0.0, 0.0, -16.2)
+		staged_bear.global_position = Vector3(0.0, 0.0, -12.2)
+		player.global_position = Vector3(0.0, 0.0, -10.0)
 		player.rotation.y = PI
 		player.velocity = Vector3.ZERO
 		return
 	if player != null and waited < 130:
-		player.global_position = Vector3(-1.7, 0.0, -16.0)
+		player.global_position = Vector3(-1.7, 0.0, -9.8)
 		player.rotation.y = PI
 		player.velocity = Vector3.ZERO
 

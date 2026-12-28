@@ -44,8 +44,8 @@ func test_a_near_bear_turns_to_look_at_the_hunter() -> void:
 	var main: Node = field.get_parent()
 	var player: Node3D = main.get_node("Player") as Node3D
 	var bear: Node3D = field.bears[0]
-	player.global_position = Vector3(0.0, 0.0, -12.0)
-	bear.global_position = Vector3(0.0, 0.0, -16.0)
+	player.global_position = Vector3(0.0, 0.0, -8.0)
+	bear.global_position = Vector3(0.0, 0.0, -12.0)
 	bear.rotation.y = PI
 	for _step: int in 20:
 		bear.step(0.1, field.bears)

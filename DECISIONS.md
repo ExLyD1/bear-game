@@ -19,6 +19,7 @@ One line each: date, decision, reason.
 - 2026-12-28, the FULL sound waits for F9.1, because that feature owns every sound effect.
 - 2026-12-28, a stack above 20 pieces draws 20 steaks stretched up to 1.55 times, because a taller tower left the screen and the FULL tag.
 - 2026-12-28, deposited meat waits as a visible stack on the first fire, because cooking starts in F4.1 and the pour still has to show where the meat went.
-- 2026-12-28, field A sits from z -26 to -14, because a nearer field made the smoke trip about 8 s and the phase gate wants 12 to 45 s.
+- 2026-12-28, field A stays at the SPEC 7 start, z -8 to -17, because moving it north put the hunt inside the trees.
+- 2026-12-28, a bot trip starts when the empty-handed hunter leaves camp, because the walk out is part of the loop and the old timer began only after the first pickup.
 - 2026-12-28, the hunter rests the spear across the body, because a vertical shaft disappeared under the game camera.
 - 2026-12-28, the FULL tag is smaller than before, because a label larger than the hunter hid the player SPEC 12.1 asks the eye to find first.

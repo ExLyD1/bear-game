@@ -74,6 +74,12 @@ func step(delta: float) -> void:
 			piece.scale = Vector3(shown, shown, shown)
 
 
+func clear_loose() -> void:
+	for i: int in pieces.size():
+		if _flying[i] == 0:
+			_hide(i)
+
+
 func living_count() -> int:
 	var n: int = 0
 	for i: int in _live.size():
