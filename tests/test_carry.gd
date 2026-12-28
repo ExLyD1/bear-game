@@ -67,3 +67,15 @@ func test_capacity_is_respected_and_full_tag_shows() -> void:
 	var tag: Label3D = carry.get_node("CarryTag") as Label3D
 	assert_bool(tag.visible).is_true()
 	assert_str(tag.text).is_equal("FULL")
+	assert_int(carry.visible_stack_count()).is_equal(int(Config.CARRY["start_capacity"]))
+
+
+func test_the_stack_shows_one_piece_per_carried_steak() -> void:
+	var main: Node = await _open()
+	var player: Node3D = main.get_node("Player") as Node3D
+	var carry: Node = main.get_node("Carry")
+	Events.bear_died.emit(player.global_position)
+	_step(main, 90)
+	_walk_over_loose_meat(main)
+	assert_int(carry.carried).is_equal(2)
+	assert_int(carry.visible_stack_count()).is_equal(2)

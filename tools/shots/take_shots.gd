@@ -92,6 +92,19 @@ func _process(_delta: float) -> bool:
 		_stand_on_meat()
 	if waited == 280:
 		_save_shot("full_tag_%dx%d" % [width, height])
+		_save_shot("stack_5_%dx%d" % [width, height])
+		_set_capacity(18)
+		_fill_the_stack()
+	if waited > 280 and waited < 400:
+		_stand_on_meat()
+	if waited == 400:
+		_save_shot("stack_18_%dx%d" % [width, height])
+		_set_capacity(50)
+		_fill_the_stack()
+	if waited > 400 and waited < 560:
+		_stand_on_meat()
+	if waited == 560:
+		_save_shot("stack_50_%dx%d" % [width, height])
 		quit(1 if failed else 0)
 	return false
 
@@ -176,13 +189,24 @@ func _stand_on_meat() -> void:
 			return
 
 
+func _set_capacity(value: int) -> void:
+	var state: Node = root.get_node_or_null("GameState")
+	if state != null:
+		state.call("set_capacity", value)
+
+
 func _fill_the_stack() -> void:
 	if player == null:
 		return
 	var events: Node = root.get_node_or_null("Events")
 	if events == null:
 		return
-	for _i: int in 6:
+	var state: Node = root.get_node_or_null("GameState")
+	var want: int = 5
+	if state != null:
+		want = int(state.get("capacity"))
+	var drops: int = int(ceil(float(want) / 2.0)) + 2
+	for _i: int in drops:
 		events.call("emit_signal", "bear_died", player.global_position)
 
 

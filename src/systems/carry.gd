@@ -1,5 +1,5 @@
 extends Node3D
-## Magnet pickup and the carry count. The swaying stack is F3.3. SPEC 6.5 and 11.
+## Magnet pickup, the carry count and the swaying tower. SPEC 6.5 and 11.
 
 const Words := preload("res://src/ui/strings.gd")
 
@@ -12,6 +12,11 @@ var _player: Node3D = null
 var _pool: Node = null
 var _tag: Label3D = null
 var _bob: float = 0.0
+var _stack: Array[Node3D] = []
+var _sway: PackedVector3Array = PackedVector3Array()
+var _sway_vel: PackedVector3Array = PackedVector3Array()
+var _prev_pos: Vector3 = Vector3.ZERO
+var _stack_rng := RandomNumberGenerator.new()
 
 
 func _ready() -> void:
@@ -28,6 +33,10 @@ func _ready() -> void:
 	_tag.no_depth_test = true
 	_tag.visible = false
 	add_child(_tag)
+	_stack_rng.seed = 3303
+	_build_stack()
+	if _player != null:
+		_prev_pos = _player.global_position
 	Events.capacity_changed.connect(_on_capacity_changed)
 
 
@@ -53,6 +62,7 @@ func step(delta: float) -> void:
 	var room: int = GameState.capacity - carried - int(_pool.call("flying_count"))
 	if room > 0:
 		_pool.call("begin_pickups", _player.global_position, room)
+	_update_stack(delta)
 	_update_tag()
 
 
@@ -66,7 +76,89 @@ func _update_tag() -> void:
 	else:
 		_tag.text = "%d/%d" % [carried, GameState.capacity]
 	var height: float = float(Config.CARRY["tag_height"]) + sin(_bob) * float(Config.CARRY["tag_bob"])
+	height = maxf(height, _stack_top() + 0.7)
 	_tag.global_position = _player.global_position + Vector3(0.0, height, 0.0)
+
+
+func visible_stack_count() -> int:
+	var n: int = 0
+	for piece: Node3D in _stack:
+		if piece.visible:
+			n += 1
+	return n
+
+
+func _build_stack() -> void:
+	var packed: PackedScene = load("res://assets/models/meat.glb") as PackedScene
+	if packed == null:
+		return
+	var count: int = int(Config.CARRY["stack_drawn"])
+	_sway.resize(count)
+	_sway_vel.resize(count)
+	var meat_scale: float = float(Config.CARRY["stack_scale"])
+	for i: int in count:
+		var piece: Node3D = packed.instantiate() as Node3D
+		piece.name = "Stack_%d" % i
+		piece.visible = false
+		piece.scale = Vector3(meat_scale, meat_scale, meat_scale)
+		add_child(piece)
+		_stack.append(piece)
+		_sway[i] = Vector3.ZERO
+		_sway_vel[i] = Vector3.ZERO
+
+
+func _drawn_count() -> int:
+	if carried <= 0:
+		return 0
+	return mini(carried, int(Config.CARRY["stack_drawn"]))
+
+
+func _piece_gap() -> float:
+	var drawn: int = _drawn_count()
+	var gap: float = float(Config.CARRY["stack_piece_h"])
+	if carried > drawn and drawn > 0:
+		gap *= float(carried) / float(drawn)
+	return gap
+
+
+func _stack_top() -> float:
+	var drawn: int = _drawn_count()
+	if drawn <= 0:
+		return float(Config.CARRY["tag_height"])
+	return float(Config.CARRY["stack_base"]) + float(drawn) * _piece_gap()
+
+
+func _update_stack(delta: float) -> void:
+	if _player == null or delta <= 0.0:
+		return
+	var vel: Vector3 = (_player.global_position - _prev_pos) / delta
+	_prev_pos = _player.global_position
+	vel.y = 0.0
+	var drawn: int = _drawn_count()
+	var gap: float = _piece_gap()
+	# Yaw 0 faces +Z, so the pack sits on local -Z.
+	var back: Vector3 = -_player.global_transform.basis.z * float(Config.CARRY["stack_back"])
+	var spring: float = float(Config.CARRY["stack_spring"])
+	var damp: float = float(Config.CARRY["stack_damp"])
+	var lean: float = float(Config.CARRY["stack_lean"])
+	for i: int in _stack.size():
+		var piece: Node3D = _stack[i]
+		if i >= drawn:
+			piece.visible = false
+			continue
+		piece.visible = true
+		var lag: float = float(i + 1) / float(maxi(drawn, 1))
+		var target: Vector3 = -vel * lean * lag
+		var sway: Vector3 = _sway[i]
+		var sway_vel: Vector3 = _sway_vel[i]
+		sway_vel += (target - sway) * spring * delta
+		sway_vel *= maxf(1.0 - damp * delta, 0.0)
+		sway += sway_vel * delta
+		_sway[i] = sway
+		_sway_vel[i] = sway_vel
+		var height: float = float(Config.CARRY["stack_base"]) + float(i) * gap
+		piece.global_position = _player.global_position + back + Vector3(sway.x, height, sway.z)
+		piece.rotation.y = _player.rotation.y + float(i) * float(Config.CARRY["stack_yaw"])
 
 
 func _on_capacity_changed(_cur: int, _max_value: int) -> void:
