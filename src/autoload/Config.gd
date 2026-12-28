@@ -29,6 +29,10 @@ const CAMERA: Dictionary = {
 	"height": 8.5,                # m, vertical offset above the player
 	"pitch_deg": 50.0,            # degrees below the horizon (rig applies it as -X rotation)
 	"follow_lerp_weight": 8.0,    # 1/s, exponential smoothing: 1.0 - exp(-weight * delta)
+	"fov": 55.0,                  # degrees, horizontal because the rig keeps width (SPEC 7)
+	"look_height": 1.1,           # m above the feet, so the body sits nearer the middle of the screen
+	"stack_zoom": 0.15,           # extra pull-back at a full stack
+	"arena_zoom": 1.30,           # framing scale in the giant's arena
 }
 
 ## F1.3 / section 7 — map metres. North is -Z.

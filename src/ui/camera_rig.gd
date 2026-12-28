@@ -38,6 +38,18 @@ var _follow_weight: float = 0.0
 ## to the exact desired transform instead of sliding in from the scene origin.
 var _placed: bool = false
 
+## 0 is an empty back, 1 is a full stack. The carry system sets this later.
+var stack_ratio: float = 0.0
+
+## Giant's arena uses a wider framing than the stack zoom.
+var in_arena: bool = false
+
+var _base_offset: Vector3 = Vector3.ZERO
+var _look_height: float = 0.0
+var _zoom: float = 1.0
+var _stack_zoom: float = 0.15
+var _arena_zoom: float = 1.3
+
 
 func _ready() -> void:
 	# THE important line. This Camera3D is a child of the player, and the player
@@ -54,6 +66,7 @@ func _ready() -> void:
 	# another. KEEP_WIDTH pins the horizontal extent instead: taller phones simply see
 	# more vertically, which is what stretch/aspect="expand" already does for the UI.
 	keep_aspect = Camera3D.KEEP_WIDTH
+	fov = float(Config.CAMERA["fov"])
 
 	_target = _resolve_target()
 	if _target == null:
@@ -86,8 +99,12 @@ func _cache_config() -> void:
 	var height: float = float(Config.CAMERA["height"])
 	var pitch_deg: float = float(Config.CAMERA["pitch_deg"])
 	_follow_weight = float(Config.CAMERA["follow_lerp_weight"])
+	_stack_zoom = float(Config.CAMERA["stack_zoom"])
+	_arena_zoom = float(Config.CAMERA["arena_zoom"])
 
-	_offset = Vector3(0.0, height, distance_behind)
+	_base_offset = Vector3(0.0, height, distance_behind)
+	_look_height = float(Config.CAMERA["look_height"])
+	_offset = _base_offset
 	# Negative X rotation tilts the lens downward by pitch_deg. Yaw and roll are 0
 	# and stay 0 forever — that is what makes the framing fixed.
 	_fixed_rotation = Vector3(-deg_to_rad(pitch_deg), 0.0, 0.0)
@@ -97,19 +114,25 @@ func _cache_config() -> void:
 ## on (60 Hz, see docs/02-architecture.md): the damping below is what decouples the
 ## camera from the tick rate, so it has to run on every drawn frame.
 func _process(delta: float) -> void:
+	var target_zoom: float = 1.0 + clampf(stack_ratio, 0.0, 1.0) * _stack_zoom
+	if in_arena:
+		target_zoom = _arena_zoom
+	var t: float = 1.0 - exp(-_follow_weight * delta)
+	_zoom = lerpf(_zoom, target_zoom, t)
+	_offset = _base_offset * _zoom
 	# The offset is world-space, added to the target's position only. The target's
 	# basis is never consulted, so the player's yaw cannot reach the camera.
-	var desired: Vector3 = _target.global_position + _offset
+	var anchor: Vector3 = _target.global_position + Vector3(0.0, _look_height, 0.0)
+	var desired: Vector3 = anchor + _offset
 
 	if not _placed:
 		_placed = true
-		global_position = desired
+		_zoom = target_zoom
+		_offset = _base_offset * _zoom
+		global_position = anchor + _offset
 		global_rotation = _fixed_rotation
 		return
 
-	# Framerate-independent exponential damping: the same weight converges at the
-	# same real-time rate at 30, 60 or 120 fps, unlike a raw lerp(a, b, weight).
-	var t: float = 1.0 - exp(-_follow_weight * delta)
 	global_position = global_position.lerp(desired, t)
 	# Rewritten every frame rather than set once, so nothing else can drift it.
 	# No look_at: the tilt is fixed by design, and look_at would jitter frame to
