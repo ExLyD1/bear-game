@@ -33,6 +33,7 @@ const CAMERA: Dictionary = {
 	"look_height": 1.1,           # m above the feet, so the body sits nearer the middle of the screen
 	"stack_zoom": 0.15,           # extra pull-back at a full stack
 	"arena_zoom": 1.30,           # framing scale in the giant's arena
+	"hit_nudge": 0.05,            # m, camera kick when a bear is hit
 }
 
 ## F1.3 / section 7 — map metres. North is -Z.
@@ -116,6 +117,13 @@ const BEARS: Dictionary = {
 	"min_living": 2,
 	"min_living_grace": 3.0,
 	"puff_life": 0.55,
+	"hit_freeze": 0.03,
+	"hit_squash": 0.85,
+	"hit_squash_time": 0.12,
+	"hit_push": 0.08,
+	"flash_time": 0.08,
+	"death_sink": 0.8,
+	"death_freeze": 0.06,
 	"prime_chance": 0.06,
 	"golden_chance": 0.005,
 	"golden_pity": 150,

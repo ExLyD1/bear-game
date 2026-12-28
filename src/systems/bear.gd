@@ -1,7 +1,7 @@
 extends Node3D
 ## One pooled polar bear. Moved by code, not by physics. SPEC 6.4 and 9.2.
 
-enum State { WANDER, LOOK, DEAD, CLIMB }
+enum State { WANDER, LOOK, DEAD, CLIMB, DYING }
 
 var hp: int = 3
 var alive: bool = true
@@ -17,6 +17,11 @@ var _anim: AnimationPlayer = null
 var _playing: String = ""
 var _wait: float = 0.0
 var _climb: float = 0.0
+var _freeze: float = 0.0
+var _squash: float = 0.0
+var _flash: float = 0.0
+var _sink: float = 0.0
+var _flash_mat: StandardMaterial3D = null
 
 
 func setup(seed_value: int, min_corner: Vector3, max_corner: Vector3, who: Node3D) -> void:
@@ -31,16 +36,25 @@ func setup(seed_value: int, min_corner: Vector3, max_corner: Vector3, who: Node3
 	scale = Vector3.ONE
 	position.y = 0.0
 	_anim = _find_player(self)
+	_ensure_flash()
+	_clear_flash()
 	rotation.y = 0.0
 	_pick_target()
 	_play("idle")
 
 
 func step(delta: float, neighbours: Array[Node3D]) -> void:
+	_step_feedback(delta)
 	if state == State.DEAD:
+		return
+	if state == State.DYING:
+		_step_death(delta)
 		return
 	if state == State.CLIMB:
 		_step_climb(delta)
+		return
+	if _freeze > 0.0:
+		_freeze -= delta
 		return
 	var look: float = float(Config.MAP["bear_look_range"])
 	if player != null and global_position.distance_to(player.global_position) <= look:
@@ -70,10 +84,18 @@ func step(delta: float, neighbours: Array[Node3D]) -> void:
 	_keep_off_player()
 
 
-func take_hit(damage: int) -> void:
-	if not alive or state == State.CLIMB:
+func take_hit(damage: int, from: Vector3) -> void:
+	if not alive or state == State.CLIMB or state == State.DYING:
 		return
 	hp = maxi(hp - damage, 0)
+	_freeze = float(Config.BEARS["hit_freeze"])
+	_squash = float(Config.BEARS["hit_squash_time"])
+	_flash = float(Config.BEARS["flash_time"])
+	_show_flash()
+	var away := Vector3(global_position.x - from.x, 0.0, global_position.z - from.z)
+	if away.length_squared() > 0.0001:
+		global_position += away.normalized() * float(Config.BEARS["hit_push"])
+		_clamp_to_field()
 	_play("flinch")
 	_playing = "flinch"
 
@@ -82,11 +104,11 @@ func kill() -> void:
 	if not alive:
 		return
 	alive = false
-	state = State.DEAD
-	visible = false
-	position.y = 0.0
-	scale = Vector3.ONE
-	_playing = ""
+	state = State.DYING
+	_sink = 0.0
+	_freeze = float(Config.BEARS["death_freeze"])
+	_play("death")
+	_playing = "death"
 
 
 func begin_climb(at: Vector3) -> void:
@@ -98,6 +120,67 @@ func begin_climb(at: Vector3) -> void:
 	scale = Vector3(0.35, 0.2, 0.35)
 	hp = int(Config.BEARS["polar_hp"])
 	_play("idle")
+
+
+func _step_feedback(delta: float) -> void:
+	if _flash > 0.0:
+		_flash -= delta
+		if _flash <= 0.0:
+			_clear_flash()
+	if _squash > 0.0 and state != State.DYING and state != State.CLIMB:
+		_squash -= delta
+		var span: float = float(Config.BEARS["hit_squash_time"])
+		var t: float = 1.0 - clampf(_squash / span, 0.0, 1.0)
+		var squash: float = float(Config.BEARS["hit_squash"])
+		var amount: float = squash if t < 0.5 else lerpf(squash, 1.0, (t - 0.5) * 2.0)
+		scale = Vector3(1.0 / amount, amount, 1.0 / amount)
+		if _squash <= 0.0:
+			scale = Vector3.ONE
+
+
+func _step_death(delta: float) -> void:
+	if _freeze > 0.0:
+		_freeze -= delta
+		return
+	_sink += delta
+	var duration: float = float(Config.BEARS["death_sink"])
+	var t: float = clampf(_sink / duration, 0.0, 1.0)
+	position.y = lerpf(0.0, -float(Config.BEARS["sink_depth"]), t)
+	var pop: float = 1.0 + 0.25 * sin(t * PI)
+	scale = Vector3(pop, lerpf(1.0, 0.2, t), pop)
+	if t >= 1.0:
+		visible = false
+		state = State.DEAD
+		position.y = 0.0
+		scale = Vector3.ONE
+		_clear_flash()
+
+
+func _ensure_flash() -> void:
+	if _flash_mat != null:
+		return
+	_flash_mat = StandardMaterial3D.new()
+	_flash_mat.albedo_color = Color(1, 1, 1)
+	_flash_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+
+
+func _show_flash() -> void:
+	_set_overlay(_flash_mat)
+
+
+func _clear_flash() -> void:
+	_set_overlay(null)
+
+
+func _set_overlay(mat: Material) -> void:
+	_apply_overlay(self, mat)
+
+
+func _apply_overlay(node: Node, mat: Material) -> void:
+	if node is MeshInstance3D:
+		(node as MeshInstance3D).material_overlay = mat
+	for child: Node in node.get_children():
+		_apply_overlay(child, mat)
 
 
 func _step_climb(delta: float) -> void:

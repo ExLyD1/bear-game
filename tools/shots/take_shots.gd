@@ -73,6 +73,12 @@ func _process(_delta: float) -> bool:
 		_save_shot("mid_swing_%dx%d" % [width, height])
 	if waited == 64:
 		_save_contact_sheet_from(swing_frames, "hunter_swing_%dx%d" % [width, height])
+	if waited == 66:
+		_save_shot("bear_hit_%dx%d" % [width, height])
+	if waited == 78:
+		_kill_staged_bear()
+	if waited == 96:
+		_save_shot("bear_death_%dx%d" % [width, height])
 		quit(1 if failed else 0)
 	return false
 
@@ -111,6 +117,17 @@ func _stage_swing() -> void:
 	var field_node: Node = main.get_node_or_null("BearField")
 	if field_node != null:
 		field_node.set_process(false)
+
+
+func _kill_staged_bear() -> void:
+	if main == null:
+		return
+	var field: Node = main.get_node_or_null("BearField")
+	if field == null:
+		return
+	var bear: Node3D = _living_bear(field)
+	if bear != null:
+		field.kill_bear(bear)
 
 
 func _living_bear(field: Node) -> Node3D:

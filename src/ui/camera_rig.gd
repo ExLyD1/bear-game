@@ -37,6 +37,7 @@ var _follow_weight: float = 0.0
 ## False until the first _process tick has placed the camera. The first frame snaps
 ## to the exact desired transform instead of sliding in from the scene origin.
 var _placed: bool = false
+var _nudge: float = 0.0
 
 ## 0 is an empty back, 1 is a full stack. The carry system sets this later.
 var stack_ratio: float = 0.0
@@ -69,6 +70,7 @@ func _ready() -> void:
 	fov = float(Config.CAMERA["fov"])
 
 	_target = _resolve_target()
+	Events.bear_hit.connect(_on_bear_hit)
 	if _target == null:
 		push_error(
 			"camera_rig.gd: no follow target. Set the 'target_path' export on '%s' "
@@ -134,7 +136,14 @@ func _process(delta: float) -> void:
 		return
 
 	global_position = global_position.lerp(desired, t)
+	if _nudge > 0.0:
+		_nudge = maxf(_nudge - delta, 0.0)
+		global_position.z += float(Config.CAMERA["hit_nudge"]) * (_nudge / 0.08)
 	# Rewritten every frame rather than set once, so nothing else can drift it.
 	# No look_at: the tilt is fixed by design, and look_at would jitter frame to
 	# frame and degenerate when the camera is directly above the target.
 	global_rotation = _fixed_rotation
+
+
+func _on_bear_hit(_bear: Node3D, _pos: Vector3) -> void:
+	_nudge = 0.08

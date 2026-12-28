@@ -74,7 +74,7 @@ func _resolve_hits() -> void:
 		var angle: float = forward.angle_to(offset / dist)
 		if angle > half_arc:
 			continue
-		bear.take_hit(damage)
+		bear.take_hit(damage, _player.global_position)
 		Events.bear_hit.emit(bear, bear.global_position)
 		if bear.hp <= 0:
 			_field.kill_bear(bear)

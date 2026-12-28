@@ -13,3 +13,4 @@ One line each: date, decision, reason.
 - 2026-12-28, phase 1 critic failed. Fixed facing, feet, fence collision, floor coverage, idle joystick, spear and coat. Left the stage-1 dirt yard and FOV 55, because SPEC 7 and 12 name both.
 - 2026-12-28, bear look range is 7.5 m, because the front row stands about 6.4 m from the hunter at the gate and should already be looking at him.
 - 2026-12-28, the hunter swing sweeps the spear behind, then low and forward, and the spear is longer, because a vertical poke disappeared under the game camera.
+- 2026-12-28, a hit pushes a bear 0.08 m, because bears stand about 2.1 m away and a larger shove would put them outside the 2.2 m hit radius.
