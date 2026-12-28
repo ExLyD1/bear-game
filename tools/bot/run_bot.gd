@@ -175,8 +175,12 @@ func _play_core() -> void:
 		_was_carrying = true
 		if _trip_started_s < 0.0:
 			_trip_started_s = elapsed
+	var drop: Vector3 = Vector3(0.0, 0.0, 0.0)
+	if carried > 0 and player.global_position.distance_to(drop) <= 1.5:
+		_release_move()
+		return
 	if carried >= capacity:
-		_walk_to(_through_gate(Vector3(0.0, 0.0, 0.0)))
+		_walk_to(_through_gate(drop))
 		if carried == 0 and _was_carrying and _trip_started_s >= 0.0:
 			trip_samples.append(elapsed - _trip_started_s)
 			_trip_started_s = -1.0

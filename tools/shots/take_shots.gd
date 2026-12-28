@@ -73,6 +73,8 @@ func _process(_delta: float) -> bool:
 		_stage_swing()
 	if waited > 48 and waited < 130:
 		_hold_swing_stage()
+	if waited > 48 and waited < 78:
+		_hide_loose_meat()
 	if waited >= 52 and waited < 64:
 		var swing_img: Image = _grab()
 		if swing_img != null:
