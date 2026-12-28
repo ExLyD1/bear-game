@@ -15,6 +15,7 @@ func _init() -> void:
 	_add_border(main)
 	_add_lights(main)
 	_add_player(main)
+	_add_snow(main)
 	_add_hud(main)
 
 	lib.save_scene(main, "res://scenes/main.tscn")
@@ -376,6 +377,13 @@ func _add_lights(main: Node3D) -> void:
 	world.name = "WorldEnvironment"
 	world.environment = env
 	main.add_child(world)
+
+
+func _add_snow(main: Node3D) -> void:
+	var snow := Node3D.new()
+	snow.name = "Snow"
+	snow.set_script(load("res://src/ui/snow_fx.gd"))
+	main.add_child(snow)
 
 
 func _add_player(main: Node3D) -> void:

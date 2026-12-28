@@ -3,7 +3,7 @@
 One line is one feature and at least one commit with its ID in square brackets. Tick a box only when
 `python3 tools/gate.py fast` is green and you saw the feature work. Details are in SPEC.md.
 
-**Next step:** F1.6. Footprints, snow puffs and falling snow.
+**Next step:** F2.1. Copy economy tables from SPEC section 8 into Config and match econ_sim.py.
 
 ## Phase 0: Foundation
 - [x] F0.1 `tools/setup.sh` installs the whole toolchain into `.toolchain/` (section 5)
@@ -19,7 +19,7 @@ One line is one feature and at least one commit with its ID in square brackets. 
 - [x] F1.3 Camp stage 1: ground, fence, gate, light that shows shapes on snow (4.4, 7)
 - [x] F1.4 Forest, rocks, hills and borders; the edge of the world is never visible
 - [x] F1.5 Camera with FOV in Config, zoom for tall stacks; safe on 16:9 to 21:9
-- [ ] F1.6 Footprints, snow puffs and falling snow
+- [x] F1.6 Footprints, snow puffs and falling snow
 
 ## Phase 2: Bears
 - [ ] F2.1 Economy tables from section 8 in Config, with a test that keeps them equal to `econ_sim.py`

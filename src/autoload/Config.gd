@@ -63,6 +63,20 @@ const UI: Dictionary = {
 	"joystick_zone_top": 0.40,    # lower 60% of the screen
 }
 
+## F1.6 — footprints, running puffs and falling snow. Counts are pool sizes.
+const SNOW: Dictionary = {
+	"footprint_count": 48,
+	"footprint_life": 2.6,
+	"footprint_spacing": 0.55,
+	"puff_count": 16,
+	"puff_life": 0.45,
+	"flake_count": 90,
+	"flake_box": 7.0,
+	"flake_height": 5.5,
+	"flake_speed": 1.4,
+	"move_threshold": 0.4,
+}
+
 ## M1 — bear field: pooling, wander, HP, death, respawn.
 const BEARS: Dictionary = {}
 
