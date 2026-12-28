@@ -16,9 +16,10 @@ out = sys.argv[-1]
 reset_scene()
 
 STONE = material("stone", (0.42, 0.44, 0.48))
-LOG = material("log", (0.36, 0.22, 0.12))
-PAN = material("pan", (0.18, 0.18, 0.20))
-EMBER = material("ember", (0.86, 0.38, 0.12))
+LOG = material("log", (0.55, 0.32, 0.16))
+PAN = material("pan", (0.28, 0.28, 0.30))
+EMBER = material("ember", (0.95, 0.42, 0.10))
+FLAME = material("flame", (0.98, 0.62, 0.16))
 parts: list = []
 
 for i in range(8):
@@ -35,8 +36,9 @@ for i in range(8):
 
 box("log_a", (0.0, 0.0, 0.22), (1.15, 0.16, 0.16), "root", LOG, parts)
 box("log_b", (0.0, 0.0, 0.34), (0.16, 1.15, 0.16), "root", LOG, parts)
-blob("ember", (0.0, 0.0, 0.28), (0.28, 0.28, 0.12), "root", EMBER, parts, subdiv=1)
-blob("pan", (0.0, 0.0, 0.52), (0.48, 0.48, 0.06), "root", PAN, parts, subdiv=1)
+blob("ember", (0.0, 0.0, 0.28), (0.32, 0.32, 0.14), "root", EMBER, parts, subdiv=1)
+blob("flame", (0.0, 0.0, 0.62), (0.18, 0.18, 0.28), "root", FLAME, parts, subdiv=1)
+blob("pan", (0.0, 0.0, 0.48), (0.52, 0.52, 0.07), "root", PAN, parts, subdiv=1)
 
 mesh = join_parts(parts, "Fire")
 print("TRIS", triangle_count(mesh))

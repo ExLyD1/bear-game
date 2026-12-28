@@ -217,6 +217,10 @@ func _stage_deposit() -> void:
 	player.global_position = Vector3(0.0, 0.0, 0.0)
 	if carry != null:
 		carry.set("carried", 5)
+	var pool: Node = main.get_node_or_null("MeatPool")
+	if pool != null:
+		for piece: Node3D in pool.pieces:
+			piece.visible = false
 
 
 func _set_capacity(value: int) -> void:
