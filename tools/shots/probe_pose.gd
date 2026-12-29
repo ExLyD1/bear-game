@@ -104,6 +104,7 @@ func _save(name: String) -> void:
 	var img: Image = root.get_viewport().get_texture().get_image()
 	var crop: Image = img.get_region(Rect2i(280, 620, 560, 520))
 	crop.save_png("/tmp/probe_pose/%s.png" % name)
+	img.save_png("/tmp/probe_pose/full_%s.png" % name)
 	print("pose ", name)
 
 
