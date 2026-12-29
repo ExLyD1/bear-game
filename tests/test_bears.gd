@@ -90,6 +90,26 @@ func test_the_field_returns_to_two_living_bears_within_three_seconds() -> void:
 	assert_int(field.living_count()).is_greater_equal(2)
 
 
+func test_hit_burst_is_a_small_snow_puff_that_can_be_cleared() -> void:
+	var field: Node = await _open_field()
+	var puff_node: MultiMeshInstance3D = field.get_node("RespawnPuffs") as MultiMeshInstance3D
+	assert_object(puff_node).is_not_null()
+	var mesh: SphereMesh = puff_node.multimesh.mesh as SphereMesh
+	assert_object(mesh).is_not_null()
+	assert_float(mesh.radius).is_less(0.45)
+	field.call("_burst", Vector3(0.0, 0.0, -18.0))
+	field.step(0.05)
+	var live: bool = false
+	for i: int in puff_node.multimesh.instance_count:
+		if puff_node.multimesh.get_instance_transform(i).basis.get_scale().x > 0.1:
+			live = true
+	assert_bool(live).is_true()
+	field.call("clear_puffs")
+	var ages: PackedFloat32Array = field.get("_puff_age")
+	for i: int in ages.size():
+		assert_float(ages[i]).is_less(0.0)
+
+
 func test_two_hundred_deaths_create_no_new_nodes() -> void:
 	var field: Node = await _open_field()
 	var before: int = field.get_child_count()

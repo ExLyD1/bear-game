@@ -58,3 +58,6 @@ One line each: date, decision, reason.
 - 2026-12-28, the first-second still is saved before the hunter is moved into Field A, and the north-forest still is taken off the fight line.
 - 2026-12-28, fire flame is larger and raw steaks sit beside the pit, because the deposit still hid the flame under meat.
 - 2026-12-28, stack zoom is 0.28 and the tall-stack cap is 1.28, because a 50-steak tower clipped the FULL tag off the top of the portrait frame.
+- 2026-12-28, combat stills put the hunter south of the bear and freeze the strike pose, because a side-on hold hid the spear and the hit still landed after the swing recovered.
+- 2026-12-28, hit puffs are a small snow burst, because the old 0.82 m sphere read as a white blob sitting in the field.
+- 2026-12-28, the walk sheet and north-forest still stay east of Field A, because Field A now reaches z = -24 and the old forest stand sat inside a fight.

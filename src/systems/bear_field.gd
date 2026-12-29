@@ -155,8 +155,8 @@ func _build_puffs() -> void:
 		_puff_age[i] = -1.0
 		_hide_puff(i)
 	var mesh := SphereMesh.new()
-	mesh.radius = 0.82
-	mesh.height = 1.05
+	mesh.radius = 0.34
+	mesh.height = 0.42
 	mesh.radial_segments = 8
 	mesh.rings = 3
 	var mm := MultiMesh.new()
@@ -177,6 +177,14 @@ func _build_puffs() -> void:
 	_puffs = mm
 
 
+func clear_puffs() -> void:
+	for i: int in _puff_age.size():
+		_puff_age[i] = -1.0
+		_hide_puff(i)
+	if _puffs != null:
+		_puffs.buffer = _puff_buf
+
+
 func _burst(at: Vector3) -> void:
 	var i: int = _puff_cursor
 	_puff_cursor = (_puff_cursor + 1) % _puff_age.size()
@@ -195,7 +203,7 @@ func _step_puffs(delta: float) -> void:
 			_puff_age[i] = -1.0
 			_hide_puff(i)
 			continue
-		var grow: float = lerpf(1.25, 2.15, t) * (1.0 - t * 0.22)
+		var grow: float = lerpf(0.95, 1.45, t) * (1.0 - t * 0.18)
 		_write_puff(i, grow)
 	if _puffs != null:
 		_puffs.buffer = _puff_buf

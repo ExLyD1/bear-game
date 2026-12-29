@@ -81,7 +81,7 @@ func _process(_delta: float) -> bool:
 	if waited == 6:
 		_queue_shot("first_second_%dx%d" % [width, height])
 	if waited == 14 and first_saved and player != null:
-		player.global_position = Vector3(0.0, 0.0, -16.6)
+		player.global_position = Vector3(9.2, 0.0, -8.4)
 		player.rotation.y = PI
 		player.velocity = Vector3.ZERO
 		_snap_camera()
@@ -93,15 +93,17 @@ func _process(_delta: float) -> bool:
 		Input.action_release("move_up")
 		_save_contact_sheet("hunter_walk_%dx%d" % [width, height])
 	if waited == 78 and player != null:
-		player.global_position = Vector3(4.2, 0.0, -20.4)
+		player.global_position = Vector3(9.0, 0.0, -11.6)
 		player.rotation.y = PI
 		player.velocity = Vector3.ZERO
+		_clear_field_puffs()
 		_snap_camera()
 	if waited == 82:
 		_queue_shot("north_forest_%dx%d" % [width, height])
 	if waited == 90 and player != null:
-		player.global_position = Vector3(0.0, 0.0, -17.4)
+		player.global_position = Vector3(0.0, 0.0, -16.4)
 		player.rotation.y = PI
+		_clear_field_puffs()
 		_snap_camera()
 	if waited == 92:
 		_queue_shot("bear_field_%dx%d" % [width, height])
@@ -119,16 +121,20 @@ func _process(_delta: float) -> bool:
 		flash_held += 1
 	else:
 		flash_held = 0
-	if not swing_saved and waited >= 112 and _swing_is_striking():
+	if not swing_saved and waited >= 112 and _swing_is_winding():
+		_freeze_hunter_pose()
 		_queue_shot("mid_swing_%dx%d" % [width, height])
 	if waited == 150 and not swing_saved:
+		_freeze_hunter_pose()
 		_queue_shot("mid_swing_%dx%d" % [width, height])
 	if waited == 168:
 		_save_contact_sheet_from(swing_frames, "hunter_swing_%dx%d" % [width, height])
-	if not hit_saved and swing_saved and waited >= 112 and flash_held >= 2:
+	if not hit_saved and swing_saved and waited >= 112 and _swing_is_striking() and flash_held >= 1:
+		_freeze_hunter_pose()
 		_queue_shot("bear_hit_%dx%d" % [width, height])
 	if waited == 170:
 		if not hit_saved:
+			_freeze_hunter_pose()
 			_queue_shot("bear_hit_%dx%d" % [width, height])
 	if waited == 176:
 		_restage_if_dead()
@@ -138,14 +144,14 @@ func _process(_delta: float) -> bool:
 		swing_frames.clear()
 	if waited >= 176 and waited <= 231 and (waited - 176) % 5 == 0:
 		_grab_sheet_frame(swing_frames)
-	if not death_saved and waited >= 182 and (_staged_is_popping() or _meat_peak() > 1.6):
+	if not death_saved and waited >= 182 and _meat_peak() > 2.0:
 		_queue_shot("bear_death_%dx%d" % [width, height])
 	if waited == 234:
 		if not death_saved:
 			_queue_shot("bear_death_%dx%d" % [width, height])
 		_save_contact_sheet_from(swing_frames, "bear_death_%dx%d" % [width, height])
 		swing_frames.clear()
-	if not drop_saved and waited >= 177 and _meat_burst_is_clear():
+	if not drop_saved and waited >= 177 and _meat_peak() > 1.85:
 		_queue_shot("meat_drop_%dx%d" % [width, height])
 	if waited == 250:
 		if not drop_saved:
@@ -240,8 +246,10 @@ func _mark_saved(stem: String) -> void:
 		first_saved = true
 	elif stem.begins_with("mid_swing_"):
 		swing_saved = true
+		_unfreeze_hunter_pose()
 	elif stem.begins_with("bear_hit_"):
 		hit_saved = true
+		_unfreeze_hunter_pose()
 	elif stem.begins_with("bear_death_"):
 		death_saved = true
 	elif stem.begins_with("meat_drop_"):
@@ -295,9 +303,9 @@ func _stage_swing() -> void:
 		other.visible = false
 		other.global_position = Vector3(-20.0 - float(i), -4.0, -20.0)
 	staged_bear = bear
-	bear.global_position = Vector3(-0.70, 0.0, -18.75)
-	player.global_position = Vector3(1.55, 0.0, -18.75)
-	player.rotation.y = -PI * 0.5
+	bear.global_position = Vector3(0.0, 0.0, -19.30)
+	player.global_position = Vector3(0.0, 0.0, -17.15)
+	player.rotation.y = PI
 	# Leave the field running so flash, squash and the death sink still step.
 	# _hold_swing_stage keeps this same bear in place.
 
@@ -526,6 +534,16 @@ func _meat_is_mid_flight() -> bool:
 	return _meat_peak() > 0.45
 
 
+func _swing_is_winding() -> bool:
+	if player == null:
+		return false
+	var combat: Node = player.get_node_or_null("Combat")
+	if combat == null or not bool(combat.get("swinging")):
+		return false
+	var elapsed: float = float(combat.get("_elapsed"))
+	return elapsed >= 0.12 and elapsed <= 0.22
+
+
 func _swing_is_striking() -> bool:
 	if player == null:
 		return false
@@ -533,7 +551,45 @@ func _swing_is_striking() -> bool:
 	if combat == null or not bool(combat.get("swinging")):
 		return false
 	var elapsed: float = float(combat.get("_elapsed"))
-	return elapsed >= 0.20 and elapsed <= 0.34
+	return elapsed >= 0.24 and elapsed <= 0.36
+
+
+func _hunter_anim() -> AnimationPlayer:
+	if player == null:
+		return null
+	return _find_anim(player.get_node_or_null("Hunter"))
+
+
+func _find_anim(node: Node) -> AnimationPlayer:
+	if node == null:
+		return null
+	if node is AnimationPlayer:
+		return node as AnimationPlayer
+	for child: Node in node.get_children():
+		var found: AnimationPlayer = _find_anim(child)
+		if found != null:
+			return found
+	return null
+
+
+func _freeze_hunter_pose() -> void:
+	var anim: AnimationPlayer = _hunter_anim()
+	if anim != null:
+		anim.speed_scale = 0.0
+
+
+func _unfreeze_hunter_pose() -> void:
+	var anim: AnimationPlayer = _hunter_anim()
+	if anim != null:
+		anim.speed_scale = 1.0
+
+
+func _clear_field_puffs() -> void:
+	if main == null:
+		return
+	var field: Node = main.get_node_or_null("BearField")
+	if field != null and field.has_method("clear_puffs"):
+		field.call("clear_puffs")
 
 
 func _freeze_pickup_flight() -> void:
@@ -631,9 +687,9 @@ func _hold_swing_stage() -> void:
 	if staged_bear != null and staged_bear.alive:
 		if waited < 176:
 			staged_bear.hp = 99
-		staged_bear.global_position = Vector3(-0.70, 0.0, -18.75)
-		player.global_position = Vector3(1.55, 0.0, -18.75)
-		player.rotation.y = -PI * 0.5
+		staged_bear.global_position = Vector3(0.0, 0.0, -19.30)
+		player.global_position = Vector3(0.0, 0.0, -17.15)
+		player.rotation.y = PI
 		player.velocity = Vector3.ZERO
 		return
 	if player != null and waited < 250:
