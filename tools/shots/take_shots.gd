@@ -28,6 +28,8 @@ var pending_stem: String = ""
 var pending_frames: int = 0
 var flash_held: int = 0
 var first_saved: bool = false
+var forest_saved: bool = false
+var field_saved: bool = false
 
 
 func _init() -> void:
@@ -100,24 +102,27 @@ func _process(_delta: float) -> bool:
 		_snap_camera()
 	if waited == 82:
 		_queue_shot("north_forest_%dx%d" % [width, height])
-	if waited == 90 and player != null:
+	if forest_saved and not field_saved and player != null:
+		var first_field_stand: bool = player.global_position.z > -10.6
 		player.global_position = Vector3(0.0, 0.0, -10.4)
 		player.rotation.y = PI
+		player.velocity = Vector3.ZERO
 		_clear_field_puffs()
 		_hold_field(false)
-		_snap_camera()
-	if waited == 92:
+		if first_field_stand:
+			_snap_camera()
+	if forest_saved and not field_saved and pending_frames == 0:
 		_queue_shot("bear_field_%dx%d" % [width, height])
-	if waited == 96:
+	if field_saved and waited >= 96 and staged_bear == null:
 		_hold_field(true)
 		_set_carry_active(false)
 		_stage_swing()
 		_snap_camera()
-	if waited > 96 and waited < 250:
+	if staged_bear != null and waited < 250:
 		_hold_swing_stage()
-	if waited > 96 and waited < 176:
+	if staged_bear != null and waited < 176:
 		_hide_loose_meat()
-	if waited >= 112 and waited <= 167 and (waited - 112) % 5 == 0:
+	if staged_bear != null and waited >= 112 and waited <= 167 and (waited - 112) % 5 == 0:
 		_grab_sheet_frame(swing_frames)
 	if _staged_is_flashing():
 		flash_held += 1
@@ -246,6 +251,10 @@ func _queue_shot(stem: String) -> void:
 func _mark_saved(stem: String) -> void:
 	if stem.begins_with("first_second_"):
 		first_saved = true
+	elif stem.begins_with("north_forest_"):
+		forest_saved = true
+	elif stem.begins_with("bear_field_"):
+		field_saved = true
 	elif stem.begins_with("mid_swing_"):
 		swing_saved = true
 		_unfreeze_hunter_pose()

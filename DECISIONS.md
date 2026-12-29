@@ -63,3 +63,5 @@ One line each: date, decision, reason.
 - 2026-12-28, the walk sheet and north-forest still stay east of Field A, because Field A now reaches z = -24 and the old forest stand sat inside a fight.
 - 2026-12-28, combat stills offset the hunter to the bear's south-east, because a straight south stand stacked the two bodies on the portrait camera.
 - 2026-12-28, the spear is 1.05 m and the bear-field still stands south of the herd, because a longer shaft and a closer stand made the hunter and bear share one silhouette.
+- 2026-12-28, the bear-field still is saved before combat staging starts, because a five-frame capture delay photographed the staged fight instead of the herd.
+- 2026-12-28, the spear shaft is 0.82 m, because a 1.05 m shaft still crossed the bear at hit range.
