@@ -26,7 +26,7 @@ func test_stack_and_arena_zoom_scale_the_offset() -> void:
 	camera.stack_ratio = 1.0
 	camera.in_arena = false
 	var stack_scale: float = 1.0 + float(Config.CAMERA["stack_zoom"])
-	assert_float(stack_scale).is_equal_approx(1.15, 0.001)
+	assert_float(stack_scale).is_equal_approx(1.28, 0.001)
 	camera.in_arena = true
 	assert_float(float(Config.CAMERA["arena_zoom"])).is_equal_approx(1.30, 0.001)
 	# One process step must start moving the rig outward from the base offset.

@@ -57,3 +57,4 @@ One line each: date, decision, reason.
 - 2026-12-28, the hunter is drawn at 1.45 scale and the spear hangs along the hip, because 1.25 still lost the hunting frame to the bears.
 - 2026-12-28, the first-second still is saved before the hunter is moved into Field A, and the north-forest still is taken off the fight line.
 - 2026-12-28, fire flame is larger and raw steaks sit beside the pit, because the deposit still hid the flame under meat.
+- 2026-12-28, stack zoom is 0.28 and the tall-stack cap is 1.28, because a 50-steak tower clipped the FULL tag off the top of the portrait frame.

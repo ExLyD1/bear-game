@@ -31,7 +31,7 @@ const CAMERA: Dictionary = {
 	"follow_lerp_weight": 8.0,    # 1/s, exponential smoothing: 1.0 - exp(-weight * delta)
 	"fov": 55.0,                  # degrees, horizontal because the rig keeps width (SPEC 7)
 	"look_height": 1.1,           # m above the feet, so the body sits nearer the middle of the screen
-	"stack_zoom": 0.15,           # extra pull-back at a full stack
+	"stack_zoom": 0.28,           # extra pull-back at a full stack
 	"arena_zoom": 1.30,           # framing scale in the giant's arena
 	"hit_nudge": 0.05,            # m, camera kick when a bear is hit
 }
@@ -175,9 +175,9 @@ const CARRY: Dictionary = {
 	"tag_outline": 10,
 	"tag_pixel": 0.0075,
 	"stack_drawn": 20,
-	"stack_piece_h": 0.24,
+	"stack_piece_h": 0.22,
 	"stack_back": 0.78,
-	"stack_base": 1.78,
+	"stack_base": 1.64,
 	"stack_spring": 11.0,
 	"stack_damp": 5.5,
 	"stack_lean": 0.32,
@@ -185,7 +185,7 @@ const CARRY: Dictionary = {
 	"stack_squash_time": 0.12,
 	"stack_yaw": 0.4,
 	"stack_scale": 1.15,
-	"stack_tall_max": 1.55,
+	"stack_tall_max": 1.28,
 }
 
 ## M4 — raw -> cooked timers, rack stock.
