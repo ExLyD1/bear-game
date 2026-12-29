@@ -125,9 +125,9 @@ const BEARS: Dictionary = {
 	"respawn_min": 6.0,
 	"respawn_max": 8.0,
 	"giant_respawn": 25.0,
-	"separation": 2.0,
+	"separation": 2.15,
 	"player_gap": 2.3,
-	"spawn_gap": 2.2,
+	"spawn_gap": 2.4,
 	"turn_speed": 3.2,
 	"climb_seconds": 0.7,
 	"sink_depth": 1.15,
@@ -159,9 +159,9 @@ const BEARS: Dictionary = {
 	"fight_turn": 7.0,
 	"sidestep_speed": 3.0,
 	"sidestep_x": 1.7,
-	"approach_speed": 0.8,
+	"approach_speed": 1.1,
 	"approach_stop": 2.6,
-	"pair_spread": 2.3,
+	"pair_spread": 2.4,
 	"wander_min": 2.5,
 	"wander_max": 5.0,
 	"flinch_time": 0.34,
@@ -170,12 +170,12 @@ const BEARS: Dictionary = {
 	"clip_blend": 0.1,
 	"death_pop": 0.22,
 	"death_pop_time": 0.2,
-	"death_sink_from": 0.55,      # share of the death spent rolling before sinking
+	"death_sink_from": 0.62,
 	"puff_speed": 3.2,
 	"death_puff_count": 7,
 	"death_puff_scale": 0.6,
 	"death_puff_speed": 5.0,
-	"wander_reach": 4.0,
+	"wander_reach": 3.5,
 	"rest_min": 0.8,
 	"rest_max": 2.5,
 	"home_bias": 0.35,            # pull of wander targets toward the middle of the field
@@ -257,9 +257,9 @@ const CARRY: Dictionary = {
 	"stack_piece_h": 0.25,
 	"stack_back": 0.64,
 	"stack_base": 2.08,
-	"stack_spring": 70.0,
-	"stack_damp": 5.0,
-	"stack_lean": 0.06,
+	"stack_spring": 60.0,
+	"stack_damp": 3.2,
+	"stack_lean": 0.07,
 	"stack_squash": 0.82,
 	"stack_squash_time": 0.12,
 	"stack_yaw": 0.35,
@@ -270,12 +270,13 @@ const CARRY: Dictionary = {
 	"tumble": 0.25,
 	"pickup_stagger": 0.07,
 	"loose_margin": 1.8,          # m outside the field that meat may land
-	"tag_gap": 0.85,
+	"tag_gap": 1.2,
 	"tag_color": "#fff3d6",
 	"tag_full_color": "#ffc93c",
 	"tag_outline_color": "#1b2430",
-	"stack_max_lean": 1.5,
+	"stack_max_lean": 2.0,
 	"stack_tall_from": 20,        # above this the tower grows toward stack_tall_max at 50
+	"tag_fall": 3.0,              # 1/s, how quickly the tag follows a shrinking tower
 }
 
 ## M4 — raw -> cooked timers, rack stock.

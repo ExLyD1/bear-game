@@ -329,7 +329,7 @@ func _pine_spots() -> Array[Vector3]:
 		var x: float = -edge - 2.0 + float(row) * 1.5
 		while x <= edge + 2.0:
 			spots.append(Vector3(x + rng.randf_range(-0.8, 0.8), 0.0, north - float(row) * 4.0 - rng.randf_range(0.0, 2.0)))
-			x += 3.2
+			x += rng.randf_range(3.6, 5.2)
 	return spots
 
 

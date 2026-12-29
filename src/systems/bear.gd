@@ -11,6 +11,7 @@ var field_max: Vector3 = Vector3(8, 0, -15)
 var player: Node3D = null
 var partner: Node3D = null
 var curious: bool = true
+var home: Vector3 = Vector3.ZERO
 var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 var respawn_left: float = 0.0
 
@@ -43,6 +44,7 @@ func setup(seed_value: int, min_corner: Vector3, max_corner: Vector3, who: Node3
 	visible = true
 	scale = Vector3.ONE
 	position.y = 0.0
+	home = global_position
 	_side = 1.0 if seed_value % 2 == 0 else -1.0
 	_anim = _find_player(self)
 	if _anim != null:
@@ -320,7 +322,7 @@ func _pick_target() -> void:
 	else:
 		var reach: float = float(Config.BEARS["wander_reach"])
 		_target = global_position + Vector3(rng.randf_range(-reach, reach), 0.0, rng.randf_range(-reach, reach))
-		_target = _target.lerp((field_min + field_max) * 0.5, float(Config.BEARS["home_bias"]))
+		_target = _target.lerp(home, float(Config.BEARS["home_bias"]))
 	_target.x = clampf(_target.x, field_min.x + 0.6, field_max.x - 0.6)
 	_target.z = clampf(_target.z, field_min.z + 0.6, field_max.z - 0.6)
 	_wait = rng.randf_range(float(Config.BEARS["wander_min"]), float(Config.BEARS["wander_max"]))

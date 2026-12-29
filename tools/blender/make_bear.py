@@ -90,10 +90,10 @@ def death(t: float) -> None:
     k = min(1.0, t / 0.35)
     k = 1 - (1 - k) ** 3
     hop = math.sin(math.pi * min(1.0, t / 0.35)) * 0.45
-    roll = 2.4 * k
+    roll = 1.75 * k
     pose["root"].rotation_euler.z = roll
     # Pivot about the middle of the body so it lands where it stood.
-    pose["root"].location.y = 1.0 - math.cos(roll) - 0.3 * k + hop
+    pose["root"].location.y = 1.0 - math.cos(roll) - 0.4 * k + hop
     pose["root"].location.x = math.sin(roll)
     pose["head"].rotation_euler.z = 0.4 * k
     kick = 0.35 * sine(t * 3) * (1 - t)

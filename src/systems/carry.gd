@@ -21,6 +21,7 @@ var _lean_vel: Vector3 = Vector3.ZERO
 var _prev_pos: Vector3 = Vector3.ZERO
 var _base: Vector3 = Vector3.ZERO
 var _squash: float = 0.0
+var _tag_lift: float = 0.0
 var _screen_up: Vector3 = Vector3.UP
 var _color: Color = Color.WHITE
 var _full_color: Color = Color.WHITE
@@ -75,7 +76,7 @@ func step(delta: float) -> void:
 	var room: int = GameState.capacity - carried - int(_pool.call("flying_count"))
 	_pool.call("begin_pickups", _player.global_position, maxi(room, 0))
 	_update_stack(delta)
-	_update_tag()
+	_update_tag(delta)
 
 
 ## World position where the next piece lands, and where a poured piece leaves.
@@ -89,7 +90,7 @@ func _shelf() -> Vector3:
 	return _player.global_transform * Vector3(0.0, float(Config.CARRY["stack_base"]), -float(Config.CARRY["stack_back"]))
 
 
-func _update_tag() -> void:
+func _update_tag(delta: float) -> void:
 	_tag.visible = carried > 0
 	if carried != _shown_count or GameState.capacity != _shown_capacity:
 		_shown_count = carried
@@ -98,13 +99,17 @@ func _update_tag() -> void:
 		_tag.text = Words.FULL if full else "%d/%d" % [carried, GameState.capacity]
 		_tag.modulate = _full_color if full else _color
 	if not _tag.visible:
+		_tag_lift = 0.0
 		return
 	# Offset along the screen's up axis, so the gap looks the same on any tower.
 	var at: Vector3 = stack_top()
 	var lowest: float = _player.global_position.y + float(Config.CARRY["tag_height"])
-	at += _screen_up * (float(Config.CARRY["tag_gap"]) + sin(_bob) * float(Config.CARRY["tag_bob"]))
+	at += _screen_up * float(Config.CARRY["tag_gap"])
 	at.y = maxf(at.y, lowest)
-	_tag.global_position = at
+	var lift: float = at.y - _player.global_position.y
+	_tag_lift = lift if lift > _tag_lift else lerpf(_tag_lift, lift, minf(delta * float(Config.CARRY["tag_fall"]), 1.0))
+	at.y = _player.global_position.y + _tag_lift
+	_tag.global_position = at + _screen_up * sin(_bob) * float(Config.CARRY["tag_bob"])
 
 
 func take_one() -> bool:
@@ -180,12 +185,15 @@ func _update_stack(delta: float) -> void:
 	vel.y = 0.0
 	vel = vel.limit_length(float(GameState.walk_speed))
 	var target: Vector3 = -vel * float(Config.CARRY["stack_lean"])
+	target = target.limit_length(float(Config.CARRY["stack_max_lean"]) * 0.7 / maxf(float(_drawn_count()) * _gap(), 1.0))
 	_lean_vel += ((target - _lean) * float(Config.CARRY["stack_spring"]) - _lean_vel * float(Config.CARRY["stack_damp"])) * delta
 	_lean += _lean_vel * delta
 	var drawn: int = _drawn_count()
 	var tall: float = float(drawn) * _gap()
-	if tall > 0.0:
-		_lean = _lean.limit_length(float(Config.CARRY["stack_max_lean"]) / tall)
+	var limit: float = float(Config.CARRY["stack_max_lean"]) / maxf(tall, 1.0)
+	if _lean.length() > limit:
+		_lean = _lean.limit_length(limit)
+		_lean_vel *= 0.5
 	_squash = maxf(_squash - delta, 0.0)
 	var width: float = float(Config.CARRY["stack_scale"])
 	var thick: float = width * _gap() / float(Config.CARRY["stack_piece_h"])
