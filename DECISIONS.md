@@ -69,3 +69,5 @@ One line each: date, decision, reason.
 - 2026-12-29, bears keep 2.45 m from the hunter and hits reach 2.55 m, because a 2.1 m gap merged the 1.45-scale hunter with the bear on the portrait camera.
 - 2026-12-29, combat stills stand the hunter south of the bear again, because a side-on stand hid the windup even after the bodies separated.
 - 2026-12-29, the windup still freezes at 0.13 to 0.17 s, because an earlier freeze photographed the spear still hanging at the hip.
+- 2026-12-29, the swing keeps the spear wide on the portrait camera, because a vertical chop foreshortened into a stub beside the hood.
+- 2026-12-29, combat stills put the bear ahead and to the left, because the readable spear travels across that side of the hunter.

@@ -320,9 +320,9 @@ func _stage_swing() -> void:
 		other.visible = false
 		other.global_position = Vector3(-20.0 - float(i), -4.0, -20.0)
 	staged_bear = bear
-	bear.global_position = Vector3(-0.15, 0.0, -19.45)
-	player.global_position = Vector3(0.40, 0.0, -17.00)
-	player.rotation.y = atan2(-0.55, -2.45)
+	bear.global_position = Vector3(-0.95, 0.0, -19.05)
+	player.global_position = Vector3(0.45, 0.0, -17.00)
+	player.rotation.y = atan2(-1.40, -2.05)
 	# Leave the field running so flash, squash and the death sink still step.
 	# _hold_swing_stage keeps this same bear in place.
 
@@ -571,7 +571,7 @@ func _swing_is_striking() -> bool:
 		return false
 	var elapsed: float = float(combat.get("_elapsed"))
 	var damage_at: float = float(Config.COMBAT["damage_at"])
-	return elapsed >= damage_at and elapsed <= damage_at + 0.12
+	return elapsed >= damage_at + 0.02 and elapsed <= damage_at + 0.08
 
 
 func _hunter_anim() -> AnimationPlayer:
@@ -735,9 +735,9 @@ func _hold_swing_stage() -> void:
 	if staged_bear != null and staged_bear.alive:
 		if waited < 176:
 			staged_bear.hp = 99
-		staged_bear.global_position = Vector3(-0.15, 0.0, -19.45)
-		player.global_position = Vector3(0.40, 0.0, -17.00)
-		player.rotation.y = atan2(-0.55, -2.45)
+		staged_bear.global_position = Vector3(-0.95, 0.0, -19.05)
+		player.global_position = Vector3(0.45, 0.0, -17.00)
+		player.rotation.y = atan2(-1.40, -2.05)
 		player.velocity = Vector3.ZERO
 		return
 	if player != null and waited < 250:

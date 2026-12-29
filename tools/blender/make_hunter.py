@@ -90,38 +90,38 @@ def run(t: float) -> None:
 
 
 def swing(t: float) -> None:
-    # Game camera sits behind the hunter. Windup lifts the spear on the right,
-    # the strike sweeps it across the bear, then the body follows through.
+    # Game camera sits behind the hunter. Keep the spear out of the hood:
+    # windup lifts it up and to the right, the strike chops forward, then recover.
     rest = (0.55, 0.0, -0.22)
-    windup = (-0.95, -0.35, -2.85)
-    strike = (1.95, 1.75, 0.70)
-    follow = (1.35, 0.55, 1.45)
+    windup = (0.80, 0.0, -1.80)
+    strike = (1.20, -1.20, -1.80)
+    follow = (0.60, 0.0, -1.20)
     if t < 0.34:
         k = t / 0.34
         _arm_lerp(rest, windup, k)
-        pose["spine"].rotation_euler.y = 1.15 * k
-        pose["spine"].rotation_euler.x = -0.22 * k
-        pose["root"].rotation_euler.y = 0.42 * k
-        pose["arm_l"].rotation_euler.x = -0.35 * k
-        pose["leg_l"].rotation_euler.x = 0.22 * k
-        pose["leg_r"].rotation_euler.x = -0.18 * k
+        pose["spine"].rotation_euler.y = 0.55 * k
+        pose["spine"].rotation_euler.x = -0.28 * k
+        pose["root"].rotation_euler.y = 0.22 * k
+        pose["arm_l"].rotation_euler.x = -0.45 * k
+        pose["leg_l"].rotation_euler.x = 0.18 * k
+        pose["leg_r"].rotation_euler.x = -0.14 * k
     elif t < 0.56:
         k = (t - 0.34) / 0.22
         _arm_lerp(windup, strike, k)
-        pose["spine"].rotation_euler.y = 1.15 - 2.20 * k
-        pose["spine"].rotation_euler.x = -0.22 + 0.62 * k
-        pose["root"].rotation_euler.y = 0.42 - 0.95 * k
-        pose["arm_l"].rotation_euler.x = -0.35 + 0.70 * k
-        pose["leg_l"].rotation_euler.x = 0.22 - 0.40 * k
-        pose["leg_r"].rotation_euler.x = -0.18 + 0.36 * k
+        pose["spine"].rotation_euler.y = 0.55 - 1.15 * k
+        pose["spine"].rotation_euler.x = -0.28 + 0.70 * k
+        pose["root"].rotation_euler.y = 0.22 - 0.50 * k
+        pose["arm_l"].rotation_euler.x = -0.45 + 0.80 * k
+        pose["leg_l"].rotation_euler.x = 0.18 - 0.32 * k
+        pose["leg_r"].rotation_euler.x = -0.14 + 0.28 * k
     else:
         k = (t - 0.56) / 0.44
         _arm_lerp(strike, follow, min(k * 1.5, 1.0))
         if k > 0.58:
             _arm_lerp(follow, rest, (k - 0.58) / 0.42)
-        pose["spine"].rotation_euler.y = -1.05 * (1.0 - k)
-        pose["spine"].rotation_euler.x = 0.40 * (1.0 - k)
-        pose["root"].rotation_euler.y = -0.53 * (1.0 - k)
+        pose["spine"].rotation_euler.y = -0.60 * (1.0 - k)
+        pose["spine"].rotation_euler.x = 0.42 * (1.0 - k)
+        pose["root"].rotation_euler.y = -0.28 * (1.0 - k)
         pose["arm_l"].rotation_euler.x = 0.35 * (1.0 - k)
 
 
