@@ -61,3 +61,4 @@ One line each: date, decision, reason.
 - 2026-12-28, combat stills put the hunter south of the bear and freeze the strike pose, because a side-on hold hid the spear and the hit still landed after the swing recovered.
 - 2026-12-28, hit puffs are a small snow burst, because the old 0.82 m sphere read as a white blob sitting in the field.
 - 2026-12-28, the walk sheet and north-forest still stay east of Field A, because Field A now reaches z = -24 and the old forest stand sat inside a fight.
+- 2026-12-28, combat stills offset the hunter to the bear's south-east, because a straight south stand stacked the two bodies on the portrait camera.

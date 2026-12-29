@@ -101,7 +101,7 @@ func _process(_delta: float) -> bool:
 	if waited == 82:
 		_queue_shot("north_forest_%dx%d" % [width, height])
 	if waited == 90 and player != null:
-		player.global_position = Vector3(0.0, 0.0, -16.4)
+		player.global_position = Vector3(0.0, 0.0, -12.8)
 		player.rotation.y = PI
 		_clear_field_puffs()
 		_snap_camera()
@@ -303,9 +303,9 @@ func _stage_swing() -> void:
 		other.visible = false
 		other.global_position = Vector3(-20.0 - float(i), -4.0, -20.0)
 	staged_bear = bear
-	bear.global_position = Vector3(0.0, 0.0, -19.30)
-	player.global_position = Vector3(0.0, 0.0, -17.15)
-	player.rotation.y = PI
+	bear.global_position = Vector3(-0.55, 0.0, -19.00)
+	player.global_position = Vector3(0.70, 0.0, -17.35)
+	player.rotation.y = atan2(-1.25, -1.65)
 	# Leave the field running so flash, squash and the death sink still step.
 	# _hold_swing_stage keeps this same bear in place.
 
@@ -328,7 +328,7 @@ func _kill_staged_bear() -> void:
 	if bear != null and bear.alive:
 		field.kill_bear(bear)
 	if player != null:
-		player.global_position = Vector3(-1.7, 0.0, -16.8)
+		player.global_position = Vector3(1.55, 0.0, -16.15)
 		player.rotation.y = PI
 
 
@@ -687,13 +687,13 @@ func _hold_swing_stage() -> void:
 	if staged_bear != null and staged_bear.alive:
 		if waited < 176:
 			staged_bear.hp = 99
-		staged_bear.global_position = Vector3(0.0, 0.0, -19.30)
-		player.global_position = Vector3(0.0, 0.0, -17.15)
-		player.rotation.y = PI
+		staged_bear.global_position = Vector3(-0.55, 0.0, -19.00)
+		player.global_position = Vector3(0.70, 0.0, -17.35)
+		player.rotation.y = atan2(-1.25, -1.65)
 		player.velocity = Vector3.ZERO
 		return
 	if player != null and waited < 250:
-		player.global_position = Vector3(-1.7, 0.0, -16.8)
+		player.global_position = Vector3(1.55, 0.0, -16.15)
 		player.rotation.y = PI
 		player.velocity = Vector3.ZERO
 
