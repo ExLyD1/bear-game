@@ -65,3 +65,5 @@ One line each: date, decision, reason.
 - 2026-12-28, the spear is 1.05 m and the bear-field still stands south of the herd, because a longer shaft and a closer stand made the hunter and bear share one silhouette.
 - 2026-12-28, the bear-field still is saved before combat staging starts, because a five-frame capture delay photographed the staged fight instead of the herd.
 - 2026-12-28, the spear shaft is 0.82 m, because a 1.05 m shaft still crossed the bear at hit range.
+- 2026-12-29, combat stills freeze the swing before damage_at, because the five-frame save let the hit flash land on the windup picture.
+- 2026-12-29, bears keep 2.45 m from the hunter and hits reach 2.55 m, because a 2.1 m gap merged the 1.45-scale hunter with the bear on the portrait camera.

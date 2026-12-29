@@ -19,6 +19,11 @@ func _stand_by(main: Node, bear: Node3D, offset: Vector3) -> void:
 	player.rotation.y = atan2(-offset.x, -offset.z)
 
 
+func test_a_bear_at_the_keep_off_gap_can_still_be_hit() -> void:
+	assert_float(float(Config.COMBAT["start_range"])).is_greater(float(Config.BEARS["player_gap"]))
+	assert_float(float(Config.COMBAT["hit_radius"])).is_greater_equal(float(Config.BEARS["player_gap"]))
+
+
 func test_no_swing_without_a_target() -> void:
 	var main: Node = await _open()
 	var combat: Node = main.get_node("Player/Combat")
@@ -55,7 +60,7 @@ func test_the_arc_and_radius_include_and_exclude() -> void:
 	player.rotation.y = 0.0
 	front.global_position = Vector3(0.0, 0.0, -10.5)
 	behind.global_position = Vector3(0.0, 0.0, -14.0)
-	far.global_position = Vector3(0.0, 0.0, -9.4)
+	far.global_position = Vector3(0.0, 0.0, -8.8)
 	var front_hp: int = front.hp
 	var behind_hp: int = behind.hp
 	var far_hp: int = far.hp

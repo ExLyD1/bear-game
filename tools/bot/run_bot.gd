@@ -301,7 +301,7 @@ func _watch_progress() -> void:
 	if pos.distance_to(last_pos) > 0.15:
 		last_pos = pos
 		last_progress_s = elapsed
-	elif _nearest_bear_distance() <= 2.4 or pos.distance_to(Vector3(0.0, 0.0, 0.0)) <= 1.5:
+	elif _nearest_bear_distance() <= float(Config.COMBAT["start_range"]) or pos.distance_to(Vector3(0.0, 0.0, 0.0)) <= 1.5:
 		last_progress_s = elapsed
 	elif _nearest_meat_distance() <= 2.2:
 		last_progress_s = elapsed

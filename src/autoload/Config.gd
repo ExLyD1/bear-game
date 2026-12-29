@@ -112,7 +112,7 @@ const BEARS: Dictionary = {
 	"respawn_max": 8.0,
 	"giant_respawn": 25.0,
 	"separation": 2.8,
-	"player_gap": 2.1,
+	"player_gap": 2.45,
 	"spawn_gap": 2.4,
 	"turn_speed": 3.2,
 	"climb_seconds": 0.7,
@@ -138,8 +138,8 @@ const BEARS: Dictionary = {
 const COMBAT: Dictionary = {
 	"swing_interval": 0.5,
 	"damage_at": 0.18,
-	"start_range": 2.4,
-	"hit_radius": 2.2,
+	"start_range": 2.70,
+	"hit_radius": 2.55,
 	"hit_arc_deg": 200.0,
 	"face_speed": 18.0,           # rad/s, yaw toward the bear while a swing is live
 }
