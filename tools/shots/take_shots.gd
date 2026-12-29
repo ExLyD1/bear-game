@@ -101,13 +101,15 @@ func _process(_delta: float) -> bool:
 	if waited == 82:
 		_queue_shot("north_forest_%dx%d" % [width, height])
 	if waited == 90 and player != null:
-		player.global_position = Vector3(0.0, 0.0, -12.8)
+		player.global_position = Vector3(0.0, 0.0, -10.4)
 		player.rotation.y = PI
 		_clear_field_puffs()
+		_hold_field(false)
 		_snap_camera()
 	if waited == 92:
 		_queue_shot("bear_field_%dx%d" % [width, height])
 	if waited == 96:
+		_hold_field(true)
 		_set_carry_active(false)
 		_stage_swing()
 		_snap_camera()
@@ -303,9 +305,9 @@ func _stage_swing() -> void:
 		other.visible = false
 		other.global_position = Vector3(-20.0 - float(i), -4.0, -20.0)
 	staged_bear = bear
-	bear.global_position = Vector3(-0.55, 0.0, -19.00)
-	player.global_position = Vector3(0.70, 0.0, -17.35)
-	player.rotation.y = atan2(-1.25, -1.65)
+	bear.global_position = Vector3(-0.50, 0.0, -18.90)
+	player.global_position = Vector3(1.25, 0.0, -17.65)
+	player.rotation.y = atan2(-1.75, -1.25)
 	# Leave the field running so flash, squash and the death sink still step.
 	# _hold_swing_stage keeps this same bear in place.
 
@@ -541,7 +543,7 @@ func _swing_is_winding() -> bool:
 	if combat == null or not bool(combat.get("swinging")):
 		return false
 	var elapsed: float = float(combat.get("_elapsed"))
-	return elapsed >= 0.12 and elapsed <= 0.22
+	return elapsed >= 0.16 and elapsed <= 0.26
 
 
 func _swing_is_striking() -> bool:
@@ -582,6 +584,20 @@ func _unfreeze_hunter_pose() -> void:
 	var anim: AnimationPlayer = _hunter_anim()
 	if anim != null:
 		anim.speed_scale = 1.0
+
+
+func _hold_field(on: bool) -> void:
+	if main == null:
+		return
+	var field: Node = main.get_node_or_null("BearField")
+	if field != null:
+		field.set_process(on)
+	if player == null:
+		return
+	var combat: Node = player.get_node_or_null("Combat")
+	if combat != null:
+		combat.set_process(on)
+		combat.set_physics_process(on)
 
 
 func _clear_field_puffs() -> void:
@@ -687,9 +703,9 @@ func _hold_swing_stage() -> void:
 	if staged_bear != null and staged_bear.alive:
 		if waited < 176:
 			staged_bear.hp = 99
-		staged_bear.global_position = Vector3(-0.55, 0.0, -19.00)
-		player.global_position = Vector3(0.70, 0.0, -17.35)
-		player.rotation.y = atan2(-1.25, -1.65)
+		staged_bear.global_position = Vector3(-0.50, 0.0, -18.90)
+		player.global_position = Vector3(1.25, 0.0, -17.65)
+		player.rotation.y = atan2(-1.75, -1.25)
 		player.velocity = Vector3.ZERO
 		return
 	if player != null and waited < 250:

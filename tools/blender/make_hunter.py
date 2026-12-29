@@ -54,8 +54,8 @@ for side in (-1, 1):
     blob(leg + "b", (side * 0.12, -0.04, 0.08), (0.12, 0.16, 0.08), leg, BOOT, parts)
 
 blob("pack", (0, 0.28, 1.00), (0.22, 0.12, 0.26), "spine", PACK, parts)
-box("spear", (0.42, -0.22, 0.92), (0.13, 0.13, 1.28), "arm_r", WOOD, parts)
-blob("spear_tip", (0.42, -0.22, 1.64), (0.18, 0.18, 0.28), "arm_r", DARK, parts, subdiv=1)
+box("spear", (0.42, -0.22, 0.86), (0.12, 0.12, 1.05), "arm_r", WOOD, parts)
+blob("spear_tip", (0.42, -0.22, 1.46), (0.16, 0.16, 0.24), "arm_r", DARK, parts, subdiv=1)
 
 mesh = join_parts(parts, "Hunter")
 arm, rig = make_armature()
@@ -93,8 +93,8 @@ def swing(t: float) -> None:
     # Game camera sits behind the hunter. Windup lifts the spear on the right,
     # the strike sweeps it across the bear, then the body follows through.
     rest = (0.55, 0.0, -0.22)
-    windup = (-0.35, -1.15, -2.35)
-    strike = (1.85, 1.55, 0.95)
+    windup = (-0.95, -0.35, -2.85)
+    strike = (1.95, 1.75, 0.70)
     follow = (1.35, 0.55, 1.45)
     if t < 0.34:
         k = t / 0.34
