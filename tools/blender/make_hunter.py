@@ -54,8 +54,8 @@ for side in (-1, 1):
     blob(leg + "b", (side * 0.12, -0.04, 0.08), (0.12, 0.16, 0.08), leg, BOOT, parts)
 
 blob("pack", (0, 0.28, 1.00), (0.22, 0.12, 0.26), "spine", PACK, parts)
-box("spear", (0.42, -0.22, 0.92), (0.12, 0.12, 1.12), "arm_r", WOOD, parts)
-blob("spear_tip", (0.42, -0.22, 1.56), (0.17, 0.17, 0.26), "arm_r", DARK, parts, subdiv=1)
+box("spear", (0.42, -0.22, 0.74), (0.08, 0.08, 0.78), "arm_r", WOOD, parts)
+blob("spear_tip", (0.42, -0.22, 1.18), (0.12, 0.12, 0.18), "arm_r", DARK, parts, subdiv=1)
 
 mesh = join_parts(parts, "Hunter")
 arm, rig = make_armature()
@@ -136,8 +136,8 @@ def carry_idle(t: float) -> None:
     pose["spine"].rotation_euler.x = -0.28
     pose["arm_l"].rotation_euler.x = 0.85
     pose["arm_l"].rotation_euler.z = 0.35
-    pose["arm_r"].rotation_euler.x = 0.92
-    pose["arm_r"].rotation_euler.z = -0.08
+    pose["arm_r"].rotation_euler.x = 1.18
+    pose["arm_r"].rotation_euler.z = 0.18
 
 
 def carry_run(t: float) -> None:
@@ -145,8 +145,8 @@ def carry_run(t: float) -> None:
     pose["spine"].rotation_euler.x = -0.24
     pose["arm_l"].rotation_euler.x = 0.80
     pose["arm_l"].rotation_euler.z = 0.30
-    pose["arm_r"].rotation_euler.x = 0.92
-    pose["arm_r"].rotation_euler.z = -0.08
+    pose["arm_r"].rotation_euler.x = 1.18
+    pose["arm_r"].rotation_euler.z = 0.18
 
 
 def hire_wave(t: float) -> None:

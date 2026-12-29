@@ -73,6 +73,9 @@ One line each: date, decision, reason.
 - 2026-12-29, combat stills put the bear ahead and to the left, because the readable spear travels across that side of the hunter.
 - 2026-12-29, combat stills seek the swing clip to 0.28 s and 0.33 s, because 0.28 s is the wide coil and 0.33 s is the strike that reaches the bear.
 - 2026-12-29, combat stills face the hunter north and stand the bear on the spear side, because a turn toward a bear ahead swung the wide spear away from the target.
+- 2026-12-29, combat stills return to the south-east stand, because facing north laid the spear through the bear on the windup picture.
+- 2026-12-29, the spear shaft is 0.78 m and 0.08 m thick, because the longer bar still crossed the bear at hit range and read as a plank.
+- 2026-12-29, carry clips tuck the spear along the hip, because a sideways shaft still read as a board behind the meat tower.
 - 2026-12-29, damage lands 0.22 s into the swing, because the flat strike reads after the old 0.18 s hit.
 - 2026-12-29, a hit puff is smaller than a respawn puff, because the respawn sphere hid the bear.
 - 2026-12-29, the fire flame stands above a smaller pan, because the old pan hid the flame from the portrait camera.
