@@ -54,8 +54,8 @@ for side in (-1, 1):
     blob(leg + "b", (side * 0.12, -0.04, 0.08), (0.12, 0.16, 0.08), leg, BOOT, parts)
 
 blob("pack", (0, 0.28, 1.00), (0.22, 0.12, 0.26), "spine", PACK, parts)
-box("spear", (0.42, -0.22, 0.68), (0.08, 0.08, 0.68), "arm_r", WOOD, parts)
-blob("spear_tip", (0.42, -0.22, 1.06), (0.12, 0.12, 0.17), "arm_r", DARK, parts, subdiv=1)
+box("spear", (0.42, -0.22, 0.75), (0.08, 0.08, 0.82), "arm_r", WOOD, parts)
+blob("spear_tip", (0.42, -0.22, 1.20), (0.12, 0.12, 0.17), "arm_r", DARK, parts, subdiv=1)
 
 mesh = join_parts(parts, "Hunter")
 arm, rig = make_armature()
@@ -93,8 +93,8 @@ def swing(t: float) -> None:
     # Game camera looks down from behind. The spear stays flat and wide:
     # windup holds it high and back, the strike drives it forward, then recover.
     rest = (0.55, 0.0, -0.22)
-    # Lift the spear up and out so the 50° camera sees the coil, not a shaft hidden behind the coat.
-    windup = (-0.35, -0.95, -1.55)
+    # Pull the spear back and to the right so the coil reads opposite the strike.
+    windup = (1.25, 0.85, 1.35)
     # Stop the strike on the near flank. The old follow laid the shaft across the bear.
     strike = (0.42, 0.28, -0.92)
     follow = (0.48, 0.38, -0.78)

@@ -49,7 +49,12 @@ func living_count() -> int:
 
 
 func _on_bear_hit(_bear: Node3D, pos: Vector3) -> void:
-	_burst(pos, float(Config.BEARS["hit_puff_scale"]))
+	var puff_at: Vector3 = pos
+	if _player != null:
+		var toward := Vector3(_player.global_position.x - pos.x, 0.0, _player.global_position.z - pos.z)
+		if toward.length() > 0.05:
+			puff_at += toward.normalized() * 0.85
+	_burst(puff_at, float(Config.BEARS["hit_puff_scale"]))
 
 
 func kill_bear(bear: Node3D) -> void:
@@ -192,7 +197,7 @@ func _burst(at: Vector3, scale: float) -> void:
 	_puff_cursor = (_puff_cursor + 1) % _puff_age.size()
 	_puff_age[i] = 0.0
 	_puff_scale[i] = scale
-	_puff_pos[i] = Vector3(at.x, 0.28 + 0.44 * scale, at.z)
+	_puff_pos[i] = Vector3(at.x, 0.46 + 0.42 * scale, at.z)
 
 
 func _step_puffs(delta: float) -> void:

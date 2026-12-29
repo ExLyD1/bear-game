@@ -120,7 +120,7 @@ const BEARS: Dictionary = {
 	"min_living": 2,
 	"min_living_grace": 3.0,
 	"puff_life": 0.55,
-	"hit_puff_scale": 0.52,
+	"hit_puff_scale": 0.62,
 	"respawn_puff_scale": 1.0,
 	"hit_freeze": 0.03,
 	"hit_squash": 0.85,
