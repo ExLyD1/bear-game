@@ -83,3 +83,6 @@ One line each: date, decision, reason.
 - 2026-12-29, the strike stops on the near flank, because the old follow laid the spear across the bear.
 - 2026-12-29, hit snow is near-white and written on the hit frame, because a blue puff vanished on the snow and the held still missed the burst.
 - 2026-12-29, the death still waits for meat at 1.35 m, because waiting for the peak photographed a flat carcass.
+- 2026-12-29, the spear is 0.70 m and the strike stays short of the head, because a 0.82 m shaft still crossed the bear.
+- 2026-12-29, hit snow sits on the near flank, because a 1.95 m pull buried the burst in the hunter.
+- 2026-12-29, the death still waits for meat at 1.75 m, because 1.35 m still photographed steaks sitting on the back.

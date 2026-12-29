@@ -54,8 +54,8 @@ for side in (-1, 1):
     blob(leg + "b", (side * 0.12, -0.04, 0.08), (0.12, 0.16, 0.08), leg, BOOT, parts)
 
 blob("pack", (0, 0.28, 1.00), (0.22, 0.12, 0.26), "spine", PACK, parts)
-box("spear", (0.42, -0.22, 0.75), (0.08, 0.08, 0.82), "arm_r", WOOD, parts)
-blob("spear_tip", (0.42, -0.22, 1.20), (0.12, 0.12, 0.17), "arm_r", DARK, parts, subdiv=1)
+box("spear", (0.42, -0.22, 0.69), (0.08, 0.08, 0.70), "arm_r", WOOD, parts)
+blob("spear_tip", (0.42, -0.22, 1.08), (0.12, 0.12, 0.17), "arm_r", DARK, parts, subdiv=1)
 
 mesh = join_parts(parts, "Hunter")
 arm, rig = make_armature()
@@ -94,8 +94,9 @@ def swing(t: float) -> None:
     # hunter's right. The strike drives it onto the near flank and stops there.
     rest = (0.55, 0.0, -0.22)
     windup = (1.25, 0.85, 1.35)
-    strike = (0.55, 0.10, -0.70)
-    follow = (0.50, 0.16, -0.62)
+    # Stop short of the head. A full drive laid the shaft through the bear.
+    strike = (0.88, 0.32, -0.08)
+    follow = (0.82, 0.34, -0.02)
     if t < 0.30:
         k = t / 0.30
         _arm_lerp(rest, windup, k)
