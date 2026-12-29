@@ -121,7 +121,7 @@ const BEARS: Dictionary = {
 	"min_living_grace": 3.0,
 	"puff_life": 0.55,
 	"puff_pool": 18,
-	"hit_puff_scale": 0.78,
+	"hit_puff_scale": 0.69,
 	"hit_puff_count": 3,
 	"hit_puff_spread": 0.38,
 	"hit_puff_height": 1.12,

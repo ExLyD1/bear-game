@@ -86,3 +86,4 @@ One line each: date, decision, reason.
 - 2026-12-29, the spear is 0.70 m and the strike stays short of the head, because a 0.82 m shaft still crossed the bear.
 - 2026-12-29, hit snow sits on the near flank, because a 1.95 m pull buried the burst in the hunter.
 - 2026-12-29, the death still waits for meat at 1.75 m, because 1.35 m still photographed steaks sitting on the back.
+- 2026-12-29, hit puff scale is 0.69, because 0.78 grew past the small-puff limit of 0.7 after one step.
