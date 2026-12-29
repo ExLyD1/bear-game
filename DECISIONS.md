@@ -67,3 +67,5 @@ One line each: date, decision, reason.
 - 2026-12-28, the spear shaft is 0.82 m, because a 1.05 m shaft still crossed the bear at hit range.
 - 2026-12-29, combat stills freeze the swing before damage_at, because the five-frame save let the hit flash land on the windup picture.
 - 2026-12-29, bears keep 2.45 m from the hunter and hits reach 2.55 m, because a 2.1 m gap merged the 1.45-scale hunter with the bear on the portrait camera.
+- 2026-12-29, combat stills stand the hunter south of the bear again, because a side-on stand hid the windup even after the bodies separated.
+- 2026-12-29, the windup still freezes at 0.13 to 0.17 s, because an earlier freeze photographed the spear still hanging at the hip.

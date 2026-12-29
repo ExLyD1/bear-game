@@ -320,9 +320,9 @@ func _stage_swing() -> void:
 		other.visible = false
 		other.global_position = Vector3(-20.0 - float(i), -4.0, -20.0)
 	staged_bear = bear
-	bear.global_position = Vector3(-1.20, 0.0, -18.90)
-	player.global_position = Vector3(1.15, 0.0, -18.20)
-	player.rotation.y = atan2(-2.35, -0.70)
+	bear.global_position = Vector3(-0.15, 0.0, -19.45)
+	player.global_position = Vector3(0.40, 0.0, -17.00)
+	player.rotation.y = atan2(-0.55, -2.45)
 	# Leave the field running so flash, squash and the death sink still step.
 	# _hold_swing_stage keeps this same bear in place.
 
@@ -559,8 +559,8 @@ func _swing_is_winding() -> bool:
 		return false
 	var elapsed: float = float(combat.get("_elapsed"))
 	var damage_at: float = float(Config.COMBAT["damage_at"])
-	# Catch the coil before damage_at. The five-frame save would otherwise land after the hit.
-	return elapsed >= 0.08 and elapsed <= damage_at - 0.04
+	# Peak coil sits just before damage_at. Freeze immediately so the five-frame save cannot land on the hit.
+	return elapsed >= 0.13 and elapsed <= damage_at - 0.01
 
 
 func _swing_is_striking() -> bool:
@@ -735,9 +735,9 @@ func _hold_swing_stage() -> void:
 	if staged_bear != null and staged_bear.alive:
 		if waited < 176:
 			staged_bear.hp = 99
-		staged_bear.global_position = Vector3(-1.20, 0.0, -18.90)
-		player.global_position = Vector3(1.15, 0.0, -18.20)
-		player.rotation.y = atan2(-2.35, -0.70)
+		staged_bear.global_position = Vector3(-0.15, 0.0, -19.45)
+		player.global_position = Vector3(0.40, 0.0, -17.00)
+		player.rotation.y = atan2(-0.55, -2.45)
 		player.velocity = Vector3.ZERO
 		return
 	if player != null and waited < 250:
