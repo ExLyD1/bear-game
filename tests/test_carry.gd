@@ -102,3 +102,18 @@ func test_a_landing_squashes_the_stack() -> void:
 	var piece: Node3D = carry.get_node("Stack_0") as Node3D
 	assert_bool(piece.visible).is_true()
 	assert_float(piece.scale.y).is_less(float(Config.CARRY["stack_scale"]))
+
+
+func test_the_first_steak_sits_above_the_hood() -> void:
+	var hood_top: float = 1.60 * float(Config.PLAYER["visual_scale"])
+	assert_float(float(Config.CARRY["stack_base"])).is_greater(hood_top)
+	var main: Node = await _open()
+	var player: Node3D = main.get_node("Player") as Node3D
+	var carry: Node = main.get_node("Carry")
+	Events.bear_died.emit(player.global_position)
+	_step(main, 90)
+	_walk_over_loose_meat(main)
+	assert_int(carry.carried).is_greater_equal(1)
+	var first: Node3D = carry.get_node("Stack_0") as Node3D
+	assert_bool(first.visible).is_true()
+	assert_float(first.global_position.y).is_greater_equal(float(Config.CARRY["stack_base"]) - 0.02)

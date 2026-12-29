@@ -15,6 +15,10 @@ func test_snow_pools_stay_under_the_flake_budget() -> void:
 	assert_int(flakes.multimesh.instance_count).is_less(120)
 	assert_int(prints.multimesh.instance_count).is_equal(int(Config.SNOW["footprint_count"]))
 	assert_object(snow.get_node_or_null("Puffs")).is_not_null()
+	var print_mesh: BoxMesh = prints.multimesh.mesh as BoxMesh
+	assert_object(print_mesh).is_not_null()
+	assert_float(print_mesh.size.x).is_equal_approx(float(Config.SNOW["footprint_width"]), 0.001)
+	assert_float(print_mesh.size.z).is_equal_approx(float(Config.SNOW["footprint_length"]), 0.001)
 
 
 func test_running_lays_footprints_from_the_pool() -> void:

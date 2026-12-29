@@ -64,8 +64,12 @@ func _build_pools() -> void:
 	for i: int in nflakes:
 		_flake_pos[i] = _random_flake()
 	var print_mesh := BoxMesh.new()
-	print_mesh.size = Vector3(0.16, 0.035, 0.30)
-	_prints = _add_pool("Footprints", print_mesh, Color("#5f768a"), _print_buf)
+	print_mesh.size = Vector3(
+		float(Config.SNOW["footprint_width"]),
+		float(Config.SNOW["footprint_height"]),
+		float(Config.SNOW["footprint_length"])
+	)
+	_prints = _add_pool("Footprints", print_mesh, Color(str(Config.SNOW["footprint_color"])), _print_buf)
 	var puff_mesh := SphereMesh.new()
 	puff_mesh.radius = 0.22
 	puff_mesh.height = 0.28

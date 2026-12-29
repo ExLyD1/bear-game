@@ -97,3 +97,8 @@ One line each: date, decision, reason.
 - 2026-12-29, the fire flame stands taller and the raw rack sits farther right, because the old pile hid the flame.
 - 2026-12-29, stack stills wait until the pack is full and face north, because a higher meat pop left the old timeout shots half empty and facing the camera.
 - 2026-12-29, meat settle tests wait 140 frames, because the higher kill pop is still airborne at 90 frames.
+- 2026-12-29, the hunter is drawn at 1.82 and stands 2.72 m from a bear, because 1.68 still left a small coat and the scaled spear crossed the head.
+- 2026-12-29, the spear shaft is 0.48 m and thicker, because a 0.70 m shaft grew with the hunter and pierced the bear.
+- 2026-12-29, the first steak sits at 3.02 m, because a 1.74 m stack hid inside the scaled hood.
+- 2026-12-29, footprints are 0.24 by 0.44 m, because the 0.16 m boxes still vanished on the walk sheet.
+- 2026-12-29, the pickup still faces the stack and waits for a landed steak, because the first piece was hidden and the still showed an empty back.

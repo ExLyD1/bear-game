@@ -158,6 +158,7 @@ func _process(_delta: float) -> bool:
 	if death_started > 0 and waited >= death_started and waited <= death_started + 55 and (waited - death_started) % 5 == 0:
 		_grab_sheet_frame(swing_frames)
 	if death_started > 0 and not death_saved and waited >= death_started + 3 and _meat_peak() > 1.75:
+		_pose_swing(0.42)
 		_queue_shot("bear_death_%dx%d" % [width, height])
 	if death_started > 0 and waited == death_started + 58:
 		if not death_saved:
@@ -180,6 +181,8 @@ func _process(_delta: float) -> bool:
 	if drop_saved and waited > 268 and waited < 380 and not pickup_saved and not _meat_is_flying():
 		_stand_near_meat(1.15)
 	if drop_saved and not pickup_saved and waited > 268 and _meat_is_mid_flight() and _carried() >= 1:
+		_face_stack_to_camera()
+		_settle_stack()
 		_freeze_pickup_flight()
 		_queue_shot("meat_pickup_%dx%d" % [width, height])
 	if waited == 380:
@@ -318,9 +321,9 @@ func _stage_swing() -> void:
 		other.visible = false
 		other.global_position = Vector3(-20.0 - float(i), -4.0, -20.0)
 	staged_bear = bear
-	bear.global_position = Vector3(-0.95, 0.0, -19.05)
-	player.global_position = Vector3(0.52, 0.0, -16.88)
-	player.rotation.y = atan2(-1.47, -2.17)
+	bear.global_position = Vector3(-0.95, 0.0, -19.28)
+	player.global_position = Vector3(0.52, 0.0, -16.70)
+	player.rotation.y = atan2(-1.47, -2.58)
 	# Leave the field running so flash, squash and the death sink still step.
 	# _hold_swing_stage keeps this same bear in place.
 
@@ -773,9 +776,9 @@ func _hold_swing_stage() -> void:
 	if staged_bear != null and staged_bear.alive:
 		if waited < 176:
 			staged_bear.hp = 99
-		staged_bear.global_position = Vector3(-0.95, 0.0, -19.05)
-		player.global_position = Vector3(0.52, 0.0, -16.88)
-		player.rotation.y = atan2(-1.47, -2.17)
+		staged_bear.global_position = Vector3(-0.95, 0.0, -19.28)
+		player.global_position = Vector3(0.52, 0.0, -16.70)
+		player.rotation.y = atan2(-1.47, -2.58)
 		player.velocity = Vector3.ZERO
 		return
 	if player != null and waited < 250:

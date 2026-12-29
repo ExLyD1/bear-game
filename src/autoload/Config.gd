@@ -18,7 +18,7 @@ const PLAYER: Dictionary = {
 	"acceleration": 40.0,         # m/s^2 toward the joystick vector (~0.11 s to top speed)
 	"deceleration": 55.0,         # m/s^2 when the joystick is released (snappier than accel)
 	"turn_speed": 14.0,           # rad/s, yaw rotation toward the movement direction
-	"visual_scale": 1.68,         # hunter mesh scale so the blue coat wins the portrait frame
+	"visual_scale": 1.82,         # hunter mesh scale so the blue coat wins the portrait frame
 }
 
 ## M0 — fixed tilted follow camera (src/ui/camera_rig.gd).
@@ -79,6 +79,10 @@ const SNOW: Dictionary = {
 	"footprint_count": 48,
 	"footprint_life": 2.6,
 	"footprint_spacing": 0.55,
+	"footprint_width": 0.24,
+	"footprint_height": 0.04,
+	"footprint_length": 0.44,
+	"footprint_color": "#4e6578",
 	"puff_count": 16,
 	"puff_life": 0.45,
 	"flake_count": 90,
@@ -113,7 +117,7 @@ const BEARS: Dictionary = {
 	"respawn_max": 8.0,
 	"giant_respawn": 25.0,
 	"separation": 2.8,
-	"player_gap": 2.55,
+	"player_gap": 2.72,
 	"spawn_gap": 2.4,
 	"turn_speed": 3.2,
 	"climb_seconds": 0.7,
@@ -147,8 +151,8 @@ const BEARS: Dictionary = {
 const COMBAT: Dictionary = {
 	"swing_interval": 0.5,
 	"damage_at": 0.22,
-	"start_range": 2.85,
-	"hit_radius": 2.65,
+	"start_range": 3.05,
+	"hit_radius": 2.82,
 	"hit_arc_deg": 200.0,
 	"face_speed": 18.0,           # rad/s, yaw toward the bear while a swing is live
 }
@@ -168,7 +172,7 @@ const CARRY: Dictionary = {
 	"pop_side_min": 2.2,
 	"pop_side_max": 3.1,
 	"gravity": 16.0,
-	"piece_scale": 1.7,
+	"piece_scale": 1.95,
 	"spawn_y": 0.4,
 	"rest_y": 0.06,
 	"bounce": 0.38,
@@ -177,7 +181,7 @@ const CARRY: Dictionary = {
 	"fade_time": 0.6,
 	"flight_arc": 1.25,
 	"back_height": 1.35,
-	"tag_height": 2.95,
+	"tag_height": 3.55,
 	"tag_bob": 0.12,
 	"tag_bob_speed": 3.4,
 	"tag_font": 46,
@@ -185,16 +189,16 @@ const CARRY: Dictionary = {
 	"tag_pixel": 0.0075,
 	"stack_drawn": 20,
 	"stack_piece_h": 0.28,
-	"stack_back": 0.78,
-	"stack_base": 1.74,
+	"stack_back": 0.92,
+	"stack_base": 3.02,
 	"stack_spring": 11.0,
 	"stack_damp": 5.5,
 	"stack_lean": 0.32,
 	"stack_squash": 0.82,
 	"stack_squash_time": 0.12,
 	"stack_yaw": 0.4,
-	"stack_scale": 1.42,
-	"stack_tall_max": 1.28,
+	"stack_scale": 1.55,
+	"stack_tall_max": 1.12,
 }
 
 ## M4 — raw -> cooked timers, rack stock.

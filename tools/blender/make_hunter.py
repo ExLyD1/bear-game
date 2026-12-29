@@ -54,8 +54,8 @@ for side in (-1, 1):
     blob(leg + "b", (side * 0.12, -0.04, 0.08), (0.12, 0.16, 0.08), leg, BOOT, parts)
 
 blob("pack", (0, 0.28, 1.00), (0.22, 0.12, 0.26), "spine", PACK, parts)
-box("spear", (0.42, -0.22, 0.69), (0.08, 0.08, 0.70), "arm_r", WOOD, parts)
-blob("spear_tip", (0.42, -0.22, 1.08), (0.12, 0.12, 0.17), "arm_r", DARK, parts, subdiv=1)
+box("spear", (0.42, -0.22, 0.62), (0.13, 0.13, 0.48), "arm_r", WOOD, parts)
+blob("spear_tip", (0.42, -0.22, 0.90), (0.16, 0.16, 0.18), "arm_r", DARK, parts, subdiv=1)
 
 mesh = join_parts(parts, "Hunter")
 arm, rig = make_armature()
@@ -95,9 +95,9 @@ def swing(t: float) -> None:
     # Windup: long shaft cocked onto the open snow, hunter's right (gallery g_06).
     # Strike: shaft reaches the bear's near flank and stops there.
     rest = (0.55, 0.0, -0.22)
-    windup = (0.92, -0.48, 1.05)
-    strike = (0.22, -0.08, -0.72)
-    follow = (0.32, 0.22, -0.48)
+    windup = (1.05, -0.62, 1.22)
+    strike = (0.18, -0.04, -0.58)
+    follow = (0.28, 0.18, -0.40)
     if t < 0.24:
         k = t / 0.24
         _arm_lerp(rest, windup, k)
@@ -154,18 +154,18 @@ def _arm_lerp(a: tuple[float, float, float], b: tuple[float, float, float], k: f
 
 def carry_idle(t: float) -> None:
     idle(t)
-    pose["spine"].rotation_euler.x = -0.28
-    pose["arm_l"].rotation_euler.x = 0.85
-    pose["arm_l"].rotation_euler.z = 0.35
+    pose["spine"].rotation_euler.x = -0.22
+    pose["arm_l"].rotation_euler.x = 0.42
+    pose["arm_l"].rotation_euler.z = 0.18
     pose["arm_r"].rotation_euler.x = 0.55
     pose["arm_r"].rotation_euler.z = -0.22
 
 
 def carry_run(t: float) -> None:
     run(t)
-    pose["spine"].rotation_euler.x = -0.24
-    pose["arm_l"].rotation_euler.x = 0.80
-    pose["arm_l"].rotation_euler.z = 0.30
+    pose["spine"].rotation_euler.x = -0.18
+    pose["arm_l"].rotation_euler.x = 0.40
+    pose["arm_l"].rotation_euler.z = 0.16
     pose["arm_r"].rotation_euler.x = 0.55 + 0.18 * sine(t)
     pose["arm_r"].rotation_euler.z = -0.22
 
