@@ -95,3 +95,5 @@ One line each: date, decision, reason.
 - 2026-12-29, a kill throws meat higher and wider and adds a snow burst, because two steaks on a flattening bear had no punch.
 - 2026-12-29, footprints are boot-length boxes, because round pellets read as droppings.
 - 2026-12-29, the fire flame stands taller and the raw rack sits farther right, because the old pile hid the flame.
+- 2026-12-29, stack stills wait until the pack is full and face north, because a higher meat pop left the old timeout shots half empty and facing the camera.
+- 2026-12-29, meat settle tests wait 140 frames, because the higher kill pop is still airborne at 90 frames.

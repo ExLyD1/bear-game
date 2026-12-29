@@ -177,39 +177,39 @@ func _process(_delta: float) -> bool:
 		_set_carry_active(true)
 		_stand_near_meat(1.15)
 		_snap_camera()
-	if drop_saved and waited > 268 and waited < 310 and not pickup_saved and not _meat_is_flying():
+	if drop_saved and waited > 268 and waited < 380 and not pickup_saved and not _meat_is_flying():
 		_stand_near_meat(1.15)
 	if drop_saved and not pickup_saved and waited > 268 and _meat_is_mid_flight() and _carried() >= 1:
 		_freeze_pickup_flight()
 		_queue_shot("meat_pickup_%dx%d" % [width, height])
-	if waited == 310:
+	if waited == 380:
 		if not pickup_saved:
 			_queue_shot("meat_pickup_%dx%d" % [width, height])
-	if waited == 318:
+	if waited == 392:
 		_set_carry_active(true)
 		_fill_the_stack()
-	if waited > 318 and not stack5_saved:
+	if waited > 392 and not stack5_saved:
 		_stand_on_next_meat()
-	if not full_tag_saved and waited >= 360 and (_stack_is_full() or waited >= 470):
+	if not full_tag_saved and waited >= 450 and (_stack_is_full() or waited >= 620):
 		_hide_loose_meat()
 		_face_stack_to_camera()
 		_settle_stack()
 		_queue_shot("full_tag_%dx%d" % [width, height])
-	if full_tag_saved and not stack5_saved and waited >= 368:
+	if full_tag_saved and not stack5_saved and waited >= 458:
 		_hide_loose_meat()
 		_face_stack_to_camera()
 		_settle_stack()
 		_queue_shot("stack_5_%dx%d" % [width, height])
 	if stack5_saved and not stack18_saved:
 		_stand_on_next_meat()
-	if stack5_saved and not stack18_saved and waited >= 500 and (_stack_is_full() or waited >= 640):
+	if stack5_saved and not stack18_saved and waited >= 680 and (_stack_is_full() or waited >= 860):
 		_hide_loose_meat()
 		_face_stack_to_camera()
 		_settle_stack()
 		_queue_shot("stack_18_%dx%d" % [width, height])
 	if stack18_saved and not stack50_saved:
 		_stand_on_next_meat()
-	if stack18_saved and not stack50_saved and waited >= 700 and (_stack_is_full() or waited >= 900):
+	if stack18_saved and not stack50_saved and waited >= 920 and (_stack_is_full() or waited >= 1180):
 		_hide_loose_meat()
 		_face_stack_to_camera()
 		_settle_stack()
@@ -369,10 +369,10 @@ func _stand_on_meat() -> void:
 
 
 func _stand_on_next_meat() -> void:
-	_stand_near_meat(0.35)
+	_stand_near_meat(0.35, true)
 
 
-func _stand_near_meat(gap: float = 1.45) -> void:
+func _stand_near_meat(gap: float = 1.45, settled_only: bool = false) -> void:
 	if player == null or main == null:
 		return
 	var pool: Node = main.get_node_or_null("MeatPool")
@@ -380,15 +380,24 @@ func _stand_near_meat(gap: float = 1.45) -> void:
 		return
 	var best: Node3D = null
 	var best_d: float = INF
+	var velocities: Variant = pool.get("_vel")
+	var index: int = 0
 	for piece: Node3D in pool.pieces:
 		if not piece.visible:
+			index += 1
 			continue
+		if settled_only and velocities is PackedVector3Array:
+			var vel: Vector3 = (velocities as PackedVector3Array)[index]
+			if vel != Vector3.ZERO:
+				index += 1
+				continue
 		var dx: float = piece.global_position.x - player.global_position.x
 		var dz: float = piece.global_position.z - player.global_position.z
 		var d: float = dx * dx + dz * dz
 		if d < best_d:
 			best_d = d
 			best = piece
+		index += 1
 	if best != null:
 		player.global_position = Vector3(best.global_position.x, player.global_position.y, best.global_position.z + gap)
 
@@ -703,8 +712,8 @@ func _settle_stack() -> void:
 func _face_stack_to_camera() -> void:
 	if player == null:
 		return
-	# Yaw 0 faces north, so the camera on +Z sees the tower on the hunter's back.
-	player.rotation.y = 0.0
+	# Yaw PI faces north, so the camera on +Z sees the tower on the hunter's back.
+	player.rotation.y = PI
 	player.velocity = Vector3.ZERO
 
 
