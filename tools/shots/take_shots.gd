@@ -18,6 +18,9 @@ var drop_saved: bool = false
 var pickup_saved: bool = false
 var deposit_saved: bool = false
 var swing_saved: bool = false
+var swing_sheet_started: int = 0
+var swing_sheet_saved: bool = false
+var death_started: int = 0
 var sway_started_at: int = 0
 var full_tag_saved: bool = false
 var stack5_saved: bool = false
@@ -120,64 +123,63 @@ func _process(_delta: float) -> bool:
 		_snap_camera()
 	if staged_bear != null and waited < 250:
 		_hold_swing_stage()
-	if staged_bear != null and waited < 176:
+	if staged_bear != null and death_started == 0:
 		_hide_loose_meat()
-	if staged_bear != null and waited >= 112 and waited <= 167 and (waited - 112) % 5 == 0:
-		_grab_sheet_frame(swing_frames)
-	if _staged_is_flashing():
-		flash_held += 1
-	else:
-		flash_held = 0
-	if not swing_saved and waited >= 112 and _swing_is_winding():
-		_freeze_hunter_pose()
+	if staged_bear != null and not swing_saved and pending_frames == 0 and waited >= 100:
 		_set_combat_capture_hold(true)
+		_pose_swing(0.22)
 		_queue_shot("mid_swing_%dx%d" % [width, height])
-	if waited == 150 and not swing_saved:
-		_freeze_hunter_pose()
+	if swing_saved and not hit_saved and pending_frames == 0:
 		_set_combat_capture_hold(true)
-		_queue_shot("mid_swing_%dx%d" % [width, height])
-	if waited == 168:
-		_save_contact_sheet_from(swing_frames, "hunter_swing_%dx%d" % [width, height])
-	if not hit_saved and swing_saved and waited >= 112 and _swing_is_striking() and flash_held >= 1:
-		_freeze_hunter_pose()
-		_set_combat_capture_hold(true)
+		_pose_swing(0.33)
+		_flash_staged_bear()
 		_queue_shot("bear_hit_%dx%d" % [width, height])
-	if waited == 170:
-		if not hit_saved:
-			_freeze_hunter_pose()
-			_set_combat_capture_hold(true)
-			_queue_shot("bear_hit_%dx%d" % [width, height])
-	if waited == 176:
+	if hit_saved and swing_sheet_started == 0:
+		_unfreeze_hunter_pose()
+		_set_combat_capture_hold(false)
+		_hold_field(true)
+		swing_frames.clear()
+		swing_sheet_started = waited
+	if swing_sheet_started > 0 and waited >= swing_sheet_started and waited <= swing_sheet_started + 55 and (waited - swing_sheet_started) % 5 == 0:
+		_grab_sheet_frame(swing_frames)
+	if swing_sheet_started > 0 and waited >= swing_sheet_started + 56 and not swing_sheet_saved:
+		_save_contact_sheet_from(swing_frames, "hunter_swing_%dx%d" % [width, height])
+		swing_sheet_saved = true
+	if waited >= 220 and hit_saved and not swing_sheet_saved:
+		_save_contact_sheet_from(swing_frames, "hunter_swing_%dx%d" % [width, height])
+		swing_sheet_saved = true
+	if swing_sheet_saved and not death_started:
 		_restage_if_dead()
 		_hide_loose_meat()
 		_kill_staged_bear()
 		_snap_camera()
 		swing_frames.clear()
-	if waited >= 176 and waited <= 231 and (waited - 176) % 5 == 0:
+		death_started = waited
+	if death_started > 0 and waited >= death_started and waited <= death_started + 55 and (waited - death_started) % 5 == 0:
 		_grab_sheet_frame(swing_frames)
-	if not death_saved and waited >= 182 and _meat_peak() > 2.0:
+	if death_started > 0 and not death_saved and waited >= death_started + 6 and _meat_peak() > 2.0:
 		_queue_shot("bear_death_%dx%d" % [width, height])
-	if waited == 234:
+	if death_started > 0 and waited == death_started + 58:
 		if not death_saved:
 			_queue_shot("bear_death_%dx%d" % [width, height])
 		_save_contact_sheet_from(swing_frames, "bear_death_%dx%d" % [width, height])
 		swing_frames.clear()
-	if not drop_saved and waited >= 177 and _meat_peak() > 1.85:
+	if death_started > 0 and not drop_saved and waited >= death_started + 1 and _meat_peak() > 1.85:
 		_queue_shot("meat_drop_%dx%d" % [width, height])
-	if waited == 250:
+	if death_started > 0 and waited == death_started + 74:
 		if not drop_saved:
 			_queue_shot("meat_drop_%dx%d" % [width, height])
 		_clear_bears_for_carry()
 		_set_carry_active(false)
 		_stand_near_meat(1.15)
 		_snap_camera()
-	if waited == 268 and not pickup_saved:
+	if drop_saved and waited >= 268 and not pickup_saved and player != null and not _meat_is_flying():
 		_set_carry_active(true)
 		_stand_near_meat(1.15)
 		_snap_camera()
-	if waited > 268 and waited < 310 and not pickup_saved and not _meat_is_flying():
+	if drop_saved and waited > 268 and waited < 310 and not pickup_saved and not _meat_is_flying():
 		_stand_near_meat(1.15)
-	if not pickup_saved and waited > 268 and _meat_is_mid_flight():
+	if drop_saved and not pickup_saved and waited > 268 and _meat_is_mid_flight():
 		_freeze_pickup_flight()
 		_queue_shot("meat_pickup_%dx%d" % [width, height])
 	if waited == 310:
@@ -261,12 +263,8 @@ func _mark_saved(stem: String) -> void:
 		field_saved = true
 	elif stem.begins_with("mid_swing_"):
 		swing_saved = true
-		_unfreeze_hunter_pose()
-		_set_combat_capture_hold(false)
 	elif stem.begins_with("bear_hit_"):
 		hit_saved = true
-		_unfreeze_hunter_pose()
-		_set_combat_capture_hold(false)
 	elif stem.begins_with("bear_death_"):
 		death_saved = true
 	elif stem.begins_with("meat_drop_"):
@@ -590,6 +588,33 @@ func _find_anim(node: Node) -> AnimationPlayer:
 		if found != null:
 			return found
 	return null
+
+
+func _pose_swing(clip_time: float) -> void:
+	if player == null:
+		return
+	player.set("swinging", true)
+	player.set("_playing", "swing")
+	var anim: AnimationPlayer = _hunter_anim()
+	if anim == null or not anim.has_animation("swing"):
+		return
+	anim.speed_scale = 1.0
+	anim.play("swing")
+	anim.seek(clip_time, true)
+	anim.speed_scale = 0.0
+
+
+func _flash_staged_bear() -> void:
+	if staged_bear == null or not staged_bear.alive:
+		return
+	staged_bear.take_hit(1, player.global_position if player != null else staged_bear.global_position)
+	if main == null:
+		return
+	var field: Node = main.get_node_or_null("BearField")
+	if field != null:
+		field.set_process(true)
+		if field.has_method("step"):
+			field.call("step", 0.05)
 
 
 func _freeze_hunter_pose() -> void:

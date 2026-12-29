@@ -120,6 +120,8 @@ const BEARS: Dictionary = {
 	"min_living": 2,
 	"min_living_grace": 3.0,
 	"puff_life": 0.55,
+	"hit_puff_scale": 0.38,
+	"respawn_puff_scale": 1.0,
 	"hit_freeze": 0.03,
 	"hit_squash": 0.85,
 	"hit_squash_time": 0.18,
@@ -137,7 +139,7 @@ const BEARS: Dictionary = {
 ## M1 — proximity scan, swing cadence, AOE resolve. SPEC 8.3.
 const COMBAT: Dictionary = {
 	"swing_interval": 0.5,
-	"damage_at": 0.18,
+	"damage_at": 0.22,
 	"start_range": 2.70,
 	"hit_radius": 2.55,
 	"hit_arc_deg": 200.0,

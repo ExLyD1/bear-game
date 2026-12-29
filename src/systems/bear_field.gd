@@ -12,6 +12,7 @@ var _max := Vector3.ZERO
 var _low_for: float = 0.0
 var _puff_age: PackedFloat32Array = PackedFloat32Array()
 var _puff_pos: PackedVector3Array = PackedVector3Array()
+var _puff_scale: PackedFloat32Array = PackedFloat32Array()
 var _puff_buf: PackedFloat32Array = PackedFloat32Array()
 var _puffs: MultiMesh = null
 var _puff_cursor: int = 0
@@ -48,7 +49,7 @@ func living_count() -> int:
 
 
 func _on_bear_hit(_bear: Node3D, pos: Vector3) -> void:
-	_burst(pos)
+	_burst(pos, float(Config.BEARS["hit_puff_scale"]))
 
 
 func kill_bear(bear: Node3D) -> void:
@@ -140,7 +141,7 @@ func _step_floor(delta: float) -> void:
 
 func _return_bear(bear: Node3D) -> void:
 	var spot: Vector3 = _free_spot(float(Config.BEARS["spawn_gap"]))
-	_burst(spot)
+	_burst(spot, float(Config.BEARS["respawn_puff_scale"]))
 	bear.begin_climb(spot)
 	bear.respawn_left = 0.0
 	Events.bear_spawned.emit("polar", spot)
@@ -150,6 +151,7 @@ func _build_puffs() -> void:
 	var count: int = int(Config.BEARS["field_a_count"])
 	_puff_age.resize(count)
 	_puff_pos.resize(count)
+	_puff_scale.resize(count)
 	_puff_buf.resize(count * 12)
 	for i: int in count:
 		_puff_age[i] = -1.0
@@ -185,11 +187,12 @@ func clear_puffs() -> void:
 		_puffs.buffer = _puff_buf
 
 
-func _burst(at: Vector3) -> void:
+func _burst(at: Vector3, scale: float) -> void:
 	var i: int = _puff_cursor
 	_puff_cursor = (_puff_cursor + 1) % _puff_age.size()
 	_puff_age[i] = 0.0
-	_puff_pos[i] = Vector3(at.x, 0.72, at.z)
+	_puff_scale[i] = scale
+	_puff_pos[i] = Vector3(at.x, 0.28 + 0.44 * scale, at.z)
 
 
 func _step_puffs(delta: float) -> void:
@@ -203,7 +206,7 @@ func _step_puffs(delta: float) -> void:
 			_puff_age[i] = -1.0
 			_hide_puff(i)
 			continue
-		var grow: float = lerpf(0.95, 1.45, t) * (1.0 - t * 0.18)
+		var grow: float = lerpf(0.95, 1.45, t) * (1.0 - t * 0.18) * _puff_scale[i]
 		_write_puff(i, grow)
 	if _puffs != null:
 		_puffs.buffer = _puff_buf

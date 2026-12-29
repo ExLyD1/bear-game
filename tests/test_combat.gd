@@ -42,8 +42,8 @@ func test_three_hits_kill_a_polar_bear() -> void:
 	_stand_by(main, bear, Vector3(0.0, 0.0, 1.6))
 	for _hit: int in 3:
 		combat.step(0.01)
-		combat.step(0.20)
-		combat.step(0.30)
+		combat.step(0.24)
+		combat.step(0.26)
 	assert_bool(bear.alive).is_false()
 	assert_int(combat.swing_count).is_equal(3)
 
@@ -66,7 +66,7 @@ func test_the_arc_and_radius_include_and_exclude() -> void:
 	var far_hp: int = far.hp
 	combat.step(0.01)
 	player.rotation.y = 0.0
-	combat.step(0.20)
+	combat.step(0.24)
 	assert_int(front.hp).is_equal(front_hp - 1)
 	assert_int(behind.hp).is_equal(behind_hp)
 	assert_int(far.hp).is_equal(far_hp)
@@ -85,7 +85,7 @@ func test_two_bears_in_reach_are_both_hit() -> void:
 	right.global_position = Vector3(0.8, 0.0, -10.6)
 	combat.step(0.01)
 	player.rotation.y = 0.0
-	combat.step(0.20)
+	combat.step(0.24)
 	assert_int(left.hp).is_equal(2)
 	assert_int(right.hp).is_equal(2)
 

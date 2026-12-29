@@ -97,13 +97,22 @@ func test_hit_burst_is_a_small_snow_puff_that_can_be_cleared() -> void:
 	var mesh: SphereMesh = puff_node.multimesh.mesh as SphereMesh
 	assert_object(mesh).is_not_null()
 	assert_float(mesh.radius).is_less(0.45)
-	field.call("_burst", Vector3(0.0, 0.0, -18.0))
+	field.call("clear_puffs")
+	field.call("_burst", Vector3(0.0, 0.0, -18.0), float(Config.BEARS["hit_puff_scale"]))
 	field.step(0.05)
+	var puff_ages: PackedFloat32Array = field.get("_puff_age")
+	var scales: PackedFloat32Array = field.get("_puff_scale")
+	var buf: PackedFloat32Array = field.get("_puff_buf")
 	var live: bool = false
-	for i: int in puff_node.multimesh.instance_count:
-		if puff_node.multimesh.get_instance_transform(i).basis.get_scale().x > 0.1:
+	var live_scale: float = 0.0
+	for i: int in puff_ages.size():
+		if puff_ages[i] >= 0.0:
 			live = true
+			live_scale = buf[i * 12]
+			assert_float(scales[i]).is_equal_approx(float(Config.BEARS["hit_puff_scale"]), 0.001)
 	assert_bool(live).is_true()
+	assert_float(live_scale).is_less(0.7)
+	assert_float(float(Config.BEARS["hit_puff_scale"])).is_less(float(Config.BEARS["respawn_puff_scale"]))
 	field.call("clear_puffs")
 	var ages: PackedFloat32Array = field.get("_puff_age")
 	for i: int in ages.size():
