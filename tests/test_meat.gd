@@ -68,3 +68,16 @@ func test_the_pool_does_not_grow_past_its_limit() -> void:
 		Events.bear_died.emit(Vector3(1.0, 0.0, -11.0))
 	assert_int(pool.living_count()).is_less_equal(int(Config.CARRY["loose_limit"]))
 	assert_int(pool.get_child_count()).is_equal(before)
+
+
+func test_meat_lands_quickly_and_close_to_the_kill() -> void:
+	var main: Node = await _open()
+	var pool: Node = main.get_node("MeatPool")
+	var at := Vector3(0.0, 0.0, (float(Config.MAP["field_a_min_z"]) + float(Config.MAP["field_a_max_z"])) * 0.5)
+	Events.bear_died.emit(at)
+	for _step: int in 72:
+		pool.step(1.0 / 60.0)
+	for piece: Node3D in pool.pieces:
+		if piece.visible:
+			assert_float(piece.global_position.y).is_less(0.12)
+			assert_float(piece.global_position.distance_to(at)).is_less(3.0)

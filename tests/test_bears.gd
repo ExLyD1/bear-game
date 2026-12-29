@@ -44,8 +44,10 @@ func test_a_near_bear_turns_to_look_at_the_hunter() -> void:
 	var main: Node = field.get_parent()
 	var player: Node3D = main.get_node("Player") as Node3D
 	var bear: Node3D = field.bears[0]
-	player.global_position = Vector3(0.0, 0.0, -8.0)
-	bear.global_position = Vector3(0.0, 0.0, -12.0)
+	var mid: float = (float(Config.MAP["field_a_min_z"]) + float(Config.MAP["field_a_max_z"])) * 0.5
+	bear.curious = false
+	player.global_position = Vector3(0.0, 0.0, mid + float(Config.BEARS["fight_range"]) + 0.3)
+	bear.global_position = Vector3(0.0, 0.0, mid)
 	bear.rotation.y = PI
 	for _step: int in 20:
 		bear.step(0.1, field.bears)
@@ -144,3 +146,25 @@ func test_two_hundred_deaths_create_no_new_nodes() -> void:
 	assert_int(field.get_child_count()).is_equal(before)
 	assert_int(field.bears.size()).is_equal(6)
 	assert_int(field.living_count()).is_equal(6)
+
+
+func test_bear_walk_and_idle_clips_loop() -> void:
+	var field: Node = await _open_field()
+	var anim: AnimationPlayer = field.bears[0].get("_anim") as AnimationPlayer
+	for clip_name: String in ["idle", "walk"]:
+		assert_int(anim.get_animation(clip_name).loop_mode).is_equal(Animation.LOOP_LINEAR)
+	assert_int(anim.get_animation("flinch").loop_mode).is_equal(Animation.LOOP_NONE)
+
+
+func test_a_bear_in_a_fight_steps_off_the_camera_axis() -> void:
+	var field: Node = await _open_field()
+	var player: Node3D = field.get_parent().get_node("Player") as Node3D
+	var bear: Node3D = field.bears[0]
+	var mid: float = (float(Config.MAP["field_a_min_z"]) + float(Config.MAP["field_a_max_z"])) * 0.5
+	player.global_position = Vector3(0.0, 0.0, mid + 2.4)
+	bear.global_position = Vector3(0.0, 0.0, mid)
+	var none: Array[Node3D] = []
+	for _i: int in 60:
+		bear.step(1.0 / 60.0, none)
+	assert_float(absf(bear.global_position.x)).is_greater(1.0)
+	assert_float(bear.global_position.distance_to(player.global_position)).is_less_equal(float(Config.COMBAT["hit_radius"]))

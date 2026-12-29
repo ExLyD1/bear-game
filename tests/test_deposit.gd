@@ -60,3 +60,23 @@ func test_standing_outside_the_drop_zone_keeps_the_stack() -> void:
 		deposit.step(1.0 / 60.0)
 	assert_int(carry.carried).is_equal(before)
 	assert_int(fire.raw).is_equal(0)
+
+
+func test_poured_meat_leaves_from_the_top_of_the_stack() -> void:
+	var main: Node = await _open()
+	_fill_stack(main)
+	var carry: Node = main.get_node("Carry")
+	var deposit: Node = main.get_node("Deposit")
+	var fire: Node3D = main.get_node("Fire1") as Node3D
+	var player: Node3D = main.get_node("Player") as Node3D
+	player.global_position = Config.MAP["drop_zone"]
+	carry.step(1.0 / 60.0)
+	var top: Node3D = carry.get_node("Stack_%d" % (int(carry.carried) - 1)) as Node3D
+	var from: Vector3 = top.global_position
+	deposit.step(1.0 / 60.0)
+	var bit: Node3D = deposit.get_node("Pour_0") as Node3D
+	assert_bool(bit.visible).is_true()
+	assert_float(bit.global_position.distance_to(from)).is_less(0.05)
+	fire.flare()
+	fire._process(0.01)
+	assert_vector(fire.scale).is_equal(Vector3.ONE)

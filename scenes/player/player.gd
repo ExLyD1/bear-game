@@ -43,6 +43,10 @@ var _anim: AnimationPlayer = null
 var _playing: String = ""
 var swinging: bool = false
 var carrying: bool = false
+var _skeleton: Skeleton3D = null
+var _spine: int = -1
+var _shelf_local: Vector3 = Vector3.ZERO
+var _blend: float = 0.0
 
 
 func _ready() -> void:
@@ -53,7 +57,13 @@ func _ready() -> void:
 	if hunter != null:
 		var visual: float = float(Config.PLAYER["visual_scale"])
 		hunter.scale = Vector3(visual, visual, visual)
+	_blend = float(Config.PLAYER["clip_blend"])
 	_anim = _find_player(hunter)
+	if _anim != null:
+		for clip_name: String in ["idle", "run", "carry_idle", "carry_run"]:
+			if _anim.has_animation(clip_name):
+				_anim.get_animation(clip_name).loop_mode = Animation.LOOP_LINEAR
+		_find_shelf(hunter)
 	_play_clip("idle")
 	Events.stack_changed.connect(_on_stack_changed)
 
@@ -70,11 +80,31 @@ func _find_player(node: Node) -> AnimationPlayer:
 	return null
 
 
+func _find_shelf(hunter: Node3D) -> void:
+	var found: Array[Node] = hunter.find_children("*", "Skeleton3D", true, false)
+	if found.is_empty():
+		return
+	_skeleton = found[0] as Skeleton3D
+	_spine = _skeleton.find_bone("spine")
+	if _spine < 0:
+		return
+	var visual: float = float(Config.PLAYER["visual_scale"])
+	var shelf := Vector3(0.0, float(Config.CARRY["stack_base"]), -float(Config.CARRY["stack_back"])) / visual
+	_shelf_local = _skeleton.get_bone_global_rest(_spine).affine_inverse() * shelf
+
+
+## Where the first steak rests. It follows the spine so the tower stays on the pack.
+func shelf_position() -> Vector3:
+	if _spine < 0:
+		return global_transform * Vector3(0.0, float(Config.CARRY["stack_base"]), -float(Config.CARRY["stack_back"]))
+	return _skeleton.global_transform * (_skeleton.get_bone_global_pose(_spine) * _shelf_local)
+
+
 func _play_clip(clip_name: String) -> void:
-	if _anim == null or _playing == clip_name:
+	if _anim == null or (_playing == clip_name and _anim.is_playing()):
 		return
 	if _anim.has_animation(clip_name):
-		_anim.play(clip_name)
+		_anim.play(clip_name, _blend)
 		_playing = clip_name
 
 
@@ -97,6 +127,11 @@ func _update_locomotion_clip() -> void:
 	if swinging:
 		return
 	var planar: float = Vector2(velocity.x, velocity.z).length()
+	if _anim != null:
+		var rate: float = 1.0
+		if planar > 0.35:
+			rate = clampf(planar / float(Config.PLAYER["run_clip_speed"]), 0.6, 1.5)
+		_anim.speed_scale = rate
 	if carrying:
 		if planar > 0.35:
 			_play_clip("carry_run")
@@ -132,7 +167,7 @@ func _apply_ground_movement(direction: Vector3, delta: float) -> void:
 ## Turns the body to face where it is going, at Config.PLAYER.turn_speed.
 ## Holds the last heading while the stick is centred instead of snapping to zero.
 func _face_movement(direction: Vector3, delta: float) -> void:
-	if direction.length_squared() < INPUT_EPSILON:
+	if swinging or direction.length_squared() < INPUT_EPSILON:
 		return
 	var desired_yaw: float = atan2(direction.x, direction.z)
 	rotation.y = rotate_toward(rotation.y, desired_yaw, _turn_speed * delta)

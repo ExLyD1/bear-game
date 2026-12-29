@@ -42,9 +42,10 @@ func step(delta: float) -> void:
 		return
 	if not bool(_fire.call("can_accept")):
 		return
+	var from: Vector3 = _carry.call("stack_top")
 	if not bool(_carry.call("take_one")):
 		return
-	_launch()
+	_launch(from)
 	_poured += 1
 	var slow: float = float(Config.COOKING["deposit_slow"])
 	var fast: float = float(Config.COOKING["deposit_fast"])
@@ -80,17 +81,15 @@ func _build_pool() -> void:
 		_flying[i] = 0
 
 
-func _launch() -> void:
+func _launch(from: Vector3) -> void:
 	for i: int in _bits.size():
 		if _flying[i] == 1:
 			continue
 		_flying[i] = 1
 		_fly_t[i] = 0.0
-		_fly_from[i] = _player.global_position + Vector3(0.0, float(Config.CARRY["stack_base"]), 0.0)
+		_fly_from[i] = from - Vector3(0.0, float(Config.CARRY["stack_piece_h"]), 0.0)
 		_bits[i].visible = true
 		_bits[i].global_position = _fly_from[i]
-		if _fire.has_method("flare"):
-			_fire.call("flare")
 		return
 	# Pool is busy: the piece still counts, it just skips the arc.
 	_fire.call("add_raw")
@@ -99,7 +98,7 @@ func _launch() -> void:
 
 func _step_flights(delta: float) -> void:
 	var flight: float = float(Config.COOKING["deposit_flight"])
-	var target: Vector3 = _fire.global_position + Vector3(0.0, 0.7, 0.0)
+	var target: Vector3 = _fire.global_position + Vector3(0.0, float(Config.COOKING["pour_y"]), 0.0)
 	for i: int in _bits.size():
 		if _flying[i] == 0:
 			continue
@@ -108,8 +107,10 @@ func _step_flights(delta: float) -> void:
 		var pos: Vector3 = _fly_from[i].lerp(target, u)
 		pos.y += sin(u * PI) * float(Config.COOKING["deposit_arc"])
 		_bits[i].global_position = pos
+		_bits[i].rotation.y = u * PI
 		if u >= 1.0:
 			_flying[i] = 0
 			_bits[i].visible = false
 			_fire.call("add_raw")
+			_fire.call("flare")
 			Events.meat_deposited.emit(1)

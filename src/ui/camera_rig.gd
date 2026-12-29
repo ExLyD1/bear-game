@@ -39,7 +39,7 @@ var _follow_weight: float = 0.0
 var _placed: bool = false
 var _nudge: float = 0.0
 
-## 0 is an empty back, 1 is a full stack. The carry system sets this later.
+## 0 is a short stack, 1 is the tallest tower.
 var stack_ratio: float = 0.0
 
 ## Giant's arena uses a wider framing than the stack zoom.
@@ -150,8 +150,8 @@ func _on_bear_hit(_bear: Node3D, _pos: Vector3) -> void:
 	_nudge = 0.08
 
 
-func _on_stack_changed(count: int, capacity: int) -> void:
-	if capacity <= 0:
-		stack_ratio = 0.0
-		return
-	stack_ratio = clampf(float(count) / float(capacity), 0.0, 1.0)
+## Zoom follows how tall the tower really is, so a small starter stack keeps the close view.
+func _on_stack_changed(count: int, _capacity: int) -> void:
+	var from: float = float(Config.CAMERA["zoom_from"])
+	var full: float = float(Config.CAMERA["zoom_full"])
+	stack_ratio = clampf((float(count) - from) / (full - from), 0.0, 1.0)

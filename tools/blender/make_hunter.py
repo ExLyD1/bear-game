@@ -1,6 +1,7 @@
 """Bear Camp hunter / worker body. Usage:
   .toolchain/venv/bin/python tools/blender/make_hunter.py assets/models/hunter.glb
 Clips: idle, run, swing, carry_idle, carry_run, hire_wave. Faces +Z in Godot.
+Poses are written in model axes: -Y forward, +Z up, +X the spear side.
 """
 from __future__ import annotations
 
@@ -10,8 +11,10 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import bpy  # noqa: F401  (loads mathutils)
+from mathutils import Matrix, Vector
+
 from helpers import (
-    add_bone,
     add_clip,
     bind_mesh,
     blob,
@@ -21,166 +24,217 @@ from helpers import (
     make_armature,
     material,
     reset_scene,
+    shift,
     sine,
+    spindle,
     triangle_count,
+    turn,
     unmute_nla,
+    upright_bone,
 )
 
 out = sys.argv[-1]
 reset_scene()
 
-PARKA = material("parka", (0.07, 0.20, 0.52))
-FUR = material("fur", (0.86, 0.90, 0.94))
-SKIN = material("skin", (0.86, 0.68, 0.52))
-DARK = material("dark", (0.08, 0.07, 0.07))
-WOOD = material("wood", (0.54, 0.35, 0.20))
-PACK = material("pack", (0.22, 0.28, 0.38))
-BOOT = material("boot", (0.16, 0.12, 0.10))
+PARKA = material("parka", (0.04, 0.22, 0.70))
+FUR = material("fur", (0.86, 0.88, 0.90))
+SKIN = material("skin", (0.86, 0.62, 0.46))
+DARK = material("dark", (0.07, 0.06, 0.06))
+WOOD = material("wood", (0.30, 0.14, 0.06))
+PACK = material("pack", (0.55, 0.27, 0.09))
+BOOT = material("boot", (0.14, 0.09, 0.07))
+STEEL = material("steel", (0.30, 0.36, 0.45), 0.6)
 parts: list = []
 
-# Faces -Y in Blender.
-blob("torso", (0, 0.02, 0.95), (0.28, 0.20, 0.34), "spine", PARKA, parts)
-blob("hips", (0, 0.04, 0.62), (0.24, 0.18, 0.16), "spine", PARKA, parts)
-blob("hood", (0, 0.02, 1.38), (0.26, 0.24, 0.22), "head", FUR, parts)
-blob("head", (0, -0.06, 1.32), (0.18, 0.18, 0.18), "head", SKIN, parts)
-blob("nose", (0, -0.22, 1.30), (0.04, 0.05, 0.04), "head", SKIN, parts, subdiv=1)
-for side in (-1, 1):
-    blob("eye", (side * 0.07, -0.20, 1.36), (0.03, 0.02, 0.03), "head", DARK, parts, subdiv=1)
-    arm = "arm_l" if side < 0 else "arm_r"
-    blob(arm, (side * 0.30, 0.00, 0.98), (0.14, 0.13, 0.30), arm, PARKA, parts)
-    blob(arm + "h", (side * 0.34, -0.04, 0.70), (0.09, 0.09, 0.09), arm, SKIN, parts, subdiv=1)
-    leg = "leg_l" if side < 0 else "leg_r"
-    blob(leg, (side * 0.12, 0.02, 0.34), (0.11, 0.12, 0.28), leg, PARKA, parts)
-    blob(leg + "b", (side * 0.12, -0.04, 0.08), (0.12, 0.16, 0.08), leg, BOOT, parts)
+SHOULDER = 0.30, 0.0, 1.12
+ARM_LEN = 0.44
+# The stack rests on this shelf. Config.CARRY stack_base / stack_back mirror it.
+SHELF_Y, SHELF_Z = 0.40, 1.30
+GRIP = Vector((0.40, -0.10, 0.80))
+REACH = 0.78  # grip to blade tip
 
-blob("pack", (0, 0.28, 1.00), (0.22, 0.12, 0.26), "spine", PACK, parts)
-box("spear", (0.42, -0.22, 0.62), (0.13, 0.13, 0.48), "arm_r", WOOD, parts)
-blob("spear_tip", (0.42, -0.22, 0.90), (0.16, 0.16, 0.18), "arm_r", DARK, parts, subdiv=1)
+blob("torso", (0, 0.0, 0.94), (0.29, 0.22, 0.35), "spine", PARKA, parts)
+blob("hips", (0, 0.02, 0.62), (0.25, 0.20, 0.16), "spine", PARKA, parts)
+blob("belt", (0, 0.0, 0.72), (0.27, 0.215, 0.06), "spine", BOOT, parts, subdiv=1)
+blob("hood", (0, 0.03, 1.40), (0.27, 0.25, 0.23), "head", FUR, parts)
+blob("hood_cap", (0, 0.08, 1.46), (0.25, 0.23, 0.20), "head", PARKA, parts)
+blob("head", (0, -0.10, 1.36), (0.17, 0.16, 0.16), "head", SKIN, parts)
+for side in (-1, 1):
+    blob("eye", (side * 0.07, -0.25, 1.39), (0.03, 0.02, 0.035), "head", DARK, parts, subdiv=1)
+    arm = "arm_l" if side < 0 else "arm_r"
+    x = side * SHOULDER[0]
+    blob(arm, (x, 0.0, 0.93), (0.13, 0.13, 0.27), arm, PARKA, parts)
+    blob(arm + "h", (x, 0.0, SHOULDER[2] - ARM_LEN), (0.10, 0.10, 0.10), arm, BOOT, parts, subdiv=1)
+    leg = "leg_l" if side < 0 else "leg_r"
+    blob(leg, (side * 0.13, 0.02, 0.36), (0.12, 0.13, 0.27), leg, PARKA, parts)
+    blob(leg + "b", (side * 0.13, -0.04, 0.09), (0.13, 0.18, 0.10), leg, BOOT, parts, subdiv=1)
+
+# Pack with a flat wooden shelf on top, so the first steak sits on something.
+blob("pack", (0, 0.33, 0.96), (0.25, 0.17, 0.34), "spine", PACK, parts)
+box("shelf", (0, SHELF_Y, SHELF_Z - 0.04), (0.44, 0.30, 0.08), "spine", WOOD, parts)
+for side in (-1, 1):
+    box("post", (side * 0.15, SHELF_Y, 1.02), (0.07, 0.2, 0.52), "spine", WOOD, parts)
+    box("strap", (side * 0.15, -0.20, 1.02), (0.07, 0.06, 0.36), "spine", PACK, parts)
+
+
+def along(d: float):
+    return tuple(GRIP + Vector((0, -d, 0)))
+
+
+spindle("shaft", along(-0.36), along(REACH - 0.26), [(0, 0.06), (1, 0.06)], 6, "spear", WOOD, parts)
+spindle("wrap", along(REACH - 0.36), along(REACH - 0.26), [(0, 0.075), (1, 0.075)], 6, "spear", PACK, parts)
+spindle("blade", along(REACH - 0.28), along(REACH), [(0, 0.06), (0.35, 0.17), (1, 0.0)], 4, "spear", STEEL, parts, flat=0.45)
 
 mesh = join_parts(parts, "Hunter")
 arm, rig = make_armature()
-add_bone(arm, "root", (0, 0, 0), (0, 0, 0.2))
-add_bone(arm, "spine", (0, 0, 0.55), (0, 0, 1.15), "root")
-add_bone(arm, "head", (0, 0, 1.15), (0, -0.1, 1.50), "spine")
-add_bone(arm, "arm_l", (-0.22, 0, 1.10), (-0.42, 0, 0.70), "spine")
-add_bone(arm, "arm_r", (0.22, 0, 1.10), (0.42, 0, 0.70), "spine")
-add_bone(arm, "leg_l", (-0.12, 0, 0.55), (-0.12, 0, 0.05), "root")
-add_bone(arm, "leg_r", (0.12, 0, 0.55), (0.12, 0, 0.05), "root")
+HIPS = Vector((0, 0, 0.58))
+upright_bone(arm, "root", (0, 0, 0))
+upright_bone(arm, "spine", tuple(HIPS), "root")
+upright_bone(arm, "head", (0, 0, 1.22), "spine")
+upright_bone(arm, "arm_l", (-SHOULDER[0], 0, SHOULDER[2]), "spine")
+upright_bone(arm, "arm_r", SHOULDER, "spine")
+upright_bone(arm, "leg_l", (-0.13, 0, 0.58), "root")
+upright_bone(arm, "leg_r", (0.13, 0, 0.58), "root")
+upright_bone(arm, "spear", tuple(GRIP), "root")
 bind_mesh(mesh, rig)
 pose = rig.pose.bones
+for bone in pose:
+    m = bone.bone.matrix_local.to_3x3()
+    assert (m @ Vector((0, 0, 1)) - Vector((0, -1, 0))).length < 1e-4, m
+
+
+def rx(a):
+    return Matrix.Rotation(a, 3, "X")
+
+
+def rz(a):
+    return Matrix.Rotation(a, 3, "Z")
+
+
+def heading(yaw_deg: float, pitch_deg: float) -> Vector:
+    """yaw 0 is forward, +90 points out to the spear side."""
+    y, p = math.radians(yaw_deg), math.radians(pitch_deg)
+    return Vector((math.sin(y) * math.cos(p), -math.cos(y) * math.cos(p), math.sin(p)))
+
+
+def body(lean=0.0, twist=0.0, lift=0.0, lunge=0.0):
+    """lean > 0 bends forward, twist > 0 turns the chest toward the spear side."""
+    rot = rz(twist) @ rx(lean)
+    shift(pose["root"], (0, -lunge, lift))
+    turn(pose["spine"], rot)
+    return rot
+
+
+def legs(left, right):
+    turn(pose["leg_l"], rx(-left))
+    turn(pose["leg_r"], rx(-right))
+
+
+def arm_to(name, direction, rot):
+    """Point an arm along a model-space direction."""
+    local = rot.transposed() @ Vector(direction).normalized()
+    turn(pose[name], Vector((0, 0, -1)).rotation_difference(local).to_matrix())
+
+
+def hold(rot, hand_dir, spear_dir, slide=0.0):
+    shoulder = HIPS + rot @ (Vector(SHOULDER) - HIPS)
+    d = Vector(hand_dir).normalized()
+    arm_to("arm_r", d, rot)
+    s = Vector(spear_dir).normalized()
+    grip = shoulder + d * ARM_LEN + s * slide
+    shift(pose["spear"], grip - GRIP)
+    # Keep the flat of the blade facing up so it reads from the high camera.
+    fwd = s
+    side = fwd.cross(Vector((0, 0, 1)))
+    side = side.normalized() if side.length > 1e-3 else Vector((-1, 0, 0))
+    up = side.cross(fwd)
+    # Rest frame: forward -Y, side -X, up +Z.
+    turn(pose["spear"], Matrix((-side, -fwd, up)).transposed())
+
+
+REST_HAND = heading(135, -60)
+REST_SPEAR = heading(25, 30)
 
 
 def idle(t: float) -> None:
-    pose["head"].rotation_euler.z = 0.08 * sine(t)
-    pose["spine"].rotation_euler.x = 0.03 * sine(t)
-    pose["arm_l"].rotation_euler.x = 0.06 * sine(t)
-    # Hold the spear along the right hip, tip forward, so it does not read as a plank.
-    pose["arm_r"].rotation_euler.x = 0.55 + 0.04 * sine(t + 0.5)
-    pose["arm_r"].rotation_euler.z = -0.22
+    rot = body(lean=0.03 * sine(t), lift=0.0)
+    turn(pose["head"], rz(0.12 * sine(t)))
+    arm_to("arm_l", (-0.3, -0.1 + 0.06 * sine(t), -1), rot)
+    hold(rot, REST_HAND, REST_SPEAR)
+
+
+def stride(t: float, lean: float):
+    s = sine(t)
+    rot = body(lean=lean, twist=0.14 * s, lift=0.07 * abs(sine(t + 0.25)))
+    legs(0.85 * s, -0.85 * s)
+    return rot, s
 
 
 def run(t: float) -> None:
-    pose["leg_l"].rotation_euler.x = 0.55 * sine(t)
-    pose["leg_r"].rotation_euler.x = 0.55 * sine(t + 0.5)
-    pose["arm_l"].rotation_euler.x = 0.45 * sine(t + 0.5)
-    pose["arm_r"].rotation_euler.x = 0.55 + 0.18 * sine(t)
-    pose["arm_r"].rotation_euler.z = -0.22
-    pose["root"].location.z = 0.04 * abs(sine(2 * t))
-    pose["spine"].rotation_euler.x = 0.08
+    rot, s = stride(t, 0.22)
+    arm_to("arm_l", (-0.3, 0.8 * s, -0.8), rot)
+    hold(rot, (0.35, -0.45 - 0.2 * s, -0.8), heading(28, 25 + 5 * s))
+
+
+# t, lean, twist, lunge, lift, hand yaw, hand pitch, spear yaw, spear pitch, slide, stride
+KEYS = [
+    (0.00, 0.00, 0.00, 0.00, 0.00, 135, -60, 25, 30, 0.00, 0.00),
+    (0.20, -0.08, 0.6, -0.08, 0.02, 120, 5, 135, 18, -0.10, -0.35),   # windup
+    (0.27, -0.10, 0.7, -0.10, 0.02, 125, 8, 140, 20, -0.12, -0.40),   # hold
+    (0.36, 0.12, 0.05, 0.14, 0.00, 25, -8, 0, -6, 0.10, 0.55),         # contact
+    (0.46, 0.14, -0.6, 0.16, 0.00, -55, -10, -95, -4, 0.05, 0.60),    # follow-through
+    (0.66, 0.12, -0.65, 0.12, 0.00, -60, -14, -105, 0, 0.00, 0.50),    # hold
+    (0.84, 0.08, -0.30, 0.04, 0.00, 20, -40, -40, 15, 0.00, 0.20),
+    (1.00, 0.00, 0.00, 0.00, 0.00, 135, -60, 25, 30, 0.00, 0.00),
+]
 
 
 def swing(t: float) -> None:
-    # Clip length is 0.75 s. Combat stills seek 0.22 s and 0.37 s, which land at
-    # t 0.29 and t 0.49. Hold the readable poses across those seeks.
-    # Windup: long shaft cocked onto the open snow, hunter's right (gallery g_06).
-    # Strike: shaft reaches the bear's near flank and stops there.
-    rest = (0.55, 0.0, -0.22)
-    windup = (1.05, -0.62, 1.22)
-    strike = (0.18, -0.04, -0.58)
-    follow = (0.28, 0.18, -0.40)
-    if t < 0.24:
-        k = t / 0.24
-        _arm_lerp(rest, windup, k)
-        pose["spine"].rotation_euler.y = 0.26 * k
-        pose["spine"].rotation_euler.x = -0.12 * k
-        pose["root"].rotation_euler.y = 0.20 * k
-        pose["arm_l"].rotation_euler.x = -0.30 * k
-        pose["leg_l"].rotation_euler.x = 0.12 * k
-        pose["leg_r"].rotation_euler.x = -0.08 * k
-    elif t < 0.36:
-        _arm_lerp(windup, windup, 1.0)
-        pose["spine"].rotation_euler.y = 0.26
-        pose["spine"].rotation_euler.x = -0.12
-        pose["root"].rotation_euler.y = 0.20
-        pose["arm_l"].rotation_euler.x = -0.30
-        pose["leg_l"].rotation_euler.x = 0.12
-        pose["leg_r"].rotation_euler.x = -0.08
-    elif t < 0.42:
-        k = (t - 0.36) / 0.06
-        _arm_lerp(windup, strike, k)
-        pose["spine"].rotation_euler.y = 0.26 - 0.42 * k
-        pose["spine"].rotation_euler.x = -0.12 + 0.28 * k
-        pose["root"].rotation_euler.y = 0.20 - 0.32 * k
-        pose["arm_l"].rotation_euler.x = -0.30 + 0.50 * k
-        pose["leg_l"].rotation_euler.x = 0.12 - 0.20 * k
-        pose["leg_r"].rotation_euler.x = -0.08 + 0.14 * k
-    elif t < 0.52:
-        _arm_lerp(strike, strike, 1.0)
-        pose["spine"].rotation_euler.y = -0.16
-        pose["spine"].rotation_euler.x = 0.16
-        pose["root"].rotation_euler.y = -0.12
-        pose["arm_l"].rotation_euler.x = 0.20
-    elif t < 0.64:
-        k = (t - 0.52) / 0.12
-        _arm_lerp(strike, follow, k)
-        pose["spine"].rotation_euler.y = -0.16 + 0.06 * k
-        pose["spine"].rotation_euler.x = 0.16 - 0.06 * k
-        pose["root"].rotation_euler.y = -0.12
-        pose["arm_l"].rotation_euler.x = 0.20
-    else:
-        k = (t - 0.64) / 0.36
-        _arm_lerp(follow, rest, k)
-        pose["spine"].rotation_euler.y = -0.10 * (1.0 - k)
-        pose["spine"].rotation_euler.x = 0.10 * (1.0 - k)
-        pose["root"].rotation_euler.y = -0.12 * (1.0 - k)
-        pose["arm_l"].rotation_euler.x = 0.20 * (1.0 - k)
-
-
-def _arm_lerp(a: tuple[float, float, float], b: tuple[float, float, float], k: float) -> None:
-    pose["arm_r"].rotation_euler.x = a[0] + (b[0] - a[0]) * k
-    pose["arm_r"].rotation_euler.y = a[1] + (b[1] - a[1]) * k
-    pose["arm_r"].rotation_euler.z = a[2] + (b[2] - a[2]) * k
+    for a, b in zip(KEYS, KEYS[1:]):
+        if t <= b[0]:
+            break
+    k = (t - a[0]) / (b[0] - a[0])
+    if b[0] == 0.20:
+        k = k * k * (3 - 2 * k)
+    elif b[0] == 0.46:
+        k = 1 - (1 - k) ** 2
+    lean, twist, lunge, lift, hy, hp, sy, sp, slide, st = [p + (q - p) * k for p, q in zip(a[1:], b[1:])]
+    if t == 0.0 or t >= 1.0:
+        idle(0.0)
+        return
+    rot = body(lean, twist, lift, lunge)
+    turn(pose["head"], rz(-twist * 0.7) @ rx(-lean * 0.6))
+    legs(st, -st)
+    arm_to("arm_l", rz(twist) @ Vector((-0.8, -0.5 + twist, -0.3)), rot)
+    hold(rot, heading(hy, hp), heading(sy, sp), slide)
 
 
 def carry_idle(t: float) -> None:
-    idle(t)
-    pose["spine"].rotation_euler.x = -0.22
-    pose["arm_l"].rotation_euler.x = 0.42
-    pose["arm_l"].rotation_euler.z = 0.18
-    pose["arm_r"].rotation_euler.x = 0.55
-    pose["arm_r"].rotation_euler.z = -0.22
+    rot = body(lean=0.06)
+    turn(pose["head"], rz(0.08 * sine(t)))
+    arm_to("arm_l", (-0.45, -0.5, -0.7), rot)
+    hold(rot, (0.4, -0.3, -0.86), heading(22, 40))
 
 
 def carry_run(t: float) -> None:
-    run(t)
-    pose["spine"].rotation_euler.x = -0.18
-    pose["arm_l"].rotation_euler.x = 0.40
-    pose["arm_l"].rotation_euler.z = 0.16
-    pose["arm_r"].rotation_euler.x = 0.55 + 0.18 * sine(t)
-    pose["arm_r"].rotation_euler.z = -0.22
+    s = sine(t)
+    rot = body(lean=0.08, twist=0.04 * s)
+    legs(0.8 * s, -0.8 * s)
+    arm_to("arm_l", (-0.4, 0.6 * s - 0.2, -0.8), rot)
+    hold(rot, (0.4, -0.35 - 0.15 * s, -0.85), heading(22, 36 + 4 * s))
 
 
 def hire_wave(t: float) -> None:
-    pose["arm_r"].rotation_euler.z = -1.4
-    pose["arm_r"].rotation_euler.x = 0.4 * sine(t * 2.0)
-    pose["head"].rotation_euler.z = 0.1 * sine(t)
+    rot = body()
+    arm_to("arm_l", (-0.6 + 0.35 * sine(t * 2), -0.1, 0.8), rot)
+    hold(rot, REST_HAND, REST_SPEAR)
 
 
 add_clip(rig, "idle", 48, idle)
-add_clip(rig, "run", 24, run)
-add_clip(rig, "swing", 18, swing, step=1)
+add_clip(rig, "run", 14, run, step=1)
+add_clip(rig, "swing", 24, swing, step=1)
 add_clip(rig, "carry_idle", 48, carry_idle)
-add_clip(rig, "carry_run", 24, carry_run)
+add_clip(rig, "carry_run", 14, carry_run, step=1)
 add_clip(rig, "hire_wave", 24, hire_wave)
 unmute_nla(rig)
 print("TRIS", triangle_count(mesh))

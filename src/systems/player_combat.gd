@@ -12,11 +12,14 @@ var _anim: AnimationPlayer = null
 var _cooldown: float = 0.0
 var _elapsed: float = 0.0
 var _struck: bool = false
+var _target: Node3D = null
+var _full: bool = false
 
 
 func _ready() -> void:
 	_player = get_parent() as CharacterBody3D
 	_field = get_node_or_null(field_path)
+	Events.stack_changed.connect(_on_stack_changed)
 	if _player != null:
 		_anim = _find_anim(_player.get_node_or_null("Hunter"))
 
@@ -31,9 +34,8 @@ func step(delta: float) -> void:
 	_cooldown = maxf(_cooldown - delta, 0.0)
 	if swinging:
 		_elapsed += delta
-		var live: Node3D = _nearest_in_start_range()
-		if live != null:
-			_face_target(live, delta)
+		if not _struck and _target != null and _target.alive:
+			_face_target(_target, delta)
 		if not _struck and _elapsed >= float(Config.COMBAT["damage_at"]):
 			_struck = true
 			_resolve_hits()
@@ -41,7 +43,7 @@ func step(delta: float) -> void:
 			swinging = false
 			_player.set("swinging", false)
 		return
-	if _cooldown > 0.0:
+	if _cooldown > 0.0 or _full:
 		return
 	var target: Node3D = _nearest_in_start_range()
 	if target == null:
@@ -51,6 +53,7 @@ func step(delta: float) -> void:
 
 func _begin_swing(target: Node3D, delta: float) -> void:
 	swinging = true
+	_target = target
 	_struck = false
 	_elapsed = 0.0
 	_cooldown = float(Config.COMBAT["swing_interval"])
@@ -59,6 +62,10 @@ func _begin_swing(target: Node3D, delta: float) -> void:
 	_face_target(target, delta)
 	_play_swing()
 	Events.swing_started.emit()
+
+
+func _on_stack_changed(count: int, capacity: int) -> void:
+	_full = bool(Config.COMBAT["rest_when_full"]) and count >= capacity
 
 
 func _resolve_hits() -> void:
@@ -114,7 +121,9 @@ func _play_swing() -> void:
 	var speed: float = 1.0
 	if clip != null and clip.length > 0.0 and interval > 0.0:
 		speed = clip.length / interval
-	_anim.play("swing", -1.0, speed)
+	_anim.speed_scale = 1.0
+	_anim.stop()
+	_anim.play("swing", 0.0, speed)
 	_player.set("_playing", "swing")
 
 

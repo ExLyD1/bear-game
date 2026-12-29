@@ -18,7 +18,9 @@ const PLAYER: Dictionary = {
 	"acceleration": 40.0,         # m/s^2 toward the joystick vector (~0.11 s to top speed)
 	"deceleration": 55.0,         # m/s^2 when the joystick is released (snappier than accel)
 	"turn_speed": 14.0,           # rad/s, yaw rotation toward the movement direction
-	"visual_scale": 1.82,         # hunter mesh scale so the blue coat wins the portrait frame
+	"visual_scale": 1.6,
+	"clip_blend": 0.08,           # s, crossfade between locomotion clips
+	"run_clip_speed": 4.5,        # m/s at which the run clip plays at normal rate
 }
 
 ## M0 — fixed tilted follow camera (src/ui/camera_rig.gd).
@@ -32,9 +34,11 @@ const CAMERA: Dictionary = {
 	"follow_lerp_weight": 8.0,    # 1/s, exponential smoothing: 1.0 - exp(-weight * delta)
 	"fov": 55.0,                  # degrees, horizontal because the rig keeps width (SPEC 7)
 	"look_height": 1.1,           # m above the feet, so the body sits nearer the middle of the screen
-	"stack_zoom": 0.28,           # extra pull-back at a full stack
+	"stack_zoom": 0.15,
 	"arena_zoom": 1.30,           # framing scale in the giant's arena
 	"hit_nudge": 0.05,            # m, camera kick when a bear is hit
+	"zoom_from": 8,               # carried pieces before the camera starts to pull back
+	"zoom_full": 40,              # carried pieces at the full pull-back
 }
 
 ## F1.3 / section 7 — map metres. North is -Z.
@@ -57,12 +61,16 @@ const MAP: Dictionary = {
 	"wall_inset": 16.0,
 	"field_a_min_x": -8.0,
 	"field_a_max_x": 8.0,
-	"field_a_min_z": -24.0,
-	"field_a_max_z": -15.0,
-	"bear_look_range": 14.0,
+	"field_a_min_z": -29.0,
+	"field_a_max_z": -18.0,
+	"bear_look_range": 5.5,
 	"pine_count": 72,
 	"rock_count": 18,
 	"fog_density": 0.006,
+	"clearing_half_x": 10.5,      # no pines or rocks inside this strip north of camp
+	"clearing_north": 3.0,        # m of open snow kept beyond the field's north edge
+	"drift_count": 110,
+	"pebble_count": 45,
 }
 
 ## F1.1 — floating joystick. Sizes are in the 1080-wide layout (SPEC.md 11).
@@ -79,17 +87,18 @@ const SNOW: Dictionary = {
 	"footprint_count": 48,
 	"footprint_life": 2.6,
 	"footprint_spacing": 0.55,
-	"footprint_width": 0.24,
+	"footprint_width": 0.22,
 	"footprint_height": 0.04,
-	"footprint_length": 0.44,
-	"footprint_color": "#4e6578",
+	"footprint_length": 0.36,
+	"footprint_color": "#8fa4b8",
 	"puff_count": 16,
-	"puff_life": 0.45,
+	"puff_life": 0.35,
 	"flake_count": 90,
-	"flake_box": 7.0,
+	"flake_box": 8.0,
 	"flake_height": 5.5,
 	"flake_speed": 1.4,
 	"move_threshold": 0.4,
+	"flake_south": 5.0,           # m south of the hunter that flakes still cover
 }
 
 ## F2.1 / SPEC 8. Levels stay equal to tools/econ_sim.py. A test checks that.
@@ -116,45 +125,103 @@ const BEARS: Dictionary = {
 	"respawn_min": 6.0,
 	"respawn_max": 8.0,
 	"giant_respawn": 25.0,
-	"separation": 2.8,
-	"player_gap": 2.72,
-	"spawn_gap": 2.4,
+	"separation": 2.0,
+	"player_gap": 2.3,
+	"spawn_gap": 2.2,
 	"turn_speed": 3.2,
 	"climb_seconds": 0.7,
 	"sink_depth": 1.15,
 	"min_living": 2,
 	"min_living_grace": 3.0,
 	"puff_life": 0.55,
-	"puff_pool": 18,
-	"hit_puff_scale": 0.69,
+	"puff_pool": 40,
+	"hit_puff_scale": 0.38,
 	"hit_puff_count": 3,
 	"hit_puff_spread": 0.38,
-	"hit_puff_height": 0.64,
-	"hit_puff_pull": 0.86,
+	"hit_puff_height": 1.1,
+	"hit_puff_pull": 0.9,
 	"hit_puff_color": "#e8f3fb",
 	"respawn_puff_scale": 1.0,
 	"hit_freeze": 0.03,
 	"hit_squash": 0.85,
 	"hit_squash_time": 0.18,
-	"hit_push": 0.08,
-	"flash_time": 0.22,
-	"flash_alpha": 0.40,
+	"hit_push": 0.15,
+	"flash_time": 0.14,
+	"flash_alpha": 0.55,
 	"flash_emit": 0.80,
 	"death_sink": 0.8,
 	"death_freeze": 0.06,
 	"prime_chance": 0.06,
 	"golden_chance": 0.005,
 	"golden_pity": 150,
+	"fight_range": 5.0,
+	"flank_deg": 50.0,
+	"fight_turn": 7.0,
+	"sidestep_speed": 3.0,
+	"sidestep_x": 1.7,
+	"approach_speed": 0.8,
+	"approach_stop": 2.6,
+	"pair_spread": 2.3,
+	"wander_min": 2.5,
+	"wander_max": 5.0,
+	"flinch_time": 0.34,
+	"recoil": 0.55,               # m the body is thrown back before it settles
+	"recoil_time": 0.3,
+	"clip_blend": 0.1,
+	"death_pop": 0.22,
+	"death_pop_time": 0.2,
+	"death_sink_from": 0.55,      # share of the death spent rolling before sinking
+	"puff_speed": 3.2,
+	"death_puff_count": 7,
+	"death_puff_scale": 0.6,
+	"death_puff_speed": 5.0,
+	"wander_reach": 4.0,
+	"rest_min": 0.8,
+	"rest_max": 2.5,
+	"home_bias": 0.35,            # pull of wander targets toward the middle of the field
+	"death_knock": 0.8,           # m the falling body is thrown away from the hunter
 }
 
 ## M1 — proximity scan, swing cadence, AOE resolve. SPEC 8.3.
 const COMBAT: Dictionary = {
 	"swing_interval": 0.5,
-	"damage_at": 0.22,
-	"start_range": 3.05,
-	"hit_radius": 2.82,
+	"damage_at": 0.18,
+	"start_range": 2.6,
+	"hit_radius": 3.0,
 	"hit_arc_deg": 200.0,
 	"face_speed": 18.0,           # rad/s, yaw toward the bear while a swing is live
+	"rest_when_full": true,       # no new swings while the stack is full
+}
+
+## F3.5 — hit sparks, slash arc and health pips (src/ui/feedback.gd).
+const FEEDBACK: Dictionary = {
+	"slash_from": 0.13,
+	"slash_time": 0.16,
+	"slash_inner": 1.75,
+	"slash_outer": 2.2,
+	"slash_span_deg": 130.0,
+	"slash_sweep_deg": 110.0,
+	"slash_height": 1.35,
+	"slash_color": "#f4fbff",
+	"spark_pool": 60,
+	"spark_hit": 7,
+	"spark_death": 14,
+	"spark_life": 0.32,
+	"spark_speed": 7.0,
+	"spark_size": 0.14,
+	"spark_height": 1.4,
+	"spark_pull": 1.0,
+	"spark_color": "#ffb02e",
+	"pip_height": 2.5,
+	"pip_size": 0.34,
+	"pip_gap": 0.44,
+	"pip_on": "#ff5a4a",
+	"pip_off": "#3a4654",
+	"ring_time": 0.35,
+	"ring_radius": 2.2,
+	"ring_pool": 4,
+	"slash_alpha": 0.75,
+	"ring_color": "#eef6fc",
 }
 
 ## M2/M3 — carried count, capacity, deposit.
@@ -162,43 +229,53 @@ const COMBAT: Dictionary = {
 ## save model default in docs/02-architecture.md. GameState reads it as its default.
 const CARRY: Dictionary = {
 	"start_capacity": 5,
-	"magnet": 1.6,
+	"magnet": 2.0,
 	"collect_after": 0.35,
-	"flight": 0.38,
+	"flight": 0.26,
 	"lifetime": 60.0,
 	"loose_limit": 120,
-	"pop_up_min": 9.6,
-	"pop_up_max": 11.4,
-	"pop_side_min": 2.2,
-	"pop_side_max": 3.1,
-	"gravity": 16.0,
-	"piece_scale": 1.95,
-	"spawn_y": 0.4,
-	"rest_y": 0.06,
-	"bounce": 0.38,
-	"slide": 0.55,
-	"spin": 1.4,
+	"pop_up_min": 6.5,
+	"pop_up_max": 8.0,
+	"pop_side_min": 1.8,
+	"pop_side_max": 2.4,
+	"gravity": 26.0,
+	"piece_scale": 1.5,
+	"spawn_y": 1.2,
+	"rest_y": 0.02,
+	"bounce": 0.4,
+	"slide": 0.5,
+	"spin": 9.0,
 	"fade_time": 0.6,
-	"flight_arc": 1.25,
-	"back_height": 1.35,
-	"tag_height": 3.55,
-	"tag_bob": 0.12,
+	"flight_arc": 0.9,
+	"tag_height": 3.3,
+	"tag_bob": 0.08,
 	"tag_bob_speed": 3.4,
-	"tag_font": 46,
-	"tag_outline": 10,
-	"tag_pixel": 0.0075,
+	"tag_font": 72,
+	"tag_outline": 20,
+	"tag_pixel": 0.011,
 	"stack_drawn": 20,
-	"stack_piece_h": 0.28,
-	"stack_back": 0.92,
-	"stack_base": 3.02,
-	"stack_spring": 11.0,
-	"stack_damp": 5.5,
-	"stack_lean": 0.32,
+	"stack_piece_h": 0.25,
+	"stack_back": 0.64,
+	"stack_base": 2.08,
+	"stack_spring": 70.0,
+	"stack_damp": 5.0,
+	"stack_lean": 0.06,
 	"stack_squash": 0.82,
 	"stack_squash_time": 0.12,
-	"stack_yaw": 0.4,
-	"stack_scale": 1.55,
-	"stack_tall_max": 1.12,
+	"stack_yaw": 0.35,
+	"stack_scale": 1.5,
+	"stack_tall_max": 1.1,
+	"fan_deg": 75.0,
+	"burst_pop_time": 0.12,
+	"tumble": 0.25,
+	"pickup_stagger": 0.07,
+	"loose_margin": 1.8,          # m outside the field that meat may land
+	"tag_gap": 0.85,
+	"tag_color": "#fff3d6",
+	"tag_full_color": "#ffc93c",
+	"tag_outline_color": "#1b2430",
+	"stack_max_lean": 1.5,
+	"stack_tall_from": 20,        # above this the tower grows toward stack_tall_max at 50
 }
 
 ## M4 — raw -> cooked timers, rack stock.
@@ -208,10 +285,22 @@ const COOKING: Dictionary = {
 	"deposit_fast": 0.02,
 	"deposit_flight": 0.42,
 	"deposit_arc": 1.45,
-	"deposit_pool": 8,
-	"rack_shown": 8,
-	"rack_piece_scale": 1.18,
-	"rack_offset_x": 1.28,
+	"deposit_pool": 16,
+	"rack_shown": 6,
+	"rack_piece_scale": 1.3,
+	"rack_offset_x": -1.45,
+	"rack_y": 0.41,
+	"rack_z": 0.2,
+	"pour_y": 0.9,
+	"flame_y": 0.3,
+	"flame_height": 1.5,
+	"flame_radius": 0.5,
+	"flame_flicker": 0.14,
+	"flame_speed": 11.0,
+	"flare_time": 0.35,
+	"flare_grow": 0.6,
+	"flame_outer": "#ff7a1f",
+	"flame_inner": "#ffd04a",
 }
 
 ## M4 — spawn cadence, queue slots, purchase, payout.

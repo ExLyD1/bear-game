@@ -77,8 +77,8 @@ func _build_pools() -> void:
 	puff_mesh.rings = 2
 	_puffs = _add_pool("Puffs", puff_mesh, Color("#e7f0f6"), _puff_buf)
 	var flake_mesh := SphereMesh.new()
-	flake_mesh.radius = 0.04
-	flake_mesh.height = 0.05
+	flake_mesh.radius = 0.06
+	flake_mesh.height = 0.1
 	flake_mesh.radial_segments = 6
 	flake_mesh.rings = 3
 	_flakes = _add_pool("Flakes", flake_mesh, Color("#f4f8fb"), _flake_buf)
@@ -105,6 +105,8 @@ func _add_pool(pool_name: String, mesh: Mesh, color: Color, buf: PackedFloat32Ar
 func _step_prints(delta: float) -> void:
 	var life: float = float(Config.SNOW["footprint_life"])
 	var speed: float = Vector2(_player.velocity.x, _player.velocity.z).length()
+	if _on_earth():
+		speed = 0.0
 	if speed > float(Config.SNOW["move_threshold"]):
 		_travel += speed * delta
 		var spacing: float = float(Config.SNOW["footprint_spacing"])
@@ -122,6 +124,12 @@ func _step_prints(delta: float) -> void:
 			continue
 		_write_flat(_print_buf, i, _print_pos[i], _print_yaw[i], fade)
 	_prints.buffer = _print_buf
+
+
+func _on_earth() -> bool:
+	var p: Vector3 = _player.global_position
+	return p.z > float(Config.MAP["camp_min_z"]) and p.z < float(Config.MAP["camp_max_z"]) \
+		and p.x > float(Config.MAP["camp_min_x"]) and p.x < float(Config.MAP["camp_max_x"])
 
 
 func _drop_print() -> void:
@@ -142,7 +150,7 @@ func _step_puffs(delta: float) -> void:
 	var life: float = float(Config.SNOW["puff_life"])
 	var speed: float = Vector2(_player.velocity.x, _player.velocity.z).length()
 	_puff_wait -= delta
-	if speed > float(Config.SNOW["move_threshold"]) and _puff_wait <= 0.0:
+	if speed > float(Config.SNOW["move_threshold"]) and _puff_wait <= 0.0 and not _on_earth():
 		_puff_wait = 0.08
 		var i: int = _puff_cursor
 		_puff_cursor = (_puff_cursor + 1) % _puff_age.size()
@@ -164,24 +172,30 @@ func _step_puffs(delta: float) -> void:
 
 
 func _random_flake() -> Vector3:
-	# In front of the hunter, where the tilted camera actually looks.
 	var box: float = float(Config.SNOW["flake_box"])
 	var height: float = float(Config.SNOW["flake_height"])
 	return _player.global_position + Vector3(
 		_rng.randf_range(-box, box),
 		_rng.randf_range(1.2, height),
-		_rng.randf_range(-1.0, -box - 2.0)
+		_rng.randf_range(-box - 2.0, float(Config.SNOW["flake_south"]))
 	)
 
 
 func _step_flakes(delta: float) -> void:
 	var floor_y: float = 0.12
 	var fall: float = float(Config.SNOW["flake_speed"]) * delta
+	var box: float = float(Config.SNOW["flake_box"])
+	var south: float = float(Config.SNOW["flake_south"])
+	var here: Vector3 = _player.global_position
 	for i: int in _flake_pos.size():
 		var p: Vector3 = _flake_pos[i]
 		p.y -= fall
-		if p.y < floor_y or p.z > _player.global_position.z - 0.4:
+		# Wrap around the hunter so the whole view keeps its snow while running.
+		p.x = here.x + wrapf(p.x - here.x, -box, box)
+		p.z = here.z + wrapf(p.z - here.z, -box - 2.0, south)
+		if p.y < floor_y:
 			p = _random_flake()
+			p.y = float(Config.SNOW["flake_height"])
 		_flake_pos[i] = p
 		_write_scale(_flake_buf, i, p, 1.0)
 	_flakes.buffer = _flake_buf

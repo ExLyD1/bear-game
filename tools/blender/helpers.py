@@ -109,10 +109,13 @@ def add_clip(rig, name: str, frames: int, fn: Callable[[float], None], step: int
     for frame in list(range(0, frames, step)) + [frames]:
         for bone in pose:
             bone.rotation_euler = (0.0, 0.0, 0.0)
+            bone.rotation_quaternion = (1.0, 0.0, 0.0, 0.0)
             bone.location = (0.0, 0.0, 0.0)
         fn(frame / frames if frames else 0.0)
         for bone in pose:
-            bone.keyframe_insert("rotation_euler", frame=frame)
+            bone.keyframe_insert(
+                "rotation_quaternion" if bone.rotation_mode == "QUATERNION" else "rotation_euler", frame=frame
+            )
             bone.keyframe_insert("location", frame=frame)
     track = rig.animation_data.nla_tracks.new()
     track.name = name
@@ -137,3 +140,87 @@ def export_glb(path: str) -> None:
 
 def sine(t: float) -> float:
     return math.sin(2.0 * math.pi * t)
+
+
+def solid(name: str, verts, faces, bone: str, mat, parts: list):
+    """A faceted mesh from explicit vertices, for pointed blades and flames."""
+    import bmesh
+
+    data = bpy.data.meshes.new(name)
+    data.from_pydata(verts, [], faces)
+    bm = bmesh.new()
+    bm.from_mesh(data)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bm.to_mesh(data)
+    bm.free()
+    obj = bpy.data.objects.new(name, data)
+    bpy.context.collection.objects.link(obj)
+    data.materials.append(mat)
+    group = obj.vertex_groups.new(name=bone)
+    group.add(range(len(data.vertices)), 1, "REPLACE")
+    parts.append(obj)
+    return obj
+
+
+def spindle(name: str, start, end, rings, sides: int, bone: str, mat, parts: list, flat: float = 1.0):
+    """A faceted solid along start->end. rings: (t, radius); radius 0 closes to a point."""
+    from mathutils import Vector
+
+    a, b = Vector(start), Vector(end)
+    axis = (b - a).normalized()
+    ref = Vector((0, 0, 1)) if abs(axis.z) < 0.9 else Vector((0, 1, 0))
+    u = axis.cross(ref).normalized()
+    v = u.cross(axis).normalized()
+    verts, faces, loops = [], [], []
+    for t, r in rings:
+        c = a.lerp(b, t)
+        if r <= 0.0:
+            loops.append([len(verts)])
+            verts.append(tuple(c))
+            continue
+        loop = []
+        for i in range(sides):
+            ang = i * math.tau / sides
+            loop.append(len(verts))
+            verts.append(tuple(c + u * (math.cos(ang) * r) + v * (math.sin(ang) * r * flat)))
+        loops.append(loop)
+    for lo, hi in zip(loops, loops[1:]):
+        for i in range(sides):
+            j = (i + 1) % sides
+            if len(lo) == 1:
+                faces.append((lo[0], hi[i], hi[j]))
+            elif len(hi) == 1:
+                faces.append((lo[i], lo[j], hi[0]))
+            else:
+                faces.append((lo[i], lo[j], hi[j], hi[i]))
+    if len(loops[0]) > 1:
+        faces.append(tuple(loops[0]))
+    if len(loops[-1]) > 1:
+        faces.append(tuple(loops[-1]))
+    return solid(name, verts, faces, bone, mat, parts)
+
+
+# Every upright bone shares one frame, so poses can be written in model axes:
+# -Y is forward, +Z is up, +X is the side that holds the spear.
+def upright_bone(arm, name: str, head, parent: str | None = None) -> None:
+    add_bone(arm, name, head, (head[0], head[1], head[2] + 0.2), parent)
+    arm.edit_bones[name].roll = 0.0
+
+
+def _frame():
+    from mathutils import Matrix
+
+    return Matrix(((1, 0, 0), (0, 0, -1), (0, 1, 0)))
+
+
+def turn(bone, rot) -> None:
+    """Set a bone's rotation from a 3x3 matrix in model axes."""
+    c = _frame()
+    bone.rotation_mode = "QUATERNION"
+    bone.rotation_quaternion = (c.transposed() @ rot @ c).to_quaternion()
+
+
+def shift(bone, offset) -> None:
+    from mathutils import Vector
+
+    bone.location = _frame().transposed() @ Vector(offset)

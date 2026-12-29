@@ -61,3 +61,18 @@ func _find_player(node: Node) -> AnimationPlayer:
 		if found != null:
 			return found
 	return null
+
+
+func test_locomotion_clips_keep_looping() -> void:
+	var packed: PackedScene = load("res://scenes/player/player.tscn") as PackedScene
+	var player: CharacterBody3D = packed.instantiate() as CharacterBody3D
+	add_child(player)
+	auto_free(player)
+	var anim: AnimationPlayer = _find_player(player.get_node("Hunter"))
+	for clip_name: String in ["idle", "run", "carry_idle", "carry_run"]:
+		assert_int(anim.get_animation(clip_name).loop_mode).is_equal(Animation.LOOP_LINEAR)
+	assert_int(anim.get_animation("swing").loop_mode).is_equal(Animation.LOOP_NONE)
+	player.velocity = Vector3(0.0, 0.0, 4.5)
+	player.call("_update_locomotion_clip")
+	anim.advance(3.0)
+	assert_bool(anim.is_playing()).is_true()

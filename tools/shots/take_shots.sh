@@ -21,13 +21,22 @@ run_shot() {
     -s tools/shots/take_shots.gd -- "width=${w}" "height=${h}"
 }
 
-if ! run_shot 1080 1920 mobile vulkan; then
-  echo "Mobile/Vulkan screenshots failed; falling back to Compatibility" | tee -a "$ROOT/DECISIONS.md"
-  run_shot 1080 1920 gl_compatibility opengl3
-fi
-if ! run_shot 1080 2400 mobile vulkan; then
-  run_shot 1080 2400 gl_compatibility opengl3
-fi
+rm -f "$ROOT"/reports/shots/*.png "$ROOT"/reports/shots/*.png.import
+rm -rf "$ROOT/reports/shots/probe_swing"
+
+shoot() {
+  if ! run_shot "$1" "$2" mobile vulkan; then
+    echo "Mobile/Vulkan screenshots failed at $1x$2; falling back to Compatibility" | tee -a "$ROOT/DECISIONS.md"
+    run_shot "$1" "$2" gl_compatibility opengl3
+  fi
+}
+
+shoot 1080 1920 &
+first=$!
+shoot 1080 2400 &
+second=$!
+wait "$first"
+wait "$second"
 
 "$PY" "$ROOT/tools/shots/stats.py"
 echo "screenshots done"

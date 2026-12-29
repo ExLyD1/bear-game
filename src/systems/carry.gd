@@ -12,32 +12,43 @@ var _player: Node3D = null
 var _pool: Node = null
 var _tag: Label3D = null
 var _bob: float = 0.0
+var _shown_count: int = -1
+var _shown_capacity: int = -1
 var _stack: Array[Node3D] = []
-var _sway: PackedVector3Array = PackedVector3Array()
-var _sway_vel: PackedVector3Array = PackedVector3Array()
+var _yaw := PackedFloat32Array()
+var _lean: Vector3 = Vector3.ZERO
+var _lean_vel: Vector3 = Vector3.ZERO
 var _prev_pos: Vector3 = Vector3.ZERO
-var _stack_rng := RandomNumberGenerator.new()
+var _base: Vector3 = Vector3.ZERO
 var _squash: float = 0.0
+var _screen_up: Vector3 = Vector3.UP
+var _color: Color = Color.WHITE
+var _full_color: Color = Color.WHITE
 
 
 func _ready() -> void:
 	_player = get_node_or_null(player_path) as Node3D
 	_pool = get_node_or_null(pool_path)
+	_screen_up = Vector3.UP.rotated(Vector3.RIGHT, -deg_to_rad(float(Config.CAMERA["pitch_deg"])))
+	_color = Color(str(Config.CARRY["tag_color"]))
+	_full_color = Color(str(Config.CARRY["tag_full_color"]))
 	_tag = Label3D.new()
 	_tag.name = "CarryTag"
 	_tag.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	_tag.font_size = int(Config.CARRY["tag_font"])
 	_tag.outline_size = int(Config.CARRY["tag_outline"])
 	_tag.pixel_size = float(Config.CARRY["tag_pixel"])
-	_tag.modulate = Color("#fff6e8")
-	_tag.outline_modulate = Color("#1b2430")
+	_tag.modulate = _color
+	_tag.outline_modulate = Color(str(Config.CARRY["tag_outline_color"]))
 	_tag.no_depth_test = true
+	_tag.render_priority = 10
+	_tag.outline_render_priority = 9
 	_tag.visible = false
 	add_child(_tag)
-	_stack_rng.seed = 3303
 	_build_stack()
 	if _player != null:
 		_prev_pos = _player.global_position
+		_base = _shelf()
 	Events.capacity_changed.connect(_on_capacity_changed)
 
 
@@ -49,8 +60,8 @@ func step(delta: float) -> void:
 	if _player == null or _pool == null:
 		return
 	_bob += delta * float(Config.CARRY["tag_bob_speed"])
-	var target: Vector3 = _player.global_position + Vector3(0.0, _stack_top(), 0.0)
-	_pool.set("flight_target", target)
+	_base = _shelf()
+	_pool.set("flight_target", stack_top())
 	# Count landings before starting more flights. A landing clears the flying
 	# flag in the same step, so the other order would open a slot too early.
 	var arrived: int = int(_pool.call("take_arrivals"))
@@ -62,24 +73,38 @@ func step(delta: float) -> void:
 		if carried >= GameState.capacity:
 			Events.stack_full.emit()
 	var room: int = GameState.capacity - carried - int(_pool.call("flying_count"))
-	if room > 0:
-		_pool.call("begin_pickups", _player.global_position, room)
+	_pool.call("begin_pickups", _player.global_position, maxi(room, 0))
 	_update_stack(delta)
 	_update_tag()
 
 
+## World position where the next piece lands, and where a poured piece leaves.
+func stack_top() -> Vector3:
+	return _slot(_drawn_count())
+
+
+func _shelf() -> Vector3:
+	if _player.has_method("shelf_position"):
+		return _player.call("shelf_position")
+	return _player.global_transform * Vector3(0.0, float(Config.CARRY["stack_base"]), -float(Config.CARRY["stack_back"]))
+
+
 func _update_tag() -> void:
-	if _tag == null or _player == null:
-		return
-	var full: bool = carried >= GameState.capacity
 	_tag.visible = carried > 0
-	if full:
-		_tag.text = Words.FULL
-	else:
-		_tag.text = "%d/%d" % [carried, GameState.capacity]
-	var height: float = float(Config.CARRY["tag_height"]) + sin(_bob) * float(Config.CARRY["tag_bob"])
-	height = maxf(height, _stack_top() + 0.55)
-	_tag.global_position = _player.global_position + _stack_side() + Vector3(0.0, height, 0.0)
+	if carried != _shown_count or GameState.capacity != _shown_capacity:
+		_shown_count = carried
+		_shown_capacity = GameState.capacity
+		var full: bool = carried >= GameState.capacity
+		_tag.text = Words.FULL if full else "%d/%d" % [carried, GameState.capacity]
+		_tag.modulate = _full_color if full else _color
+	if not _tag.visible:
+		return
+	# Offset along the screen's up axis, so the gap looks the same on any tower.
+	var at: Vector3 = stack_top()
+	var lowest: float = _player.global_position.y + float(Config.CARRY["tag_height"])
+	at += _screen_up * (float(Config.CARRY["tag_gap"]) + sin(_bob) * float(Config.CARRY["tag_bob"]))
+	at.y = maxf(at.y, lowest)
+	_tag.global_position = at
 
 
 func take_one() -> bool:
@@ -91,11 +116,11 @@ func take_one() -> bool:
 
 
 func settle_stack() -> void:
-	for i: int in _sway.size():
-		_sway[i] = Vector3.ZERO
-		_sway_vel[i] = Vector3.ZERO
+	_lean = Vector3.ZERO
+	_lean_vel = Vector3.ZERO
 	if _player != null:
 		_prev_pos = _player.global_position
+		_base = _shelf()
 
 
 func visible_stack_count() -> int:
@@ -110,87 +135,69 @@ func _build_stack() -> void:
 	var packed: PackedScene = load("res://assets/models/meat.glb") as PackedScene
 	if packed == null:
 		return
-	var count: int = int(Config.CARRY["stack_drawn"])
-	_sway.resize(count)
-	_sway_vel.resize(count)
-	var meat_scale: float = float(Config.CARRY["stack_scale"])
-	for i: int in count:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 3303
+	var turn: float = float(Config.CARRY["stack_yaw"])
+	for i: int in int(Config.CARRY["stack_drawn"]):
 		var piece: Node3D = packed.instantiate() as Node3D
 		piece.name = "Stack_%d" % i
 		piece.visible = false
-		piece.scale = Vector3(meat_scale, meat_scale, meat_scale)
 		add_child(piece)
 		_stack.append(piece)
-		_sway[i] = Vector3.ZERO
-		_sway_vel[i] = Vector3.ZERO
+		_yaw.append(0.0 if i == 0 else rng.randf_range(-turn, turn))
 
 
 func _drawn_count() -> int:
-	if carried <= 0:
-		return 0
-	return mini(carried, int(Config.CARRY["stack_drawn"]))
+	return clampi(carried, 0, int(Config.CARRY["stack_drawn"]))
 
 
-func _piece_gap() -> float:
-	var drawn: int = _drawn_count()
-	var gap: float = float(Config.CARRY["stack_piece_h"])
-	if carried > drawn and drawn > 0:
-		gap *= minf(float(carried) / float(drawn), float(Config.CARRY["stack_tall_max"]))
+func _stretch() -> float:
+	var from: float = float(Config.CARRY["stack_tall_from"])
+	var levels: Array = Config.LEVELS["capacity"]
+	var most: float = float(levels[levels.size() - 1])
+	return lerpf(1.0, float(Config.CARRY["stack_tall_max"]), clampf((float(carried) - from) / (most - from), 0.0, 1.0))
+
+
+func _gap() -> float:
+	var gap: float = float(Config.CARRY["stack_piece_h"]) * _stretch()
+	if _squash > 0.0:
+		gap *= lerpf(1.0, float(Config.CARRY["stack_squash"]), _squash / float(Config.CARRY["stack_squash_time"]))
 	return gap
 
 
-func _stack_side() -> Vector3:
-	return Vector3(0.85, 0.0, 0.0)
-
-
-func _stack_top() -> float:
-	var drawn: int = _drawn_count()
-	if drawn <= 0:
-		return float(Config.CARRY["tag_height"])
-	return float(Config.CARRY["stack_base"]) + float(drawn) * _piece_gap()
+## The first piece never leaves the shelf; each one above bends a little further.
+func _slot(i: int) -> Vector3:
+	var height: float = float(i) * _gap()
+	var bend: float = height * (0.5 + 0.5 * float(i) / float(maxi(_drawn_count(), 1)))
+	return _base + _lean * bend + Vector3(0.0, height, 0.0)
 
 
 func _update_stack(delta: float) -> void:
-	if _player == null or delta <= 0.0:
+	if delta <= 0.0:
 		return
 	var vel: Vector3 = (_player.global_position - _prev_pos) / delta
 	_prev_pos = _player.global_position
 	vel.y = 0.0
+	vel = vel.limit_length(float(GameState.walk_speed))
+	var target: Vector3 = -vel * float(Config.CARRY["stack_lean"])
+	_lean_vel += ((target - _lean) * float(Config.CARRY["stack_spring"]) - _lean_vel * float(Config.CARRY["stack_damp"])) * delta
+	_lean += _lean_vel * delta
 	var drawn: int = _drawn_count()
-	var gap: float = _piece_gap()
-	# Yaw 0 faces +Z, so the pack sits on local -Z.
-	var back: Vector3 = -_player.global_transform.basis.z * float(Config.CARRY["stack_back"])
-	var spring: float = float(Config.CARRY["stack_spring"])
-	var damp: float = float(Config.CARRY["stack_damp"])
-	var lean: float = float(Config.CARRY["stack_lean"])
-	if _squash > 0.0:
-		_squash = maxf(_squash - delta, 0.0)
-	var squash: float = 1.0
-	if _squash > 0.0:
-		squash = float(Config.CARRY["stack_squash"])
+	var tall: float = float(drawn) * _gap()
+	if tall > 0.0:
+		_lean = _lean.limit_length(float(Config.CARRY["stack_max_lean"]) / tall)
+	_squash = maxf(_squash - delta, 0.0)
+	var width: float = float(Config.CARRY["stack_scale"])
+	var thick: float = width * _gap() / float(Config.CARRY["stack_piece_h"])
+	var facing: float = _player.rotation.y
 	for i: int in _stack.size():
 		var piece: Node3D = _stack[i]
+		piece.visible = i < drawn
 		if i >= drawn:
-			piece.visible = false
 			continue
-		piece.visible = true
-		var meat_scale: float = float(Config.CARRY["stack_scale"])
-		var tall: float = 1.0
-		if carried > drawn and drawn > 0:
-			tall = minf(float(carried) / float(drawn), float(Config.CARRY["stack_tall_max"]))
-		piece.scale = Vector3(meat_scale, meat_scale * tall * squash, meat_scale)
-		var lag: float = float(i + 1) / float(maxi(drawn, 1))
-		var target: Vector3 = -vel * lean * lag
-		var sway: Vector3 = _sway[i]
-		var sway_vel: Vector3 = _sway_vel[i]
-		sway_vel += (target - sway) * spring * delta
-		sway_vel *= maxf(1.0 - damp * delta, 0.0)
-		sway += sway_vel * delta
-		_sway[i] = sway
-		_sway_vel[i] = sway_vel
-		var height: float = float(Config.CARRY["stack_base"]) + float(i) * gap
-		piece.global_position = _player.global_position + back + Vector3(sway.x, height, sway.z)
-		piece.rotation.y = _player.rotation.y + float(i) * float(Config.CARRY["stack_yaw"])
+		piece.global_position = _slot(i)
+		piece.scale = Vector3(width, thick, width)
+		piece.rotation.y = facing + _yaw[i]
 
 
 func _on_capacity_changed(_cur: int, _max_value: int) -> void:

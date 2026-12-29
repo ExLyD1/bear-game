@@ -12,6 +12,7 @@ var _max := Vector3.ZERO
 var _low_for: float = 0.0
 var _puff_age: PackedFloat32Array = PackedFloat32Array()
 var _puff_pos: PackedVector3Array = PackedVector3Array()
+var _puff_vel: PackedVector3Array = PackedVector3Array()
 var _puff_scale: PackedFloat32Array = PackedFloat32Array()
 var _puff_buf: PackedFloat32Array = PackedFloat32Array()
 var _puffs: MultiMesh = null
@@ -27,6 +28,7 @@ func _ready() -> void:
 	_spawn_pool()
 	Events.bear_hit.connect(_on_bear_hit)
 	Events.bear_died.connect(_on_bear_died)
+	Events.stack_changed.connect(_on_stack_changed)
 
 
 func _process(delta: float) -> void:
@@ -49,35 +51,33 @@ func living_count() -> int:
 	return n
 
 
+func _on_stack_changed(count: int, capacity: int) -> void:
+	for bear: Node3D in bears:
+		bear.curious = count < capacity
+
+
 func _on_bear_hit(_bear: Node3D, pos: Vector3) -> void:
 	var puff_at: Vector3 = pos
-	var toward := Vector3.ZERO
 	if _player != null:
-		toward = Vector3(_player.global_position.x - pos.x, 0.0, _player.global_position.z - pos.z)
-		if toward.length() > 0.05:
-			puff_at += toward.normalized() * float(Config.BEARS["hit_puff_pull"])
-	var scale: float = float(Config.BEARS["hit_puff_scale"])
-	var height: float = float(Config.BEARS["hit_puff_height"])
-	var spread: float = float(Config.BEARS["hit_puff_spread"])
-	var count: int = int(Config.BEARS["hit_puff_count"])
-	_burst(puff_at, scale, height)
-	if count <= 1:
-		return
-	var side := Vector3(-toward.z, 0.0, toward.x)
-	if side.length() <= 0.05:
-		side = Vector3.RIGHT
-	else:
-		side = side.normalized()
-	_burst(puff_at + side * spread, scale * 0.78, height + 0.16)
-	if count >= 3:
-		_burst(puff_at - side * spread * 0.85, scale * 0.70, height - 0.08)
+		var toward := Vector3(_player.global_position.x - pos.x, 0.0, _player.global_position.z - pos.z)
+		puff_at += toward.normalized() * float(Config.BEARS["hit_puff_pull"])
+	_spray(puff_at, int(Config.BEARS["hit_puff_count"]), float(Config.BEARS["hit_puff_scale"]),
+		float(Config.BEARS["hit_puff_height"]), float(Config.BEARS["puff_speed"]))
 
 
 func _on_bear_died(pos: Vector3) -> void:
-	var scale: float = float(Config.BEARS["hit_puff_scale"])
-	_burst(pos, scale * 0.92, 0.72)
-	_burst(pos + Vector3(0.42, 0.0, 0.18), scale * 0.74, 0.96)
-	_burst(pos + Vector3(-0.36, 0.0, -0.22), scale * 0.70, 0.58)
+	_spray(pos, int(Config.BEARS["death_puff_count"]), float(Config.BEARS["death_puff_scale"]),
+		float(Config.BEARS["hit_puff_height"]), float(Config.BEARS["death_puff_speed"]))
+
+
+func _spray(at: Vector3, count: int, size: float, height: float, speed: float) -> void:
+	var start: float = _rng.randf() * TAU
+	for n: int in count:
+		var angle: float = start + TAU * float(n) / float(count)
+		var out := Vector3(cos(angle), 0.0, sin(angle))
+		var i: int = _puff_cursor
+		_burst(at + out * float(Config.BEARS["hit_puff_spread"]) * (1.0 + float(count) / 5.0), size, height + _rng.randf_range(-0.3, 0.3))
+		_puff_vel[i] = out * speed + Vector3.UP * speed * 0.4
 
 
 func kill_bear(bear: Node3D) -> void:
@@ -95,7 +95,6 @@ func _spawn_pool() -> void:
 		push_error("bear_field.gd: bear.glb is missing")
 		return
 	var count: int = int(Config.BEARS["field_a_count"])
-	var gap: float = float(Config.BEARS["spawn_gap"])
 	for i: int in count:
 		var bear: Node3D = packed.instantiate() as Node3D
 		bear.name = "Bear_%d" % i
@@ -105,16 +104,19 @@ func _spawn_pool() -> void:
 		bear.setup(1000 + i * 17, _min, _max, _player)
 		bears.append(bear)
 		Events.bear_spawned.emit("polar", bear.global_position)
+	for i: int in range(1, bears.size(), 2):
+		bears[i].partner = bears[i - 1]
 
 
+## Bears start in pairs, the middle pair nearest the gate.
 func _grid_spot(index: int, count: int) -> Vector3:
-	var col: int = index % 3
-	var row: int = index / 3
-	var x: float = lerpf(_min.x + 1.6, _max.x - 1.6, float(col) / 2.0)
-	var z: float = lerpf(_min.z + 1.4, _max.z - 1.4, float(row) / float(maxi((count - 1) / 3, 1)))
-	x += _rng.randf_range(-0.35, 0.35)
-	z += _rng.randf_range(-0.25, 0.25)
-	return Vector3(x, 0.0, z)
+	var pair: int = index / 2
+	var pairs: int = maxi(count / 2, 1)
+	var spread: float = float(Config.BEARS["pair_spread"])
+	var x: float = lerpf(_min.x + 2.6, _max.x - 2.6, float(pair) / float(maxi(pairs - 1, 1)))
+	var z: float = _max.z - 1.5 if pair == pairs / 2 else lerpf(_max.z, _min.z, 0.6 + 0.12 * float(pair))
+	var side: float = 1.0 if index % 2 == 1 else -1.0
+	return Vector3(x + side * spread * 0.5, 0.0, z - side * 0.5)
 
 
 func _free_spot(gap: float) -> Vector3:
@@ -122,7 +124,7 @@ func _free_spot(gap: float) -> Vector3:
 		var spot := Vector3(
 			_rng.randf_range(_min.x + 1.0, _max.x - 1.0),
 			0.0,
-			_rng.randf_range(_min.z + 1.0, _max.z - 1.0)
+			_rng.randf_range(_min.z + 1.0, lerpf(_min.z, _max.z, 0.6))
 		)
 		if _clear_of_bears(spot, gap):
 			return spot
@@ -169,10 +171,33 @@ func _step_floor(delta: float) -> void:
 
 func _return_bear(bear: Node3D) -> void:
 	var spot: Vector3 = _free_spot(float(Config.BEARS["spawn_gap"]))
+	spot = _near_herd(spot)
 	_burst(spot, float(Config.BEARS["respawn_puff_scale"]))
 	bear.begin_climb(spot)
 	bear.respawn_left = 0.0
 	Events.bear_spawned.emit("polar", spot)
+
+
+## Return beside another bear, away from the hunter, so the herd stays in groups.
+func _near_herd(fallback: Vector3) -> Vector3:
+	var gap: float = float(Config.BEARS["spawn_gap"])
+	var start: int = _rng.randi_range(0, bears.size() - 1)
+	for n: int in bears.size():
+		var other: Node3D = bears[(start + n) % bears.size()]
+		if not other.alive:
+			continue
+		if _player != null and other.global_position.distance_to(_player.global_position) < float(Config.MAP["bear_look_range"]):
+			continue
+		if other.global_position.z > lerpf(_min.z, _max.z, 0.7):
+			continue
+		var angle: float = _rng.randf() * TAU
+		var spot: Vector3 = other.global_position + Vector3(cos(angle), 0.0, sin(angle)) * (gap + 0.2)
+		spot.x = clampf(spot.x, _min.x, _max.x)
+		spot.z = clampf(spot.z, _min.z, _max.z)
+		spot.y = 0.0
+		if _clear_of_bears(spot, gap):
+			return spot
+	return fallback
 
 
 func _build_puffs() -> void:
@@ -180,6 +205,7 @@ func _build_puffs() -> void:
 	_puff_age.resize(count)
 	_puff_pos.resize(count)
 	_puff_scale.resize(count)
+	_puff_vel.resize(count)
 	_puff_buf.resize(count * 12)
 	for i: int in count:
 		_puff_age[i] = -1.0
@@ -196,7 +222,6 @@ func _build_puffs() -> void:
 	mm.buffer = _puff_buf
 	var mat := StandardMaterial3D.new()
 	mat.albedo_color = Color(str(Config.BEARS["hit_puff_color"]))
-	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	mat.roughness = 1.0
 	var inst := MultiMeshInstance3D.new()
 	inst.name = "RespawnPuffs"
@@ -222,7 +247,8 @@ func _burst(at: Vector3, scale: float, height: float = -1.0) -> void:
 	_puff_scale[i] = scale
 	var y: float = height if height >= 0.0 else 0.46 + 0.42 * scale
 	_puff_pos[i] = Vector3(at.x, y, at.z)
-	_write_puff(i, 0.95 * scale)
+	_puff_vel[i] = Vector3.UP * 0.6
+	_write_puff(i, scale)
 	if _puffs != null:
 		_puffs.buffer = _puff_buf
 
@@ -238,8 +264,8 @@ func _step_puffs(delta: float) -> void:
 			_puff_age[i] = -1.0
 			_hide_puff(i)
 			continue
-		var grow: float = lerpf(0.95, 1.45, t) * (1.0 - t * 0.18) * _puff_scale[i]
-		_write_puff(i, grow)
+		_puff_pos[i] += _puff_vel[i] * delta * (1.0 - t)
+		_write_puff(i, (1.0 - t * t) * (1.0 + t) * _puff_scale[i])
 	if _puffs != null:
 		_puffs.buffer = _puff_buf
 

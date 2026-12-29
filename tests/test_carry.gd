@@ -85,7 +85,7 @@ func test_a_landing_squashes_the_stack() -> void:
 	var main: Node = await _open()
 	var player: Node3D = main.get_node("Player") as Node3D
 	var carry: Node = main.get_node("Carry")
-	Events.bear_died.emit(player.global_position)
+	Events.bear_died.emit(player.global_position + Vector3(8.0, 0.0, 0.0))
 	_step(main, 90)
 	var pool: Node = main.get_node("MeatPool")
 	for piece_on_ground: Node3D in pool.pieces:
@@ -104,9 +104,11 @@ func test_a_landing_squashes_the_stack() -> void:
 	assert_float(piece.scale.y).is_less(float(Config.CARRY["stack_scale"]))
 
 
-func test_the_first_steak_sits_above_the_hood() -> void:
-	var hood_top: float = 1.60 * float(Config.PLAYER["visual_scale"])
-	assert_float(float(Config.CARRY["stack_base"])).is_greater(hood_top)
+func test_the_first_steak_sits_on_the_pack() -> void:
+	# The shelf in tools/blender/make_hunter.py is 1.30 up and 0.40 behind.
+	var visual: float = float(Config.PLAYER["visual_scale"])
+	assert_float(float(Config.CARRY["stack_base"])).is_equal_approx(1.30 * visual, 0.01)
+	assert_float(float(Config.CARRY["stack_back"])).is_equal_approx(0.40 * visual, 0.01)
 	var main: Node = await _open()
 	var player: Node3D = main.get_node("Player") as Node3D
 	var carry: Node = main.get_node("Carry")
@@ -116,4 +118,28 @@ func test_the_first_steak_sits_above_the_hood() -> void:
 	assert_int(carry.carried).is_greater_equal(1)
 	var first: Node3D = carry.get_node("Stack_0") as Node3D
 	assert_bool(first.visible).is_true()
-	assert_float(first.global_position.y).is_greater_equal(float(Config.CARRY["stack_base"]) - 0.02)
+	assert_float(first.global_position.y).is_equal_approx(float(Config.CARRY["stack_base"]), 0.15)
+
+
+func test_running_bends_the_top_and_keeps_the_base_on_the_pack() -> void:
+	var main: Node = await _open()
+	var player: Node3D = main.get_node("Player") as Node3D
+	var carry: Node = main.get_node("Carry")
+	for _i: int in 3:
+		Events.bear_died.emit(player.global_position)
+	_step(main, 90)
+	_walk_over_loose_meat(main)
+	assert_int(carry.carried).is_equal(5)
+	carry.settle_stack()
+	for _i: int in 40:
+		player.global_position.x += 4.5 / 60.0
+		carry.step(1.0 / 60.0)
+	var shelf: Vector3 = player.shelf_position()
+	var base: Node3D = carry.get_node("Stack_0") as Node3D
+	var top: Node3D = carry.get_node("Stack_4") as Node3D
+	assert_float(base.global_position.distance_to(shelf)).is_less(0.01)
+	assert_float(top.global_position.x).is_less(shelf.x - 0.1)
+	var tag: Label3D = carry.get_node("CarryTag") as Label3D
+	var slot: Vector3 = carry.stack_top()
+	assert_float(tag.global_position.x).is_equal_approx(slot.x, 0.01)
+	assert_float(tag.global_position.y).is_greater(slot.y)

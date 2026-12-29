@@ -21,6 +21,7 @@ func _init() -> void:
 	_add_carry(main)
 	_add_fire(main)
 	_add_deposit(main)
+	_add_feedback(main)
 	_add_hud(main)
 
 	lib.save_scene(main, "res://scenes/main.tscn")
@@ -204,6 +205,78 @@ func _add_border(main: Node3D) -> void:
 	_add_multimesh_pines(border)
 	_add_multimesh_rocks(border)
 	_add_hills(border)
+	_add_ground_detail(border)
+
+
+## Flat snow drifts, pebbles and a trodden path. Nothing here blocks movement.
+func _add_ground_detail(parent: Node) -> void:
+	var lib: GDScript = load("res://tools/build/builder_lib.gd") as GDScript
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 1303
+	var disc := CylinderMesh.new()
+	disc.top_radius = 1.0
+	disc.bottom_radius = 1.0
+	disc.height = 1.0
+	disc.radial_segments = 9
+	disc.rings = 1
+	var mound := SphereMesh.new()
+	mound.radius = 1.0
+	mound.height = 1.0
+	mound.radial_segments = 6
+	mound.rings = 2
+	var light: Array[Transform3D] = []
+	var shade: Array[Transform3D] = []
+	var pebbles: Array[Transform3D] = []
+	var tufts: Array[Transform3D] = []
+	var path: Array[Transform3D] = []
+	var north: float = float(Config.MAP["field_a_min_z"]) - 8.0
+	var gate: float = float(Config.MAP["camp_min_z"])
+	var south: float = float(Config.MAP["field_a_max_z"])
+	for i: int in int(Config.MAP["drift_count"]):
+		var at := Vector3(rng.randf_range(-18.0, 18.0), 0.0, rng.randf_range(north, 16.0))
+		if _in_camp(at, 3.0):
+			continue
+		var r: float = rng.randf_range(0.7, 2.0)
+		var xf := Transform3D(Basis(Vector3.UP, rng.randf_range(-0.4, 0.4)) * Basis.from_scale(Vector3(r * 1.8, 0.01, r * 0.8)), at)
+		if i % 2 == 0:
+			xf.origin.y = 0.012
+			light.append(xf)
+		else:
+			xf.origin.y = 0.006
+			shade.append(xf)
+	for i: int in int(Config.MAP["pebble_count"]):
+		var at := Vector3(rng.randf_range(-13.0, 13.0), 0.0, rng.randf_range(north + 4.0, 12.0))
+		if _in_camp(at, 0.8) or (absf(at.x) < 2.0 and at.z > south):
+			continue
+		var r: float = rng.randf_range(0.12, 0.26)
+		if i % 3 == 0:
+			pebbles.append(Transform3D(Basis(Vector3.UP, rng.randf() * TAU) * Basis.from_scale(Vector3(r * 1.3, r * 1.2, r)), at))
+			continue
+		for k: int in 3:
+			var off := Vector3(float(k - 1) * 0.13, 0.12, rng.randf_range(-0.08, 0.08))
+			var tilt := Basis(Vector3.BACK, float(1 - k) * 0.4) * Basis.from_scale(Vector3(0.06, 0.3 + 0.1 * float(k % 2), 0.06))
+			tufts.append(Transform3D(tilt, at + off))
+	var z: float = gate
+	while z > south - 1.5:
+		var w: float = 1.0 * clampf((z - south + 2.0) / 4.0, 0.3, 1.0)
+		path.append(Transform3D(Basis.from_scale(Vector3(w, 0.01, 0.9)), Vector3(sin((z - gate) * 0.45) * 0.5, 0.02, z)))
+		z -= 0.35
+	var blade := CylinderMesh.new()
+	blade.top_radius = 0.0
+	blade.bottom_radius = 1.0
+	blade.height = 1.0
+	blade.radial_segments = 4
+	blade.rings = 1
+	_add_mm(parent, "SnowDrifts", disc, Color("#c2d6e5"), light, lib, false)
+	_add_mm(parent, "SnowPatches", disc, Color("#afc6d9"), shade, lib, false)
+	_add_mm(parent, "Path", disc, Color("#bcc4cf"), path, lib, false)
+	_add_mm(parent, "Pebbles", mound, Color("#8a939c"), pebbles, lib, false)
+	_add_mm(parent, "Tufts", blade, Color("#7f9a86"), tufts, lib, false)
+
+
+func _in_camp(at: Vector3, margin: float) -> bool:
+	return at.x > float(Config.MAP["camp_min_x"]) - margin and at.x < float(Config.MAP["camp_max_x"]) + margin \
+		and at.z > float(Config.MAP["camp_min_z"]) - margin and at.z < float(Config.MAP["camp_max_z"]) + margin
 
 
 func _add_wall(parent: Node, wall_name: String, pos: Vector3, size: Vector3) -> void:
@@ -242,6 +315,21 @@ func _pine_spots() -> Array[Vector3]:
 		if _pine_blocked(pos):
 			continue
 		spots.append(pos)
+	# A loose treeline frames the clearing on both sides and behind the field.
+	var edge: float = float(Config.MAP["clearing_half_x"]) + 0.8
+	var north: float = float(Config.MAP["field_a_min_z"]) - float(Config.MAP["clearing_north"]) - 1.0
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 1404
+	var z: float = -9.0
+	while z > north:
+		for side: float in [-1.0, 1.0]:
+			spots.append(Vector3(side * (edge + rng.randf_range(0.0, 2.0)), 0.0, z + rng.randf_range(-1.0, 1.0)))
+		z -= 3.4
+	for row: int in 2:
+		var x: float = -edge - 2.0 + float(row) * 1.5
+		while x <= edge + 2.0:
+			spots.append(Vector3(x + rng.randf_range(-0.8, 0.8), 0.0, north - float(row) * 4.0 - rng.randf_range(0.0, 2.0)))
+			x += 3.2
 	return spots
 
 
@@ -251,8 +339,8 @@ func _pine_blocked(pos: Vector3) -> bool:
 	if pos.z > 6.0:
 		return true
 	# Keep the north field and the gate approach open for bears.
-	var field_north: float = float(Config.MAP["field_a_min_z"]) - 1.5
-	if pos.z < -6.0 and pos.z > field_north and absf(pos.x) < 9.0:
+	var field_north: float = float(Config.MAP["field_a_min_z"]) - float(Config.MAP["clearing_north"])
+	if pos.z < -4.0 and pos.z > field_north and absf(pos.x) < float(Config.MAP["clearing_half_x"]):
 		return true
 	return false
 
@@ -299,7 +387,7 @@ func _add_multimesh_pines(parent: Node) -> void:
 	_add_mm(parent, "PineSnow", cap, Color("#e3edf4"), snow_xforms, lib)
 
 
-func _add_mm(parent: Node, node_name: String, mesh: Mesh, color: Color, xforms: Array[Transform3D], lib: GDScript) -> void:
+func _add_mm(parent: Node, node_name: String, mesh: Mesh, color: Color, xforms: Array[Transform3D], lib: GDScript, shadow: bool = true) -> void:
 	var mm := MultiMesh.new()
 	mm.mesh = mesh
 	lib.fill_multimesh(mm, xforms)
@@ -310,6 +398,8 @@ func _add_mm(parent: Node, node_name: String, mesh: Mesh, color: Color, xforms: 
 	inst.name = node_name
 	inst.multimesh = mm
 	inst.material_override = mat
+	if not shadow:
+		inst.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	parent.add_child(inst)
 
 
@@ -429,18 +519,28 @@ func _add_deposit(main: Node3D) -> void:
 
 	var mark := MeshInstance3D.new()
 	mark.name = "DropMark"
-	var mesh := CylinderMesh.new()
-	mesh.top_radius = float(Config.MAP["drop_radius"])
-	mesh.bottom_radius = float(Config.MAP["drop_radius"])
-	mesh.height = 0.04
+	var mesh := TorusMesh.new()
+	mesh.outer_radius = float(Config.MAP["drop_radius"])
+	mesh.inner_radius = mesh.outer_radius - 0.16
+	mesh.rings = 32
+	mesh.ring_segments = 4
 	var mat := StandardMaterial3D.new()
-	mat.albedo_color = Color(0.95, 0.95, 0.92, 0.55)
-	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	mat.albedo_color = Color("#f2e6c8")
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	mesh.material = mat
 	mark.mesh = mesh
+	mark.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var spot: Vector3 = Config.MAP["drop_zone"]
-	mark.transform = Transform3D(Basis.IDENTITY, Vector3(spot.x, 0.03, spot.z))
+	mark.transform = Transform3D(Basis.from_scale(Vector3(1, 0.2, 1)), Vector3(spot.x, 0.05, spot.z))
 	zone.add_child(mark)
+
+
+func _add_feedback(main: Node3D) -> void:
+	var fx := Node3D.new()
+	fx.name = "Feedback"
+	fx.set_script(load("res://src/ui/feedback.gd"))
+	fx.set("player_path", NodePath("../Player"))
+	main.add_child(fx)
 
 
 func _add_carry(main: Node3D) -> void:

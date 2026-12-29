@@ -124,6 +124,7 @@ func _on_bear_died(_pos: Vector3) -> void:
 	if first_kill_s < 0.0:
 		first_kill_s = elapsed
 	last_progress_s = elapsed
+	_last_kill_s = elapsed
 
 
 func _drive(_delta: float) -> void:
@@ -155,6 +156,7 @@ func _drive(_delta: float) -> void:
 
 var _trip_started_s: float = -1.0
 var _was_carrying: bool = false
+var _last_kill_s: float = -10.0
 
 
 func _play_core() -> void:
@@ -192,6 +194,10 @@ func _play_core() -> void:
 		_was_carrying = false
 	var meat: Vector3 = _nearest_meat()
 	if meat.y > -100.0 and player.global_position.distance_to(meat) < 4.0:
+		# Let the burst land, then walk only close enough for the magnet.
+		if elapsed - _last_kill_s < 0.5 or Vector2(meat.x - player.global_position.x, meat.z - player.global_position.z).length() < float(Config.CARRY["magnet"]) * 0.7:
+			_release_move()
+			return
 		_walk_to(_through_gate(meat))
 		return
 	_hunt()
@@ -245,15 +251,19 @@ func _nearest_meat() -> Vector3:
 
 func _walk_to(target: Vector3) -> void:
 	_release_move()
-	var delta_pos: Vector3 = target - player.global_position
-	if delta_pos.z < -0.15:
-		Input.action_press("move_up", 1.0)
-	elif delta_pos.z > 0.15:
-		Input.action_press("move_down", 1.0)
-	if delta_pos.x > 0.15:
-		Input.action_press("move_right", 1.0)
-	elif delta_pos.x < -0.15:
-		Input.action_press("move_left", 1.0)
+	_steer(target - player.global_position)
+
+
+## Analog stick input, like a thumb, so the hunter walks straight lines.
+func _steer(delta_pos: Vector3) -> void:
+	var dir := Vector2(delta_pos.x, delta_pos.z)
+	if dir.length() < 0.15:
+		return
+	dir = dir.normalized()
+	if absf(dir.x) > 0.01:
+		Input.action_press("move_right" if dir.x > 0.0 else "move_left", absf(dir.x))
+	if absf(dir.y) > 0.01:
+		Input.action_press("move_down" if dir.y > 0.0 else "move_up", absf(dir.y))
 
 
 func _hunt() -> void:
@@ -274,18 +284,14 @@ func _hunt() -> void:
 			best = bear
 	if best == null:
 		return
+	# Stand and fight once in reach, as a player would.
+	if best_d <= float(Config.COMBAT["start_range"]) - 0.1:
+		return
 	var goal: Vector3 = _through_gate(best.global_position)
 	var delta_pos: Vector3 = goal - player.global_position
 	if human:
 		delta_pos = delta_pos.rotated(Vector3.UP, deg_to_rad(rng.randf_range(-15.0, 15.0)))
-	if delta_pos.z < -0.15:
-		Input.action_press("move_up", 1.0)
-	elif delta_pos.z > 0.15:
-		Input.action_press("move_down", 1.0)
-	if delta_pos.x > 0.15:
-		Input.action_press("move_right", 1.0)
-	elif delta_pos.x < -0.15:
-		Input.action_press("move_left", 1.0)
+	_steer(delta_pos)
 
 
 func _release_move() -> void:

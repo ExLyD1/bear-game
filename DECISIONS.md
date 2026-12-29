@@ -102,3 +102,15 @@ One line each: date, decision, reason.
 - 2026-12-29, the first steak sits at 3.02 m, because a 1.74 m stack hid inside the scaled hood.
 - 2026-12-29, footprints are 0.24 by 0.44 m, because the 0.16 m boxes still vanished on the walk sheet.
 - 2026-12-29, the pickup still faces the stack and waits for a landed steak, because the first piece was hidden and the still showed an empty back.
+- 2026-12-29, the core loop was reworked as a whole after repeated FAIL reviews, because tuning single numbers to staged screenshots kept fixing the pictures and not the game.
+- 2026-12-29, locomotion clips loop at runtime and the swing restarts each time, because glTF clips imported without looping and characters froze mid-stride.
+- 2026-12-29, the hunter is 1.6 scale with a real spear on its own bone, swinging a wide horizontal sweep with a slash arc, because the 1.82 hunter with a stub read as a mallet.
+- 2026-12-29, combat is back to damage at 0.18 s; swings start at 2.6 m and hit to 3.0 m, because starting outside hit range caused misses. The hunter does not swing with a full stack, because fighting on the walk home worked against the player.
+- 2026-12-29, bears look from 5.5 m, wander in pairs 2.0 m apart, amble toward a hunting player and step off the camera axis in a fight, because the herd stood like statues, hid behind the hunter and never took area hits.
+- 2026-12-29, a hit holds the flinch clip, throws the body back 0.55 m visually, adds sparks and health pips, because hits barely registered. Death rolls over first and sinks in the last part of 0.8 s.
+- 2026-12-29, meat pops at 6.5 to 8 m/s under gravity 26 in a fan toward the hunter and can be collected after its first bounce within 2.0 m, because the old 1.8 s scatter delayed the reward and the SPEC 8.3 speeds are too small at this character scale.
+- 2026-12-29, the stack rests on a shelf on the pack and follows the spine bone, with no sway at the base, because the tower floated free of the hunter.
+- 2026-12-29, stack zoom is back to 15% and follows the number carried from 8 to 40, because a five-steak stack does not need a wider view.
+- 2026-12-29, field A sits at z -18 to -29. The hunting loop alone takes about 13 s; the 15 to 30 s target and econ_sim include collecting cash and overhead, which arrive in phase 4, so the walk was not stretched further.
+- 2026-12-29, screenshots of the hunt come from live bot play, and the bot steers with an analog stick and stands still to fight, because staged poses hid real problems.
+- 2026-12-29, the fire's flame is animated in code and the pan is left out until cooking in F4.1, because the static flame looked like an egg and the pan was hidden under it.

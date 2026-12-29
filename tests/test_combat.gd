@@ -128,3 +128,20 @@ func _swings_in_one_second(delta: float) -> int:
 	main.queue_free()
 	await get_tree().process_frame
 	return count
+
+
+func test_every_swing_that_starts_can_land() -> void:
+	assert_float(float(Config.COMBAT["hit_radius"])).is_greater(float(Config.COMBAT["start_range"]) + float(Config.BEARS["hit_push"]))
+
+
+func test_no_swing_while_the_stack_is_full() -> void:
+	var main: Node = await _open()
+	var field: Node = main.get_node("BearField")
+	var combat: Node = main.get_node("Player/Combat")
+	_stand_by(main, field.bears[0], Vector3(0.0, 0.0, 1.6))
+	Events.stack_changed.emit(5, 5)
+	combat.step(0.05)
+	assert_int(combat.swing_count).is_equal(0)
+	Events.stack_changed.emit(0, 5)
+	combat.step(0.05)
+	assert_int(combat.swing_count).is_equal(1)

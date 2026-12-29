@@ -65,34 +65,46 @@ pose = rig.pose.bones
 def walk(t: float) -> None:
     for bone, phase in (("leg_fl", 0), ("leg_br", 0.1), ("leg_fr", 0.5), ("leg_bl", 0.6)):
         pose[bone].rotation_euler.x = 0.5 * sine(t + phase)
-    pose["root"].location.y = 0.03 * sine(2 * t)
+    pose["root"].location.y = 0.05 * sine(2 * t)
+    pose["spine"].rotation_euler.y = 0.07 * sine(t)
     pose["head"].rotation_euler.x = 0.08 * sine(2 * t)
 
 
 def idle(t: float) -> None:
-    pose["head"].rotation_euler = (0.12 * sine(t), 0.0, 0.15 * sine(t))
+    pose["head"].rotation_euler = (0.12 * sine(t), 0.0, 0.3 * sine(t))
     pose["spine"].rotation_euler.x = 0.02 * sine(t)
 
 
 def flinch(t: float) -> None:
-    k = math.sin(math.pi * min(1.0, t * 1.2)) if t < 0.83 else 0.0
-    pose["root"].rotation_euler.x = -0.18 * k
-    pose["head"].rotation_euler.z = 0.4 * k
+    # Snap to the extreme at once, then settle back.
+    k = min(1.0, 0.4 + t * 5.0) if t < 0.12 else (1.0 - (t - 0.12) / 0.88) ** 1.6
+    pose["root"].rotation_euler.x = -0.30 * k
+    pose["spine"].rotation_euler.z = 0.22 * k
+    pose["head"].rotation_euler = (-0.45 * k, 0.0, 0.55 * k)
+    for bone in ("leg_fl", "leg_fr"):
+        pose[bone].rotation_euler.x = -0.6 * k
 
 
 def death(t: float) -> None:
-    k = min(1.0, t * 1.6)
-    k = k * k
-    pose["root"].rotation_euler.z = 1.5 * k
-    pose["root"].location.y = 0.35 * k
-    for bone in ("leg_fl", "leg_fr"):
-        pose[bone].rotation_euler.x = 0.5 * k
+    # Quick hop and roll onto the back, legs kicking, before the body sinks.
+    k = min(1.0, t / 0.35)
+    k = 1 - (1 - k) ** 3
+    hop = math.sin(math.pi * min(1.0, t / 0.35)) * 0.45
+    roll = 2.4 * k
+    pose["root"].rotation_euler.z = roll
+    # Pivot about the middle of the body so it lands where it stood.
+    pose["root"].location.y = 1.0 - math.cos(roll) - 0.3 * k + hop
+    pose["root"].location.x = math.sin(roll)
+    pose["head"].rotation_euler.z = 0.4 * k
+    kick = 0.35 * sine(t * 3) * (1 - t)
+    for i, bone in enumerate(("leg_fl", "leg_fr", "leg_bl", "leg_br")):
+        pose[bone].rotation_euler.x = (0.4 if i < 2 else -0.4) * k + (kick if i % 2 else -kick)
 
 
 add_clip(rig, "walk", 24, walk)
 add_clip(rig, "idle", 48, idle)
-add_clip(rig, "flinch", 9, flinch)
-add_clip(rig, "death", 18, death)
+add_clip(rig, "flinch", 9, flinch, step=1)
+add_clip(rig, "death", 20, death, step=1)
 unmute_nla(rig)
 print("TRIS", triangle_count(mesh))
 export_glb(out)
