@@ -79,3 +79,5 @@ One line each: date, decision, reason.
 - 2026-12-29, damage lands 0.22 s into the swing, because the flat strike reads after the old 0.18 s hit.
 - 2026-12-29, a hit puff is smaller than a respawn puff, because the respawn sphere hid the bear.
 - 2026-12-29, the fire flame stands above a smaller pan, because the old pan hid the flame from the portrait camera.
+- 2026-12-29, the swing clip is 0.75 s, so combat stills seek 0.21 s for the coil and 0.33 s for the strike, because 0.28 s was already leaving the windup.
+- 2026-12-29, the strike stops on the near flank, because the old follow laid the spear across the bear.

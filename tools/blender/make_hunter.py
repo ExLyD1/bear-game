@@ -93,9 +93,11 @@ def swing(t: float) -> None:
     # Game camera looks down from behind. The spear stays flat and wide:
     # windup holds it high and back, the strike drives it forward, then recover.
     rest = (0.55, 0.0, -0.22)
-    windup = (1.18, -0.62, -2.10)
-    strike = (0.50, 0.50, -1.40)
-    follow = (0.45, 0.85, -1.15)
+    # Lift the spear up and out so the 50° camera sees the coil, not a shaft hidden behind the coat.
+    windup = (-0.35, -0.95, -1.55)
+    # Stop the strike on the near flank. The old follow laid the shaft across the bear.
+    strike = (0.42, 0.28, -0.92)
+    follow = (0.48, 0.38, -0.78)
     if t < 0.30:
         k = t / 0.30
         _arm_lerp(rest, windup, k)

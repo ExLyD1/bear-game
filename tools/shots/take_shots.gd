@@ -127,7 +127,7 @@ func _process(_delta: float) -> bool:
 		_hide_loose_meat()
 	if staged_bear != null and not swing_saved and pending_frames == 0 and waited >= 100:
 		_set_combat_capture_hold(true)
-		_pose_swing(0.28)
+		_pose_swing(0.21)
 		_queue_shot("mid_swing_%dx%d" % [width, height])
 	if swing_saved and not hit_saved and pending_frames == 0:
 		_set_combat_capture_hold(true)
@@ -607,7 +607,11 @@ func _pose_swing(clip_time: float) -> void:
 func _flash_staged_bear() -> void:
 	if staged_bear == null or not staged_bear.alive:
 		return
-	staged_bear.take_hit(1, player.global_position if player != null else staged_bear.global_position)
+	var from: Vector3 = player.global_position if player != null else staged_bear.global_position
+	staged_bear.take_hit(1, from)
+	var events: Node = root.get_node_or_null("Events")
+	if events != null:
+		events.bear_hit.emit(staged_bear, staged_bear.global_position)
 	if main == null:
 		return
 	var field: Node = main.get_node_or_null("BearField")
