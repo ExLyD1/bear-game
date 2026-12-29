@@ -157,7 +157,7 @@ func _process(_delta: float) -> bool:
 		death_started = waited
 	if death_started > 0 and waited >= death_started and waited <= death_started + 55 and (waited - death_started) % 5 == 0:
 		_grab_sheet_frame(swing_frames)
-	if death_started > 0 and not death_saved and waited >= death_started + 6 and _meat_peak() > 2.0:
+	if death_started > 0 and not death_saved and waited >= death_started + 4 and _meat_peak() > 1.35:
 		_queue_shot("bear_death_%dx%d" % [width, height])
 	if death_started > 0 and waited == death_started + 58:
 		if not death_saved:

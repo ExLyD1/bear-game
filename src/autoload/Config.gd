@@ -126,7 +126,7 @@ const BEARS: Dictionary = {
 	"hit_puff_spread": 0.42,
 	"hit_puff_height": 1.05,
 	"hit_puff_pull": 1.95,
-	"hit_puff_color": "#b7cce0",
+	"hit_puff_color": "#f2f8fc",
 	"respawn_puff_scale": 1.0,
 	"hit_freeze": 0.03,
 	"hit_squash": 0.85,

@@ -81,3 +81,5 @@ One line each: date, decision, reason.
 - 2026-12-29, the fire flame stands above a smaller pan, because the old pan hid the flame from the portrait camera.
 - 2026-12-29, the swing clip is 0.75 s, so combat stills seek 0.21 s for the coil and 0.33 s for the strike, because 0.28 s was already leaving the windup.
 - 2026-12-29, the strike stops on the near flank, because the old follow laid the spear across the bear.
+- 2026-12-29, hit snow is near-white and written on the hit frame, because a blue puff vanished on the snow and the held still missed the burst.
+- 2026-12-29, the death still waits for meat at 1.35 m, because waiting for the peak photographed a flat carcass.

@@ -214,6 +214,9 @@ func _burst(at: Vector3, scale: float, height: float = -1.0) -> void:
 	_puff_scale[i] = scale
 	var y: float = height if height >= 0.0 else 0.46 + 0.42 * scale
 	_puff_pos[i] = Vector3(at.x, y, at.z)
+	_write_puff(i, 0.95 * scale)
+	if _puffs != null:
+		_puffs.buffer = _puff_buf
 
 
 func _step_puffs(delta: float) -> void:
