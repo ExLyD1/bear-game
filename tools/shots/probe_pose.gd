@@ -6,7 +6,7 @@ var bear: Node3D = null
 var anim: AnimationPlayer = null
 var camera: Camera3D = null
 var waited: int = 0
-var times: Array[float] = [0.00, 0.16, 0.20, 0.24, 0.28, 0.32, 0.36, 0.40, 0.44]
+var times: Array[float] = [0.00, 0.12, 0.18, 0.22, 0.26, 0.30, 0.34, 0.40, 0.46]
 var step: int = 0
 var pending: int = 0
 
