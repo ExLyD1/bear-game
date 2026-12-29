@@ -127,11 +127,11 @@ func _process(_delta: float) -> bool:
 		_hide_loose_meat()
 	if staged_bear != null and not swing_saved and pending_frames == 0 and waited >= 100:
 		_set_combat_capture_hold(true)
-		_pose_swing(0.21)
+		_pose_swing(0.26)
 		_queue_shot("mid_swing_%dx%d" % [width, height])
 	if swing_saved and not hit_saved and pending_frames == 0:
 		_set_combat_capture_hold(true)
-		_pose_swing(0.33)
+		_pose_swing(0.36)
 		_flash_staged_bear()
 		_queue_shot("bear_hit_%dx%d" % [width, height])
 	if hit_saved and swing_sheet_started == 0:
