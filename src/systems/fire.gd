@@ -12,7 +12,7 @@ func _ready() -> void:
 	if packed == null:
 		return
 	var shown: int = int(Config.COOKING["rack_shown"])
-	var meat_scale: float = float(Config.CARRY["piece_scale"])
+	var meat_scale: float = float(Config.COOKING["rack_piece_scale"])
 	for i: int in shown:
 		var piece: Node3D = packed.instantiate() as Node3D
 		piece.name = "Raw_%d" % i
@@ -52,4 +52,4 @@ func _show_rack() -> void:
 		var piece: Node3D = _rack[i]
 		piece.visible = i < shown
 		if piece.visible:
-			piece.position = Vector3(0.95, 0.42 + float(i) * 0.10, 0.20)
+			piece.position = Vector3(float(Config.COOKING["rack_offset_x"]), 0.42 + float(i) * 0.10, 0.20)

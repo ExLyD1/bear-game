@@ -31,6 +31,18 @@ func test_carrying_uses_the_carry_clips() -> void:
 	assert_str(anim.current_animation).is_equal("carry_idle")
 
 
+func test_hunter_visual_scale_matches_config() -> void:
+	var packed: PackedScene = load("res://scenes/main.tscn") as PackedScene
+	var main: Node = packed.instantiate()
+	add_child(main)
+	auto_free(main)
+	await get_tree().process_frame
+	var hunter: Node3D = main.get_node("Player/Hunter") as Node3D
+	var visual: float = float(Config.PLAYER["visual_scale"])
+	assert_float(hunter.scale.x).is_equal_approx(visual, 0.001)
+	assert_float(hunter.scale.y).is_equal_approx(visual, 0.001)
+
+
 func test_player_scene_uses_hunter_not_capsule_mesh() -> void:
 	var packed: PackedScene = load("res://scenes/player/player.tscn") as PackedScene
 	var player: Node = packed.instantiate()

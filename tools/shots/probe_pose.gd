@@ -43,7 +43,7 @@ func _boot() -> void:
 	world.add_child(ground)
 	var hunter_scene: PackedScene = load("res://assets/models/hunter.glb") as PackedScene
 	hunter = hunter_scene.instantiate() as Node3D
-	hunter.scale = Vector3(1.45, 1.45, 1.45)
+	hunter.scale = Vector3(1.68, 1.68, 1.68)
 	hunter.position = Vector3(0.45, 0.0, -17.00)
 	hunter.rotation.y = atan2(-1.40, -2.05)
 	world.add_child(hunter)

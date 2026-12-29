@@ -49,7 +49,11 @@ func _ready() -> void:
 	_acceleration = float(Config.PLAYER["acceleration"])
 	_deceleration = float(Config.PLAYER["deceleration"])
 	_turn_speed = float(Config.PLAYER["turn_speed"])
-	_anim = _find_player(get_node_or_null("Hunter"))
+	var hunter: Node3D = get_node_or_null("Hunter") as Node3D
+	if hunter != null:
+		var visual: float = float(Config.PLAYER["visual_scale"])
+		hunter.scale = Vector3(visual, visual, visual)
+	_anim = _find_player(hunter)
 	_play_clip("idle")
 	Events.stack_changed.connect(_on_stack_changed)
 

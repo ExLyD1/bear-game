@@ -82,8 +82,8 @@ func _hold() -> void:
 	if staged_bear == null or player == null:
 		return
 	staged_bear.global_position = Vector3(-0.95, 0.0, -19.05)
-	player.global_position = Vector3(0.45, 0.0, -17.00)
-	player.rotation.y = atan2(-1.40, -2.05)
+	player.global_position = Vector3(0.52, 0.0, -16.88)
+	player.rotation.y = atan2(-1.47, -2.17)
 	player.velocity = Vector3.ZERO
 
 

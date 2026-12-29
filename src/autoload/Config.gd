@@ -18,6 +18,7 @@ const PLAYER: Dictionary = {
 	"acceleration": 40.0,         # m/s^2 toward the joystick vector (~0.11 s to top speed)
 	"deceleration": 55.0,         # m/s^2 when the joystick is released (snappier than accel)
 	"turn_speed": 14.0,           # rad/s, yaw rotation toward the movement direction
+	"visual_scale": 1.68,         # hunter mesh scale so the blue coat wins the portrait frame
 }
 
 ## M0 — fixed tilted follow camera (src/ui/camera_rig.gd).
@@ -112,7 +113,7 @@ const BEARS: Dictionary = {
 	"respawn_max": 8.0,
 	"giant_respawn": 25.0,
 	"separation": 2.8,
-	"player_gap": 2.45,
+	"player_gap": 2.55,
 	"spawn_gap": 2.4,
 	"turn_speed": 3.2,
 	"climb_seconds": 0.7,
@@ -124,17 +125,17 @@ const BEARS: Dictionary = {
 	"hit_puff_scale": 0.69,
 	"hit_puff_count": 3,
 	"hit_puff_spread": 0.38,
-	"hit_puff_height": 1.12,
-	"hit_puff_pull": 0.58,
-	"hit_puff_color": "#f2f8fc",
+	"hit_puff_height": 0.64,
+	"hit_puff_pull": 0.86,
+	"hit_puff_color": "#e8f3fb",
 	"respawn_puff_scale": 1.0,
 	"hit_freeze": 0.03,
 	"hit_squash": 0.85,
 	"hit_squash_time": 0.18,
 	"hit_push": 0.08,
-	"flash_time": 0.28,
-	"flash_alpha": 0.64,
-	"flash_emit": 1.55,
+	"flash_time": 0.22,
+	"flash_alpha": 0.40,
+	"flash_emit": 0.80,
 	"death_sink": 0.8,
 	"death_freeze": 0.06,
 	"prime_chance": 0.06,
@@ -146,8 +147,8 @@ const BEARS: Dictionary = {
 const COMBAT: Dictionary = {
 	"swing_interval": 0.5,
 	"damage_at": 0.22,
-	"start_range": 2.70,
-	"hit_radius": 2.55,
+	"start_range": 2.85,
+	"hit_radius": 2.65,
 	"hit_arc_deg": 200.0,
 	"face_speed": 18.0,           # rad/s, yaw toward the bear while a swing is live
 }
@@ -162,10 +163,10 @@ const CARRY: Dictionary = {
 	"flight": 0.38,
 	"lifetime": 60.0,
 	"loose_limit": 120,
-	"pop_up_min": 7.8,
-	"pop_up_max": 9.4,
-	"pop_side_min": 1.4,
-	"pop_side_max": 2.0,
+	"pop_up_min": 9.6,
+	"pop_up_max": 11.4,
+	"pop_side_min": 2.2,
+	"pop_side_max": 3.1,
 	"gravity": 16.0,
 	"piece_scale": 1.7,
 	"spawn_y": 0.4,
@@ -176,23 +177,23 @@ const CARRY: Dictionary = {
 	"fade_time": 0.6,
 	"flight_arc": 1.25,
 	"back_height": 1.35,
-	"tag_height": 2.55,
+	"tag_height": 2.95,
 	"tag_bob": 0.12,
 	"tag_bob_speed": 3.4,
 	"tag_font": 46,
 	"tag_outline": 10,
 	"tag_pixel": 0.0075,
 	"stack_drawn": 20,
-	"stack_piece_h": 0.22,
+	"stack_piece_h": 0.28,
 	"stack_back": 0.78,
-	"stack_base": 1.64,
+	"stack_base": 1.74,
 	"stack_spring": 11.0,
 	"stack_damp": 5.5,
 	"stack_lean": 0.32,
 	"stack_squash": 0.82,
 	"stack_squash_time": 0.12,
 	"stack_yaw": 0.4,
-	"stack_scale": 1.15,
+	"stack_scale": 1.42,
 	"stack_tall_max": 1.28,
 }
 
@@ -205,6 +206,8 @@ const COOKING: Dictionary = {
 	"deposit_arc": 1.45,
 	"deposit_pool": 8,
 	"rack_shown": 8,
+	"rack_piece_scale": 1.18,
+	"rack_offset_x": 1.28,
 }
 
 ## M4 — spawn cadence, queue slots, purchase, payout.

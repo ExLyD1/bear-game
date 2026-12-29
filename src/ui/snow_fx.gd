@@ -63,12 +63,9 @@ func _build_pools() -> void:
 		_hide_slot(_puff_buf, i)
 	for i: int in nflakes:
 		_flake_pos[i] = _random_flake()
-	var print_mesh := SphereMesh.new()
-	print_mesh.radius = 0.11
-	print_mesh.height = 0.05
-	print_mesh.radial_segments = 8
-	print_mesh.rings = 3
-	_prints = _add_pool("Footprints", print_mesh, Color("#6d8498"), _print_buf)
+	var print_mesh := BoxMesh.new()
+	print_mesh.size = Vector3(0.16, 0.035, 0.30)
+	_prints = _add_pool("Footprints", print_mesh, Color("#5f768a"), _print_buf)
 	var puff_mesh := SphereMesh.new()
 	puff_mesh.radius = 0.22
 	puff_mesh.height = 0.28

@@ -30,8 +30,9 @@ func _init() -> void:
 	var hunter: Node = hunter_scene.instantiate()
 	hunter.name = "Hunter"
 	# Larger than life so the blue coat wins the portrait frame (SPEC 12.1).
+	# Runtime also applies Config.PLAYER.visual_scale.
 	if hunter is Node3D:
-		(hunter as Node3D).scale = Vector3(1.45, 1.45, 1.45)
+		(hunter as Node3D).scale = Vector3(1.68, 1.68, 1.68)
 	player.add_child(hunter)
 
 	var combat := Node.new()

@@ -26,6 +26,7 @@ func _ready() -> void:
 	_build_puffs()
 	_spawn_pool()
 	Events.bear_hit.connect(_on_bear_hit)
+	Events.bear_died.connect(_on_bear_died)
 
 
 func _process(delta: float) -> void:
@@ -70,6 +71,13 @@ func _on_bear_hit(_bear: Node3D, pos: Vector3) -> void:
 	_burst(puff_at + side * spread, scale * 0.78, height + 0.16)
 	if count >= 3:
 		_burst(puff_at - side * spread * 0.85, scale * 0.70, height - 0.08)
+
+
+func _on_bear_died(pos: Vector3) -> void:
+	var scale: float = float(Config.BEARS["hit_puff_scale"])
+	_burst(pos, scale * 0.92, 0.72)
+	_burst(pos + Vector3(0.42, 0.0, 0.18), scale * 0.74, 0.96)
+	_burst(pos + Vector3(-0.36, 0.0, -0.22), scale * 0.70, 0.58)
 
 
 func kill_bear(bear: Node3D) -> void:

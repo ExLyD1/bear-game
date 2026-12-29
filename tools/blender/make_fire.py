@@ -37,7 +37,7 @@ for i in range(8):
 box("log_a", (0.0, 0.0, 0.22), (1.15, 0.16, 0.16), "root", LOG, parts)
 box("log_b", (0.0, 0.0, 0.34), (0.16, 1.15, 0.16), "root", LOG, parts)
 blob("ember", (0.0, 0.0, 0.28), (0.36, 0.36, 0.16), "root", EMBER, parts, subdiv=1)
-blob("flame", (0.0, 0.0, 1.08), (0.40, 0.40, 0.70), "root", FLAME, parts, subdiv=1)
+blob("flame", (0.0, 0.0, 1.42), (0.50, 0.50, 0.92), "root", FLAME, parts, subdiv=1)
 blob("pan", (0.0, 0.0, 0.46), (0.34, 0.34, 0.06), "root", PAN, parts, subdiv=1)
 
 mesh = join_parts(parts, "Fire")

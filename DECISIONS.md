@@ -87,3 +87,11 @@ One line each: date, decision, reason.
 - 2026-12-29, hit snow sits on the near flank, because a 1.95 m pull buried the burst in the hunter.
 - 2026-12-29, the death still waits for meat at 1.75 m, because 1.35 m still photographed steaks sitting on the back.
 - 2026-12-29, hit puff scale is 0.69, because 0.78 grew past the small-puff limit of 0.7 after one step.
+- 2026-12-29, the hunter is drawn at 1.68 scale and stands 2.55 m from a bear, because 1.45 still lost the hunting frame and a shorter gap let the spear cross the head.
+- 2026-12-29, the hit flash keeps bear facets, because a full white overlay erased the animal.
+- 2026-12-29, hit snow sits low in the gap toward the hunter, because a high puff vanished on the flashed back.
+- 2026-12-29, carry clips keep the spear on the hip, because a sideways shaft still read as a baton behind the stack.
+- 2026-12-29, the starter stack uses larger, taller pieces, because five steaks at the old size sat as a stub on the hood.
+- 2026-12-29, a kill throws meat higher and wider and adds a snow burst, because two steaks on a flattening bear had no punch.
+- 2026-12-29, footprints are boot-length boxes, because round pellets read as droppings.
+- 2026-12-29, the fire flame stands taller and the raw rack sits farther right, because the old pile hid the flame.
