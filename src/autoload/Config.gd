@@ -125,7 +125,7 @@ const BEARS: Dictionary = {
 	"respawn_min": 6.0,
 	"respawn_max": 8.0,
 	"giant_respawn": 25.0,
-	"separation": 2.15,
+	"separation": 2.3,
 	"player_gap": 2.3,
 	"spawn_gap": 2.4,
 	"turn_speed": 3.2,
@@ -161,7 +161,7 @@ const BEARS: Dictionary = {
 	"sidestep_x": 1.7,
 	"approach_speed": 1.1,
 	"approach_stop": 2.6,
-	"pair_spread": 2.4,
+	"pair_spread": 2.5,
 	"wander_min": 2.5,
 	"wander_max": 5.0,
 	"flinch_time": 0.34,
@@ -179,7 +179,9 @@ const BEARS: Dictionary = {
 	"rest_min": 0.8,
 	"rest_max": 2.5,
 	"home_bias": 0.35,            # pull of wander targets toward the middle of the field
-	"death_knock": 0.8,           # m the falling body is thrown away from the hunter
+	"death_knock": 0.4,
+	"body_scale": 0.85,           # drawn size of a polar bear
+	"depth_weight": 0.75,         # <1 keeps bears further apart north-south, where bodies overlap on screen
 }
 
 ## M1 — proximity scan, swing cadence, AOE resolve. SPEC 8.3.
@@ -212,7 +214,7 @@ const FEEDBACK: Dictionary = {
 	"spark_height": 1.4,
 	"spark_pull": 1.0,
 	"spark_color": "#ffb02e",
-	"pip_height": 2.5,
+	"pip_height": 2.3,
 	"pip_size": 0.34,
 	"pip_gap": 0.44,
 	"pip_on": "#ff5a4a",

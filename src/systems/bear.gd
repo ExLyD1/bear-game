@@ -54,6 +54,7 @@ func setup(seed_value: int, min_corner: Vector3, max_corner: Vector3, who: Node3
 	for child: Node in get_children():
 		if child is Node3D:
 			_body = child as Node3D
+			_body.scale = Vector3.ONE * float(Config.BEARS["body_scale"])
 			break
 	_ensure_flash()
 	_clear_flash()
@@ -284,14 +285,18 @@ func _step_climb(delta: float) -> void:
 
 func _separate(neighbours: Array[Node3D]) -> void:
 	var gap: float = float(Config.BEARS["separation"])
+	var weight: float = float(Config.BEARS["depth_weight"])
 	for other: Node3D in neighbours:
 		if other == self or not other.alive:
 			continue
 		var push: Vector3 = _flat(global_position - other.global_position)
+		push.z *= weight
 		var dist: float = push.length()
 		if dist < 0.001 or dist >= gap:
 			continue
-		global_position += push / dist * (gap - dist) * 0.5
+		push = push / dist * (gap - dist) * 0.5
+		push.z /= weight
+		global_position += push
 	_clamp_to_field()
 
 
@@ -316,9 +321,10 @@ func _clamp_to_field() -> void:
 
 func _pick_target() -> void:
 	if partner != null and partner.alive:
-		var angle: float = rng.randf_range(0.0, TAU)
+		# Walk abreast of the partner so both fit in one swing.
 		var lead: Vector3 = partner.get("_target")
-		_target = lead + Vector3(cos(angle), 0.0, sin(angle)) * float(Config.BEARS["pair_spread"])
+		var side: float = 1.0 if lead.x < (field_min.x + field_max.x) * 0.5 else -1.0
+		_target = lead + Vector3(side * float(Config.BEARS["pair_spread"]), 0.0, rng.randf_range(-0.8, 0.8))
 	else:
 		var reach: float = float(Config.BEARS["wander_reach"])
 		_target = global_position + Vector3(rng.randf_range(-reach, reach), 0.0, rng.randf_range(-reach, reach))

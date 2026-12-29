@@ -88,7 +88,7 @@ func _live() -> void:
 	await _frames(10)
 	await _shot("meat_drop")
 	await _until(func() -> bool: return int(pool.call("flying_count")) > 0)
-	await _frames(9)
+	await _frames(5)
 	await _shot("meat_pickup")
 	var seen: int = swings
 	await _until(func() -> bool: return swings > seen)

@@ -114,3 +114,4 @@ One line each: date, decision, reason.
 - 2026-12-29, field A sits at z -18 to -29. The hunting loop alone takes about 14 to 15 s. The 15 to 30 s target and econ_sim also include collecting cash, which arrives in phase 4, so the walk was not stretched further.
 - 2026-12-29, screenshots of the hunt come from live bot play, and the bot steers with an analog stick and stands still to fight, because staged poses hid real problems.
 - 2026-12-29, the fire's flame is animated in code and the pan is left out until cooking in F4.1, because the static flame looked like an egg and the pan was hidden under it.
+- 2026-12-29, polar bears are drawn at 0.85 and pairs walk abreast, because 3 m bodies overlapped in a 16 m field.

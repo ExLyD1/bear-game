@@ -190,7 +190,7 @@ func _near_herd(fallback: Vector3) -> Vector3:
 			continue
 		if other.global_position.z > lerpf(_min.z, _max.z, 0.7):
 			continue
-		var angle: float = _rng.randf() * TAU
+		var angle: float = (0.0 if other.global_position.x < 0.0 else PI) + _rng.randf_range(-0.4, 0.4)
 		var spot: Vector3 = other.global_position + Vector3(cos(angle), 0.0, sin(angle)) * (gap + 0.2)
 		spot.x = clampf(spot.x, _min.x, _max.x)
 		spot.z = clampf(spot.z, _min.z, _max.z)
