@@ -114,6 +114,20 @@ func test_hit_burst_is_a_small_snow_puff_that_can_be_cleared() -> void:
 	assert_float(live_scale).is_less(0.7)
 	assert_float(float(Config.BEARS["hit_puff_scale"])).is_less(float(Config.BEARS["respawn_puff_scale"]))
 	field.call("clear_puffs")
+	var main: Node = field.get_parent()
+	var player: Node3D = main.get_node("Player") as Node3D
+	var bear: Node3D = field.bears[0]
+	player.global_position = Vector3(0.4, 0.0, -17.0)
+	bear.global_position = Vector3(-0.9, 0.0, -19.0)
+	Events.bear_hit.emit(bear, bear.global_position)
+	field.step(0.05)
+	var spray_ages: PackedFloat32Array = field.get("_puff_age")
+	var spray_live: int = 0
+	for i: int in spray_ages.size():
+		if spray_ages[i] >= 0.0:
+			spray_live += 1
+	assert_int(spray_live).is_equal(int(Config.BEARS["hit_puff_count"]))
+	field.call("clear_puffs")
 	var ages: PackedFloat32Array = field.get("_puff_age")
 	for i: int in ages.size():
 		assert_float(ages[i]).is_less(0.0)

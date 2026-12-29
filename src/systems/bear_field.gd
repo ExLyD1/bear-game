@@ -50,11 +50,26 @@ func living_count() -> int:
 
 func _on_bear_hit(_bear: Node3D, pos: Vector3) -> void:
 	var puff_at: Vector3 = pos
+	var toward := Vector3.ZERO
 	if _player != null:
-		var toward := Vector3(_player.global_position.x - pos.x, 0.0, _player.global_position.z - pos.z)
+		toward = Vector3(_player.global_position.x - pos.x, 0.0, _player.global_position.z - pos.z)
 		if toward.length() > 0.05:
 			puff_at += toward.normalized() * 0.85
-	_burst(puff_at, float(Config.BEARS["hit_puff_scale"]))
+	var scale: float = float(Config.BEARS["hit_puff_scale"])
+	var height: float = float(Config.BEARS["hit_puff_height"])
+	var spread: float = float(Config.BEARS["hit_puff_spread"])
+	var count: int = int(Config.BEARS["hit_puff_count"])
+	_burst(puff_at, scale, height)
+	if count <= 1:
+		return
+	var side := Vector3(-toward.z, 0.0, toward.x)
+	if side.length() <= 0.05:
+		side = Vector3.RIGHT
+	else:
+		side = side.normalized()
+	_burst(puff_at + side * spread, scale * 0.78, height + 0.16)
+	if count >= 3:
+		_burst(puff_at - side * spread * 0.85, scale * 0.70, height - 0.08)
 
 
 func kill_bear(bear: Node3D) -> void:
@@ -153,7 +168,7 @@ func _return_bear(bear: Node3D) -> void:
 
 
 func _build_puffs() -> void:
-	var count: int = int(Config.BEARS["field_a_count"])
+	var count: int = int(Config.BEARS["puff_pool"])
 	_puff_age.resize(count)
 	_puff_pos.resize(count)
 	_puff_scale.resize(count)
@@ -172,7 +187,7 @@ func _build_puffs() -> void:
 	mm.instance_count = count
 	mm.buffer = _puff_buf
 	var mat := StandardMaterial3D.new()
-	mat.albedo_color = Color("#ffffff")
+	mat.albedo_color = Color("#eef6fb")
 	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	mat.roughness = 1.0
 	var inst := MultiMeshInstance3D.new()
@@ -192,12 +207,13 @@ func clear_puffs() -> void:
 		_puffs.buffer = _puff_buf
 
 
-func _burst(at: Vector3, scale: float) -> void:
+func _burst(at: Vector3, scale: float, height: float = -1.0) -> void:
 	var i: int = _puff_cursor
 	_puff_cursor = (_puff_cursor + 1) % _puff_age.size()
 	_puff_age[i] = 0.0
 	_puff_scale[i] = scale
-	_puff_pos[i] = Vector3(at.x, 0.46 + 0.42 * scale, at.z)
+	var y: float = height if height >= 0.0 else 0.46 + 0.42 * scale
+	_puff_pos[i] = Vector3(at.x, y, at.z)
 
 
 func _step_puffs(delta: float) -> void:
