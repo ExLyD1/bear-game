@@ -54,7 +54,7 @@ func _on_bear_hit(_bear: Node3D, pos: Vector3) -> void:
 	if _player != null:
 		toward = Vector3(_player.global_position.x - pos.x, 0.0, _player.global_position.z - pos.z)
 		if toward.length() > 0.05:
-			puff_at += toward.normalized() * 0.85
+			puff_at += toward.normalized() * float(Config.BEARS["hit_puff_pull"])
 	var scale: float = float(Config.BEARS["hit_puff_scale"])
 	var height: float = float(Config.BEARS["hit_puff_height"])
 	var spread: float = float(Config.BEARS["hit_puff_spread"])
@@ -177,8 +177,8 @@ func _build_puffs() -> void:
 		_puff_age[i] = -1.0
 		_hide_puff(i)
 	var mesh := SphereMesh.new()
-	mesh.radius = 0.34
-	mesh.height = 0.42
+	mesh.radius = 0.42
+	mesh.height = 0.50
 	mesh.radial_segments = 8
 	mesh.rings = 3
 	var mm := MultiMesh.new()
@@ -187,7 +187,7 @@ func _build_puffs() -> void:
 	mm.instance_count = count
 	mm.buffer = _puff_buf
 	var mat := StandardMaterial3D.new()
-	mat.albedo_color = Color("#eef6fb")
+	mat.albedo_color = Color(str(Config.BEARS["hit_puff_color"]))
 	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	mat.roughness = 1.0
 	var inst := MultiMeshInstance3D.new()
