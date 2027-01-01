@@ -113,6 +113,13 @@ func _step_look(delta: float) -> void:
 	var yaw: float = atan2(to_player.x, to_player.z)
 	if curious and dist > stop + 0.15:
 		var goal: Vector3 = player.global_position - to_player / dist * stop
+		# Curious bears come to the edge of the field and wait there.
+		goal.x = clampf(goal.x, field_min.x, field_max.x)
+		goal.z = clampf(goal.z, field_min.z, field_max.z)
+		if _flat(goal - global_position).length() < 0.2:
+			rotation.y = rotate_toward(rotation.y, yaw, float(Config.BEARS["fight_turn"]) * delta)
+			_play("idle")
+			return
 		_walk_toward(goal, float(Config.BEARS["approach_speed"]), float(Config.BEARS["fight_turn"]), delta)
 		return
 	var turn: float = float(Config.BEARS["turn_speed"])

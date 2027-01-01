@@ -61,8 +61,8 @@ const MAP: Dictionary = {
 	"wall_inset": 16.0,
 	"field_a_min_x": -8.0,
 	"field_a_max_x": 8.0,
-	"field_a_min_z": -21.0,
-	"field_a_max_z": -11.0,
+	"field_a_min_z": -32.0,
+	"field_a_max_z": -22.0,
 	"bear_look_range": 6.5,
 	"pine_count": 72,
 	"rock_count": 18,
@@ -71,6 +71,7 @@ const MAP: Dictionary = {
 	"clearing_north": 3.0,        # m of open snow kept beyond the field's north edge
 	"drift_count": 110,
 	"pebble_count": 45,
+	"tree_margin": 3.5,           # m beyond the clearing walls kept free of trunks
 }
 
 ## F1.1 — floating joystick. Sizes are in the 1080-wide layout (SPEC.md 11).

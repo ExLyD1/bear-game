@@ -344,7 +344,7 @@ func _pine_spots() -> Array[Vector3]:
 			continue
 		spots.append(pos)
 	# A loose treeline frames the clearing on both sides and behind the field.
-	var edge: float = float(Config.MAP["clearing_half_x"]) + 0.8
+	var edge: float = float(Config.MAP["clearing_half_x"]) + 3.2
 	var north: float = float(Config.MAP["field_a_min_z"]) - float(Config.MAP["clearing_north"]) - 1.0
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 1404
@@ -369,6 +369,11 @@ func _pine_blocked(pos: Vector3) -> bool:
 	# Keep the north field and the gate approach open for bears.
 	var field_north: float = float(Config.MAP["field_a_min_z"]) - float(Config.MAP["clearing_north"])
 	if pos.z > field_north and absf(pos.x) < float(Config.MAP["clearing_half_x"]):
+		return true
+	# A trunk just outside the wall still hides a hunter pressed against it.
+	var margin: float = float(Config.MAP["tree_margin"])
+	var south: float = float(Config.MAP["camp_min_z"])
+	if pos.z > field_north - margin and pos.z < south + margin and absf(pos.x) < float(Config.MAP["clearing_half_x"]) + margin:
 		return true
 	return false
 
@@ -456,7 +461,7 @@ func _add_multimesh_rocks(parent: Node) -> void:
 	for i: int in spots.size():
 		var s: float = 1.15 + float(i % 4) * 0.28
 		var reach: float = rock.radius * s * 1.35
-		spots[i].x = signf(spots[i].x) * maxf(absf(spots[i].x), float(Config.MAP["clearing_half_x"]) + reach)
+		spots[i].x = signf(spots[i].x) * maxf(absf(spots[i].x), float(Config.MAP["clearing_half_x"]) + 2.5 + reach)
 		var basis := Basis.IDENTITY.scaled(Vector3(s * 1.35, s * 0.75, s))
 		rock_x.append(Transform3D(basis, spots[i] + Vector3(0, 0.38 * s, 0)))
 		snow_x.append(Transform3D(Basis.IDENTITY.scaled(Vector3(s * 0.9, s * 0.7, s * 0.9)), spots[i] + Vector3(0, 0.85 * s, 0)))

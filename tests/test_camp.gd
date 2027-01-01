@@ -91,7 +91,7 @@ func test_the_treeline_and_the_fire_are_solid() -> void:
 		var hit: Dictionary = space.intersect_ray(PhysicsRayQueryParameters3D.create(from, to))
 		assert_bool(hit.is_empty()).is_false()
 		assert_float(absf((hit["position"] as Vector3).x)).is_less_equal(edge + 0.01)
-		assert_float((hit["position"] as Vector3).z).is_greater(-30.0)
+		assert_float((hit["position"] as Vector3).z).is_greater(float(Config.MAP["field_a_min_z"]) - float(Config.MAP["clearing_north"]) - 1.0)
 	var fire: Vector3 = Config.MAP["fire_1"]
 	var across := PhysicsRayQueryParameters3D.create(fire + Vector3(-1.5, 0.5, 0.0), fire + Vector3(0.0, 0.5, 0.0))
 	assert_bool(space.intersect_ray(across).is_empty()).is_false()

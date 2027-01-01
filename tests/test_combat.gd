@@ -96,6 +96,10 @@ func test_combat_facing_turns_toward_the_bear() -> void:
 	var combat: Node = main.get_node("Player/Combat")
 	var player: Node3D = main.get_node("Player") as Node3D
 	var bear: Node3D = field.bears[0]
+	# Alone, so the pack aim does not pull the facing off this one bear.
+	for other: Node3D in field.bears:
+		if other != bear:
+			other.global_position += Vector3(0.0, 0.0, -30.0)
 	player.global_position = bear.global_position + Vector3(0.0, 0.0, 1.6)
 	player.rotation.y = 0.0
 	combat.step(0.01)
