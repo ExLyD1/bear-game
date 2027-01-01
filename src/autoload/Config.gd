@@ -295,6 +295,7 @@ const CARRY: Dictionary = {
 	"land_side": 0.40,            # m to each side of a far corpse
 	"land_beside": 0.80,          # m beside the hunter, off the corpse and inside the magnet
 	"burst_off": 0.90,            # m the fountain starts off the corpse
+	"hide_y": -40.0,              # m parked below the snow when a pooled steak is hidden
 	"tag_side": 0.55,             # m beside the tower so the tag belongs to the hunter
 }
 

@@ -150,7 +150,7 @@ func _build_pool() -> void:
 	for i: int in count:
 		var piece: Node3D = packed.instantiate() as Node3D
 		piece.name = "Meat_%d" % i
-		piece.visible = false
+		_set_shown(piece, false)
 		var meat_scale: float = float(Config.CARRY["piece_scale"])
 		piece.scale = Vector3(meat_scale, meat_scale, meat_scale)
 		add_child(piece)
@@ -223,7 +223,7 @@ func _burst(pos: Vector3, vel: Vector3) -> void:
 	var piece: Node3D = pieces[i]
 	var meat_scale: float = float(Config.CARRY["piece_scale"])
 	piece.scale = Vector3(meat_scale, meat_scale, meat_scale)
-	piece.visible = true
+	_set_shown(piece, true)
 	piece.global_position = Vector3(pos.x, float(Config.CARRY["spawn_y"]), pos.z)
 	piece.rotation = Vector3(0.0, _rng.randf() * TAU, 0.0)
 	_vel[i] = vel
@@ -234,10 +234,22 @@ func _burst(pos: Vector3, vel: Vector3) -> void:
 	Events.meat_spawned.emit(piece)
 
 
+## The imported steak keeps its own draw flags, so hiding the pool root is not enough.
+func _set_shown(piece: Node3D, shown: bool) -> void:
+	piece.visible = shown
+	for child: Node in piece.find_children("*", "", true, false):
+		if child is Node3D:
+			(child as Node3D).visible = shown
+		if child is GeometryInstance3D:
+			(child as GeometryInstance3D).layers = 1 if shown else 0
+	if not shown:
+		piece.position = Vector3(0.0, float(Config.CARRY["hide_y"]), 0.0)
+
+
 func _hide(i: int) -> void:
 	_live[i] = 0
 	_flying[i] = 0
-	pieces[i].visible = false
+	_set_shown(pieces[i], false)
 	_vel[i] = Vector3.ZERO
 	pieces[i].rotation.z = 0.0
 	var meat_scale: float = float(Config.CARRY["piece_scale"])

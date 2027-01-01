@@ -76,7 +76,7 @@ func _build_pool() -> void:
 	for i: int in count:
 		var piece: Node3D = packed.instantiate() as Node3D
 		piece.name = "Pour_%d" % i
-		piece.visible = false
+		_set_shown(piece, false)
 		piece.scale = Vector3(meat_scale, meat_scale, meat_scale)
 		add_child(piece)
 		_bits.append(piece)
@@ -91,7 +91,7 @@ func _launch(from: Vector3) -> void:
 		_in_air += 1
 		_fly_t[i] = 0.0
 		_fly_from[i] = from - Vector3(0.0, float(Config.CARRY["stack_piece_h"]), 0.0)
-		_bits[i].visible = true
+		_set_shown(_bits[i], true)
 		_bits[i].global_position = _fly_from[i]
 		return
 	# Pool is busy: the piece still counts, it just skips the arc.
@@ -117,7 +117,19 @@ func _step_flights(delta: float) -> void:
 		if u >= 1.0:
 			_flying[i] = 0
 			_in_air -= 1
-			_bits[i].visible = false
+			_set_shown(_bits[i], false)
 			_fire.call("add_raw")
 			_fire.call("flare")
 			Events.meat_deposited.emit(1)
+
+
+## The imported steak keeps its own draw flags, so hiding the pour root is not enough.
+func _set_shown(piece: Node3D, shown: bool) -> void:
+	piece.visible = shown
+	for child: Node in piece.find_children("*", "", true, false):
+		if child is Node3D:
+			(child as Node3D).visible = shown
+		if child is GeometryInstance3D:
+			(child as GeometryInstance3D).layers = 1 if shown else 0
+	if not shown:
+		piece.position = Vector3(0.0, float(Config.CARRY["hide_y"]), 0.0)

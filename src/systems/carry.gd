@@ -146,7 +146,7 @@ func _build_stack() -> void:
 	for i: int in int(Config.CARRY["stack_drawn"]):
 		var piece: Node3D = packed.instantiate() as Node3D
 		piece.name = "Stack_%d" % i
-		piece.visible = false
+		_set_shown(piece, false)
 		add_child(piece)
 		_stack.append(piece)
 		_yaw.append(0.0 if i == 0 else rng.randf_range(-turn, turn))
@@ -207,12 +207,25 @@ func _update_stack(delta: float) -> void:
 	var facing: float = _player.rotation.y
 	for i: int in _stack.size():
 		var piece: Node3D = _stack[i]
-		piece.visible = i < drawn
-		if i >= drawn:
+		var show: bool = i < drawn
+		_set_shown(piece, show)
+		if not show:
 			continue
 		piece.global_position = _slot(i)
 		piece.scale = Vector3(width, base_scale * _gap(i) / float(Config.CARRY["stack_piece_h"]), width)
 		piece.rotation.y = facing + _yaw[i]
+
+
+## The imported steak keeps its own draw flags, so hiding the stack root is not enough.
+func _set_shown(piece: Node3D, shown: bool) -> void:
+	piece.visible = shown
+	for child: Node in piece.find_children("*", "", true, false):
+		if child is Node3D:
+			(child as Node3D).visible = shown
+		if child is GeometryInstance3D:
+			(child as GeometryInstance3D).layers = 1 if shown else 0
+	if not shown:
+		piece.position = Vector3(0.0, float(Config.CARRY["hide_y"]), 0.0)
 
 
 func _on_capacity_changed(_cur: int, _max_value: int) -> void:

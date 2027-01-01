@@ -83,13 +83,13 @@ func _live() -> void:
 	await _frames(2)
 	await _shot("bear_hit")
 	await _until(func() -> bool: return kills >= 1)
-	await _frames(22)
-	await _shot("bear_death")
-	await _frames(8)
+	await _frames(12)
 	await _shot("meat_drop")
 	await _until(func() -> bool: return int(pool.call("flying_count")) >= 1)
-	await _frames(16)
+	await _frames(12)
 	await _shot("meat_pickup")
+	await _frames(10)
+	await _shot("bear_death")
 	var seen: int = swings
 	await _until(func() -> bool: return swings > seen)
 	await _sheet("hunter_swing")
@@ -165,6 +165,7 @@ func _staged() -> void:
 			_release_move()
 			await _frames(22)
 			pool.call("clear_loose")
+			await _frames(6)
 			await _shot("deposit")
 			await _frames(120)
 
@@ -230,7 +231,7 @@ func _sheet(stem: String, release_at: int = -1) -> void:
 func _grab() -> Image:
 	paused = true
 	RenderingServer.render_loop_enabled = true
-	await _frames(2)
+	await _frames(6)
 	var img: Image = root.get_viewport().get_texture().get_image()
 	RenderingServer.render_loop_enabled = false
 	paused = false

@@ -20,7 +20,7 @@ func _ready() -> void:
 	for i: int in int(Config.COOKING["rack_shown"]):
 		var piece: Node3D = packed.instantiate() as Node3D
 		piece.name = "Raw_%d" % i
-		piece.visible = false
+		_set_shown(piece, false)
 		piece.scale = Vector3(meat_scale, meat_scale, meat_scale)
 		add_child(piece)
 		_rack.append(piece)
@@ -93,7 +93,7 @@ func add_raw() -> void:
 	var slot: int = mini(raw, _rack.size()) - 1
 	if slot >= 0:
 		_hop[slot] = 0.0
-		_rack[slot].visible = true
+		_set_shown(_rack[slot], true)
 		_place(slot)
 
 
@@ -115,7 +115,7 @@ func _step_burn(delta: float) -> void:
 func _refresh_rack() -> void:
 	for i: int in _rack.size():
 		var show: bool = i < raw
-		_rack[i].visible = show
+		_set_shown(_rack[i], show)
 		if show:
 			_hop[i] = 1.0
 			_place(i)
@@ -143,3 +143,15 @@ func _place(i: int) -> void:
 	at.y += sin(u * PI) * float(Config.COOKING["hop_height"])
 	_rack[i].position = at
 	_rack[i].rotation.y = float(i % 3 - 1) * 0.3
+
+
+## The imported steak keeps its own draw flags, so hiding the tray root is not enough.
+func _set_shown(piece: Node3D, shown: bool) -> void:
+	piece.visible = shown
+	for child: Node in piece.find_children("*", "", true, false):
+		if child is Node3D:
+			(child as Node3D).visible = shown
+		if child is GeometryInstance3D:
+			(child as GeometryInstance3D).layers = 1 if shown else 0
+	if not shown:
+		piece.position = Vector3(0.0, float(Config.CARRY["hide_y"]), 0.0)
