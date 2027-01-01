@@ -128,6 +128,7 @@ One line each: date, decision, reason.
 - 2027-01-01, field A sits at z -20 to -30 and each poured piece waits about 0.46 s, because the pour pace is capped by deposit_slow and a faster pour left the trip median under the 15 s floor in SPEC 6.2.
 - 2027-01-01, field A returns to the SPEC 7 bounds z -8 to -17, kill meat lands inside the 1.6 m magnet, and leftover meat stays 60 s, because the fifth core review saw a long empty path, a scavenger pickup and steaks fading during a normal trip. The green arrow and pulsing hand stay with F9.4.
 - 2027-01-01, field A stays at z -18 to -28, because the SPEC bounds made the smoke trip median 7.3 s and the phase gate asks for 12 to 45. Meat still lands inside the magnet, and leftovers still stay 60 s.
+- 2027-01-01, the bot walks into the pack, kill meat lands 1.15 m from the hunter, and the pickup arc is longer, because the sixth core review saw a standstill at the field lip and a count jump instead of a flight.
 - 2027-01-01, the mid-swing still is taken 11 frames after the swing starts, because 6 frames caught the windup and hid the strike.
 - 2027-01-01, the north-facing strike keeps the spear across the view and the shaft is longer, because a forward thrust foreshortened into a stub from the high camera.
 - 2027-01-01, fighting bears stand on an arc one separation apart, meat lands beside the hunter, and the carry tag sits 1.8 m to the side, because packs, kills and the tag were covering the fight.

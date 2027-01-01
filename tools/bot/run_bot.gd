@@ -284,9 +284,9 @@ func _hunt() -> void:
 			best = bear
 	if best == null:
 		return
-	# Stand and fight once inside the field and in reach, as a player would.
-	var in_field: bool = player.global_position.z <= float(Config.MAP["field_a_max_z"])
-	if in_field and best_d <= float(Config.COMBAT["start_range"]) - 0.1:
+	# Walk into the pack. Stop only once the hunter is among the bears, not on the field lip.
+	var in_field: bool = player.global_position.z <= float(Config.MAP["field_a_max_z"]) - 1.2
+	if in_field and best_d <= 1.7:
 		return
 	var goal: Vector3 = _through_gate(best.global_position)
 	var delta_pos: Vector3 = goal - player.global_position

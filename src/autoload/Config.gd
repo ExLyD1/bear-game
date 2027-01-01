@@ -33,7 +33,7 @@ const CAMERA: Dictionary = {
 	"pitch_deg": 43.5,            # degrees below the horizon (rig applies it as -X rotation)
 	"follow_lerp_weight": 8.0,    # 1/s, exponential smoothing: 1.0 - exp(-weight * delta)
 	"fov": 55.0,                  # degrees, horizontal because the rig keeps width (SPEC 7)
-	"look_height": 1.6,           # m above the feet, so the hunt sits nearer the middle of the screen
+	"look_height": 2.4,           # m above the feet, so the hunt sits nearer the middle of the screen
 	"stack_zoom": 0.15,
 	"arena_zoom": 1.30,           # framing scale in the giant's arena
 	"hit_nudge": 0.05,            # m, camera kick when a bear is hit
@@ -167,7 +167,7 @@ const BEARS: Dictionary = {
 	"recoil": 0.4,
 	"recoil_time": 0.3,
 	"clip_blend": 0.1,
-	"death_pop": 0.25,
+	"death_pop": 0.55,
 	"death_pop_time": 0.2,
 	"death_sink_from": 0.62,
 	"puff_speed": 3.2,
@@ -242,7 +242,7 @@ const CARRY: Dictionary = {
 	"start_capacity": 5,
 	"magnet": 1.6,
 	"collect_after": 0.35,
-	"flight": 0.26,
+	"flight": 0.42,
 	"lifetime": 60.0,
 	"loose_limit": 120,
 	"pop_up_min": 9.0,
@@ -257,7 +257,7 @@ const CARRY: Dictionary = {
 	"slide": 0.5,
 	"spin": 9.0,
 	"fade_time": 0.6,
-	"flight_arc": 0.9,
+	"flight_arc": 1.5,
 	"tag_height": 3.3,
 	"tag_bob": 0.08,
 	"tag_bob_speed": 3.4,
