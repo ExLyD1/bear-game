@@ -261,31 +261,8 @@ func _build_pips() -> void:
 
 
 func _draw_pips() -> void:
-	var per: int = int(Config.BEARS["polar_hp"])
-	var gap: float = float(Config.FEEDBACK["pip_gap"])
-	var up := Vector3.UP * float(Config.FEEDBACK["pip_height"])
-	var on := Color(str(Config.FEEDBACK["pip_on"]))
-	var off := Color(str(Config.FEEDBACK["pip_off"]))
-	for b: int in _marked.size():
-		var bear: Node3D = _marked[b]
-		var hp: int = 0
-		if bear != null:
-			hp = int(bear.get("hp"))
-			if hp <= 0 or hp >= per or not bool(bear.get("alive")):
-				_marked[b] = null
-				bear = null
-		for k: int in per:
-			var o: int = (b * per + k) * 16
-			if bear == null:
-				_write(_pip_buf, o, Vector3.ZERO, 0.0, 0.0)
-				continue
-			var x: float = (float(k) - float(per - 1) * 0.5) * gap
-			_write(_pip_buf, o, bear.global_position + up + Vector3(x, 0.0, 0.0), 1.0, 0.0)
-			var c: Color = on if k < hp else off
-			_pip_buf[o + 12] = c.r
-			_pip_buf[o + 13] = c.g
-			_pip_buf[o + 14] = c.b
-			_pip_buf[o + 15] = 1.0
+	# Health bars are not a world label in SPEC 11. Hits read from the flash and the sparks.
+	_pip_buf.fill(0.0)
 	_pips.buffer = _pip_buf
 
 

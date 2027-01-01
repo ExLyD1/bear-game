@@ -222,8 +222,11 @@ func readable_flight() -> bool:
 		if _flying[i] != 1 or _fly_t[i] < 0.0:
 			continue
 		var piece: Node3D = pieces[i]
-		var side: float = absf(piece.global_position.x - _hunter_at.x)
-		if piece.global_position.y > 2.8 and side > 0.90:
+		var flight: float = float(Config.CARRY["flight"])
+		var u: float = _fly_t[i] / flight
+		if u < 0.42 or u > 0.70:
+			continue
+		if piece.global_position.y > 3.4:
 			return true
 	return false
 

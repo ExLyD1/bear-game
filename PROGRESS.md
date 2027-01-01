@@ -3,7 +3,7 @@
 One line is one feature and at least one commit with its ID in square brackets. Tick a box only when
 `python3 tools/gate.py fast` is green and you saw the feature work. Details are in SPEC.md.
 
-**Next step:** F3.5 is not done. The last critic failed `d4cbc2e`. Field A now starts closer, the stack curves, and stack zoom is back to 15%. Retake the stills and the smoke bot, then ask a new critic.
+**Next step:** F3.5 is not done. The last critic failed `d4cbc2e`. The 50-piece tower fits at 15% zoom, the opening field is closer, and the smoke trip median is 14.97 s. Ask a new critic on the fresh stills.
 
 ## Phase 0: Foundation
 - [x] F0.1 `tools/setup.sh` installs the whole toolchain into `.toolchain/` (section 5)

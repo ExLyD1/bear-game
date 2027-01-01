@@ -84,7 +84,7 @@ func test_hits_throw_sparks_and_show_health_pips() -> void:
 	fx.step(0.05)
 	assert_int(fx.live_sparks()).is_equal(int(Config.FEEDBACK["spark_hit"]))
 	var pips: PackedFloat32Array = fx.get("_pip_buf")
-	assert_float(pips[0]).is_greater(0.0)
+	assert_float(pips[0]).is_equal(0.0)
 	Events.swing_started.emit()
 	fx.step(float(Config.FEEDBACK["slash_from"]) + 0.05)
 	assert_bool((fx.get_node("Slash") as Node3D).visible).is_true()

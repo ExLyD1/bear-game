@@ -183,28 +183,10 @@ func _face_target(target: Node3D, delta: float) -> void:
 	var flat := Vector3(target.global_position.x - _player.global_position.x, 0.0, target.global_position.z - _player.global_position.z)
 	if flat.length_squared() < 0.0001:
 		return
-	flat = _group_aim(flat.normalized())
+	# Face the bear being struck. Aiming at the pack centre swung the blade past the nearest body.
 	var desired: float = atan2(flat.x, flat.z)
 	var speed: float = float(Config.COMBAT["face_speed"])
 	_player.rotation.y = rotate_toward(_player.rotation.y, desired, speed * maxf(delta, 0.0))
-
-
-## Aim into the middle of a pack so one sweep covers all of it.
-func _group_aim(aim: Vector3) -> Vector3:
-	var radius: float = float(Config.COMBAT["hit_radius"])
-	var limit: float = deg_to_rad(float(Config.COMBAT["group_aim_deg"]))
-	var sum: Vector3 = Vector3.ZERO
-	var bears: Array = _field.bears
-	for bear: Node3D in bears:
-		if not bear.alive or bear.state == bear.State.CLIMB:
-			continue
-		var offset := Vector3(bear.global_position.x - _player.global_position.x, 0.0, bear.global_position.z - _player.global_position.z)
-		if offset.length() > radius or offset.length() < 0.001:
-			continue
-		offset = offset.normalized()
-		if aim.angle_to(offset) <= limit:
-			sum += offset
-	return sum.normalized() if sum.length_squared() > 0.01 else aim
 
 
 func _play_swing() -> void:

@@ -196,7 +196,6 @@ const COMBAT: Dictionary = {
 	"hit_arc_deg": 200.0,
 	"face_speed": 18.0,           # rad/s, yaw toward the bear while a swing is live
 	"rest_when_full": true,       # no new swings while the stack is full
-	"group_aim_deg": 70.0,        # bears this close to the target's bearing pull the aim
 	"lock_slack": 0.8,            # extra reach on the bear the swing was aimed at
 }
 
@@ -257,7 +256,7 @@ const CARRY: Dictionary = {
 	"slide": 0.12,
 	"spin": 9.0,
 	"fade_time": 0.6,
-	"flight_arc": 3.4,
+	"flight_arc": 4.4,
 	"tag_height": 2.15,
 	"tag_bob": 0.08,
 	"tag_bob_speed": 3.4,
@@ -265,7 +264,7 @@ const CARRY: Dictionary = {
 	"tag_outline": 20,
 	"tag_pixel": 0.009,
 	"stack_drawn": 20,
-	"stack_piece_h": 0.38,
+	"stack_piece_h": 0.26,
 	"stack_back": 0.82,
 	"stack_base": 2.665,
 	"stack_spring": 38.0,
@@ -303,7 +302,7 @@ const CARRY: Dictionary = {
 	"seek_meat": 48.0,            # m the bot walks to leftover steaks after a pour
 	"collect_hold": 4.0,          # m, no new swing while settled meat this close can still fit
 	"flight_side": 2.35,          # m the pickup arc bows away from the hunter
-	"stack_tilt": -0.42,          # rad each stacked steak leans, so the rim faces the camera
+	"stack_tilt": -0.92,          # rad each stacked steak leans, so the rim faces the camera
 	"stack_piece_lag": 0.28,      # higher pieces use a softer spring, so the tower curves
 }
 
