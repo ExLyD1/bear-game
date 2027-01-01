@@ -249,6 +249,9 @@ func _update_stack(delta: float) -> void:
 
 func _set_shown(piece: Node3D, shown: bool) -> void:
 	piece.visible = shown
+	var drawn: MeshInstance3D = piece as MeshInstance3D
+	if drawn != null:
+		drawn.mesh = Steak.mesh() if shown else null
 	if not shown:
 		piece.position = Vector3(0.0, float(Config.CARRY["hide_y"]), 0.0)
 

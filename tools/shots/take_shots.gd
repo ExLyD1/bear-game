@@ -76,7 +76,6 @@ func _live() -> void:
 	driving = true
 	await _frames(75)
 	await _sheet("hunter_walk")
-	await _until(func() -> bool: return swings >= 1)
 	await _contact_before_hit()
 	await _shot("mid_swing")
 	await _until(func() -> bool: return hits >= 1 and _bear_flashing())
@@ -206,16 +205,40 @@ func _bear_flashing() -> bool:
 
 
 func _contact_before_hit() -> void:
-	var contact_frames: int = maxi(1, int(round(float(Config.COMBAT["damage_at"]) * 60.0)) - 2)
-	for _try: int in 8:
-		await _until(func() -> bool: return bool(combat.get("swinging")) and _facing_bear() and _bear_beside())
-		var hits_before: int = hits
-		await _frames(contact_frames)
-		if hits == hits_before and bool(combat.get("swinging")):
+	# Stay on the opening fight, and save the frame where the blade is on a cream bear.
+	await _until(func() -> bool: return swings >= 1 and int(carry.get("carried")) == 0)
+	await _until(func() -> bool: return bool(combat.get("swinging")) and _facing_bear() and not _bear_flashing())
+	var hits_before: int = hits
+	for _i: int in 24:
+		if hits != hits_before or _bear_flashing():
+			break
+		if _blade_on_bear():
 			return
-		await _until(func() -> bool: return not bool(combat.get("swinging")))
-	push_error("take_shots.gd: never caught the blade on the bear before the hit")
+		await process_frame
+	push_error("take_shots.gd: the opening strike never put the blade on a cream bear")
 	failed = true
+
+
+func _blade_on_bear() -> bool:
+	var hunter: Node3D = player.get_node_or_null("Hunter") as Node3D
+	if hunter == null:
+		return false
+	var found: Array[Node] = hunter.find_children("*", "Skeleton3D", true, false)
+	if found.is_empty():
+		return false
+	var skel: Skeleton3D = found[0] as Skeleton3D
+	var bone: int = skel.find_bone("spear")
+	if bone < 0:
+		return false
+	var pose: Transform3D = skel.global_transform * skel.get_bone_global_pose(bone)
+	var tip: Vector3 = pose * Vector3(0.0, -1.02, 0.0)
+	for bear: Node3D in field.bears:
+		if not bool(bear.get("alive")):
+			continue
+		var planar: float = Vector2(tip.x - bear.global_position.x, tip.z - bear.global_position.z).length()
+		if planar < 0.95 and tip.y > 0.35:
+			return true
+	return false
 
 
 func _bear_beside() -> bool:

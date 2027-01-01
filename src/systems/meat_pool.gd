@@ -335,6 +335,10 @@ func _burst(pos: Vector3, vel: Vector3, side: Vector3 = Vector3.ZERO) -> void:
 
 func _set_shown(piece: Node3D, shown: bool) -> void:
 	piece.visible = shown
+	var drawn: MeshInstance3D = piece as MeshInstance3D
+	if drawn != null:
+		# The software renderer kept drawing a hidden steak until the mesh was dropped.
+		drawn.mesh = Steak.mesh() if shown else null
 	if not shown:
 		piece.position = Vector3(0.0, float(Config.CARRY["hide_y"]), 0.0)
 
