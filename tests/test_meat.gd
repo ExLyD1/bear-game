@@ -59,8 +59,6 @@ func test_clear_loose_hides_every_live_piece() -> void:
 	for piece: Node3D in pool.pieces:
 		assert_bool(piece.visible).is_false()
 		assert_float(piece.position.y).is_equal(float(Config.CARRY["hide_y"]))
-		for child: Node in piece.find_children("*", "MeshInstance3D", true, false):
-			assert_bool((child as MeshInstance3D).visible).is_false()
 
 
 func test_the_pool_does_not_grow_past_its_limit() -> void:

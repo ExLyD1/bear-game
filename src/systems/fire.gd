@@ -145,14 +145,14 @@ func _place(i: int) -> void:
 	_rack[i].rotation.y = float(i % 3 - 1) * 0.3
 
 
-## Park first while the steak is still drawn, then hide. The software renderer
-## can keep the last visible transform if a hidden mesh is moved afterwards.
+## Gameplay reads piece.visible. The imported mesh stays drawable and parks
+## underground, because the software renderer can keep a hidden steak on screen.
 func _set_shown(piece: Node3D, shown: bool) -> void:
-	if not shown:
-		piece.position = Vector3(0.0, float(Config.CARRY["hide_y"]), 0.0)
 	piece.visible = shown
 	for child: Node in piece.find_children("*", "", true, false):
 		if child is Node3D:
-			(child as Node3D).visible = shown
+			(child as Node3D).visible = true
 		if child is GeometryInstance3D:
-			(child as GeometryInstance3D).layers = 1 if shown else 0
+			(child as GeometryInstance3D).layers = 1
+	if not shown:
+		piece.position = Vector3(0.0, float(Config.CARRY["hide_y"]), 0.0)
