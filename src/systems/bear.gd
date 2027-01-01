@@ -315,8 +315,8 @@ func _ensure_flash() -> void:
 
 func _show_flash() -> void:
 	_flash_mat.albedo_color.a = float(Config.BEARS["flash_alpha"])
+	# Overlay only. Painting the mesh white erased the face, legs and fur.
 	_set_overlay(_flash_mat)
-	_set_paint(_flash_paint)
 
 
 func _clear_flash() -> void:

@@ -148,9 +148,9 @@ const BEARS: Dictionary = {
 	"hit_squash": 0.85,
 	"hit_squash_time": 0.18,
 	"hit_push": 0.1,
-	"flash_time": 0.48,
-	"flash_alpha": 0.96,
-	"flash_emit": 2.4,
+	"flash_time": 0.28,
+	"flash_alpha": 0.42,
+	"flash_emit": 0.25,
 	"death_sink": 0.8,
 	"death_freeze": 0.06,
 	"prime_chance": 0.06,
@@ -200,7 +200,7 @@ const COMBAT: Dictionary = {
 	"lock_slack": 0.8,            # extra reach on the bear the swing was aimed at
 	"flank_side": 1.15,           # m sideways before a swing, so the spear crosses the bear in view
 	"flank_depth": 1.05,          # m along the camera axis allowed while the hunter stands beside
-	"flank_wait": 0.85,           # s before a swing starts even if the hunter is still in front
+	"flank_wait": 0.35,           # s before a swing starts even if the hunter is still in front
 }
 
 ## F3.5 — hit sparks, slash arc and health pips (src/ui/feedback.gd).
@@ -273,7 +273,7 @@ const CARRY: Dictionary = {
 	"stack_base": 2.366,
 	"stack_spring": 38.0,
 	"stack_damp": 2.3,
-	"stack_lean": 0.28,
+	"stack_lean": 0.11,
 	"stack_squash": 0.82,
 	"stack_squash_time": 0.12,
 	"stack_yaw": 0.72,
@@ -287,7 +287,7 @@ const CARRY: Dictionary = {
 	"tag_color": "#fff3d6",
 	"tag_full_color": "#ffc93c",
 	"tag_outline_color": "#1b2430",
-	"stack_max_lean": 2.0,
+	"stack_max_lean": 1.05,
 	"stack_tall_from": 20,        # above this the tower grows toward stack_tall_max at 50
 	"tag_fall": 3.0,              # 1/s, how quickly the tag follows a shrinking tower
 	"land_near": 1.15,            # m from the corpse when no hunter is close
@@ -303,12 +303,12 @@ const CARRY: Dictionary = {
 	"hide_y": -40.0,              # m parked below the snow when a pooled steak is hidden
 	"tag_side": 0.38,             # m beside the tower so the tag belongs to the hunter
 	"fly_scale": 0.86,            # flying steaks stay readable without covering the hunter
-	"stack_side": 0.46,           # m beside the hunter. A wider offset lays the tower on the path at camp
-	"rest_tilt": -1.05,           # rad a steak leans, so the thick rim faces the camera
+	"stack_side": 0.12,           # m beside the hunter, so the tower stays on the pack
+	"rest_tilt": -0.46,           # rad a steak leans, so the cut and the thick rim both show
 	"seek_meat": 48.0,            # m the bot walks to leftover steaks after a pour
-	"collect_hold": 2.2,          # m, no new swing while settled meat this close can still fit
+	"collect_hold": 1.7,          # m, no new swing while settled meat this close can still fit
 	"flight_side": 1.25,          # m the pickup arc bows away from the hunter
-	"stack_tilt": -0.58,          # rad each stacked steak leans, so the red cut faces the camera
+	"stack_tilt": -0.22,          # rad each stacked steak leans, so the pile shows thickness
 	"stack_piece_lag": 0.28,      # higher pieces use a softer spring, so the tower curves
 	"bear_clear": 1.70,           # m a steak stays off a bear, past the body
 	"path_clear": 14.0,           # m a leftover sits north of the field edge once the hunter walks home
@@ -321,10 +321,10 @@ const COOKING: Dictionary = {
 	"deposit_slow": 0.08,
 	"deposit_fast": 0.02,
 	"deposit_flight": 0.36,
-	"deposit_arc": 0.55,          # m the pour rises. More height projects onto the path
+	"deposit_arc": 0.42,          # m the pour rises. More height projects onto the path
 	"deposit_floor": 0.85,        # m a poured steak stays above the snow
-	"deposit_bow": 0.85,          # m the pour bows toward the fire
-	"deposit_front": 0.70,        # m the pour bows toward the camera, over the camp dirt
+	"deposit_bow": 0.35,          # m the pour bows toward the fire
+	"deposit_front": 0.10,        # m the pour bows toward the camera, without circling the hunter
 	"deposit_pool": 16,
 	"rack_shown": 40,
 	"rack_piece_scale": 0.58,

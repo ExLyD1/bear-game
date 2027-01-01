@@ -258,7 +258,7 @@ func _pour_over_fire() -> bool:
 		if not bit.visible or bit.mesh == null:
 			continue
 		var at: Vector2 = cam.unproject_position(bit.global_position)
-		if at.distance_to(flame) < 150.0 and bit.global_position.y > 0.7:
+		if at.distance_to(flame) < 120.0 and bit.global_position.y > 0.7 and bit.global_position.y < 2.3:
 			return true
 	return false
 

@@ -104,6 +104,9 @@ func step(delta: float) -> void:
 					piece.rotation.y = 0.0
 					piece.rotation.x = float(Config.CARRY["rest_tilt"])
 			_vel[i] = vel
+		if _flying[i] == 0 and piece.global_position.y < 1.55:
+			# A low steak slides off a bear. Clearing from the first airborne frame parked meat on the kill.
+			_clear_bears(piece)
 		if _flying[i] == 0 and (_bounces[i] >= 1 or piece.global_position.y < 2.15):
 			_clear_bears(piece)
 			_keep_in_magnet(piece)
