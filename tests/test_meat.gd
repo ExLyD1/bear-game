@@ -122,7 +122,7 @@ func test_pickup_flight_rises_and_bows_off_the_hunter() -> void:
 			saw_arc = true
 			break
 	assert_bool(saw_arc).is_true()
-	assert_float(float(pool.call("highest_flying_y"))).is_greater(3.0)
+	assert_float(float(pool.call("highest_flying_y"))).is_greater(2.3)
 
 
 func test_kill_meat_leaves_the_corpse_in_the_first_quarter_second() -> void:

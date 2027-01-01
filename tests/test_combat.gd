@@ -171,6 +171,23 @@ func test_no_swing_south_of_the_field() -> void:
 	assert_int(combat.swing_count).is_equal(1)
 
 
+func test_no_swing_while_nearby_meat_can_still_fit() -> void:
+	var main: Node = await _open()
+	var field: Node = main.get_node("BearField")
+	var combat: Node = main.get_node("Player/Combat")
+	var player: Node3D = main.get_node("Player") as Node3D
+	var pool: Node = main.get_node("MeatPool")
+	_stand_by(main, field.bears[0], Vector3(0.0, 0.0, 1.6))
+	Events.bear_died.emit(player.global_position + Vector3(1.0, 0.0, 0.0))
+	for _i: int in 80:
+		pool.step(1.0 / 60.0)
+	combat.step(0.05)
+	assert_int(combat.swing_count).is_equal(0)
+	pool.call("clear_loose")
+	combat.step(0.05)
+	assert_int(combat.swing_count).is_equal(1)
+
+
 func test_no_swing_while_the_stack_is_full() -> void:
 	var main: Node = await _open()
 	var field: Node = main.get_node("BearField")

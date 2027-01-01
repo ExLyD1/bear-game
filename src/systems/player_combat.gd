@@ -46,6 +46,8 @@ func step(delta: float) -> void:
 		return
 	if _cooldown > 0.0 or _full:
 		return
+	if _meat_waiting():
+		return
 	if not _hunter_in_field():
 		return
 	var target: Node3D = _nearest_in_start_range()
@@ -119,6 +121,19 @@ func _pack_still_closing(target: Node3D) -> bool:
 		if dist <= radius:
 			ready += 1
 	return others > 0 and ready < 1
+
+
+## Hold the spear while nearby meat can still fit, so the pack fills before the next kill.
+func _meat_waiting() -> bool:
+	if _player == null:
+		return false
+	var carry: Node = _player.get_parent().get_node_or_null("Carry")
+	var pool: Node = _player.get_parent().get_node_or_null("MeatPool")
+	if carry == null or pool == null:
+		return false
+	if int(carry.get("carried")) >= GameState.capacity:
+		return false
+	return bool(pool.call("settled_near", _player.global_position, float(Config.CARRY["collect_hold"])))
 
 
 func _hunter_in_field() -> bool:

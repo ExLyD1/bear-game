@@ -51,7 +51,7 @@ ARM_LEN = 0.44
 # The stack rests on this shelf. Config.CARRY stack_base / stack_back mirror it.
 SHELF_Y, SHELF_Z = 0.40, 1.30
 GRIP = Vector((0.40, -0.10, 0.80))
-REACH = 0.96  # grip to blade tip, long enough to read from the high camera
+REACH = 1.28  # grip to blade tip, long enough to touch a bear at the fight gap
 
 blob("torso", (0, 0.0, 1.00), (0.29, 0.22, 0.30), "spine", PARKA, parts)
 blob("hips", (0, 0.02, 0.78), (0.22, 0.17, 0.09), "spine", PARKA, parts)
@@ -167,7 +167,7 @@ def idle(t: float) -> None:
 def stride(t: float, lean: float):
     s = sine(t)
     rot = body(lean=lean, twist=0.50 * s, lift=0.28 * abs(sine(t + 0.25)))
-    legs(2.05 * s, -2.05 * s)
+    legs(2.45 * s, -2.45 * s)
     return rot, s
 
 

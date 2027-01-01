@@ -110,7 +110,8 @@ func test_a_small_pour_keeps_its_pieces_apart() -> void:
 	var watch: int = int((float(Config.COOKING["deposit_slow"]) * 5.0 + 0.6) * 60.0)
 	for _i: int in watch:
 		deposit.step(1.0 / 60.0)
-		assert_int(deposit._in_air).is_less_equal(3)
+		var most_in_air: int = int(ceili(float(Config.COOKING["deposit_flight"]) / float(Config.COOKING["deposit_fast"])))
+		assert_int(deposit._in_air).is_less_equal(most_in_air)
 	var fire: Node = main.get_node("Fire1")
 	fire._process(1.0)
 	var piece: Node3D = fire.get_node("Raw_0") as Node3D
@@ -122,13 +123,14 @@ func test_a_small_pour_keeps_its_pieces_apart() -> void:
 func test_the_fire_burns_raw_so_the_carry_loop_keeps_going() -> void:
 	var main: Node = await _open()
 	var fire: Node = main.get_node("Fire1")
-	fire.raw = 5
+	var keep: int = int(Config.COOKING["standin_keep"])
+	fire.raw = keep + 1
 	fire.add_raw()
-	assert_int(fire.raw).is_equal(6)
+	assert_int(fire.raw).is_equal(keep + 2)
 	fire._process(float(Config.COOKING["standin_cook"]) + 0.05)
-	assert_int(fire.raw).is_equal(5)
+	assert_int(fire.raw).is_equal(keep + 1)
 	fire._process(float(Config.COOKING["standin_cook"]) * 3.0)
-	assert_int(fire.raw).is_equal(int(Config.COOKING["standin_keep"]))
+	assert_int(fire.raw).is_equal(keep)
 	var shown: int = 0
 	for i: int in int(Config.COOKING["rack_shown"]):
 		var piece: Node3D = fire.get_node("Raw_%d" % i) as Node3D

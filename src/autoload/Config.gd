@@ -18,7 +18,7 @@ const PLAYER: Dictionary = {
 	"acceleration": 40.0,         # m/s^2 toward the joystick vector (~0.11 s to top speed)
 	"deceleration": 55.0,         # m/s^2 when the joystick is released (snappier than accel)
 	"turn_speed": 5.0,
-	"visual_scale": 1.6,
+	"visual_scale": 1.75,
 	"clip_blend": 0.08,           # s, crossfade between locomotion clips
 	"run_clip_speed": 4.5,        # m/s at which the run clip plays at normal rate
 }
@@ -30,10 +30,10 @@ const PLAYER: Dictionary = {
 const CAMERA: Dictionary = {
 	"distance_behind": 8.0,       # m, horizontal offset behind the player on +Z (forward is -Z)
 	"height": 6.6,                # m, vertical offset above the player
-	"pitch_deg": 33.0,            # degrees below the horizon (rig applies it as -X rotation)
+	"pitch_deg": 36.0,            # degrees below the horizon (rig applies it as -X rotation)
 	"follow_lerp_weight": 8.0,    # 1/s, exponential smoothing: 1.0 - exp(-weight * delta)
 	"fov": 55.0,                  # degrees, horizontal because the rig keeps width (SPEC 7)
-	"look_height": 1.15,          # m above the feet, so the hunt sits nearer the middle of the screen
+	"look_height": 1.05,          # m above the feet, so the hunt sits nearer the middle of the screen
 	"stack_zoom": 0.15,
 	"arena_zoom": 1.30,           # framing scale in the giant's arena
 	"hit_nudge": 0.05,            # m, camera kick when a bear is hit
@@ -61,8 +61,8 @@ const MAP: Dictionary = {
 	"wall_inset": 16.0,
 	"field_a_min_x": -8.0,
 	"field_a_max_x": 8.0,
-	"field_a_min_z": -34.0,
-	"field_a_max_z": -24.0,
+	"field_a_min_z": -32.0,
+	"field_a_max_z": -22.0,
 	"bear_look_range": 6.5,
 	"pine_count": 72,
 	"rock_count": 18,
@@ -127,7 +127,7 @@ const BEARS: Dictionary = {
 	"respawn_max": 8.0,
 	"giant_respawn": 25.0,
 	"separation": 2.90,
-	"player_gap": 2.20,
+	"player_gap": 1.85,
 	"spawn_gap": 1.9,
 	"turn_speed": 3.2,
 	"climb_seconds": 0.7,
@@ -159,7 +159,7 @@ const BEARS: Dictionary = {
 	"flank_deg": 35.0,
 	"fight_turn": 7.0,
 	"approach_speed": 3.2,
-	"approach_stop": 3.00,
+	"approach_stop": 2.15,
 	"pair_spread": 1.95,
 	"wander_min": 2.5,
 	"wander_max": 5.0,
@@ -167,7 +167,7 @@ const BEARS: Dictionary = {
 	"recoil": 0.4,
 	"recoil_time": 0.3,
 	"clip_blend": 0.1,
-	"death_pop": 0.78,
+	"death_pop": 0.32,
 	"death_pop_time": 0.2,
 	"death_sink_from": 0.62,
 	"puff_speed": 3.2,
@@ -179,7 +179,7 @@ const BEARS: Dictionary = {
 	"rest_max": 2.5,
 	"home_bias": 0.55,            # pull of wander targets toward the middle of the field
 	"death_knock": 1.05,
-	"body_scale": 0.68,
+	"body_scale": 0.80,
 	"depth_weight": 1.0,
 	"group_size": 3,
 	"shove_speed": 6.0,           # m/s a bear gives way when the hunter walks into it
@@ -191,8 +191,8 @@ const BEARS: Dictionary = {
 const COMBAT: Dictionary = {
 	"swing_interval": 0.62,
 	"damage_at": 0.18,
-	"start_range": 3.20,
-	"hit_radius": 3.75,
+	"start_range": 2.55,
+	"hit_radius": 3.20,
 	"hit_arc_deg": 200.0,
 	"face_speed": 18.0,           # rad/s, yaw toward the bear while a swing is live
 	"rest_when_full": true,       # no new swings while the stack is full
@@ -225,13 +225,13 @@ const FEEDBACK: Dictionary = {
 	"pip_on": "#ff5a4a",
 	"pip_off": "#3a4654",
 	"ring_time": 0.35,
-	"ring_radius": 2.2,
+	"ring_radius": 1.15,
 	"ring_pool": 4,
 	"slash_alpha": 0.32,
 	"ring_color": "#eef6fc",
 	"slash_start_deg": 100.0,
 	"slash_follow": 0.08,         # s the spear takes from contact to the end of the sweep
-	"slash_ahead": 2.20,          # m in front of the hunter the crescent sits
+	"slash_ahead": 1.55,          # m in front of the hunter the crescent sits
 	"slash_contact_deg": -90.0,   # spear yaw at contact, from make_hunter.py
 }
 
@@ -257,30 +257,30 @@ const CARRY: Dictionary = {
 	"slide": 0.12,
 	"spin": 9.0,
 	"fade_time": 0.6,
-	"flight_arc": 5.2,
-	"tag_height": 3.3,
+	"flight_arc": 3.4,
+	"tag_height": 2.15,
 	"tag_bob": 0.08,
 	"tag_bob_speed": 3.4,
 	"tag_font": 56,
 	"tag_outline": 20,
 	"tag_pixel": 0.009,
 	"stack_drawn": 20,
-	"stack_piece_h": 0.26,
-	"stack_back": 0.64,
-	"stack_base": 2.08,
+	"stack_piece_h": 0.32,
+	"stack_back": 0.70,
+	"stack_base": 2.275,
 	"stack_spring": 38.0,
 	"stack_damp": 2.3,
 	"stack_lean": 0.28,
 	"stack_squash": 0.82,
 	"stack_squash_time": 0.12,
 	"stack_yaw": 0.35,
-	"stack_scale": 1.5,
+	"stack_scale": 1.72,
 	"stack_tall_max": 1.6,
 	"fan_deg": 40.0,
 	"burst_pop_time": 0.12,
 	"tumble": 0.6,
 	"pickup_stagger": 0.07,
-	"tag_gap": 1.2,
+	"tag_gap": 0.42,
 	"tag_color": "#fff3d6",
 	"tag_full_color": "#ffc93c",
 	"tag_outline_color": "#1b2430",
@@ -296,17 +296,18 @@ const CARRY: Dictionary = {
 	"land_beside": 1.18,          # m beside the hunter, off the corpse and inside the magnet
 	"burst_off": 1.75,            # m the fountain starts off the corpse
 	"hide_y": -40.0,              # m parked below the snow when a pooled steak is hidden
-	"tag_side": 0.55,             # m beside the tower so the tag belongs to the hunter
-	"fly_scale": 1.55,            # flying steaks stay readable without covering the hunter
-	"seek_meat": 24.0,            # m the bot walks to leftover steaks after a pour
-	"flight_side": 1.55,          # m the pickup arc bows away from the hunter
+	"tag_side": 0.38,             # m beside the tower so the tag belongs to the hunter
+	"fly_scale": 1.22,            # flying steaks stay readable without covering the hunter
+	"seek_meat": 48.0,            # m the bot walks to leftover steaks after a pour
+	"collect_hold": 4.0,          # m, no new swing while settled meat this close can still fit
+	"flight_side": 1.15,          # m the pickup arc bows away from the hunter
 }
 
 ## M4 — raw -> cooked timers, rack stock.
 const COOKING: Dictionary = {
 	"raw_limit": 40,
-	"deposit_slow": 0.18,
-	"deposit_fast": 0.04,
+	"deposit_slow": 0.08,
+	"deposit_fast": 0.02,
 	"deposit_flight": 0.36,
 	"deposit_arc": 1.2,
 	"deposit_pool": 16,
@@ -318,8 +319,8 @@ const COOKING: Dictionary = {
 	"rack_cols": 3,
 	"rack_col_gap": 0.38,
 	"pour_y": 0.9,
-	"standin_keep": 4,            # raw pieces that stay on the tray between trips
-	"standin_cook": 1.6,          # s per extra raw piece until F4.1 cooking
+	"standin_keep": 8,            # raw pieces that stay on the tray between trips
+	"standin_cook": 3.0,          # s per extra raw piece until F4.1 cooking
 	"flame_y": 0.3,
 	"flame_height": 1.5,
 	"flame_radius": 0.5,
@@ -329,7 +330,7 @@ const COOKING: Dictionary = {
 	"flare_grow": 0.6,
 	"flame_outer": "#ff7a1f",
 	"flame_inner": "#ffd04a",
-	"deposit_total": 3.2,         # s a full stack takes to pour, within the slow and fast limits
+	"deposit_total": 0.8,         # s a full stack takes to pour, within the slow and fast limits
 	"hop_time": 0.25,
 	"hop_height": 0.8,
 	"rack_gap": 0.22,             # m between raw pieces on the tray

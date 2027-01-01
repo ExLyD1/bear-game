@@ -199,6 +199,21 @@ func highest_flying_y() -> float:
 
 
 ## True when a flying steak is high and off to the side of the hunter, so a still can see the arc.
+func settled_near(from: Vector3, radius: float) -> bool:
+	var radius_sq: float = radius * radius
+	for i: int in pieces.size():
+		if _live[i] == 0 or _flying[i] == 1:
+			continue
+		if _bounces[i] == 0:
+			continue
+		var piece: Node3D = pieces[i]
+		var dx: float = piece.global_position.x - from.x
+		var dz: float = piece.global_position.z - from.z
+		if dx * dx + dz * dz <= radius_sq:
+			return true
+	return false
+
+
 func readable_flight() -> bool:
 	if not _has_hunter:
 		return false
@@ -207,7 +222,7 @@ func readable_flight() -> bool:
 			continue
 		var piece: Node3D = pieces[i]
 		var side: float = absf(piece.global_position.x - _hunter_at.x)
-		if piece.global_position.y > 3.0 and side > 0.55:
+		if piece.global_position.y > 2.3 and side > 0.50:
 			return true
 	return false
 

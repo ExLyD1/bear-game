@@ -15,11 +15,11 @@ from helpers import export_glb, join_parts, material, reset_scene, solid, triang
 out = sys.argv[-1]
 reset_scene()
 
-MEAT = material("meat", (0.68, 0.07, 0.09))
-RIM = material("rim", (0.92, 0.70, 0.62))
+MEAT = material("meat", (0.85, 0.26, 0.31))
+RIM = material("rim", (0.96, 0.85, 0.82))
 parts: list = []
 SIDES = 8
-HEIGHT = 0.18
+HEIGHT = 0.34
 
 
 def slab(name, rings, mat):
@@ -39,8 +39,8 @@ def slab(name, rings, mat):
     solid(name, verts, faces, "root", mat, parts)
 
 
-slab("rim", [(0.03, 1.08), (0.08, 1.08)], RIM)
-slab("steak", [(0.0, 0.97), (HEIGHT - 0.04, 0.97), (HEIGHT, 0.84)], MEAT)
+slab("rim", [(0.06, 1.10), (0.16, 1.10)], RIM)
+slab("steak", [(0.0, 0.98), (HEIGHT - 0.06, 0.98), (HEIGHT, 0.86)], MEAT)
 mesh = join_parts(parts, "Meat")
 print("TRIS", triangle_count(mesh))
 export_glb(out)
