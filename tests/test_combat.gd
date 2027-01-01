@@ -44,10 +44,11 @@ func test_three_hits_kill_a_polar_bear() -> void:
 	var combat: Node = main.get_node("Player/Combat")
 	var bear: Node3D = field.bears[0]
 	_stand_by(main, bear, Vector3(0.0, 0.0, 1.6))
+	var interval: float = float(Config.COMBAT["swing_interval"])
 	for _hit: int in 3:
 		combat.step(0.01)
 		combat.step(0.24)
-		combat.step(0.26)
+		combat.step(interval - 0.20)
 	assert_bool(bear.alive).is_false()
 	assert_int(combat.swing_count).is_equal(3)
 
@@ -127,7 +128,8 @@ func test_swing_rate_does_not_depend_on_frame_rate() -> void:
 	var slow: int = await _swings_in_one_second(1.0 / 30.0)
 	var fast: int = await _swings_in_one_second(1.0 / 60.0)
 	assert_int(slow).is_equal(fast)
-	assert_int(slow).is_equal(2)
+	var interval: float = float(Config.COMBAT["swing_interval"])
+	assert_int(slow).is_equal(1 + int(floor(0.75 / interval)))
 
 
 func _swings_in_one_second(delta: float) -> int:

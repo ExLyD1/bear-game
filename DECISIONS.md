@@ -139,3 +139,5 @@ One line each: date, decision, reason.
 - 2027-01-01, a hidden steak is parked before its mesh is hidden, because moving it afterwards left the last field transform on screen.
 - 2027-01-01, hidden steaks stay drawable and park at y -40, because the software renderer kept drawing imported meat after visibility was turned off. Gameplay still reads piece.visible.
 - 2027-01-01, a hidden steak drops its mesh, because the software renderer kept drawing imported meat after visibility changes and underground parking. The mesh is restored when the steak is shown again.
+- 2027-01-01, field A sits at z -24 to -34 and a full stack pours over 3.2 s, because the smoke trip median was 12.2 s and SPEC 6.2 asks for 15 to 30. The phase gate still asks for 12 to 45.
+- 2027-01-01, the camera pitch is 33 degrees and the pickup still waits until a steak is above 3 m and off the hunter, because a steeper view left the lower half as empty snow and the earlier still caught the steak before the arc.

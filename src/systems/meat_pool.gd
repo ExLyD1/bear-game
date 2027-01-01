@@ -198,6 +198,20 @@ func highest_flying_y() -> float:
 	return best
 
 
+## True when a flying steak is high and off to the side of the hunter, so a still can see the arc.
+func readable_flight() -> bool:
+	if not _has_hunter:
+		return false
+	for i: int in pieces.size():
+		if _flying[i] != 1 or _fly_t[i] < 0.0:
+			continue
+		var piece: Node3D = pieces[i]
+		var side: float = absf(piece.global_position.x - _hunter_at.x)
+		if piece.global_position.y > 3.0 and side > 0.55:
+			return true
+	return false
+
+
 func take_arrivals() -> int:
 	var n: int = _arrivals
 	_arrivals = 0

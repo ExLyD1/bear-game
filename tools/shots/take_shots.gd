@@ -77,7 +77,7 @@ func _live() -> void:
 	await _frames(75)
 	await _sheet("hunter_walk")
 	await _until(func() -> bool: return swings >= 1)
-	await _frames(11)
+	await _frames(int(round(float(Config.COMBAT["swing_interval"]) * 0.42 * 60.0)))
 	await _shot("mid_swing")
 	await _until(func() -> bool: return hits >= 1)
 	await _frames(2)
@@ -88,7 +88,7 @@ func _live() -> void:
 	await _frames(8)
 	await _shot("bear_death")
 	await _until(func() -> bool: return int(pool.call("flying_count")) >= 1)
-	await _until(func() -> bool: return float(pool.call("highest_flying_y")) > 2.4)
+	await _until(func() -> bool: return bool(pool.call("readable_flight")))
 	await _shot("meat_pickup")
 	var seen: int = swings
 	await _until(func() -> bool: return swings > seen)

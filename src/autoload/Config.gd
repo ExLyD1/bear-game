@@ -30,10 +30,10 @@ const PLAYER: Dictionary = {
 const CAMERA: Dictionary = {
 	"distance_behind": 8.0,       # m, horizontal offset behind the player on +Z (forward is -Z)
 	"height": 6.6,                # m, vertical offset above the player
-	"pitch_deg": 39.5,            # degrees below the horizon (rig applies it as -X rotation)
+	"pitch_deg": 33.0,            # degrees below the horizon (rig applies it as -X rotation)
 	"follow_lerp_weight": 8.0,    # 1/s, exponential smoothing: 1.0 - exp(-weight * delta)
 	"fov": 55.0,                  # degrees, horizontal because the rig keeps width (SPEC 7)
-	"look_height": 2.2,           # m above the feet, so the hunt sits nearer the middle of the screen
+	"look_height": 1.15,          # m above the feet, so the hunt sits nearer the middle of the screen
 	"stack_zoom": 0.15,
 	"arena_zoom": 1.30,           # framing scale in the giant's arena
 	"hit_nudge": 0.05,            # m, camera kick when a bear is hit
@@ -167,7 +167,7 @@ const BEARS: Dictionary = {
 	"recoil": 0.4,
 	"recoil_time": 0.3,
 	"clip_blend": 0.1,
-	"death_pop": 0.55,
+	"death_pop": 0.78,
 	"death_pop_time": 0.2,
 	"death_sink_from": 0.62,
 	"puff_speed": 3.2,
@@ -189,7 +189,7 @@ const BEARS: Dictionary = {
 
 ## M1 — proximity scan, swing cadence, AOE resolve. SPEC 8.3.
 const COMBAT: Dictionary = {
-	"swing_interval": 0.5,
+	"swing_interval": 0.62,
 	"damage_at": 0.18,
 	"start_range": 3.20,
 	"hit_radius": 3.75,
@@ -242,7 +242,7 @@ const CARRY: Dictionary = {
 	"start_capacity": 5,
 	"magnet": 1.6,
 	"collect_after": 0.35,
-	"flight": 0.55,
+	"flight": 0.62,
 	"lifetime": 60.0,
 	"loose_limit": 120,
 	"pop_up_min": 10.0,
@@ -257,7 +257,7 @@ const CARRY: Dictionary = {
 	"slide": 0.12,
 	"spin": 9.0,
 	"fade_time": 0.6,
-	"flight_arc": 4.0,
+	"flight_arc": 5.2,
 	"tag_height": 3.3,
 	"tag_bob": 0.08,
 	"tag_bob_speed": 3.4,
@@ -288,18 +288,18 @@ const CARRY: Dictionary = {
 	"stack_tall_from": 20,        # above this the tower grows toward stack_tall_max at 50
 	"tag_fall": 3.0,              # 1/s, how quickly the tag follows a shrinking tower
 	"land_near": 1.15,            # m from the corpse when no hunter is close
-	"meat_glow": 0.7,
+	"meat_glow": 1.05,
 	"stack_chunky": 6,            # pieces kept at full thickness
 	"stack_thin": 0.62,           # thickness share of the pieces above them
 	"stack_wide_max": 1.25,       # extra width of a 50-piece tower
 	"land_side": 0.40,            # m to each side of a far corpse
 	"land_beside": 1.18,          # m beside the hunter, off the corpse and inside the magnet
-	"burst_off": 1.45,            # m the fountain starts off the corpse
+	"burst_off": 1.75,            # m the fountain starts off the corpse
 	"hide_y": -40.0,              # m parked below the snow when a pooled steak is hidden
 	"tag_side": 0.55,             # m beside the tower so the tag belongs to the hunter
-	"fly_scale": 1.15,            # flying steaks stay readable without covering the hunter
+	"fly_scale": 1.55,            # flying steaks stay readable without covering the hunter
 	"seek_meat": 24.0,            # m the bot walks to leftover steaks after a pour
-	"flight_side": 0.85,          # m the pickup arc bows away from the hunter
+	"flight_side": 1.55,          # m the pickup arc bows away from the hunter
 }
 
 ## M4 — raw -> cooked timers, rack stock.

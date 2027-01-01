@@ -105,6 +105,26 @@ func test_kill_meat_lands_off_the_hunter() -> void:
 			assert_float(piece.global_position.distance_to(at)).is_less(3.4)
 
 
+func test_pickup_flight_rises_and_bows_off_the_hunter() -> void:
+	var main: Node = await _open()
+	var player: Node3D = main.get_node("Player") as Node3D
+	var pool: Node = main.get_node("MeatPool")
+	var mid: float = (float(Config.MAP["field_a_min_z"]) + float(Config.MAP["field_a_max_z"])) * 0.5
+	player.global_position = Vector3(0.0, 0.0, mid)
+	Events.bear_died.emit(player.global_position + Vector3(1.1, 0.0, 0.0))
+	for _step: int in 80:
+		pool.step(1.0 / 60.0)
+	pool.call("begin_pickups", player.global_position, 2)
+	var saw_arc: bool = false
+	for _step: int in 40:
+		pool.step(1.0 / 60.0)
+		if bool(pool.call("readable_flight")):
+			saw_arc = true
+			break
+	assert_bool(saw_arc).is_true()
+	assert_float(float(pool.call("highest_flying_y"))).is_greater(3.0)
+
+
 func test_kill_meat_leaves_the_corpse_in_the_first_quarter_second() -> void:
 	var main: Node = await _open()
 	var player: Node3D = main.get_node("Player") as Node3D
