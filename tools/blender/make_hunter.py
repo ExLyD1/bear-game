@@ -43,7 +43,7 @@ DARK = material("dark", (0.07, 0.06, 0.06))
 WOOD = material("wood", (0.30, 0.14, 0.06))
 PACK = material("pack", (0.55, 0.27, 0.09))
 BOOT = material("boot", (0.14, 0.09, 0.07))
-STEEL = material("steel", (0.78, 0.84, 0.90), 0.35)
+STEEL = material("steel", (0.93, 0.96, 0.99), 0.15)
 parts: list = []
 
 SHOULDER = 0.30, 0.0, 1.12
@@ -83,7 +83,7 @@ def along(d: float):
 
 spindle("shaft", along(-0.36), along(REACH - 0.34), [(0, 0.08), (1, 0.08)], 6, "spear", WOOD, parts)
 spindle("wrap", along(REACH - 0.46), along(REACH - 0.34), [(0, 0.095), (1, 0.095)], 6, "spear", PACK, parts)
-spindle("blade", along(REACH - 0.42), along(REACH), [(0, 0.08), (0.32, 0.36), (1, 0.0)], 4, "spear", STEEL, parts, flat=0.22)
+spindle("blade", along(REACH - 0.52), along(REACH), [(0, 0.10), (0.40, 0.58), (1, 0.0)], 4, "spear", STEEL, parts, flat=0.30)
 
 mesh = join_parts(parts, "Hunter")
 arm, rig = make_armature()

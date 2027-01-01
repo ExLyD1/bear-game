@@ -128,7 +128,7 @@ const BEARS: Dictionary = {
 	"respawn_max": 8.0,
 	"giant_respawn": 25.0,
 	"separation": 3.15,
-	"player_gap": 2.20,
+	"player_gap": 2.50,           # m bears keep off the hunter, so the strike silhouette stays clear
 	"spawn_gap": 1.9,
 	"turn_speed": 3.2,
 	"climb_seconds": 0.7,
@@ -207,8 +207,8 @@ const COMBAT: Dictionary = {
 const FEEDBACK: Dictionary = {
 	"slash_from": 0.09,
 	"slash_time": 0.25,
-	"slash_inner": 0.95,
-	"slash_outer": 1.40,
+	"slash_inner": 1.35,
+	"slash_outer": 2.15,
 	"slash_span_deg": 90.0,
 	"slash_sweep_deg": 80.0,
 	"slash_height": 1.05,
@@ -230,11 +230,11 @@ const FEEDBACK: Dictionary = {
 	"ring_time": 0.35,
 	"ring_radius": 0.55,
 	"ring_pool": 4,
-	"slash_alpha": 0.32,
+	"slash_alpha": 0.78,
 	"ring_color": "#c5d7e6",
 	"slash_start_deg": 100.0,
 	"slash_follow": 0.08,         # s the spear takes from contact to the end of the sweep
-	"slash_ahead": 1.55,          # m in front of the hunter the crescent sits
+	"slash_ahead": 1.85,          # m in front of the hunter the crescent sits, onto the bear
 	"slash_contact_deg": -50.0,   # spear yaw at contact, from make_hunter.py
 }
 
