@@ -91,7 +91,7 @@ func test_kill_meat_lands_off_the_hunter() -> void:
 	var stop: float = float(Config.BEARS["approach_stop"])
 	player.global_position = Vector3(0.0, 0.0, mid + stop)
 	var at := Vector3(0.0, 0.0, mid)
-	pool.step(1.0 / 60.0)
+	pool.call("begin_pickups", player.global_position, 0)
 	Events.bear_died.emit(at)
 	for _step: int in 72:
 		pool.step(1.0 / 60.0)
@@ -100,4 +100,26 @@ func test_kill_meat_lands_off_the_hunter() -> void:
 			var from_hunter: float = piece.global_position.distance_to(player.global_position)
 			assert_float(from_hunter).is_greater(0.7)
 			assert_float(from_hunter).is_less(float(Config.CARRY["magnet"]))
+			assert_float(piece.global_position.distance_to(at)).is_greater(1.6)
 			assert_float(piece.global_position.distance_to(at)).is_less(3.4)
+
+
+func test_kill_meat_leaves_the_corpse_in_the_first_quarter_second() -> void:
+	var main: Node = await _open()
+	var player: Node3D = main.get_node("Player") as Node3D
+	var pool: Node = main.get_node("MeatPool")
+	var mid: float = (float(Config.MAP["field_a_min_z"]) + float(Config.MAP["field_a_max_z"])) * 0.5
+	var stop: float = float(Config.BEARS["approach_stop"])
+	player.global_position = Vector3(0.0, 0.0, mid + stop)
+	var at := Vector3(0.0, 0.0, mid)
+	pool.call("begin_pickups", player.global_position, 0)
+	Events.bear_died.emit(at)
+	for _step: int in 15:
+		pool.step(1.0 / 60.0)
+	var seen: int = 0
+	for piece: Node3D in pool.pieces:
+		if piece.visible:
+			seen += 1
+			assert_float(piece.global_position.distance_to(at)).is_greater(0.85)
+	assert_int(seen).is_equal(2)
+

@@ -254,7 +254,7 @@ const CARRY: Dictionary = {
 	"spawn_y": 0.9,
 	"rest_y": 0.02,
 	"bounce": 0.4,
-	"slide": 0.5,
+	"slide": 0.12,
 	"spin": 9.0,
 	"fade_time": 0.6,
 	"flight_arc": 2.1,
@@ -287,12 +287,14 @@ const CARRY: Dictionary = {
 	"stack_max_lean": 2.0,
 	"stack_tall_from": 20,        # above this the tower grows toward stack_tall_max at 50
 	"tag_fall": 3.0,              # 1/s, how quickly the tag follows a shrinking tower
-	"land_near": 1.15,            # m from the corpse toward the hunter, inside the magnet
+	"land_near": 1.15,            # m from the corpse when no hunter is close
 	"meat_glow": 0.7,
 	"stack_chunky": 6,            # pieces kept at full thickness
 	"stack_thin": 0.62,           # thickness share of the pieces above them
 	"stack_wide_max": 1.25,       # extra width of a 50-piece tower
-	"land_side": 0.40,            # m to each side of the corpse, still inside the magnet
+	"land_side": 0.40,            # m to each side of a far corpse
+	"land_beside": 0.80,          # m beside the hunter, off the corpse and inside the magnet
+	"burst_off": 0.90,            # m the fountain starts off the corpse
 	"tag_side": 0.55,             # m beside the tower so the tag belongs to the hunter
 }
 
