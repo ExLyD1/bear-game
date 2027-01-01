@@ -15,8 +15,8 @@ from helpers import export_glb, join_parts, material, reset_scene, solid, triang
 out = sys.argv[-1]
 reset_scene()
 
-MEAT = material("meat", (0.85, 0.26, 0.31))
-RIM = material("rim", (0.96, 0.85, 0.82))
+MEAT = material("meat", (0.72, 0.16, 0.20))
+RIM = material("rim", (0.78, 0.58, 0.54))
 parts: list = []
 SIDES = 8
 HEIGHT = 0.34

@@ -80,8 +80,9 @@ func step(delta: float) -> void:
 		if _bounces[i] < 2:
 			vel.y -= gravity * delta
 			piece.global_position += vel * delta
+			piece.rotation.x = float(Config.CARRY["rest_tilt"])
 			piece.rotation.y += delta * spin
-			piece.rotation.z = sin(_age[i] * 12.0) * tumble * (1.0 - float(_bounces[i]) * 0.7)
+			piece.rotation.z = sin(_age[i] * 12.0) * tumble * 0.35 * (1.0 - float(_bounces[i]) * 0.7)
 			if piece.global_position.y <= rest_y and vel.y < 0.0:
 				piece.global_position.y = rest_y
 				if _bounces[i] == 0:
@@ -178,7 +179,7 @@ func _add_glow(piece: MeshInstance3D) -> void:
 		return
 	for k: int in mesh.get_surface_count():
 		var mat: StandardMaterial3D = mesh.surface_get_material(k) as StandardMaterial3D
-		if mat != null:
+		if mat != null and mat.albedo_color.r > mat.albedo_color.g + 0.2:
 			mat.emission_enabled = true
 			mat.emission = mat.albedo_color
 			mat.emission_energy_multiplier = float(Config.CARRY["meat_glow"])
@@ -271,7 +272,7 @@ func _burst(pos: Vector3, vel: Vector3) -> void:
 	piece.scale = Vector3(meat_scale, meat_scale, meat_scale)
 	_set_shown(piece, true)
 	piece.global_position = Vector3(pos.x, float(Config.CARRY["spawn_y"]), pos.z)
-	piece.rotation = Vector3(0.0, _rng.randf() * TAU, 0.0)
+	piece.rotation = Vector3(float(Config.CARRY["rest_tilt"]), _rng.randf() * TAU, 0.0)
 	_place_shadow(i, piece)
 	_vel[i] = vel
 	_age[i] = 0.0

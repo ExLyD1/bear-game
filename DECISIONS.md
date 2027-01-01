@@ -147,3 +147,6 @@ One line each: date, decision, reason.
 - 2027-01-01, the contact pose holds until clip time 0.40 and the mid-swing still waits 0.06 s past damage_at, because the earlier still caught the spear before the blade reached the bear.
 - 2027-01-01, a swing mirrors the spear whenever the bear stands even a little to one side, because a north-facing strike kept the blade on the camera's right and swept away from a bear on the left.
 - 2027-01-01, a loose steak leans 1.05 rad away from the camera and rests with its centre 0.33 m up, because a shallow tilt sank the rim into the snow and the cut still read as a flat lid.
+- 2027-01-01, the strike holds the blade on the bear at chest height and the mid-swing still is taken at damage_at, because the old contact pose buried the tip in the snow and the later still caught the follow-through.
+- 2027-01-01, steak rims use a darker fat colour and only the red cut glows, because the pale rim and the shared emission blew the stack sheet past the 3 percent clip limit.
+- 2027-01-01, loose steaks keep the camera lean while they bounce, and the death ring is smaller and bluer, because airborne cuts still read as lids and the old ring covered the kill.

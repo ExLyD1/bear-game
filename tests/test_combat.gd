@@ -277,3 +277,41 @@ func test_the_spear_stays_on_the_far_side_in_either_direction() -> void:
 		assert_float(hunter.scale.x * side).is_greater(0.0)
 	player.choose_hand(Vector3(-0.36, 0.0, -0.93).normalized())
 	assert_float(hunter.scale.x).is_less(0.0)
+
+
+func test_the_blade_meets_the_bear_when_the_hit_lands() -> void:
+	var packed: PackedScene = load("res://scenes/main.tscn") as PackedScene
+	var main: Node = packed.instantiate()
+	add_child(main)
+	auto_free(main)
+	await get_tree().process_frame
+	var player: CharacterBody3D = main.get_node("Player") as CharacterBody3D
+	var combat: Node = main.get_node("Player/Combat")
+	var field: Node = main.get_node("BearField")
+	var bear: Node3D = field.bears[0]
+	for other: Node3D in field.bears:
+		if other != bear:
+			other.global_position += Vector3(0.0, 0.0, -40.0)
+			other.set_physics_process(false)
+	bear.set_physics_process(false)
+	player.global_position = bear.global_position + Vector3(0.0, 0.0, float(Config.BEARS["player_gap"]))
+	player.rotation.y = PI
+	var waited: float = 0.0
+	var struck: bool = false
+	for _i: int in 40:
+		await get_tree().physics_frame
+		if not bool(combat.get("swinging")):
+			continue
+		waited += 1.0 / 60.0
+		if waited + 0.0001 >= float(Config.COMBAT["damage_at"]):
+			struck = true
+			break
+	assert_bool(struck).is_true()
+	var hunter: Node3D = player.get_node("Hunter") as Node3D
+	var skel: Skeleton3D = hunter.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
+	var bone: int = skel.find_bone("spear")
+	var pose: Transform3D = skel.global_transform * skel.get_bone_global_pose(bone)
+	var tip: Vector3 = pose * Vector3(0.0, -1.28, 0.0)
+	var planar: float = Vector2(tip.x - bear.global_position.x, tip.z - bear.global_position.z).length()
+	assert_float(tip.y).is_greater(0.35)
+	assert_float(planar).is_less(0.85)

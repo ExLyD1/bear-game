@@ -17,6 +17,9 @@ func test_a_death_drops_two_pieces_that_settle() -> void:
 	var before: int = pool.get_child_count()
 	Events.bear_died.emit(Vector3(0.0, 0.0, -12.0))
 	assert_int(pool.living_count()).is_equal(2)
+	for piece: Node3D in pool.pieces:
+		if piece.visible:
+			assert_float(piece.rotation.x).is_equal_approx(float(Config.CARRY["rest_tilt"]), 0.01)
 	var peak: float = 0.0
 	for _step: int in 140:
 		pool.step(1.0 / 60.0)

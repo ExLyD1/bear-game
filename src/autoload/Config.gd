@@ -225,10 +225,10 @@ const FEEDBACK: Dictionary = {
 	"pip_on": "#ff5a4a",
 	"pip_off": "#3a4654",
 	"ring_time": 0.35,
-	"ring_radius": 1.15,
+	"ring_radius": 0.55,
 	"ring_pool": 4,
 	"slash_alpha": 0.32,
-	"ring_color": "#eef6fc",
+	"ring_color": "#c5d7e6",
 	"slash_start_deg": 100.0,
 	"slash_follow": 0.08,         # s the spear takes from contact to the end of the sweep
 	"slash_ahead": 1.55,          # m in front of the hunter the crescent sits
@@ -288,7 +288,7 @@ const CARRY: Dictionary = {
 	"stack_tall_from": 20,        # above this the tower grows toward stack_tall_max at 50
 	"tag_fall": 3.0,              # 1/s, how quickly the tag follows a shrinking tower
 	"land_near": 1.15,            # m from the corpse when no hunter is close
-	"meat_glow": 1.05,
+	"meat_glow": 0.22,            # self-light on the red cut only, so the pale rim stays below white
 	"stack_chunky": 6,            # pieces kept at full thickness
 	"stack_thin": 0.62,           # thickness share of the pieces above them
 	"stack_wide_max": 1.25,       # extra width of a 50-piece tower
