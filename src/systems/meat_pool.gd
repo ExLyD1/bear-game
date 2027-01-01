@@ -20,6 +20,7 @@ var _cursor: int = 0
 var _arrivals: int = 0
 var _hunter_at: Vector3 = Vector3.ZERO
 var _has_hunter: bool = false
+var _room: int = 0
 var _burst_at: Vector3 = Vector3.ZERO
 var _has_burst: bool = false
 var _stagger: float = 0.0
@@ -175,6 +176,16 @@ func _keep_in_field(piece: Node3D) -> void:
 	var south: float = _field_south()
 	if piece.global_position.z > south and piece.global_position.z < -5.4:
 		piece.global_position.z = south
+	_slide_off_path(piece)
+
+
+func _slide_off_path(piece: Node3D) -> void:
+	# A full hunter walking home should not see leftovers sitting on the path.
+	if not _has_hunter or _room > 0 or _hunter_at.z <= float(Config.MAP["field_a_max_z"]):
+		return
+	var side: float = float(Config.CARRY["path_side"])
+	if piece.global_position.z < float(Config.MAP["field_a_max_z"]) and absf(piece.global_position.x) < side:
+		piece.global_position.x = side if piece.global_position.x >= 0.0 else -side
 
 
 func _keep_in_magnet(piece: Node3D) -> void:
@@ -215,6 +226,10 @@ func _hold_in_play(at: Vector3) -> Vector3:
 			held.z = _hunter_at.z + pulled.y
 			if held.z > south and held.z < -5.4:
 				held.z = south
+	if _has_hunter and _room <= 0 and _hunter_at.z > float(Config.MAP["field_a_max_z"]):
+		var side: float = float(Config.CARRY["path_side"])
+		if held.z < float(Config.MAP["field_a_max_z"]) and absf(held.x) < side:
+			held.x = side if held.x >= 0.0 else -side
 	return held
 
 
@@ -427,6 +442,7 @@ func begin_pickups(from: Vector3, room: int) -> int:
 	var started: int = 0
 	_hunter_at = from
 	_has_hunter = true
+	_room = room
 	var magnet: float = float(Config.CARRY["magnet"])
 	var magnet_sq: float = magnet * magnet
 	var ready_after: float = float(Config.CARRY["collect_after"])

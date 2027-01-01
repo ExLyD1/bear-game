@@ -158,12 +158,15 @@ func test_leftovers_sit_deeper_once_the_hunter_walks_home() -> void:
 		pool.step(1.0 / 60.0)
 	player.global_position = Vector3(0.0, 0.0, south + 5.0)
 	pool.call("begin_pickups", player.global_position, 0)
+	# Room 0 is a full stack. The walk home is when leftovers leave the path.
 	for _step: int in 8:
 		pool.step(1.0 / 60.0)
 	var deep: float = south - float(Config.CARRY["path_clear"])
+	var side: float = float(Config.CARRY["path_side"])
 	for piece: Node3D in pool.pieces:
 		if piece.visible:
 			assert_float(piece.global_position.z).is_less_equal(deep + 0.02)
+			assert_float(absf(piece.global_position.x)).is_greater_equal(side - 0.02)
 
 
 func test_settled_meat_stays_off_a_living_bear() -> void:

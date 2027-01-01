@@ -104,7 +104,7 @@ func _live() -> void:
 	await _shot("full_tag")
 	await _frames(70)
 	await _shot("stack_5")
-	await _until(func() -> bool: return _in_drop_zone() and int(carry.get("carried")) < 5)
+	await _until(func() -> bool: return _in_drop_zone() and int(carry.get("carried")) <= 3)
 	# Wait until a steak is over the fire, so the pour reads as meat going in.
 	await _until(func() -> bool: return _pour_over_fire())
 	await _shot("deposit_5")
