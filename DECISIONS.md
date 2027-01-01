@@ -150,3 +150,4 @@ One line each: date, decision, reason.
 - 2027-01-01, the strike holds the blade on the bear at chest height and the mid-swing still is taken at damage_at, because the old contact pose buried the tip in the snow and the later still caught the follow-through.
 - 2027-01-01, steak rims use a darker fat colour and only the red cut glows, because the pale rim and the shared emission blew the stack sheet past the 3 percent clip limit.
 - 2027-01-01, loose steaks keep the camera lean while they bounce, and the death ring is smaller and bluer, because airborne cuts still read as lids and the old ring covered the kill.
+- 2027-01-01, a full tower pulls the camera back by 28 percent, because a 50-piece stack and its FULL tag were cut off the top of the 1080x1920 frame.
