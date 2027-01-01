@@ -104,7 +104,7 @@ func _update_tag(delta: float) -> void:
 	# Offset along the screen's up axis, so the gap looks the same on any tower.
 	var at: Vector3 = stack_top()
 	var lowest: float = _player.global_position.y + float(Config.CARRY["tag_height"])
-	at += _screen_up * float(Config.CARRY["tag_gap"])
+	at += _screen_up * float(Config.CARRY["tag_gap"]) + Vector3(0.9, 0.0, 0.0)
 	at.y = maxf(at.y, lowest)
 	var lift: float = at.y - _player.global_position.y
 	_tag_lift = lift if lift > _tag_lift else lerpf(_tag_lift, lift, minf(delta * float(Config.CARRY["tag_fall"]), 1.0))

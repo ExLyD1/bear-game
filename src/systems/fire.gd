@@ -104,7 +104,7 @@ func _step_hops(delta: float) -> void:
 
 ## Each piece hops from the fire onto the tray beside it.
 func _place(i: int) -> void:
-	var gap: float = float(Config.CARRY["stack_piece_h"]) * float(Config.COOKING["rack_piece_scale"]) / float(Config.CARRY["stack_scale"])
+	var gap: float = float(Config.COOKING["rack_gap"])
 	var rest := Vector3(float(Config.COOKING["rack_offset_x"]), float(Config.COOKING["rack_y"]) + float(i) * gap, float(Config.COOKING["rack_z"]))
 	var u: float = _hop[i]
 	var at: Vector3 = Vector3(0.0, float(Config.COOKING["pour_y"]), 0.0).lerp(rest, u)

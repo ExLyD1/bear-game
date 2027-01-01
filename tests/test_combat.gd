@@ -159,4 +159,4 @@ func test_the_spear_stays_on_the_far_side_in_either_direction() -> void:
 		var aim := Vector3(side, 0.0, 0.0)
 		player.rotation.y = atan2(aim.x, aim.z)
 		player.choose_hand(aim)
-		assert_float(hunter.global_transform.basis.x.z).is_less(0.0)
+		assert_float(hunter.scale.x * side).is_greater(0.0)

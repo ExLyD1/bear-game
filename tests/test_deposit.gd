@@ -88,13 +88,14 @@ func test_meat_the_fire_cannot_hold_stays_on_the_back() -> void:
 	var fire: Node = main.get_node("Fire1")
 	var deposit: Node = main.get_node("Deposit")
 	var limit: int = int(Config.COOKING["raw_limit"])
+	fire.raw = limit - 8
 	GameState.set_capacity(50)
 	carry.carried = 50
 	(main.get_node("Player") as Node3D).global_position = Config.MAP["drop_zone"]
 	for _i: int in 240:
 		deposit.step(1.0 / 60.0)
 	assert_int(fire.raw).is_equal(limit)
-	assert_int(carry.carried).is_equal(50 - limit)
+	assert_int(carry.carried).is_equal(42)
 	GameState.set_capacity(int(Config.CARRY["start_capacity"]))
 
 

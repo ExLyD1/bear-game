@@ -106,9 +106,13 @@ func shelf_position() -> Vector3:
 ## Keep the spear on the side away from the camera, where the sweep reads best.
 func choose_hand(aim: Vector3) -> void:
 	var hunter: Node3D = get_node_or_null("Hunter") as Node3D
-	if hunter == null or absf(aim.x) < 0.5:
+	if hunter == null:
 		return
-	hand = 1.0 if aim.x > 0.0 else -1.0
+	# Facing north, keep the spear on the camera's right so the strike stays visible.
+	if absf(aim.x) < 0.5:
+		hand = 1.0
+	else:
+		hand = 1.0 if aim.x > 0.0 else -1.0
 	hunter.scale.x = absf(hunter.scale.x) * hand
 
 

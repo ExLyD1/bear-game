@@ -118,7 +118,8 @@ func _on_bear_died(pos: Vector3) -> void:
 		if aimed:
 			# Land in a fan at the hunter's feet, inside the magnet.
 			var spread: float = deg_to_rad(float(Config.CARRY["fan_deg"])) * (share * 2.0 - 1.0)
-			var land: Vector3 = _hunter_at - toward.normalized().rotated(Vector3.UP, spread) * float(Config.CARRY["land_near"])
+			var side_dir: Vector3 = toward.normalized().rotated(Vector3.UP, PI * 0.5)
+			var land: Vector3 = _hunter_at - toward.normalized() * float(Config.CARRY["land_near"]) + side_dir * float(Config.CARRY["land_side"]) * (share * 2.0 - 1.0)
 			var g: float = float(Config.CARRY["gravity"])
 			var air: float = (up + sqrt(up * up + 2.0 * g * float(Config.CARRY["spawn_y"]))) / g
 			vel = Vector3((land.x - pos.x) / air, up, (land.z - pos.z) / air)

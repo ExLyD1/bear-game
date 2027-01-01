@@ -165,7 +165,7 @@ func _step_slash(delta: float) -> void:
 		lead = -sweep * (1.0 - k * k)
 	var hand: float = float(_player.get("hand")) if _player.get("hand") != null else 1.0
 	_slash.visible = true
-	_slash.position = _player.global_position + Vector3.UP * float(Config.FEEDBACK["slash_height"])
+	_slash.position = _player.global_position + Vector3.UP * float(Config.FEEDBACK["slash_height"]) + Vector3(sin(_player.rotation.y), 0.0, cos(_player.rotation.y)) * float(Config.FEEDBACK["slash_ahead"])
 	_slash.rotation.y = _player.rotation.y + lead * hand
 	(_slash.material_override as StandardMaterial3D).albedo_color.a = float(Config.FEEDBACK["slash_alpha"]) * (1.0 - t * t) * minf(t * 5.0, 1.0)
 	var size: float = lerpf(0.9, 1.1, t)

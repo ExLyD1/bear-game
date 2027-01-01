@@ -61,8 +61,8 @@ const MAP: Dictionary = {
 	"wall_inset": 16.0,
 	"field_a_min_x": -8.0,
 	"field_a_max_x": 8.0,
-	"field_a_min_z": -32.0,
-	"field_a_max_z": -22.0,
+	"field_a_min_z": -28.0,
+	"field_a_max_z": -18.0,
 	"bear_look_range": 6.5,
 	"pine_count": 72,
 	"rock_count": 18,
@@ -126,7 +126,7 @@ const BEARS: Dictionary = {
 	"respawn_min": 6.0,
 	"respawn_max": 8.0,
 	"giant_respawn": 25.0,
-	"separation": 1.7,
+	"separation": 2.05,
 	"player_gap": 2.0,
 	"spawn_gap": 1.9,
 	"turn_speed": 3.2,
@@ -204,11 +204,11 @@ const COMBAT: Dictionary = {
 const FEEDBACK: Dictionary = {
 	"slash_from": 0.09,
 	"slash_time": 0.25,
-	"slash_inner": 1.5,
-	"slash_outer": 2.1,
+	"slash_inner": 1.15,
+	"slash_outer": 1.65,
 	"slash_span_deg": 110.0,
 	"slash_sweep_deg": 65.0,
-	"slash_height": 1.35,
+	"slash_height": 1.55,
 	"slash_color": "#f4fbff",
 	"spark_pool": 60,
 	"spark_hit": 7,
@@ -231,6 +231,7 @@ const FEEDBACK: Dictionary = {
 	"ring_color": "#eef6fc",
 	"slash_start_deg": 120.0,
 	"slash_follow": 0.08,         # s the spear takes from contact to the end of the sweep
+	"slash_ahead": 0.85,          # m in front of the hunter the crescent sits
 }
 
 ## M2/M3 — carried count, capacity, deposit.
@@ -248,7 +249,7 @@ const CARRY: Dictionary = {
 	"pop_side_min": 1.6,
 	"pop_side_max": 2.2,
 	"gravity": 30.0,
-	"piece_scale": 1.5,
+	"piece_scale": 1.15,
 	"spawn_y": 0.9,
 	"rest_y": 0.02,
 	"bounce": 0.4,
@@ -259,9 +260,9 @@ const CARRY: Dictionary = {
 	"tag_height": 3.3,
 	"tag_bob": 0.08,
 	"tag_bob_speed": 3.4,
-	"tag_font": 72,
+	"tag_font": 56,
 	"tag_outline": 20,
-	"tag_pixel": 0.011,
+	"tag_pixel": 0.009,
 	"stack_drawn": 20,
 	"stack_piece_h": 0.26,
 	"stack_back": 0.64,
@@ -285,22 +286,23 @@ const CARRY: Dictionary = {
 	"stack_max_lean": 2.0,
 	"stack_tall_from": 20,        # above this the tower grows toward stack_tall_max at 50
 	"tag_fall": 3.0,              # 1/s, how quickly the tag follows a shrinking tower
-	"land_near": 1.3,             # m from the hunter where a kill's meat comes down
+	"land_near": 0.55,
 	"meat_glow": 0.35,
 	"stack_chunky": 6,            # pieces kept at full thickness
 	"stack_thin": 0.62,           # thickness share of the pieces above them
 	"stack_wide_max": 1.25,       # extra width of a 50-piece tower
+	"land_side": 0.85,            # m beside the hunter where a kill's meat comes down
 }
 
 ## M4 — raw -> cooked timers, rack stock.
 const COOKING: Dictionary = {
-	"raw_limit": 40,
-	"deposit_slow": 0.16,
+	"raw_limit": 120,
+	"deposit_slow": 0.22,
 	"deposit_fast": 0.03,
 	"deposit_flight": 0.36,
 	"deposit_arc": 1.2,
 	"deposit_pool": 16,
-	"rack_shown": 6,
+	"rack_shown": 12,
 	"rack_piece_scale": 1.3,
 	"rack_offset_x": -1.3,
 	"rack_y": 0.41,
@@ -318,6 +320,7 @@ const COOKING: Dictionary = {
 	"deposit_total": 1.3,         # s a full stack takes to pour, within the slow and fast limits
 	"hop_time": 0.25,
 	"hop_height": 0.8,
+	"rack_gap": 0.16,             # m between raw pieces on the tray
 }
 
 ## M4 — spawn cadence, queue slots, purchase, payout.
