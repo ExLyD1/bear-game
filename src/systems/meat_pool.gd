@@ -115,15 +115,16 @@ func _on_bear_died(pos: Vector3) -> void:
 		var angle: float = centre + TAU * float(n) / float(count)
 		var side: float = _rng.randf_range(float(Config.CARRY["pop_side_min"]), float(Config.CARRY["pop_side_max"]))
 		var vel := Vector3(cos(angle) * side, up, sin(angle) * side)
+		var start: Vector3 = pos
 		if aimed:
-			# Land in a fan at the hunter's feet, inside the magnet.
-			var spread: float = deg_to_rad(float(Config.CARRY["fan_deg"])) * (share * 2.0 - 1.0)
+			# Leave the corpse at once and land in a fan beside the hunter, inside the magnet.
 			var side_dir: Vector3 = toward.normalized().rotated(Vector3.UP, PI * 0.5)
 			var land: Vector3 = _hunter_at - toward.normalized() * float(Config.CARRY["land_near"]) + side_dir * float(Config.CARRY["land_side"]) * (share * 2.0 - 1.0)
+			start = pos.lerp(land, 0.42)
 			var g: float = float(Config.CARRY["gravity"])
 			var air: float = (up + sqrt(up * up + 2.0 * g * float(Config.CARRY["spawn_y"]))) / g
-			vel = Vector3((land.x - pos.x) / air, up, (land.z - pos.z) / air)
-		_burst(pos, vel)
+			vel = Vector3((land.x - start.x) / air, up, (land.z - start.z) / air)
+		_burst(start, vel)
 
 
 func _build_pool() -> void:

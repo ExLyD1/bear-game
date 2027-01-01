@@ -250,7 +250,7 @@ const CARRY: Dictionary = {
 	"pop_side_min": 1.6,
 	"pop_side_max": 2.2,
 	"gravity": 30.0,
-	"piece_scale": 1.15,
+	"piece_scale": 1.0,
 	"spawn_y": 0.9,
 	"rest_y": 0.02,
 	"bounce": 0.4,

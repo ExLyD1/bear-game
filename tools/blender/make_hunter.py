@@ -126,8 +126,9 @@ def body(lean=0.0, twist=0.0, lift=0.0, lunge=0.0):
 
 
 def legs(left, right):
-    turn(pose["leg_l"], rx(-left))
-    turn(pose["leg_r"], rx(-right))
+    # A little outward swing so the boots show beside the coat from the high camera.
+    turn(pose["leg_l"], rz(0.22 * left) @ rx(-left))
+    turn(pose["leg_r"], rz(-0.22 * right) @ rx(-right))
 
 
 def arm_to(name, direction, rot):
