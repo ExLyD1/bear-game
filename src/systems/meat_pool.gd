@@ -224,11 +224,29 @@ func readable_flight() -> bool:
 		var piece: Node3D = pieces[i]
 		var flight: float = float(Config.CARRY["flight"])
 		var u: float = _fly_t[i] / flight
-		if u < 0.42 or u > 0.70:
+		if u < 0.58 or u > 0.86:
 			continue
-		if piece.global_position.y > 3.4:
+		var to_stack: float = piece.global_position.distance_to(flight_target)
+		var from_start: float = piece.global_position.distance_to(_fly_from[i])
+		if piece.global_position.y > 2.55 and to_stack < from_start:
 			return true
 	return false
+
+
+## True when bursting steaks have left the hunter, so the kill still shows the fountain.
+func burst_clear() -> bool:
+	if not _has_hunter:
+		return false
+	var seen: int = 0
+	for i: int in pieces.size():
+		if _live[i] == 0 or _flying[i] == 1:
+			continue
+		seen += 1
+		var piece: Node3D = pieces[i]
+		var gap: float = Vector2(piece.global_position.x - _hunter_at.x, piece.global_position.z - _hunter_at.z).length()
+		if gap < 1.15:
+			return false
+	return seen > 0
 
 
 func take_arrivals() -> int:

@@ -153,8 +153,8 @@ def hold(rot, hand_dir, spear_dir, slide=0.0):
     turn(pose["spear"], Matrix((-side, -fwd, up)).transposed())
 
 
-REST_HAND = heading(135, -60)
-REST_SPEAR = heading(25, 30)
+REST_HAND = heading(18, -12)
+REST_SPEAR = heading(8, 6)
 
 
 def idle(t: float) -> None:
@@ -174,7 +174,7 @@ def stride(t: float, lean: float):
 def run(t: float) -> None:
     rot, s = stride(t, 0.22)
     arm_to("arm_l", (-0.55, 1.25 * s, -0.55), rot)
-    hold(rot, (0.42, -0.35 - 0.38 * s, -0.75), heading(38, 22 + 16 * s))
+    hold(rot, (0.42, -0.15 - 0.22 * s, -0.85), heading(12, 8 + 6 * s))
 
 
 # t, lean, twist, lunge, lift, hand yaw, hand pitch, spear yaw, spear pitch, slide, stride
@@ -217,7 +217,7 @@ def carry_idle(t: float) -> None:
     rot = body(lean=0.06)
     turn(pose["head"], rz(0.08 * sine(t)))
     arm_to("arm_l", (-0.45, -0.5, -0.7), rot)
-    hold(rot, (0.4, -0.3, -0.86), heading(22, 40))
+    hold(rot, (0.4, -0.18, -0.9), heading(10, 8))
 
 
 def carry_run(t: float) -> None:
@@ -225,7 +225,7 @@ def carry_run(t: float) -> None:
     rot = body(lean=0.08, twist=0.36 * s, lift=0.16 * abs(s))
     legs(1.70 * s, -1.70 * s)
     arm_to("arm_l", (-0.5, 0.9 * s - 0.15, -0.6), rot)
-    hold(rot, (0.42, -0.3 - 0.22 * s, -0.8), heading(32, 32 + 8 * s))
+    hold(rot, (0.42, -0.16 - 0.12 * s, -0.88), heading(12, 8 + 4 * s))
 
 
 def hire_wave(t: float) -> None:

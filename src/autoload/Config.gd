@@ -18,7 +18,7 @@ const PLAYER: Dictionary = {
 	"acceleration": 40.0,         # m/s^2 toward the joystick vector (~0.11 s to top speed)
 	"deceleration": 55.0,         # m/s^2 when the joystick is released (snappier than accel)
 	"turn_speed": 5.0,
-	"visual_scale": 2.05,
+	"visual_scale": 1.82,
 	"clip_blend": 0.08,           # s, crossfade between locomotion clips
 	"run_clip_speed": 4.5,        # m/s at which the run clip plays at normal rate
 }
@@ -147,9 +147,9 @@ const BEARS: Dictionary = {
 	"hit_squash": 0.85,
 	"hit_squash_time": 0.18,
 	"hit_push": 0.1,
-	"flash_time": 0.14,
-	"flash_alpha": 0.28,
-	"flash_emit": 0.32,
+	"flash_time": 0.28,
+	"flash_alpha": 0.82,
+	"flash_emit": 1.4,
 	"death_sink": 0.8,
 	"death_freeze": 0.06,
 	"prime_chance": 0.06,
@@ -179,7 +179,7 @@ const BEARS: Dictionary = {
 	"rest_max": 2.5,
 	"home_bias": 0.55,            # pull of wander targets toward the middle of the field
 	"death_knock": 1.05,
-	"body_scale": 0.80,
+	"body_scale": 0.96,
 	"depth_weight": 1.0,
 	"group_size": 3,
 	"shove_speed": 6.0,           # m/s a bear gives way when the hunter walks into it
@@ -256,7 +256,7 @@ const CARRY: Dictionary = {
 	"slide": 0.12,
 	"spin": 9.0,
 	"fade_time": 0.6,
-	"flight_arc": 4.4,
+	"flight_arc": 1.7,
 	"tag_height": 2.15,
 	"tag_bob": 0.08,
 	"tag_bob_speed": 3.4,
@@ -264,16 +264,16 @@ const CARRY: Dictionary = {
 	"tag_outline": 20,
 	"tag_pixel": 0.009,
 	"stack_drawn": 20,
-	"stack_piece_h": 0.26,
-	"stack_back": 0.82,
-	"stack_base": 2.665,
+	"stack_piece_h": 0.30,
+	"stack_back": 0.728,
+	"stack_base": 2.366,
 	"stack_spring": 38.0,
 	"stack_damp": 2.3,
 	"stack_lean": 0.28,
 	"stack_squash": 0.82,
 	"stack_squash_time": 0.12,
 	"stack_yaw": 0.35,
-	"stack_scale": 1.42,
+	"stack_scale": 1.28,
 	"stack_tall_max": 1.45,
 	"fan_deg": 40.0,
 	"burst_pop_time": 0.12,
@@ -292,17 +292,17 @@ const CARRY: Dictionary = {
 	"stack_thin": 0.62,           # thickness share of the pieces above them
 	"stack_wide_max": 1.25,       # extra width of a 50-piece tower
 	"land_side": 0.40,            # m to each side of a far corpse
-	"land_beside": 1.45,          # m beside the hunter, off the corpse and inside the magnet
-	"burst_off": 2.15,            # m the fountain starts off the corpse
+	"land_beside": 1.48,          # m beside the hunter, off the corpse and inside the magnet
+	"burst_off": 2.35,            # m the fountain starts off the corpse
 	"hide_y": -40.0,              # m parked below the snow when a pooled steak is hidden
 	"tag_side": 0.38,             # m beside the tower so the tag belongs to the hunter
-	"fly_scale": 1.08,            # flying steaks stay readable without covering the hunter
+	"fly_scale": 0.86,            # flying steaks stay readable without covering the hunter
 	"stack_side": 0.72,           # m beside the hunter so the tower leaves the hood clear
 	"rest_tilt": -1.05,           # rad a steak leans, so the thick rim faces the camera
 	"seek_meat": 48.0,            # m the bot walks to leftover steaks after a pour
 	"collect_hold": 4.0,          # m, no new swing while settled meat this close can still fit
-	"flight_side": 2.35,          # m the pickup arc bows away from the hunter
-	"stack_tilt": -0.92,          # rad each stacked steak leans, so the rim faces the camera
+	"flight_side": 1.25,          # m the pickup arc bows away from the hunter
+	"stack_tilt": -0.48,          # rad each stacked steak leans, so the rim faces the camera
 	"stack_piece_lag": 0.28,      # higher pieces use a softer spring, so the tower curves
 }
 

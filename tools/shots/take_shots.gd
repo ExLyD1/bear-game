@@ -81,12 +81,16 @@ func _live() -> void:
 	await _frames(int(round(float(Config.COMBAT["damage_at"]) * 60.0)) + 3)
 	await _shot("mid_swing")
 	await _until(func() -> bool: return hits >= 1)
-	await _frames(5)
+	await _frames(1)
 	await _shot("bear_hit")
 	await _until(func() -> bool: return kills >= 1)
-	await _frames(18)
+	await _frames(10)
+	for _clear: int in 28:
+		if bool(pool.call("burst_clear")):
+			break
+		await _frames(1)
 	await _shot("meat_drop")
-	await _frames(8)
+	await _frames(36)
 	await _shot("bear_death")
 	await _until(func() -> bool: return int(pool.call("flying_count")) >= 1)
 	await _until(func() -> bool: return bool(pool.call("readable_flight")))
