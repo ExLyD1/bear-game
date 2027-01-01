@@ -292,7 +292,7 @@ const CARRY: Dictionary = {
 	"stack_chunky": 6,            # pieces kept at full thickness
 	"stack_thin": 0.62,           # thickness share of the pieces above them
 	"stack_wide_max": 1.25,       # extra width of a 50-piece tower
-	"land_side": 1.35,            # m beside the hunter where a kill's meat comes down
+	"land_side": 1.65,            # m beside the hunter where a kill's meat comes down
 	"tag_side": 1.8,              # m beside the tower so the tag stays off the fight
 }
 
