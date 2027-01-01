@@ -292,9 +292,9 @@ const CARRY: Dictionary = {
 	"stack_thin": 0.62,           # thickness share of the pieces above them
 	"stack_wide_max": 1.25,       # extra width of a 50-piece tower
 	"land_side": 0.40,            # m to each side of a far corpse
-	"land_beside": 1.48,          # m beside the hunter, off the corpse and inside the magnet
-	"burst_off": 0.72,            # m the fountain starts off the corpse
-	"burst_bow": 2.4,             # m/s the fountain bows sideways, off the hunter's hood
+	"land_beside": 1.22,          # m beside the hunter, off the corpse and inside the magnet
+	"burst_off": 1.28,            # m the fountain starts beside the hunter, clear of the hood
+	"burst_bow": 0.7,             # m/s the fountain bows sideways, off the hunter's hood
 	"hide_y": -40.0,              # m parked below the snow when a pooled steak is hidden
 	"tag_side": 0.38,             # m beside the tower so the tag belongs to the hunter
 	"fly_scale": 0.86,            # flying steaks stay readable without covering the hunter

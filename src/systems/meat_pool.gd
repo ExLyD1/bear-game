@@ -83,7 +83,9 @@ func step(delta: float) -> void:
 			piece.global_position += vel * delta
 			# Bow the fountain off the hunter so the steaks leave the corpse in view.
 			if _has_hunter and _age[i] < 0.28 and _burst_side[i].length_squared() > 0.01:
-				piece.global_position += _burst_side[i] * float(Config.CARRY["burst_bow"]) * delta
+				var side_gap: float = absf(piece.global_position.x - _hunter_at.x)
+				if side_gap < float(Config.CARRY["land_beside"]):
+					piece.global_position += _burst_side[i] * float(Config.CARRY["burst_bow"]) * delta
 			piece.rotation.x = float(Config.CARRY["rest_tilt"])
 			piece.rotation.y += delta * spin
 			piece.rotation.z = sin(_age[i] * 12.0) * tumble * 0.35 * (1.0 - float(_bounces[i]) * 0.7)
@@ -138,13 +140,14 @@ func _on_bear_died(pos: Vector3) -> void:
 		var side_sign: float = share * 2.0 - 1.0
 		# Fountain off the corpse and land on open snow beside the hunter.
 		var land: Vector3 = pos - away * float(Config.CARRY["land_near"]) + side_dir * float(Config.CARRY["land_side"]) * side_sign
+		var start: Vector3 = pos + side_dir * float(Config.CARRY["burst_off"]) * side_sign + Vector3(0.0, float(Config.CARRY["spawn_y"]), 0.0)
 		if _has_hunter:
 			var from_hunter := Vector3(_hunter_at.x - pos.x, 0.0, _hunter_at.z - pos.z)
 			if from_hunter.length() > 0.2 and from_hunter.length() < 6.0:
-				var inward: Vector3 = from_hunter.normalized()
-				var beside: Vector3 = inward.rotated(Vector3.UP, PI * 0.5)
-				land = Vector3(_hunter_at.x, 0.0, _hunter_at.z) + beside * float(Config.CARRY["land_beside"]) * side_sign
-		var start: Vector3 = pos + side_dir * float(Config.CARRY["burst_off"]) * side_sign + Vector3(0.0, float(Config.CARRY["spawn_y"]), 0.0)
+				# Land on the camera's left and right, clear of the hunter's back.
+				land = Vector3(_hunter_at.x + float(Config.CARRY["land_beside"]) * side_sign, 0.0, _hunter_at.z - 0.35)
+				start = Vector3(_hunter_at.x + float(Config.CARRY["burst_off"]) * side_sign, float(Config.CARRY["spawn_y"]), pos.z)
+				side_dir = Vector3(side_sign, 0.0, 0.0)
 		var g: float = float(Config.CARRY["gravity"])
 		var air: float = (up + sqrt(up * up + 2.0 * g * float(Config.CARRY["spawn_y"]))) / g
 		var vel := Vector3((land.x - start.x) / air, up, (land.z - start.z) / air)
@@ -251,7 +254,7 @@ func burst_airborne() -> bool:
 		var piece: Node3D = pieces[i]
 		var gap: float = Vector2(piece.global_position.x - _hunter_at.x, piece.global_position.z - _hunter_at.z).length()
 		var side: float = absf(piece.global_position.x - _hunter_at.x)
-		if piece.global_position.y > 1.25 and gap > 1.05 and side > 0.72:
+		if piece.global_position.y > 1.05 and gap > 1.05 and side > 1.05:
 			high += 1
 	return high >= 1
 
