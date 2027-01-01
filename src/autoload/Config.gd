@@ -311,8 +311,8 @@ const CARRY: Dictionary = {
 	"stack_tilt": -0.58,          # rad each stacked steak leans, so the red cut faces the camera
 	"stack_piece_lag": 0.28,      # higher pieces use a softer spring, so the tower curves
 	"bear_clear": 1.70,           # m a steak stays off a bear, past the body
-	"path_clear": 4.0,            # m a leftover sits north of the field edge once the hunter walks home
-	"path_side": 5.2,             # m a leftover sits off the centre path once the hunter walks home
+	"path_clear": 14.0,           # m a leftover sits north of the field edge once the hunter walks home
+	"path_side": 7.2,             # m a leftover sits off the centre path once the hunter walks home
 }
 
 ## M4 — raw -> cooked timers, rack stock.
@@ -321,8 +321,9 @@ const COOKING: Dictionary = {
 	"deposit_slow": 0.08,
 	"deposit_fast": 0.02,
 	"deposit_flight": 0.36,
-	"deposit_arc": 3.2,
-	"deposit_floor": 5.2,         # m a poured steak stays above the path until it nears the fire
+	"deposit_arc": 1.8,
+	"deposit_floor": 2.4,         # m a poured steak stays above the snow until it nears the fire
+	"deposit_bow": 1.15,          # m the pour bows toward the fire, off the path
 	"deposit_pool": 16,
 	"rack_shown": 40,
 	"rack_piece_scale": 0.58,

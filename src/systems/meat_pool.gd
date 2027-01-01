@@ -167,7 +167,7 @@ func _field_south() -> float:
 	var edge: float = float(Config.MAP["field_a_max_z"])
 	# While the hunter is still in the field, leftovers stay near the kill.
 	# Once the hunter walks home, leftovers sit deeper so the path stays clear.
-	if _has_hunter and _hunter_at.z > edge:
+	if _has_hunter and _room <= 0 and _hunter_at.z > edge:
 		return edge - float(Config.CARRY["path_clear"])
 	return edge - 1.4
 

@@ -117,7 +117,7 @@ func _step_flights(delta: float) -> void:
 		# Bow toward the fire, not north onto the path, and clear the hunter's hood.
 		var to_fire := Vector3(target.x - _fly_from[i].x, 0.0, target.z - _fly_from[i].z)
 		if to_fire.length() > 0.05:
-			pos += to_fire.normalized() * sin(u * PI) * 0.45
+			pos += to_fire.normalized() * sin(u * PI) * float(Config.COOKING["deposit_bow"])
 		pos.x -= sin(u * PI) * 0.25
 		_bits[i].global_position = pos
 		# The cut faces the camera, the same lean as a steak on the snow.
