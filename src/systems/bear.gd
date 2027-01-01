@@ -221,6 +221,8 @@ func kill() -> void:
 	scale = Vector3.ONE
 	_set_body_offset(Vector3.ZERO)
 	_freeze = float(Config.BEARS["death_freeze"])
+	_flash = 0.0
+	_clear_flash()
 	_restart("death")
 
 

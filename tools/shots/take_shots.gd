@@ -82,7 +82,7 @@ func _live() -> void:
 	await _frames(2)
 	await _shot("bear_hit")
 	await _until(func() -> bool: return kills >= 1)
-	await _until(func() -> bool: return bool(pool.call("burst_airborne")))
+	await _until(func() -> bool: return bool(pool.call("burst_airborne")) and not _bear_flashing())
 	await _shot("meat_drop")
 	await _until(func() -> bool: return _bear_half_sunk())
 	await _shot("bear_death")
@@ -100,8 +100,8 @@ func _live() -> void:
 	await _frames(70)
 	await _shot("stack_5")
 	await _until(func() -> bool: return _in_drop_zone() and int(carry.get("carried")) < 5)
-	# Same beat as the staged pour: wait until steaks have left the tower and are still in the air.
-	await _frames(16)
+	# Wait until a steak is over the fire, so the pour reads as meat going in.
+	await _until(func() -> bool: return _pour_over_fire())
 	await _shot("deposit_5")
 
 
@@ -212,11 +212,47 @@ func _contact_before_hit() -> void:
 	for _i: int in 24:
 		if hits != hits_before or _bear_flashing():
 			break
-		if _blade_on_bear():
+		# Wait until the spear has swung across the bear. An earlier frame still
+		# points the shaft away from the camera and reads as a raised stick.
+		if _blade_on_bear() and _spear_across():
 			return
 		await process_frame
 	push_error("take_shots.gd: the opening strike never put the blade on a cream bear")
 	failed = true
+
+
+func _spear_across() -> bool:
+	var hunter: Node3D = player.get_node_or_null("Hunter") as Node3D
+	if hunter == null:
+		return false
+	var found: Array[Node] = hunter.find_children("*", "Skeleton3D", true, false)
+	if found.is_empty():
+		return false
+	var skel: Skeleton3D = found[0] as Skeleton3D
+	var bone: int = skel.find_bone("spear")
+	if bone < 0:
+		return false
+	var pose: Transform3D = skel.global_transform * skel.get_bone_global_pose(bone)
+	var tip: Vector3 = pose * Vector3(0.0, -1.02, 0.0)
+	var shaft := Vector2(tip.x - pose.origin.x, tip.z - pose.origin.z)
+	return absf(shaft.x) > 0.70 and tip.y < 1.05
+
+
+func _pour_over_fire() -> bool:
+	var deposit: Node = main.get_node_or_null("Deposit")
+	var fire: Node3D = main.get_node_or_null("Fire1") as Node3D
+	if deposit == null or fire == null:
+		return false
+	for child: Node in deposit.get_children():
+		if not (child is MeshInstance3D):
+			continue
+		var bit: MeshInstance3D = child as MeshInstance3D
+		if not bit.visible or bit.mesh == null:
+			continue
+		var gap: float = Vector2(bit.global_position.x - fire.global_position.x, bit.global_position.z - fire.global_position.z).length()
+		if gap < 1.35 and bit.global_position.y > 1.15:
+			return true
+	return false
 
 
 func _blade_on_bear() -> bool:
@@ -329,8 +365,8 @@ func _sheet(stem: String, release_at: int = -1) -> void:
 func _grab() -> Image:
 	paused = true
 	RenderingServer.render_loop_enabled = true
-	# A paused tree can hand back the previous picture unless the draw is awaited.
-	await RenderingServer.frame_post_draw
+	# llvmpipe can hand back an older picture unless this frame is drawn now.
+	RenderingServer.force_draw(false)
 	await RenderingServer.frame_post_draw
 	var img: Image = root.get_viewport().get_texture().get_image()
 	RenderingServer.render_loop_enabled = false

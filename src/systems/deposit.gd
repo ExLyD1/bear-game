@@ -90,6 +90,7 @@ func _launch(from: Vector3) -> void:
 		_fly_t[i] = 0.0
 		_fly_from[i] = from
 		_bits[i].visible = true
+		(_bits[i] as MeshInstance3D).mesh = Steak.mesh()
 		_bits[i].global_position = _fly_from[i]
 		return
 	# Pool is busy: the piece still counts, it just skips the arc.
@@ -111,11 +112,14 @@ func _step_flights(delta: float) -> void:
 		pos.x -= sin(u * PI) * 0.55
 		pos.z -= sin(u * PI) * 0.35
 		_bits[i].global_position = pos
+		# The cut faces the camera, the same lean as a steak on the snow.
+		_bits[i].rotation.x = float(Config.CARRY["rest_tilt"])
 		_bits[i].rotation.y = u * PI
 		if u >= 1.0:
 			_flying[i] = 0
 			_in_air -= 1
 			_bits[i].visible = false
+			(_bits[i] as MeshInstance3D).mesh = null
 			_fire.call("add_raw")
 			_fire.call("flare")
 			Events.meat_deposited.emit(1)

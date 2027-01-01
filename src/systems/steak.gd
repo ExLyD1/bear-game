@@ -27,7 +27,7 @@ static func mesh() -> Mesh:
 static func make(node_name: String, meat_scale: float) -> MeshInstance3D:
 	var piece := MeshInstance3D.new()
 	piece.name = node_name
-	piece.mesh = mesh()
+	piece.mesh = null
 	piece.scale = Vector3(meat_scale, meat_scale, meat_scale)
 	piece.visible = false
 	return piece
