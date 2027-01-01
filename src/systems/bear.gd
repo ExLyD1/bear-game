@@ -111,7 +111,9 @@ func _step_look(delta: float) -> void:
 	var dist: float = to_player.length()
 	var stop: float = float(Config.BEARS["approach_stop"])
 	var yaw: float = atan2(to_player.x, to_player.z)
-	if curious and dist > stop + 0.15:
+	var goal: Vector3 = _fight_goal(stop)
+	var to_goal: float = _flat(goal - global_position).length()
+	if curious and to_goal > 0.40 and dist > float(Config.BEARS["player_gap"]) - 0.05:
 		# Stay in the field. The hunter walks in; the pack does not meet them on the path.
 		var inside: bool = player.global_position.z <= field_max.z + 0.4 and player.global_position.z >= field_min.z - 0.4 \
 			and absf(player.global_position.x) <= field_max.x + 0.4
@@ -119,7 +121,6 @@ func _step_look(delta: float) -> void:
 			rotation.y = rotate_toward(rotation.y, yaw, float(Config.BEARS["turn_speed"]) * delta)
 			_play("idle")
 			return
-		var goal: Vector3 = _fight_goal(stop)
 		_walk_toward(goal, float(Config.BEARS["approach_speed"]), float(Config.BEARS["fight_turn"]), delta)
 		return
 	var turn: float = float(Config.BEARS["turn_speed"])
@@ -150,22 +151,29 @@ func _walk_toward(goal: Vector3, speed: float, turn: float, delta: float) -> voi
 		_anim.speed_scale = clampf(pace / float(Config.BEARS["walk_clip_speed"]), 0.6, 2.4)
 
 
-## Stand in a fan in front of the hunter so a pack does not pile onto one point.
+## Stand beside the hunter, left and right of the camera, so the strike stays in view.
 func _fight_goal(stop: float) -> Vector3:
 	var living: Array[Node3D] = []
 	for mate: Node3D in group:
 		if mate.alive and mate.state != State.CLIMB and mate.state != State.DEAD and mate.state != State.DYING:
 			living.append(mate)
 	var index: int = living.find(self)
-	var to_player: Vector3 = _flat(player.global_position - global_position)
-	if to_player.length() < 0.001:
-		return player.global_position
-	var forward: Vector3 = to_player.normalized()
-	if living.size() > 1 and index >= 0 and stop > 0.1:
-		var step: float = float(Config.BEARS["separation"]) / stop
-		var angle: float = (float(index) - float(living.size() - 1) * 0.5) * step
-		forward = forward.rotated(Vector3.UP, angle)
-	return player.global_position - forward * stop
+	if index < 0:
+		index = 0
+	# Stay on the side the bear already occupies, so the walk does not cross the hunter.
+	var side: float = 1.0 if global_position.x >= player.global_position.x else -1.0
+	var row: int = 0
+	for mate: Node3D in living:
+		if mate == self:
+			continue
+		var mate_side: float = 1.0 if mate.global_position.x >= player.global_position.x else -1.0
+		if mate_side == side and living.find(mate) < index:
+			row += 1
+	var gap: float = float(Config.BEARS["separation"])
+	var goal: Vector3 = player.global_position + Vector3(side * stop, 0.0, -0.35 - float(row) * gap)
+	goal.x = clampf(goal.x, field_min.x + 0.4, field_max.x - 0.4)
+	goal.z = clampf(goal.z, field_min.z + 0.4, field_max.z - 0.4)
+	return goal
 
 
 func _step_wander(delta: float) -> void:

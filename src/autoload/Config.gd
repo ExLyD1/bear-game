@@ -34,7 +34,7 @@ const CAMERA: Dictionary = {
 	"follow_lerp_weight": 8.0,    # 1/s, exponential smoothing: 1.0 - exp(-weight * delta)
 	"fov": 55.0,                  # degrees, horizontal because the rig keeps width (SPEC 7)
 	"look_height": 1.05,          # m above the feet, so the hunt sits nearer the middle of the screen
-	"stack_zoom": 0.15,
+	"stack_zoom": 0.28,
 	"arena_zoom": 1.30,           # framing scale in the giant's arena
 	"hit_nudge": 0.05,            # m, camera kick when a bear is hit
 	"zoom_from": 6,
@@ -303,7 +303,7 @@ const CARRY: Dictionary = {
 	"seek_meat": 48.0,            # m the bot walks to leftover steaks after a pour
 	"collect_hold": 2.2,          # m, no new swing while settled meat this close can still fit
 	"flight_side": 1.25,          # m the pickup arc bows away from the hunter
-	"stack_tilt": -0.38,          # rad each stacked steak leans, so the red face stays visible
+	"stack_tilt": -0.55,          # rad each stacked steak leans, so the red face stays visible
 	"stack_piece_lag": 0.28,      # higher pieces use a softer spring, so the tower curves
 }
 

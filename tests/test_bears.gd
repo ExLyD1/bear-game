@@ -202,6 +202,21 @@ func test_a_whole_pack_notices_the_hunter() -> void:
 	assert_int(stranger.state).is_equal(stranger.State.WANDER)
 
 
+func test_a_fighting_bear_stands_beside_the_hunter() -> void:
+	var field: Node = await _open_field()
+	var player: Node3D = field.get_parent().get_node("Player") as Node3D
+	var mid: float = (float(Config.MAP["field_a_min_z"]) + float(Config.MAP["field_a_max_z"])) * 0.5
+	player.global_position = Vector3(0.0, 0.0, mid)
+	var bear: Node3D = field.bears[0]
+	bear.global_position = Vector3(0.0, 0.0, mid - 3.0)
+	for _i: int in 120:
+		bear.step(1.0 / 60.0, field.bears)
+	var dx: float = absf(bear.global_position.x - player.global_position.x)
+	var dz: float = absf(bear.global_position.z - player.global_position.z)
+	assert_float(dx).is_greater(dz)
+	assert_float(dx).is_greater(1.4)
+
+
 func test_a_fighting_pack_keeps_its_spacing() -> void:
 	var field: Node = await _open_field()
 	var player: Node3D = field.get_parent().get_node("Player") as Node3D

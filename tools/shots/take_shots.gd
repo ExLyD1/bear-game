@@ -77,9 +77,12 @@ func _live() -> void:
 	await _frames(75)
 	await _sheet("hunter_walk")
 	await _until(func() -> bool: return swings >= 1)
-	await _until(func() -> bool: return _facing_bear())
+	await _until(func() -> bool: return bool(combat.get("swinging")) and _facing_bear())
 	# Contact is held past damage_at. The first damage frame still reads as the windup from this camera.
 	await _frames(int(round(float(Config.COMBAT["damage_at"]) * 60.0)) + 3)
+	if not bool(combat.get("swinging")):
+		await _until(func() -> bool: return bool(combat.get("swinging")) and _facing_bear())
+		await _frames(int(round(float(Config.COMBAT["damage_at"]) * 60.0)) + 3)
 	await _shot("mid_swing")
 	await _until(func() -> bool: return hits >= 1 and _bear_flashing())
 	await _frames(2)
@@ -260,7 +263,7 @@ func _shot(stem: String) -> void:
 		return
 	var path: String = "%s/%s_%dx%d.png" % [out_dir, stem, width, height]
 	img.save_png(path)
-	print("shot ", path, " t=%.2f carried=%d" % [elapsed, int(carry.get("carried"))])
+	print("shot ", path, " t=%.2f carried=%d at=%.2f,%.2f" % [elapsed, int(carry.get("carried")), player.global_position.x, player.global_position.z])
 
 
 ## 12 frames over one second, cropped around the hunter so the motion stays readable.
