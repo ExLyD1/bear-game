@@ -40,7 +40,8 @@ func test_standing_in_the_drop_zone_pours_meat_into_the_fire() -> void:
 	assert_int(carry.carried).is_greater(0)
 	var before: int = carry.carried
 	player.global_position = Config.MAP["drop_zone"]
-	for _i: int in 90:
+	var pour_frames: int = int((float(Config.COOKING["deposit_slow"]) * float(before) + 0.8) * 60.0)
+	for _i: int in pour_frames:
 		deposit.step(1.0 / 60.0)
 		carry.step(1.0 / 60.0)
 	assert_int(carry.carried).is_equal(0)
@@ -106,7 +107,8 @@ func test_a_small_pour_keeps_its_pieces_apart() -> void:
 	var deposit: Node = main.get_node("Deposit")
 	carry.carried = 5
 	(main.get_node("Player") as Node3D).global_position = Config.MAP["drop_zone"]
-	for _i: int in 60:
+	var watch: int = int((float(Config.COOKING["deposit_slow"]) * 5.0 + 0.6) * 60.0)
+	for _i: int in watch:
 		deposit.step(1.0 / 60.0)
 		assert_int(deposit._in_air).is_less_equal(3)
 	var fire: Node = main.get_node("Fire1")

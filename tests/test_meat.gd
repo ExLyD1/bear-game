@@ -95,5 +95,6 @@ func test_kill_meat_lands_off_the_hunter() -> void:
 		pool.step(1.0 / 60.0)
 	for piece: Node3D in pool.pieces:
 		if piece.visible:
-			assert_float(piece.global_position.distance_to(player.global_position)).is_greater(1.2)
+			var from_hunter: float = piece.global_position.distance_to(player.global_position)
+			assert_float(from_hunter).is_greater(1.2)
 			assert_float(piece.global_position.distance_to(at)).is_less(3.4)

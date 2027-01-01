@@ -109,8 +109,9 @@ func _step_flights(delta: float) -> void:
 		var u: float = clampf(_fly_t[i] / flight, 0.0, 1.0)
 		var pos: Vector3 = _fly_from[i].lerp(target, u)
 		pos.y += sin(u * PI) * float(Config.COOKING["deposit_arc"])
-		# Bow left around the flame so the steak lands on the tray, not in the fire.
-		pos.x -= sin(u * PI) * 1.15
+		# Rise first, then slide left onto the tray, so the steak clears the hunter's hood.
+		pos.x -= sin(u * PI) * 0.55
+		pos.z -= sin(u * PI) * 0.35
 		_bits[i].global_position = pos
 		_bits[i].rotation.y = u * PI
 		if u >= 1.0:

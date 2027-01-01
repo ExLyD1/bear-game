@@ -28,12 +28,12 @@ const PLAYER: Dictionary = {
 ## All values are M0 placeholders, framing is verified on a phone in portrait.
 ## Geometry is self-consistent: atan(height / distance_behind) ~= pitch_deg.
 const CAMERA: Dictionary = {
-	"distance_behind": 7.0,       # m, horizontal offset behind the player on +Z (forward is -Z)
-	"height": 8.5,                # m, vertical offset above the player
-	"pitch_deg": 50.0,            # degrees below the horizon (rig applies it as -X rotation)
+	"distance_behind": 7.5,       # m, horizontal offset behind the player on +Z (forward is -Z)
+	"height": 7.1,                # m, vertical offset above the player
+	"pitch_deg": 43.5,            # degrees below the horizon (rig applies it as -X rotation)
 	"follow_lerp_weight": 8.0,    # 1/s, exponential smoothing: 1.0 - exp(-weight * delta)
 	"fov": 55.0,                  # degrees, horizontal because the rig keeps width (SPEC 7)
-	"look_height": 1.1,           # m above the feet, so the body sits nearer the middle of the screen
+	"look_height": 1.6,           # m above the feet, so the hunt sits nearer the middle of the screen
 	"stack_zoom": 0.15,
 	"arena_zoom": 1.30,           # framing scale in the giant's arena
 	"hit_nudge": 0.05,            # m, camera kick when a bear is hit
@@ -61,8 +61,8 @@ const MAP: Dictionary = {
 	"wall_inset": 16.0,
 	"field_a_min_x": -8.0,
 	"field_a_max_x": 8.0,
-	"field_a_min_z": -26.0,
-	"field_a_max_z": -16.0,
+	"field_a_min_z": -30.0,
+	"field_a_max_z": -20.0,
 	"bear_look_range": 6.5,
 	"pine_count": 72,
 	"rock_count": 18,
@@ -126,14 +126,14 @@ const BEARS: Dictionary = {
 	"respawn_min": 6.0,
 	"respawn_max": 8.0,
 	"giant_respawn": 25.0,
-	"separation": 1.75,
-	"player_gap": 1.75,
+	"separation": 2.05,
+	"player_gap": 2.05,
 	"spawn_gap": 1.9,
 	"turn_speed": 3.2,
 	"climb_seconds": 0.7,
 	"sink_depth": 1.15,
 	"min_living": 2,
-	"min_living_grace": 3.0,
+	"min_living_grace": 1.2,
 	"puff_life": 0.55,
 	"puff_pool": 40,
 	"hit_puff_scale": 0.38,
@@ -159,7 +159,7 @@ const BEARS: Dictionary = {
 	"flank_deg": 35.0,
 	"fight_turn": 7.0,
 	"approach_speed": 4.0,
-	"approach_stop": 1.90,
+	"approach_stop": 2.25,
 	"pair_spread": 1.95,
 	"wander_min": 2.5,
 	"wander_max": 5.0,
@@ -243,7 +243,7 @@ const CARRY: Dictionary = {
 	"magnet": 1.6,
 	"collect_after": 0.35,
 	"flight": 0.26,
-	"lifetime": 60.0,
+	"lifetime": 18.0,
 	"loose_limit": 120,
 	"pop_up_min": 9.0,
 	"pop_up_max": 10.5,
@@ -268,9 +268,9 @@ const CARRY: Dictionary = {
 	"stack_piece_h": 0.26,
 	"stack_back": 0.64,
 	"stack_base": 2.08,
-	"stack_spring": 60.0,
+	"stack_spring": 38.0,
 	"stack_damp": 2.3,
-	"stack_lean": 0.14,
+	"stack_lean": 0.28,
 	"stack_squash": 0.82,
 	"stack_squash_time": 0.12,
 	"stack_yaw": 0.35,
@@ -287,20 +287,20 @@ const CARRY: Dictionary = {
 	"stack_max_lean": 2.0,
 	"stack_tall_from": 20,        # above this the tower grows toward stack_tall_max at 50
 	"tag_fall": 3.0,              # 1/s, how quickly the tag follows a shrinking tower
-	"land_near": 1.85,            # m past the corpse, away from the hunter
+	"land_near": 0.40,            # m from the corpse toward the hunter, still off the body
 	"meat_glow": 0.35,
 	"stack_chunky": 6,            # pieces kept at full thickness
 	"stack_thin": 0.62,           # thickness share of the pieces above them
 	"stack_wide_max": 1.25,       # extra width of a 50-piece tower
-	"land_side": 1.55,            # m to each side of the corpse where a kill's meat comes down
+	"land_side": 1.85,            # m to each side of the corpse, on open snow outside the magnet
 	"tag_side": 0.55,             # m beside the tower so the tag belongs to the hunter
 }
 
 ## M4 — raw -> cooked timers, rack stock.
 const COOKING: Dictionary = {
 	"raw_limit": 40,
-	"deposit_slow": 0.22,
-	"deposit_fast": 0.03,
+	"deposit_slow": 0.46,
+	"deposit_fast": 0.18,
 	"deposit_flight": 0.36,
 	"deposit_arc": 1.2,
 	"deposit_pool": 16,
@@ -323,7 +323,7 @@ const COOKING: Dictionary = {
 	"flare_grow": 0.6,
 	"flame_outer": "#ff7a1f",
 	"flame_inner": "#ffd04a",
-	"deposit_total": 1.3,         # s a full stack takes to pour, within the slow and fast limits
+	"deposit_total": 2.6,         # s a full stack takes to pour, within the slow and fast limits
 	"hop_time": 0.25,
 	"hop_height": 0.8,
 	"rack_gap": 0.16,             # m between raw pieces on the tray
