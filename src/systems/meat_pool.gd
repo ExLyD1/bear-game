@@ -116,7 +116,7 @@ func _on_bear_died(pos: Vector3) -> void:
 	for n: int in count:
 		var share: float = float(n) / float(maxi(count - 1, 1))
 		var up: float = lerpf(float(Config.CARRY["pop_up_min"]), float(Config.CARRY["pop_up_max"]), share)
-		# Fountain off the corpse and land on open snow to each side, so the kill stays readable.
+		# Fountain off the corpse and land beside the hunter, inside the magnet.
 		var land: Vector3 = pos - away * float(Config.CARRY["land_near"]) + side_dir * float(Config.CARRY["land_side"]) * (share * 2.0 - 1.0)
 		var start: Vector3 = pos + Vector3(0.0, float(Config.CARRY["spawn_y"]), 0.0)
 		var g: float = float(Config.CARRY["gravity"])

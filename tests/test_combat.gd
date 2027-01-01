@@ -63,11 +63,12 @@ func test_the_arc_and_radius_include_and_exclude() -> void:
 	for other: Node3D in field.bears:
 		if other != front and other != behind and other != far:
 			other.global_position += Vector3(0.0, 0.0, -30.0)
-	player.global_position = Vector3(0.0, 0.0, -23.0)
+	var mid: float = (float(Config.MAP["field_a_min_z"]) + float(Config.MAP["field_a_max_z"])) * 0.5
+	player.global_position = Vector3(0.0, 0.0, mid)
 	player.rotation.y = 0.0
-	front.global_position = Vector3(0.0, 0.0, -21.5)
-	behind.global_position = Vector3(0.0, 0.0, -25.0)
-	far.global_position = Vector3(0.0, 0.0, -23.0 + float(Config.COMBAT["hit_radius"]) + 0.2)
+	front.global_position = Vector3(0.0, 0.0, mid + 1.5)
+	behind.global_position = Vector3(0.0, 0.0, mid - 2.0)
+	far.global_position = Vector3(0.0, 0.0, mid + float(Config.COMBAT["hit_radius"]) + 0.2)
 	var front_hp: int = front.hp
 	var behind_hp: int = behind.hp
 	var far_hp: int = far.hp
@@ -89,10 +90,11 @@ func test_two_bears_in_reach_are_both_hit() -> void:
 	for other: Node3D in field.bears:
 		if other != left and other != right:
 			other.global_position += Vector3(0.0, 0.0, -30.0)
-	player.global_position = Vector3(0.0, 0.0, -23.0)
+	var mid: float = (float(Config.MAP["field_a_min_z"]) + float(Config.MAP["field_a_max_z"])) * 0.5
+	player.global_position = Vector3(0.0, 0.0, mid)
 	player.rotation.y = 0.0
-	left.global_position = Vector3(-0.8, 0.0, -21.6)
-	right.global_position = Vector3(0.8, 0.0, -21.6)
+	left.global_position = Vector3(-0.8, 0.0, mid + 1.4)
+	right.global_position = Vector3(0.8, 0.0, mid + 1.4)
 	combat.step(0.01)
 	player.rotation.y = 0.0
 	combat.step(0.24)

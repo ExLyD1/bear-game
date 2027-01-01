@@ -187,10 +187,14 @@ func test_a_whole_pack_notices_the_hunter() -> void:
 	var near: Node3D = field.bears[0]
 	var mate: Node3D = field.bears[1]
 	var stranger: Node3D = field.bears[3]
-	player.global_position = Vector3(0.0, 0.0, -8.0)
-	near.global_position = Vector3(0.0, 0.0, -8.0 - look + 1.0)
-	mate.global_position = Vector3(1.0, 0.0, -8.0 - look - 1.5)
-	stranger.global_position = Vector3(-1.0, 0.0, -8.0 - look - 1.5)
+	field.set_process(false)
+	var south: float = float(Config.MAP["field_a_max_z"]) - 0.3
+	player.global_position = Vector3(0.0, 0.0, south)
+	for other: Node3D in field.bears:
+		other.global_position = Vector3(0.0, 0.0, float(Config.MAP["field_a_min_z"]) - 12.0)
+	near.global_position = Vector3(0.0, 0.0, south - look + 1.0)
+	mate.global_position = Vector3(1.0, 0.0, south - look - 1.5)
+	stranger.global_position = Vector3(-1.0, 0.0, south - look - 1.5)
 	var none: Array[Node3D] = []
 	mate.step(1.0 / 60.0, none)
 	stranger.step(1.0 / 60.0, none)

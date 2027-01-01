@@ -54,7 +54,7 @@ GRIP = Vector((0.40, -0.10, 0.80))
 REACH = 0.96  # grip to blade tip, long enough to read from the high camera
 
 blob("torso", (0, 0.0, 1.00), (0.29, 0.22, 0.30), "spine", PARKA, parts)
-blob("hips", (0, 0.02, 0.74), (0.24, 0.19, 0.11), "spine", PARKA, parts)
+blob("hips", (0, 0.02, 0.78), (0.22, 0.17, 0.09), "spine", PARKA, parts)
 blob("belt", (0, 0.0, 0.72), (0.27, 0.215, 0.06), "spine", BOOT, parts, subdiv=1)
 blob("hood", (0, 0.03, 1.40), (0.27, 0.25, 0.23), "head", FUR, parts)
 blob("hood_cap", (0, 0.08, 1.46), (0.25, 0.23, 0.20), "head", PARKA, parts)
@@ -66,8 +66,8 @@ for side in (-1, 1):
     blob(arm, (x, 0.0, 0.93), (0.13, 0.13, 0.27), arm, PARKA, parts)
     blob(arm + "h", (x, 0.0, SHOULDER[2] - ARM_LEN), (0.10, 0.10, 0.10), arm, BOOT, parts, subdiv=1)
     leg = "leg_l" if side < 0 else "leg_r"
-    blob(leg, (side * 0.13, 0.02, 0.36), (0.12, 0.13, 0.27), leg, PARKA, parts)
-    blob(leg + "b", (side * 0.15, -0.05, 0.09), (0.16, 0.22, 0.12), leg, BOOT, parts, subdiv=1)
+    blob(leg, (side * 0.14, 0.02, 0.34), (0.11, 0.12, 0.24), leg, PARKA, parts)
+    blob(leg + "b", (side * 0.18, -0.08, 0.08), (0.20, 0.28, 0.14), leg, BOOT, parts, subdiv=1)
 
 # Pack with a flat wooden shelf on top, so the first steak sits on something.
 blob("pack", (0, 0.33, 0.96), (0.25, 0.17, 0.34), "spine", PACK, parts)

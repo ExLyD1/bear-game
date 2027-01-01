@@ -71,7 +71,7 @@ func _run() -> void:
 
 
 func _live() -> void:
-	await _frames(30)
+	await _frames(90)
 	await _shot("first_second")
 	driving = true
 	await _frames(75)

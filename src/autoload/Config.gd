@@ -61,8 +61,8 @@ const MAP: Dictionary = {
 	"wall_inset": 16.0,
 	"field_a_min_x": -8.0,
 	"field_a_max_x": 8.0,
-	"field_a_min_z": -30.0,
-	"field_a_max_z": -20.0,
+	"field_a_min_z": -28.0,
+	"field_a_max_z": -18.0,
 	"bear_look_range": 6.5,
 	"pine_count": 72,
 	"rock_count": 18,
@@ -126,7 +126,7 @@ const BEARS: Dictionary = {
 	"respawn_min": 6.0,
 	"respawn_max": 8.0,
 	"giant_respawn": 25.0,
-	"separation": 2.05,
+	"separation": 2.35,
 	"player_gap": 2.05,
 	"spawn_gap": 1.9,
 	"turn_speed": 3.2,
@@ -159,7 +159,7 @@ const BEARS: Dictionary = {
 	"flank_deg": 35.0,
 	"fight_turn": 7.0,
 	"approach_speed": 4.0,
-	"approach_stop": 2.25,
+	"approach_stop": 2.35,
 	"pair_spread": 1.95,
 	"wander_min": 2.5,
 	"wander_max": 5.0,
@@ -192,7 +192,7 @@ const COMBAT: Dictionary = {
 	"swing_interval": 0.5,
 	"damage_at": 0.18,
 	"start_range": 2.4,
-	"hit_radius": 3.05,
+	"hit_radius": 3.25,
 	"hit_arc_deg": 200.0,
 	"face_speed": 18.0,           # rad/s, yaw toward the bear while a swing is live
 	"rest_when_full": true,       # no new swings while the stack is full
@@ -243,7 +243,7 @@ const CARRY: Dictionary = {
 	"magnet": 1.6,
 	"collect_after": 0.35,
 	"flight": 0.26,
-	"lifetime": 18.0,
+	"lifetime": 60.0,
 	"loose_limit": 120,
 	"pop_up_min": 9.0,
 	"pop_up_max": 10.5,
@@ -287,30 +287,30 @@ const CARRY: Dictionary = {
 	"stack_max_lean": 2.0,
 	"stack_tall_from": 20,        # above this the tower grows toward stack_tall_max at 50
 	"tag_fall": 3.0,              # 1/s, how quickly the tag follows a shrinking tower
-	"land_near": 0.40,            # m from the corpse toward the hunter, still off the body
+	"land_near": 1.15,            # m from the corpse toward the hunter, inside the magnet
 	"meat_glow": 0.35,
 	"stack_chunky": 6,            # pieces kept at full thickness
 	"stack_thin": 0.62,           # thickness share of the pieces above them
 	"stack_wide_max": 1.25,       # extra width of a 50-piece tower
-	"land_side": 1.85,            # m to each side of the corpse, on open snow outside the magnet
+	"land_side": 0.40,            # m to each side of the corpse, still inside the magnet
 	"tag_side": 0.55,             # m beside the tower so the tag belongs to the hunter
 }
 
 ## M4 — raw -> cooked timers, rack stock.
 const COOKING: Dictionary = {
 	"raw_limit": 40,
-	"deposit_slow": 0.46,
-	"deposit_fast": 0.18,
+	"deposit_slow": 0.48,
+	"deposit_fast": 0.16,
 	"deposit_flight": 0.36,
 	"deposit_arc": 1.2,
 	"deposit_pool": 16,
 	"rack_shown": 40,
-	"rack_piece_scale": 1.0,
+	"rack_piece_scale": 0.82,
 	"rack_offset_x": -1.30,
 	"rack_y": 0.46,
 	"rack_z": -0.20,
 	"rack_cols": 3,
-	"rack_col_gap": 0.26,
+	"rack_col_gap": 0.34,
 	"pour_y": 0.9,
 	"standin_keep": 4,            # raw pieces that stay on the tray between trips
 	"standin_cook": 1.6,          # s per extra raw piece until F4.1 cooking
@@ -326,7 +326,7 @@ const COOKING: Dictionary = {
 	"deposit_total": 2.6,         # s a full stack takes to pour, within the slow and fast limits
 	"hop_time": 0.25,
 	"hop_height": 0.8,
-	"rack_gap": 0.16,             # m between raw pieces on the tray
+	"rack_gap": 0.22,             # m between raw pieces on the tray
 }
 
 ## M4 — spawn cadence, queue slots, purchase, payout.

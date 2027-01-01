@@ -184,9 +184,25 @@ func _apply_ground_movement(direction: Vector3, delta: float) -> void:
 ## Turns the body to face where it is going, at Config.PLAYER.turn_speed.
 ## Holds the last heading while the stick is centred instead of snapping to zero.
 func _face_movement(direction: Vector3, delta: float) -> void:
-	if swinging or direction.length_squared() < INPUT_EPSILON:
+	if swinging:
+		return
+	if direction.length_squared() < INPUT_EPSILON:
+		_face_fire(delta)
 		return
 	var desired_yaw: float = atan2(direction.x, direction.z)
+	rotation.y = rotate_toward(rotation.y, desired_yaw, _turn_speed * delta)
+
+
+## While standing in the drop zone, turn toward the fire so the pour is seen from the side.
+func _face_fire(delta: float) -> void:
+	var zone: Vector3 = Config.MAP["drop_zone"]
+	var dx: float = global_position.x - zone.x
+	var dz: float = global_position.z - zone.z
+	var radius: float = float(Config.MAP["drop_radius"])
+	if dx * dx + dz * dz > radius * radius:
+		return
+	var fire: Vector3 = Config.MAP["fire_1"]
+	var desired_yaw: float = atan2(fire.x - global_position.x, fire.z - global_position.z)
 	rotation.y = rotate_toward(rotation.y, desired_yaw, _turn_speed * delta)
 
 

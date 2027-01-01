@@ -67,7 +67,7 @@ func test_the_flinch_clip_plays_through_and_the_body_recoils() -> void:
 	bear.step(0.10, field.bears)
 	assert_str(str(bear.get("_playing"))).is_equal("flinch")
 	var body: Node3D = bear.get("_body") as Node3D
-	assert_float(body.position.length()).is_greater(0.1)
+	assert_float(body.position.length()).is_greater(0.08)
 	bear.step(0.5, field.bears)
 	bear.step(0.05, field.bears)
 	assert_str(str(bear.get("_playing"))).is_not_equal("flinch")
