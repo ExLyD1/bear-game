@@ -194,8 +194,9 @@ func _play_core() -> void:
 		_was_carrying = false
 	var meat: Vector3 = _nearest_meat()
 	if meat.y > -100.0 and player.global_position.distance_to(meat) < float(Config.CARRY["seek_meat"]):
-		# Let the burst land, then walk only close enough for the magnet.
-		if elapsed - _last_kill_s < 0.5 or Vector2(meat.x - player.global_position.x, meat.z - player.global_position.z).length() < float(Config.CARRY["magnet"]) * 0.7:
+		# Stay on the meat until the magnet takes it. A nearby steak beats the next bear.
+		var meat_d: float = Vector2(meat.x - player.global_position.x, meat.z - player.global_position.z).length()
+		if meat_d < float(Config.CARRY["magnet"]) * 0.9:
 			_release_move()
 			return
 		_walk_to(_through_gate(meat))

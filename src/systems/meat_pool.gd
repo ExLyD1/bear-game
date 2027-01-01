@@ -199,13 +199,11 @@ func highest_flying_y() -> float:
 	return best
 
 
-## True when a flying steak is high and off to the side of the hunter, so a still can see the arc.
+## True when loose meat is still on the snow near the hunter, bounced or not.
 func settled_near(from: Vector3, radius: float) -> bool:
 	var radius_sq: float = radius * radius
 	for i: int in pieces.size():
 		if _live[i] == 0 or _flying[i] == 1:
-			continue
-		if _bounces[i] == 0:
 			continue
 		var piece: Node3D = pieces[i]
 		var dx: float = piece.global_position.x - from.x

@@ -87,6 +87,7 @@ func _resolve_hits() -> void:
 	var half_arc: float = deg_to_rad(float(Config.COMBAT["hit_arc_deg"]) * 0.5)
 	var forward := Vector3(sin(_player.rotation.y), 0.0, cos(_player.rotation.y))
 	var bears: Array = _field.bears
+	var budget: int = _meat_budget()
 	for bear: Node3D in bears:
 		if not bear.alive or bear.state == bear.State.CLIMB:
 			continue
@@ -98,9 +99,17 @@ func _resolve_hits() -> void:
 		var angle: float = forward.angle_to(offset / dist)
 		if angle > half_arc:
 			continue
+		var meat_each: int = int(Config.BEARS["polar_meat"])
+		if bear.hp <= damage and meat_each > budget:
+			# Leave the bear standing when this kill would spill more than one steak.
+			if bear.hp > 1:
+				bear.take_hit(bear.hp - 1, _player.global_position)
+				Events.bear_hit.emit(bear, bear.global_position)
+			continue
 		bear.take_hit(damage, _player.global_position)
 		Events.bear_hit.emit(bear, bear.global_position)
 		if bear.hp <= 0:
+			budget -= meat_each
 			_field.kill_bear(bear)
 
 
@@ -121,6 +130,17 @@ func _pack_still_closing(target: Node3D) -> bool:
 		if dist <= radius:
 			ready += 1
 	return others > 0 and ready < 1
+
+
+## Meat this swing may drop. One leftover steak is allowed, because a polar bear
+## drops two and the starting pack holds five.
+func _meat_budget() -> int:
+	var carry: Node = _player.get_parent().get_node_or_null("Carry")
+	var pool: Node = _player.get_parent().get_node_or_null("MeatPool")
+	if carry == null or pool == null:
+		return 99
+	var room: int = GameState.capacity - int(carry.get("carried")) - int(pool.call("flying_count"))
+	return maxi(room, 0) + 1
 
 
 ## Hold the spear while nearby meat can still fit, so the pack fills before the next kill.

@@ -171,6 +171,23 @@ func test_no_swing_south_of_the_field() -> void:
 	assert_int(combat.swing_count).is_equal(1)
 
 
+func test_no_swing_while_kill_meat_is_still_in_the_air() -> void:
+	var main: Node = await _open()
+	var field: Node = main.get_node("BearField")
+	var combat: Node = main.get_node("Player/Combat")
+	var player: Node3D = main.get_node("Player") as Node3D
+	var pool: Node = main.get_node("MeatPool")
+	_stand_by(main, field.bears[0], Vector3(0.0, 0.0, 1.6))
+	Events.bear_died.emit(player.global_position + Vector3(1.0, 0.0, 0.0))
+	for _i: int in 8:
+		pool.step(1.0 / 60.0)
+	combat.step(0.05)
+	assert_int(combat.swing_count).is_equal(0)
+	pool.call("clear_loose")
+	combat.step(0.05)
+	assert_int(combat.swing_count).is_equal(1)
+
+
 func test_no_swing_while_nearby_meat_can_still_fit() -> void:
 	var main: Node = await _open()
 	var field: Node = main.get_node("BearField")
@@ -208,6 +225,32 @@ func test_no_swing_while_a_steak_is_still_flying() -> void:
 	pool.call("clear_loose")
 	combat.step(0.05)
 	assert_int(combat.swing_count).is_equal(1)
+
+
+func test_a_full_pack_swing_kills_only_what_the_pack_can_nearly_hold() -> void:
+	var main: Node = await _open()
+	var field: Node = main.get_node("BearField")
+	var combat: Node = main.get_node("Player/Combat")
+	var player: Node3D = main.get_node("Player") as Node3D
+	var first: Node3D = field.bears[0]
+	var second: Node3D = field.bears[1]
+	_stand_by(main, first, Vector3(0.0, 0.0, 1.6))
+	second.global_position = player.global_position + Vector3(1.2, 0.0, 0.0)
+	player.rotation.y = atan2(0.0, -1.0)
+	first.hp = 1
+	second.hp = 1
+	var carry: Node = main.get_node("Carry")
+	carry.set("carried", 4)
+	combat.step(0.05)
+	var interval: float = float(Config.COMBAT["swing_interval"])
+	combat.step(interval)
+	var living: int = 0
+	if first.alive:
+		living += 1
+	if second.alive:
+		living += 1
+	assert_int(living).is_equal(1)
+	assert_int(first.hp + second.hp).is_greater_equal(1)
 
 
 func test_no_swing_while_the_stack_is_full() -> void:
