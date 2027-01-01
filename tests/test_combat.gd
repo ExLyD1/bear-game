@@ -311,7 +311,7 @@ func test_the_blade_meets_the_bear_when_the_hit_lands() -> void:
 	var skel: Skeleton3D = hunter.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
 	var bone: int = skel.find_bone("spear")
 	var pose: Transform3D = skel.global_transform * skel.get_bone_global_pose(bone)
-	var tip: Vector3 = pose * Vector3(0.0, -1.28, 0.0)
+	var tip: Vector3 = pose * Vector3(0.0, -1.02, 0.0)
 	var planar: float = Vector2(tip.x - bear.global_position.x, tip.z - bear.global_position.z).length()
 	assert_float(tip.y).is_greater(0.35)
 	assert_float(planar).is_less(0.85)

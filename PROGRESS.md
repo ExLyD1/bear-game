@@ -3,7 +3,7 @@
 One line is one feature and at least one commit with its ID in square brackets. Tick a box only when
 `python3 tools/gate.py fast` is green and you saw the feature work. Details are in SPEC.md.
 
-**Next step:** F3.5 is not done. The critic failed `c04cae3`. The hit now flashes, the burst leaves the hood, and the pickup steak stays near the hunter. Smoke trip median is 16.27 s. Ask a new critic on the fresh stills.
+**Next step:** F3.5 is not done. The critic failed `27aefdc`. The blade now lands on the bear, the burst leaves the corpse, and a killed bear sinks. Smoke trip median is 15.73 s. Ask a new critic on the fresh stills.
 
 ## Phase 0: Foundation
 - [x] F0.1 `tools/setup.sh` installs the whole toolchain into `.toolchain/` (section 5)

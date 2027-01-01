@@ -80,6 +80,11 @@ func step(delta: float) -> void:
 		if _bounces[i] < 2:
 			vel.y -= gravity * delta
 			piece.global_position += vel * delta
+			# Bow the fountain off the hunter so the steaks leave the corpse in view.
+			if _has_hunter and _age[i] < 0.20:
+				var away := Vector3(piece.global_position.x - _hunter_at.x, 0.0, piece.global_position.z - _hunter_at.z)
+				if away.length() > 0.05:
+					piece.global_position += away.normalized() * float(Config.CARRY["burst_bow"]) * delta
 			piece.rotation.x = float(Config.CARRY["rest_tilt"])
 			piece.rotation.y += delta * spin
 			piece.rotation.z = sin(_age[i] * 12.0) * tumble * 0.35 * (1.0 - float(_bounces[i]) * 0.7)
@@ -233,6 +238,24 @@ func readable_flight() -> bool:
 	return false
 
 
+## True when a bursting steak is still leaving the corpse, clear of the hunter.
+func burst_airborne() -> bool:
+	if not _has_hunter:
+		return false
+	var high: int = 0
+	for i: int in pieces.size():
+		if _live[i] == 0 or _flying[i] == 1 or _bounces[i] > 0:
+			continue
+		if _age[i] < 0.10 or _age[i] > 0.48:
+			continue
+		var piece: Node3D = pieces[i]
+		var gap: float = Vector2(piece.global_position.x - _hunter_at.x, piece.global_position.z - _hunter_at.z).length()
+		var side: float = absf(piece.global_position.x - _hunter_at.x)
+		if piece.global_position.y > 1.25 and gap > 1.05 and side > 0.72:
+			high += 1
+	return high >= 1
+
+
 ## True when bursting steaks have left the hunter, so the kill still shows the fountain.
 func burst_clear() -> bool:
 	if not _has_hunter:
@@ -295,6 +318,7 @@ func _burst(pos: Vector3, vel: Vector3) -> void:
 	piece.global_position = Vector3(pos.x, float(Config.CARRY["spawn_y"]), pos.z)
 	piece.rotation = Vector3(float(Config.CARRY["rest_tilt"]), _rng.randf() * TAU, 0.0)
 	_place_shadow(i, piece)
+	_fly_from[i] = piece.global_position
 	_vel[i] = vel
 	_age[i] = 0.0
 	_bounces[i] = 0

@@ -51,7 +51,7 @@ ARM_LEN = 0.44
 # The stack rests on this shelf. Config.CARRY stack_base / stack_back mirror it.
 SHELF_Y, SHELF_Z = 0.40, 1.30
 GRIP = Vector((0.40, -0.10, 0.80))
-REACH = 1.28  # grip to blade tip, long enough to touch a bear at the fight gap
+REACH = 1.02  # grip to blade tip; a longer shaft ran past the bear into the snow
 
 blob("torso", (0, 0.0, 1.00), (0.29, 0.22, 0.30), "spine", PARKA, parts)
 blob("hips", (0, 0.02, 0.78), (0.22, 0.17, 0.09), "spine", PARKA, parts)
@@ -153,8 +153,8 @@ def hold(rot, hand_dir, spear_dir, slide=0.0):
     turn(pose["spear"], Matrix((-side, -fwd, up)).transposed())
 
 
-REST_HAND = heading(18, -12)
-REST_SPEAR = heading(8, 6)
+REST_HAND = heading(28, -8)
+REST_SPEAR = heading(34, -6)
 
 
 def idle(t: float) -> None:
@@ -182,11 +182,11 @@ def run(t: float) -> None:
 # Clip time = damage_at / swing_interval = 0.18 / 0.62.
 KEYS = [
     (0.00, 0.00, 0.00, 0.00, 0.00, 135, -60, 25, 30, 0.00, 0.00),
-    (0.12, -0.10, 0.55, -0.05, 0.06, 80, 42, 115, 62, -0.05, -0.32),   # windup, spear high and out
-    (0.16, -0.10, 0.58, -0.06, 0.06, 84, 44, 118, 64, -0.05, -0.34),   # hold
-    (0.29, 0.14, -0.28, 0.22, 0.00, -14, 4, -62, 22, 0.30, 0.48),      # contact, blade on the bear
-    (0.40, 0.14, -0.28, 0.22, 0.00, -14, 4, -62, 22, 0.30, 0.48),      # hold the blade on the bear
-    (0.52, 0.10, -0.28, 0.10, 0.00, -22, 4, -78, 18, 0.10, 0.46),      # follow-through
+    (0.10, -0.10, 0.55, -0.05, 0.06, 80, 42, 115, 62, -0.05, -0.32),   # windup, spear high and out
+    (0.14, -0.10, 0.58, -0.06, 0.06, 84, 44, 118, 64, -0.05, -0.34),   # hold
+    (0.24, 0.14, -0.18, 0.24, 0.00, -10, 6, -34, 18, 0.22, 0.48),     # contact, blade on the bear
+    (0.42, 0.14, -0.18, 0.24, 0.00, -10, 6, -34, 18, 0.22, 0.48),     # hold the blade on the bear
+    (0.52, 0.10, -0.22, 0.10, 0.00, -20, 4, -52, 14, 0.06, 0.46),     # follow-through
     (0.66, 0.06, -0.22, 0.06, 0.00, -16, 2, -64, 16, 0.00, 0.36),      # hold
     (0.80, 0.04, -0.08, 0.03, 0.00, 40, -28, 5, 20, 0.00, 0.15),
     (1.00, 0.00, 0.00, 0.00, 0.00, 135, -60, 25, 30, 0.00, 0.00),

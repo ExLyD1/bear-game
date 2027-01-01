@@ -84,15 +84,12 @@ func _live() -> void:
 	await _frames(1)
 	await _shot("bear_hit")
 	await _until(func() -> bool: return kills >= 1)
-	await _frames(10)
-	for _clear: int in 28:
-		if bool(pool.call("burst_clear")):
-			break
-		await _frames(1)
+	# The first frames hide the steaks behind the hunter. A short beat later they clear the hood.
+	await _frames(20)
 	await _shot("meat_drop")
-	await _frames(36)
+	await _until(func() -> bool: return _bear_half_sunk())
 	await _shot("bear_death")
-	await _until(func() -> bool: return int(pool.call("flying_count")) >= 1)
+	await _until(func() -> bool: return int(carry.get("carried")) >= 1)
 	await _until(func() -> bool: return bool(pool.call("readable_flight")))
 	await _shot("meat_pickup")
 	var seen: int = swings
@@ -103,8 +100,8 @@ func _live() -> void:
 	await _shot("full_tag")
 	await _frames(70)
 	await _shot("stack_5")
-	await _until(func() -> bool: return int(carry.get("carried")) <= 2)
-	await _frames(4)
+	var drop: Node = main.get_node("Deposit")
+	await _until(func() -> bool: return int(carry.get("carried")) <= 3 and int(drop.get("_in_air")) >= 1)
 	await _shot("deposit_5")
 
 
@@ -188,6 +185,13 @@ func _place(at: Vector3, yaw: float) -> void:
 func _frames(n: int) -> void:
 	for _i: int in n:
 		await process_frame
+
+
+func _bear_half_sunk() -> bool:
+	for bear: Node3D in field.bears:
+		if int(bear.get("state")) == 4 and bear.position.y < -0.45:
+			return true
+	return false
 
 
 func _until(done: Callable) -> void:

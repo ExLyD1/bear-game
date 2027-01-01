@@ -267,7 +267,7 @@ func _step_death(delta: float) -> void:
 	var size: float = 1.0 + float(Config.BEARS["death_pop"]) * sin(pop_t * PI)
 	var from: float = float(Config.BEARS["death_sink_from"])
 	var down: float = clampf((t - from) / (1.0 - from), 0.0, 1.0)
-	position.y = -float(Config.BEARS["sink_depth"]) * down * down
+	position.y = -float(Config.BEARS["sink_depth"]) * down
 	var thrown: float = 1.0 - (1.0 - minf(t * 3.0, 1.0)) * (1.0 - minf(t * 3.0, 1.0))
 	_set_body_offset(_recoil_dir * float(Config.BEARS["death_knock"]) * thrown)
 	scale = Vector3(size, size, size)
