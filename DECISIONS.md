@@ -161,3 +161,4 @@ One line each: date, decision, reason.
 - 2027-01-01, a hit paints the bear white for 0.48 s, the screenshot waits for the draw, and the death still waits until the body is a metre under the snow, because the hit still was a copy of the strike and the sink still showed a full corpse.
 - 2027-01-01, the strike still waits until the blade is on a cream bear and damage stays at 0.18 s, because the earlier still caught the windup. Hidden steaks drop their mesh again, because the software renderer drew picked-up meat on the path home.
 - 2027-01-01, the strike still waits until the spear swings across the bear, a killed bear drops the white flash, and the pour still waits until a steak is over the fire, because the earlier stills showed a raised stick, a white blob over the burst, and steaks that read as litter on the path.
+- 2027-01-01, a settled steak slides 1.05 m off a living bear, because the death still showed steaks sitting on nearby bears' heads.

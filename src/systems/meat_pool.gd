@@ -101,6 +101,8 @@ func step(delta: float) -> void:
 					piece.rotation.y = 0.0
 					piece.rotation.x = float(Config.CARRY["rest_tilt"])
 			_vel[i] = vel
+		if _bounces[i] >= 2 and _flying[i] == 0:
+			_clear_bears(piece)
 		var shown: float = meat_scale
 		if _age[i] < pop_time:
 			shown *= lerpf(0.4, 1.0, _age[i] / pop_time)
@@ -109,6 +111,26 @@ func step(delta: float) -> void:
 			shown = meat_scale * maxf(fade_left / fade_time, 0.0)
 		piece.scale = Vector3(shown, shown, shown)
 		_place_shadow(i, piece)
+
+
+func _clear_bears(piece: Node3D) -> void:
+	var field: Node = get_parent().get_node_or_null("BearField") if get_parent() != null else null
+	if field == null:
+		return
+	var clear: float = float(Config.CARRY["bear_clear"])
+	for bear: Node3D in field.bears:
+		if not bool(bear.get("alive")):
+			continue
+		var away := Vector3(piece.global_position.x - bear.global_position.x, 0.0, piece.global_position.z - bear.global_position.z)
+		var gap: float = away.length()
+		if gap >= clear:
+			continue
+		if gap < 0.05:
+			away = Vector3(0.0, 0.0, 1.0)
+		else:
+			away = away / gap
+		piece.global_position.x = bear.global_position.x + away.x * clear
+		piece.global_position.z = bear.global_position.z + away.z * clear
 
 
 func clear_loose() -> void:
