@@ -147,7 +147,7 @@ const BEARS: Dictionary = {
 	"hit_squash": 0.85,
 	"hit_squash_time": 0.18,
 	"hit_push": 0.1,
-	"flash_time": 0.34,
+	"flash_time": 0.48,
 	"flash_alpha": 0.96,
 	"flash_emit": 2.4,
 	"death_sink": 0.8,

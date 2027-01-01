@@ -77,14 +77,10 @@ func _live() -> void:
 	await _frames(75)
 	await _sheet("hunter_walk")
 	await _until(func() -> bool: return swings >= 1)
-	await _until(func() -> bool: return bool(combat.get("swinging")) and _facing_bear())
-	# Photograph the held contact before damage, while the bear is still cream and the blade is on it.
-	await _frames(maxi(1, int(round(float(Config.COMBAT["damage_at"]) * 60.0)) - 1))
-	if not bool(combat.get("swinging")):
-		await _until(func() -> bool: return bool(combat.get("swinging")) and _facing_bear())
-		await _frames(maxi(1, int(round(float(Config.COMBAT["damage_at"]) * 60.0)) - 1))
+	await _contact_before_hit()
 	await _shot("mid_swing")
 	await _until(func() -> bool: return hits >= 1 and _bear_flashing())
+	await _frames(2)
 	await _shot("bear_hit")
 	await _until(func() -> bool: return kills >= 1)
 	await _until(func() -> bool: return bool(pool.call("burst_airborne")))
@@ -96,6 +92,8 @@ func _live() -> void:
 	await _shot("meat_pickup")
 	var seen: int = swings
 	await _until(func() -> bool: return swings > seen)
+	await _until(func() -> bool: return bool(combat.get("swinging")))
+	await _frames(8)
 	await _sheet("hunter_swing")
 	await _until(func() -> bool: return int(carry.get("carried")) >= 5)
 	await _frames(20)
@@ -195,7 +193,7 @@ func _bear_half_sunk() -> bool:
 		if int(bear.get("state")) != 4 or not bear.visible:
 			continue
 		# Catch the first sink. A later kill already has steaks on the back and hides this beat.
-		if bear.position.y < -0.35 and bear.position.y > -1.55:
+		if bear.position.y < -0.95 and bear.position.y > -1.70:
 			return true
 	return false
 
@@ -205,6 +203,34 @@ func _bear_flashing() -> bool:
 		if float(bear.get("_flash")) > 0.08:
 			return true
 	return false
+
+
+func _contact_before_hit() -> void:
+	var contact_frames: int = maxi(1, int(round(float(Config.COMBAT["damage_at"]) * 60.0)) - 2)
+	for _try: int in 8:
+		await _until(func() -> bool: return bool(combat.get("swinging")) and _facing_bear() and _bear_beside())
+		var hits_before: int = hits
+		await _frames(contact_frames)
+		if hits == hits_before and bool(combat.get("swinging")):
+			return
+		await _until(func() -> bool: return not bool(combat.get("swinging")))
+	push_error("take_shots.gd: never caught the blade on the bear before the hit")
+	failed = true
+
+
+func _bear_beside() -> bool:
+	var best: Node3D = null
+	var best_d: float = 8.0
+	for bear: Node3D in field.bears:
+		if not bool(bear.get("alive")):
+			continue
+		var dist: float = player.global_position.distance_to(bear.global_position)
+		if dist < best_d:
+			best_d = dist
+			best = bear
+	if best == null:
+		return false
+	return absf(best.global_position.x - player.global_position.x) > 1.05
 
 
 func _facing_bear() -> bool:
@@ -280,7 +306,9 @@ func _sheet(stem: String, release_at: int = -1) -> void:
 func _grab() -> Image:
 	paused = true
 	RenderingServer.render_loop_enabled = true
-	await _frames(6)
+	# A paused tree can hand back the previous picture unless the draw is awaited.
+	await RenderingServer.frame_post_draw
+	await RenderingServer.frame_post_draw
 	var img: Image = root.get_viewport().get_texture().get_image()
 	RenderingServer.render_loop_enabled = false
 	paused = false

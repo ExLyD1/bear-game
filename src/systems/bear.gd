@@ -30,6 +30,7 @@ var _recoil: float = 0.0
 var _recoil_dir: Vector3 = Vector3.ZERO
 var _sink: float = 0.0
 var _flash_mat: StandardMaterial3D = null
+var _flash_paint: StandardMaterial3D = null
 
 
 func setup(seed_value: int, min_corner: Vector3, max_corner: Vector3, who: Node3D) -> void:
@@ -302,15 +303,34 @@ func _ensure_flash() -> void:
 	_flash_mat.emission_enabled = true
 	_flash_mat.emission = Color(1, 1, 1)
 	_flash_mat.emission_energy_multiplier = float(Config.BEARS["flash_emit"])
+	_flash_paint = StandardMaterial3D.new()
+	_flash_paint.albedo_color = Color(1, 1, 1)
+	_flash_paint.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	_flash_paint.emission_enabled = true
+	_flash_paint.emission = Color(1, 1, 1)
+	_flash_paint.emission_energy_multiplier = float(Config.BEARS["flash_emit"])
 
 
 func _show_flash() -> void:
 	_flash_mat.albedo_color.a = float(Config.BEARS["flash_alpha"])
 	_set_overlay(_flash_mat)
+	_set_paint(_flash_paint)
 
 
 func _clear_flash() -> void:
 	_set_overlay(null)
+	_set_paint(null)
+
+
+func _set_paint(mat: Material) -> void:
+	_apply_paint(self, mat)
+
+
+func _apply_paint(node: Node, mat: Material) -> void:
+	if node is MeshInstance3D:
+		(node as MeshInstance3D).material_override = mat
+	for child: Node in node.get_children():
+		_apply_paint(child, mat)
 
 
 func _set_overlay(mat: Material) -> void:
@@ -376,7 +396,7 @@ func _clamp_hard() -> void:
 	var give: float = float(Config.BEARS["edge_give"])
 	global_position.x = clampf(global_position.x, field_min.x - give, field_max.x + give)
 	global_position.z = clampf(global_position.z, field_min.z - give, field_max.z + give)
-	if state != State.CLIMB:
+	if state != State.CLIMB and state != State.DYING:
 		global_position.y = 0.0
 
 

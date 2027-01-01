@@ -24,6 +24,9 @@ func test_a_hit_squashes_pushes_and_flashes() -> void:
 	assert_float(bear.scale.y).is_less(0.95)
 	var mesh: MeshInstance3D = _mesh(bear)
 	assert_object(mesh.material_overlay).is_not_null()
+	assert_object(mesh.material_override).is_not_null()
+	bear.step(float(Config.BEARS["flash_time"]) + 0.02, field.bears)
+	assert_object(mesh.material_override).is_null()
 
 
 func test_death_sinks_before_the_bear_hides() -> void:
