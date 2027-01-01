@@ -252,7 +252,7 @@ const CARRY: Dictionary = {
 	"gravity": 30.0,
 	"piece_scale": 1.0,
 	"spawn_y": 0.9,
-	"rest_y": 0.02,
+	"rest_y": 0.33,               # m centre of a tilted steak, so the rim stays above the snow
 	"bounce": 0.4,
 	"slide": 0.12,
 	"spin": 9.0,
@@ -299,7 +299,7 @@ const CARRY: Dictionary = {
 	"tag_side": 0.38,             # m beside the tower so the tag belongs to the hunter
 	"fly_scale": 1.08,            # flying steaks stay readable without covering the hunter
 	"stack_side": 0.72,           # m beside the hunter so the tower leaves the hood clear
-	"rest_tilt": 0.62,            # rad a settled steak leans, so the thick rim reads from the camera
+	"rest_tilt": -1.05,           # rad a steak leans, so the thick rim faces the camera
 	"seek_meat": 48.0,            # m the bot walks to leftover steaks after a pour
 	"collect_hold": 4.0,          # m, no new swing while settled meat this close can still fit
 	"flight_side": 1.85,          # m the pickup arc bows away from the hunter

@@ -26,7 +26,8 @@ func test_a_death_drops_two_pieces_that_settle() -> void:
 	assert_float(peak).is_greater(1.8)
 	for piece: Node3D in pool.pieces:
 		if piece.visible:
-			assert_float(piece.global_position.y).is_less(0.12)
+			assert_float(piece.global_position.y).is_less(float(Config.CARRY["rest_y"]) + 0.04)
+			assert_float(piece.rotation.x).is_equal_approx(float(Config.CARRY["rest_tilt"]), 0.01)
 	assert_int(pool.get_child_count()).is_equal(before)
 
 
@@ -80,7 +81,8 @@ func test_meat_lands_quickly_and_close_to_the_kill() -> void:
 		pool.step(1.0 / 60.0)
 	for piece: Node3D in pool.pieces:
 		if piece.visible:
-			assert_float(piece.global_position.y).is_less(0.12)
+			assert_float(piece.global_position.y).is_less(float(Config.CARRY["rest_y"]) + 0.04)
+			assert_float(piece.rotation.x).is_equal_approx(float(Config.CARRY["rest_tilt"]), 0.01)
 			assert_float(piece.global_position.distance_to(at)).is_less(3.4)
 
 

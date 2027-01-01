@@ -66,7 +66,7 @@ func step(delta: float) -> void:
 			if away.length() > 0.05:
 				pos += away.normalized() * sin(u * PI) * float(Config.CARRY["flight_side"])
 			piece.global_position = pos
-			piece.rotation.x = 0.7
+			piece.rotation.x = float(Config.CARRY["rest_tilt"])
 			piece.rotation.z = 0.0
 			piece.rotation.y += delta * spin
 			var fly_scale: float = meat_scale * float(Config.CARRY["fly_scale"])
@@ -91,6 +91,7 @@ func step(delta: float) -> void:
 					vel = Vector3.ZERO
 					_bounces[i] = 2
 					piece.rotation.z = 0.0
+					piece.rotation.y = 0.0
 					piece.rotation.x = float(Config.CARRY["rest_tilt"])
 			_vel[i] = vel
 		var shown: float = meat_scale
@@ -309,7 +310,7 @@ func _make_shadow(i: int) -> MeshInstance3D:
 func _place_shadow(i: int, piece: Node3D) -> void:
 	var shadow: MeshInstance3D = _shadows[i]
 	shadow.visible = true
-	shadow.global_position = Vector3(piece.global_position.x, float(Config.CARRY["rest_y"]), piece.global_position.z)
+	shadow.global_position = Vector3(piece.global_position.x, 0.03, piece.global_position.z)
 	var lift: float = maxf(piece.global_position.y - float(Config.CARRY["rest_y"]), 0.0)
 	var size: float = clampf(1.0 - lift * 0.18, 0.45, 1.0)
 	shadow.scale = Vector3(size, 1.0, size)
