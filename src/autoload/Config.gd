@@ -61,8 +61,8 @@ const MAP: Dictionary = {
 	"wall_inset": 16.0,
 	"field_a_min_x": -8.0,
 	"field_a_max_x": 8.0,
-	"field_a_min_z": -28.0,
-	"field_a_max_z": -18.0,
+	"field_a_min_z": -26.0,
+	"field_a_max_z": -16.0,
 	"bear_look_range": 6.5,
 	"pine_count": 72,
 	"rock_count": 18,
@@ -126,7 +126,7 @@ const BEARS: Dictionary = {
 	"respawn_min": 6.0,
 	"respawn_max": 8.0,
 	"giant_respawn": 25.0,
-	"separation": 1.90,
+	"separation": 1.75,
 	"player_gap": 1.75,
 	"spawn_gap": 1.9,
 	"turn_speed": 3.2,
@@ -158,8 +158,8 @@ const BEARS: Dictionary = {
 	"fight_range": 3.6,
 	"flank_deg": 35.0,
 	"fight_turn": 7.0,
-	"approach_speed": 2.4,
-	"approach_stop": 2.05,
+	"approach_speed": 4.0,
+	"approach_stop": 1.90,
 	"pair_spread": 1.95,
 	"wander_min": 2.5,
 	"wander_max": 5.0,
@@ -178,7 +178,7 @@ const BEARS: Dictionary = {
 	"rest_min": 0.8,
 	"rest_max": 2.5,
 	"home_bias": 0.55,            # pull of wander targets toward the middle of the field
-	"death_knock": 0.5,
+	"death_knock": 1.05,
 	"body_scale": 0.75,
 	"depth_weight": 1.0,
 	"group_size": 3,
@@ -192,7 +192,7 @@ const COMBAT: Dictionary = {
 	"swing_interval": 0.5,
 	"damage_at": 0.18,
 	"start_range": 2.4,
-	"hit_radius": 2.70,
+	"hit_radius": 3.05,
 	"hit_arc_deg": 200.0,
 	"face_speed": 18.0,           # rad/s, yaw toward the bear while a swing is live
 	"rest_when_full": true,       # no new swings while the stack is full
@@ -269,8 +269,8 @@ const CARRY: Dictionary = {
 	"stack_back": 0.64,
 	"stack_base": 2.08,
 	"stack_spring": 60.0,
-	"stack_damp": 3.2,
-	"stack_lean": 0.07,
+	"stack_damp": 2.3,
+	"stack_lean": 0.14,
 	"stack_squash": 0.82,
 	"stack_squash_time": 0.12,
 	"stack_yaw": 0.35,
@@ -287,12 +287,12 @@ const CARRY: Dictionary = {
 	"stack_max_lean": 2.0,
 	"stack_tall_from": 20,        # above this the tower grows toward stack_tall_max at 50
 	"tag_fall": 3.0,              # 1/s, how quickly the tag follows a shrinking tower
-	"land_near": 1.15,            # m past the corpse, away from the hunter
+	"land_near": 1.85,            # m past the corpse, away from the hunter
 	"meat_glow": 0.35,
 	"stack_chunky": 6,            # pieces kept at full thickness
 	"stack_thin": 0.62,           # thickness share of the pieces above them
 	"stack_wide_max": 1.25,       # extra width of a 50-piece tower
-	"land_side": 1.25,            # m to each side of the corpse where a kill's meat comes down
+	"land_side": 1.55,            # m to each side of the corpse where a kill's meat comes down
 	"tag_side": 0.55,             # m beside the tower so the tag belongs to the hunter
 }
 
@@ -306,13 +306,14 @@ const COOKING: Dictionary = {
 	"deposit_pool": 16,
 	"rack_shown": 40,
 	"rack_piece_scale": 1.0,
-	"rack_offset_x": -1.95,
-	"rack_y": 0.41,
-	"rack_z": 0.2,
-	"rack_cols": 4,
-	"rack_col_gap": 0.28,
+	"rack_offset_x": -1.30,
+	"rack_y": 0.46,
+	"rack_z": -0.20,
+	"rack_cols": 3,
+	"rack_col_gap": 0.26,
 	"pour_y": 0.9,
-	"standin_cook": 2.4,          # s per raw piece until F4.1 cooking empties the fire
+	"standin_keep": 4,            # raw pieces that stay on the tray between trips
+	"standin_cook": 1.6,          # s per extra raw piece until F4.1 cooking
 	"flame_y": 0.3,
 	"flame_height": 1.5,
 	"flame_radius": 0.5,

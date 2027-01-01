@@ -14,6 +14,7 @@ var _elapsed: float = 0.0
 var _struck: bool = false
 var _target: Node3D = null
 var _full: bool = false
+var _pack_wait: float = 0.0
 
 
 func _ready() -> void:
@@ -49,7 +50,13 @@ func step(delta: float) -> void:
 		return
 	var target: Node3D = _nearest_in_start_range()
 	if target == null:
+		_pack_wait = 0.0
 		return
+	if _pack_still_closing(target):
+		_pack_wait += delta
+		if _pack_wait < 0.40:
+			return
+	_pack_wait = 0.0
 	_begin_swing(target, delta)
 
 
@@ -93,6 +100,25 @@ func _resolve_hits() -> void:
 		Events.bear_hit.emit(bear, bear.global_position)
 		if bear.hp <= 0:
 			_field.kill_bear(bear)
+
+
+## Give a nearby pack a beat to close before the first poke.
+func _pack_still_closing(target: Node3D) -> bool:
+	var radius: float = float(Config.COMBAT["hit_radius"])
+	var look: float = float(Config.BEARS["fight_range"])
+	var others: int = 0
+	var ready: int = 0
+	var bears: Array = _field.bears
+	for bear: Node3D in bears:
+		if bear == target or not bear.alive or bear.state == bear.State.CLIMB:
+			continue
+		var dist: float = _player.global_position.distance_to(bear.global_position)
+		if dist > look:
+			continue
+		others += 1
+		if dist <= radius:
+			ready += 1
+	return others > 0 and ready == 0
 
 
 func _hunter_in_field() -> bool:

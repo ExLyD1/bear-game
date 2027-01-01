@@ -176,7 +176,7 @@ func _step_floor(delta: float) -> void:
 		_low_for = 0.0
 		return
 	_low_for += delta
-	var grace: float = float(Config.BEARS["min_living_grace"])
+	var grace: float = 0.35 if living_count() == 0 else float(Config.BEARS["min_living_grace"])
 	if _low_for < grace:
 		return
 	for bear: Node3D in bears:

@@ -99,7 +99,7 @@ func add_raw() -> void:
 
 ## Until F4.1 cooking, the fire slowly burns raw meat so the carry loop never stalls.
 func _step_burn(delta: float) -> void:
-	if raw <= 0:
+	if raw <= int(Config.COOKING["standin_keep"]):
 		_cook = 0.0
 		return
 	_cook += delta

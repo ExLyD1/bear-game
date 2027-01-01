@@ -166,8 +166,8 @@ def idle(t: float) -> None:
 
 def stride(t: float, lean: float):
     s = sine(t)
-    rot = body(lean=lean, twist=0.42 * s, lift=0.20 * abs(sine(t + 0.25)))
-    legs(1.85 * s, -1.85 * s)
+    rot = body(lean=lean, twist=0.50 * s, lift=0.28 * abs(sine(t + 0.25)))
+    legs(2.05 * s, -2.05 * s)
     return rot, s
 
 

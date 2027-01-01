@@ -15,6 +15,10 @@ func _open() -> Node:
 
 func _stand_by(main: Node, bear: Node3D, offset: Vector3) -> void:
 	var player: Node3D = main.get_node("Player") as Node3D
+	var field: Node = main.get_node("BearField")
+	for other: Node3D in field.bears:
+		if other != bear:
+			other.global_position += Vector3(0.0, 0.0, -30.0)
 	player.global_position = bear.global_position + offset
 	player.rotation.y = atan2(-offset.x, -offset.z)
 
@@ -56,6 +60,9 @@ func test_the_arc_and_radius_include_and_exclude() -> void:
 	var front: Node3D = field.bears[0]
 	var behind: Node3D = field.bears[1]
 	var far: Node3D = field.bears[2]
+	for other: Node3D in field.bears:
+		if other != front and other != behind and other != far:
+			other.global_position += Vector3(0.0, 0.0, -30.0)
 	player.global_position = Vector3(0.0, 0.0, -23.0)
 	player.rotation.y = 0.0
 	front.global_position = Vector3(0.0, 0.0, -21.5)
@@ -79,6 +86,9 @@ func test_two_bears_in_reach_are_both_hit() -> void:
 	var player: Node3D = main.get_node("Player") as Node3D
 	var left: Node3D = field.bears[0]
 	var right: Node3D = field.bears[1]
+	for other: Node3D in field.bears:
+		if other != left and other != right:
+			other.global_position += Vector3(0.0, 0.0, -30.0)
 	player.global_position = Vector3(0.0, 0.0, -23.0)
 	player.rotation.y = 0.0
 	left.global_position = Vector3(-0.8, 0.0, -21.6)
@@ -144,6 +154,9 @@ func test_no_swing_south_of_the_field() -> void:
 	var combat: Node = main.get_node("Player/Combat")
 	var player: Node3D = main.get_node("Player") as Node3D
 	var bear: Node3D = field.bears[0]
+	for other: Node3D in field.bears:
+		if other != bear:
+			other.global_position += Vector3(0.0, 0.0, -30.0)
 	bear.global_position = Vector3(0.0, 0.0, float(Config.MAP["field_a_max_z"]))
 	player.global_position = Vector3(0.0, 0.0, float(Config.MAP["field_a_max_z"]) + 1.6)
 	player.rotation.y = PI

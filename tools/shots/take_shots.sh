@@ -31,12 +31,8 @@ shoot() {
   fi
 }
 
-shoot 1080 1920 &
-first=$!
-shoot 1080 2400 &
-second=$!
-wait "$first"
-wait "$second"
+shoot 1080 1920
+shoot 1080 2400
 
 "$PY" "$ROOT/tools/shots/stats.py"
 echo "screenshots done"

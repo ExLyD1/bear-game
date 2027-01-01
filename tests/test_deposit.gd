@@ -120,14 +120,16 @@ func test_a_small_pour_keeps_its_pieces_apart() -> void:
 func test_the_fire_burns_raw_so_the_carry_loop_keeps_going() -> void:
 	var main: Node = await _open()
 	var fire: Node = main.get_node("Fire1")
-	fire.raw = 3
+	fire.raw = 5
 	fire.add_raw()
-	assert_int(fire.raw).is_equal(4)
+	assert_int(fire.raw).is_equal(6)
 	fire._process(float(Config.COOKING["standin_cook"]) + 0.05)
-	assert_int(fire.raw).is_equal(3)
+	assert_int(fire.raw).is_equal(5)
+	fire._process(float(Config.COOKING["standin_cook"]) * 3.0)
+	assert_int(fire.raw).is_equal(int(Config.COOKING["standin_keep"]))
 	var shown: int = 0
 	for i: int in int(Config.COOKING["rack_shown"]):
 		var piece: Node3D = fire.get_node("Raw_%d" % i) as Node3D
 		if piece.visible:
 			shown += 1
-	assert_int(shown).is_equal(3)
+	assert_int(shown).is_equal(int(Config.COOKING["standin_keep"]))
