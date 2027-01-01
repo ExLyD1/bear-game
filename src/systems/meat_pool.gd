@@ -250,13 +250,13 @@ func burst_airborne() -> bool:
 	for i: int in pieces.size():
 		if _live[i] == 0 or _flying[i] == 1 or _bounces[i] > 0:
 			continue
-		if _age[i] < 0.10 or _age[i] > 0.48:
+		if _age[i] < 0.16 or _age[i] > 0.34:
 			continue
 		var piece: Node3D = pieces[i]
 		var gap: float = Vector2(piece.global_position.x - _hunter_at.x, piece.global_position.z - _hunter_at.z).length()
 		var side: float = absf(piece.global_position.x - _hunter_at.x)
 		var toward_cam: float = piece.global_position.z - _hunter_at.z
-		if piece.global_position.y > 1.05 and gap > 1.05 and side > 1.05 and toward_cam > 0.15:
+		if piece.global_position.y > 1.45 and gap > 1.05 and side > 1.05 and toward_cam > 0.15:
 			high += 1
 	return high >= 1
 

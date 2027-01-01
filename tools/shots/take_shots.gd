@@ -104,7 +104,9 @@ func _live() -> void:
 	await _frames(70)
 	await _shot("stack_5")
 	var drop: Node = main.get_node("Deposit")
-	await _until(func() -> bool: return _in_drop_zone() and int(carry.get("carried")) <= 3 and _pour_readable(drop))
+	await _until(func() -> bool: return _in_drop_zone() and int(carry.get("carried")) < 5)
+	# Same beat as the staged pour: wait until steaks have left the tower and are still in the air.
+	await _frames(16)
 	await _shot("deposit_5")
 
 
@@ -192,7 +194,7 @@ func _frames(n: int) -> void:
 
 func _bear_half_sunk() -> bool:
 	for bear: Node3D in field.bears:
-		if int(bear.get("state")) == 4 and bear.position.y < -0.35 and bear.position.y > -1.15:
+		if int(bear.get("state")) == 4 and bear.position.y < -0.85 and bear.position.y > -1.45:
 			var body: Node3D = bear.get("_body") as Node3D
 			if body == null:
 				continue
@@ -244,7 +246,10 @@ func _pour_readable(drop: Node) -> bool:
 		var piece := child as Node3D
 		if piece == null or not piece.visible:
 			continue
-		if str(piece.name).begins_with("Pour_") and piece.global_position.y > 1.15:
+		if not str(piece.name).begins_with("Pour_") or piece.global_position.y < 1.8:
+			continue
+		# The stack sits beside the hunter. Wait until the steak has left that column toward the fire.
+		if piece.global_position.x < player.global_position.x - 0.7:
 			return true
 	return false
 
