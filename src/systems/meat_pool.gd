@@ -5,6 +5,7 @@ const Steak := preload("res://src/systems/steak.gd")
 
 var pieces: Array[Node3D] = []
 var flight_target: Vector3 = Vector3.ZERO
+var _shadows: Array[MeshInstance3D] = []
 
 var _vel: PackedVector3Array = PackedVector3Array()
 var _age: PackedFloat32Array = PackedFloat32Array()
@@ -47,6 +48,7 @@ func step(delta: float) -> void:
 	_stagger = maxf(_stagger - delta, 0.0)
 	for i: int in pieces.size():
 		if _live[i] == 0:
+			_shadows[i].visible = false
 			continue
 		_age[i] += delta
 		if _age[i] >= lifetime and _flying[i] == 0:
@@ -64,10 +66,12 @@ func step(delta: float) -> void:
 			if away.length() > 0.05:
 				pos += away.normalized() * sin(u * PI) * float(Config.CARRY["flight_side"])
 			piece.global_position = pos
+			piece.rotation.x = 0.7
 			piece.rotation.z = 0.0
 			piece.rotation.y += delta * spin
 			var fly_scale: float = meat_scale * float(Config.CARRY["fly_scale"])
 			piece.scale = Vector3(fly_scale, fly_scale, fly_scale)
+			_place_shadow(i, piece)
 			if u >= 1.0:
 				_arrivals += 1
 				_hide(i)
@@ -95,6 +99,7 @@ func step(delta: float) -> void:
 		if fade_left < fade_time:
 			shown = meat_scale * maxf(fade_left / fade_time, 0.0)
 		piece.scale = Vector3(shown, shown, shown)
+		_place_shadow(i, piece)
 
 
 func clear_loose() -> void:
@@ -156,6 +161,7 @@ func _build_pool() -> void:
 		var piece: MeshInstance3D = Steak.make("Meat_%d" % i, meat_scale)
 		add_child(piece)
 		pieces.append(piece)
+		_shadows.append(_make_shadow(i))
 		if i == 0:
 			_add_glow(piece)
 		_set_shown(piece, false)
@@ -237,6 +243,7 @@ func _burst(pos: Vector3, vel: Vector3) -> void:
 	_set_shown(piece, true)
 	piece.global_position = Vector3(pos.x, float(Config.CARRY["spawn_y"]), pos.z)
 	piece.rotation = Vector3(0.0, _rng.randf() * TAU, 0.0)
+	_place_shadow(i, piece)
 	_vel[i] = vel
 	_age[i] = 0.0
 	_bounces[i] = 0
@@ -251,9 +258,39 @@ func _set_shown(piece: Node3D, shown: bool) -> void:
 		piece.position = Vector3(0.0, float(Config.CARRY["hide_y"]), 0.0)
 
 
+func _make_shadow(i: int) -> MeshInstance3D:
+	var mesh := CylinderMesh.new()
+	mesh.top_radius = 0.28
+	mesh.bottom_radius = 0.28
+	mesh.height = 0.02
+	mesh.radial_segments = 10
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = Color(0.18, 0.24, 0.32, 0.38)
+	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	var shadow := MeshInstance3D.new()
+	shadow.name = "Shadow_%d" % i
+	shadow.mesh = mesh
+	shadow.material_override = mat
+	shadow.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	shadow.visible = false
+	add_child(shadow)
+	return shadow
+
+
+func _place_shadow(i: int, piece: Node3D) -> void:
+	var shadow: MeshInstance3D = _shadows[i]
+	shadow.visible = true
+	shadow.global_position = Vector3(piece.global_position.x, float(Config.CARRY["rest_y"]), piece.global_position.z)
+	var lift: float = maxf(piece.global_position.y - float(Config.CARRY["rest_y"]), 0.0)
+	var size: float = clampf(1.0 - lift * 0.18, 0.45, 1.0)
+	shadow.scale = Vector3(size, 1.0, size)
+
+
 func _hide(i: int) -> void:
 	_live[i] = 0
 	_flying[i] = 0
+	_shadows[i].visible = false
 	_set_shown(pieces[i], false)
 	_vel[i] = Vector3.ZERO
 	pieces[i].rotation.z = 0.0

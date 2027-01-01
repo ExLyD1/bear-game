@@ -257,7 +257,7 @@ const CARRY: Dictionary = {
 	"slide": 0.12,
 	"spin": 9.0,
 	"fade_time": 0.6,
-	"flight_arc": 3.2,
+	"flight_arc": 4.0,
 	"tag_height": 3.3,
 	"tag_bob": 0.08,
 	"tag_bob_speed": 3.4,

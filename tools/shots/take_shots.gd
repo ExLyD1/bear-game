@@ -88,7 +88,7 @@ func _live() -> void:
 	await _frames(8)
 	await _shot("bear_death")
 	await _until(func() -> bool: return int(pool.call("flying_count")) >= 1)
-	await _until(func() -> bool: return float(pool.call("highest_flying_y")) > 1.6)
+	await _until(func() -> bool: return float(pool.call("highest_flying_y")) > 2.4)
 	await _shot("meat_pickup")
 	var seen: int = swings
 	await _until(func() -> bool: return swings > seen)
