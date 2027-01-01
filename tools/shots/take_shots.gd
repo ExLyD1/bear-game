@@ -233,9 +233,9 @@ func _spear_across() -> bool:
 	if bone < 0:
 		return false
 	var pose: Transform3D = skel.global_transform * skel.get_bone_global_pose(bone)
-	var tip: Vector3 = pose * Vector3(0.0, -1.02, 0.0)
+	var tip: Vector3 = pose * Vector3(0.0, -1.14, 0.0)
 	var shaft := Vector2(tip.x - pose.origin.x, tip.z - pose.origin.z)
-	return absf(shaft.x) > 0.70 and tip.y < 1.05
+	return absf(shaft.x) > 0.70 and tip.y > 0.55 and tip.y < 1.20
 
 
 func _pour_over_fire() -> bool:
@@ -267,7 +267,7 @@ func _blade_on_bear() -> bool:
 	if bone < 0:
 		return false
 	var pose: Transform3D = skel.global_transform * skel.get_bone_global_pose(bone)
-	var tip: Vector3 = pose * Vector3(0.0, -1.02, 0.0)
+	var tip: Vector3 = pose * Vector3(0.0, -1.14, 0.0)
 	for bear: Node3D in field.bears:
 		if not bool(bear.get("alive")):
 			continue

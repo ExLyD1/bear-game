@@ -15,6 +15,7 @@ var _struck: bool = false
 var _target: Node3D = null
 var _full: bool = false
 var _pack_wait: float = 0.0
+var _flank_wait: float = 0.0
 
 
 func _ready() -> void:
@@ -53,13 +54,26 @@ func step(delta: float) -> void:
 	var target: Node3D = _nearest_in_start_range()
 	if target == null:
 		_pack_wait = 0.0
+		_flank_wait = 0.0
 		return
+	if not _beside(target):
+		_flank_wait += delta
+		if _flank_wait < float(Config.COMBAT["flank_wait"]):
+			return
+	_flank_wait = 0.0
 	if _pack_still_closing(target):
 		_pack_wait += delta
 		if _pack_wait < 0.70:
 			return
 	_pack_wait = 0.0
 	_begin_swing(target, delta)
+
+
+## True when the hunter stands beside the bear, so the spear crosses it on screen.
+func _beside(target: Node3D) -> bool:
+	var dx: float = absf(target.global_position.x - _player.global_position.x)
+	var dz: float = absf(target.global_position.z - _player.global_position.z)
+	return dx >= float(Config.COMBAT["flank_side"]) and dz <= float(Config.COMBAT["flank_depth"])
 
 
 func _begin_swing(target: Node3D, delta: float) -> void:

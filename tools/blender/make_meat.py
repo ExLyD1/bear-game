@@ -19,7 +19,7 @@ MEAT = material("meat", (0.72, 0.16, 0.20))
 RIM = material("rim", (0.78, 0.58, 0.54))
 parts: list = []
 SIDES = 8
-HEIGHT = 0.34
+HEIGHT = 0.24
 
 
 def slab(name, rings, mat):
@@ -29,7 +29,7 @@ def slab(name, rings, mat):
         for i in range(SIDES):
             a = (i + 0.5) * math.tau / SIDES
             wobble = 1.0 + 0.10 * math.cos(a) * math.sin(2 * a + 0.6)
-            verts.append((math.cos(a) * 0.34 * r * wobble, math.sin(a) * 0.25 * r * wobble, z))
+            verts.append((math.cos(a) * 0.42 * r * wobble, math.sin(a) * 0.30 * r * wobble, z))
     for k in range(len(rings) - 1):
         for i in range(SIDES):
             j = (i + 1) % SIDES
@@ -39,8 +39,8 @@ def slab(name, rings, mat):
     solid(name, verts, faces, "root", mat, parts)
 
 
-slab("rim", [(0.06, 1.10), (0.16, 1.10)], RIM)
-slab("steak", [(0.0, 0.98), (HEIGHT - 0.06, 0.98), (HEIGHT, 0.86)], MEAT)
+slab("rim", [(0.05, 1.06), (0.11, 1.06)], RIM)
+slab("steak", [(0.0, 0.98), (HEIGHT - 0.04, 0.98), (HEIGHT, 0.90)], MEAT)
 mesh = join_parts(parts, "Meat")
 print("TRIS", triangle_count(mesh))
 export_glb(out)

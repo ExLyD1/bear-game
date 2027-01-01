@@ -101,7 +101,7 @@ func step(delta: float) -> void:
 					piece.rotation.y = 0.0
 					piece.rotation.x = float(Config.CARRY["rest_tilt"])
 			_vel[i] = vel
-		if _bounces[i] >= 2 and _flying[i] == 0:
+		if _bounces[i] >= 1 and _flying[i] == 0:
 			_clear_bears(piece)
 		var shown: float = meat_scale
 		if _age[i] < pop_time:
@@ -129,8 +129,18 @@ func _clear_bears(piece: Node3D) -> void:
 			away = Vector3(0.0, 0.0, 1.0)
 		else:
 			away = away / gap
+		# Prefer the camera side, so the steak stays in view and off the bear's head.
+		if away.z < 0.25:
+			away = Vector3(away.x, 0.0, 0.85).normalized()
 		piece.global_position.x = bear.global_position.x + away.x * clear
 		piece.global_position.z = bear.global_position.z + away.z * clear
+		if _has_hunter:
+			var from_hunter := Vector2(piece.global_position.x - _hunter_at.x, piece.global_position.z - _hunter_at.z)
+			var reach: float = float(Config.CARRY["magnet"]) * 0.92
+			if from_hunter.length() > reach and from_hunter.length() > 0.05:
+				var pulled: Vector2 = from_hunter.normalized() * reach
+				piece.global_position.x = _hunter_at.x + pulled.x
+				piece.global_position.z = _hunter_at.z + pulled.y
 
 
 func clear_loose() -> void:
@@ -170,7 +180,7 @@ func _on_bear_died(pos: Vector3) -> void:
 				# Camera sits on +Z. Start high, beside the hunter and toward the camera, so the fountain stays in view.
 				var cam: float = float(Config.CARRY["burst_cam"])
 				land = Vector3(_hunter_at.x + float(Config.CARRY["land_beside"]) * side_sign, 0.0, _hunter_at.z + cam)
-				start = Vector3(_hunter_at.x + float(Config.CARRY["burst_off"]) * side_sign, float(Config.CARRY["spawn_y"]) + 0.85, _hunter_at.z + cam)
+				start = Vector3(_hunter_at.x + float(Config.CARRY["burst_off"]) * side_sign, float(Config.CARRY["spawn_y"]) + 1.35, _hunter_at.z + cam)
 				side_dir = Vector3(side_sign, 0.0, 0.0)
 		var g: float = float(Config.CARRY["gravity"])
 		var air: float = (up + sqrt(up * up + 2.0 * g * float(Config.CARRY["spawn_y"]))) / g

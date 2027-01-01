@@ -197,6 +197,9 @@ const COMBAT: Dictionary = {
 	"face_speed": 18.0,           # rad/s, yaw toward the bear while a swing is live
 	"rest_when_full": true,       # no new swings while the stack is full
 	"lock_slack": 0.8,            # extra reach on the bear the swing was aimed at
+	"flank_side": 1.15,           # m sideways before a swing, so the spear crosses the bear in view
+	"flank_depth": 1.05,          # m along the camera axis allowed while the hunter stands beside
+	"flank_wait": 0.85,           # s before a swing starts even if the hunter is still in front
 }
 
 ## F3.5 — hit sparks, slash arc and health pips (src/ui/feedback.gd).
@@ -293,9 +296,9 @@ const CARRY: Dictionary = {
 	"stack_wide_max": 1.25,       # extra width of a 50-piece tower
 	"land_side": 0.40,            # m to each side of a far corpse
 	"land_beside": 1.18,          # m beside the hunter, off the corpse and inside the magnet
-	"burst_off": 1.32,            # m the fountain starts beside the hunter, clear of the hood
+	"burst_off": 1.55,            # m the fountain starts beside the hunter, clear of the hood
 	"burst_bow": 0.7,             # m/s the fountain bows sideways, off the hunter's hood
-	"burst_cam": 0.48,            # m toward the camera, so the fountain stays in front of the hunter
+	"burst_cam": 0.58,            # m toward the camera, so the fountain stays in front of the hunter
 	"hide_y": -40.0,              # m parked below the snow when a pooled steak is hidden
 	"tag_side": 0.38,             # m beside the tower so the tag belongs to the hunter
 	"fly_scale": 0.86,            # flying steaks stay readable without covering the hunter
@@ -304,9 +307,9 @@ const CARRY: Dictionary = {
 	"seek_meat": 48.0,            # m the bot walks to leftover steaks after a pour
 	"collect_hold": 2.2,          # m, no new swing while settled meat this close can still fit
 	"flight_side": 1.25,          # m the pickup arc bows away from the hunter
-	"stack_tilt": -0.32,          # rad each stacked steak leans, so neighbouring cuts stay separate
+	"stack_tilt": -0.58,          # rad each stacked steak leans, so the red cut faces the camera
 	"stack_piece_lag": 0.28,      # higher pieces use a softer spring, so the tower curves
-	"bear_clear": 1.05,           # m a settled steak stays off a living bear
+	"bear_clear": 1.70,           # m a steak stays off a living bear, past the body
 }
 
 ## M4 — raw -> cooked timers, rack stock.
@@ -328,7 +331,7 @@ const COOKING: Dictionary = {
 	"standin_keep": 8,            # raw pieces that stay on the tray between trips
 	"standin_cook": 3.0,          # s per extra raw piece until F4.1 cooking
 	"flame_y": 0.3,
-	"flame_height": 0.78,
+	"flame_height": 1.05,
 	"flame_radius": 0.20,
 	"flame_flicker": 0.14,
 	"flame_speed": 11.0,

@@ -108,7 +108,7 @@ func test_kill_meat_lands_off_the_hunter() -> void:
 			assert_float(from_hunter).is_greater(0.7)
 			assert_float(from_hunter).is_less(float(Config.CARRY["magnet"]))
 			assert_float(piece.global_position.distance_to(at)).is_greater(1.6)
-			assert_float(piece.global_position.distance_to(at)).is_less(3.4)
+			assert_float(piece.global_position.distance_to(at)).is_less(3.8)
 
 
 func test_settled_meat_stays_off_a_living_bear() -> void:

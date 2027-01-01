@@ -43,7 +43,7 @@ func test_three_hits_kill_a_polar_bear() -> void:
 	var field: Node = main.get_node("BearField")
 	var combat: Node = main.get_node("Player/Combat")
 	var bear: Node3D = field.bears[0]
-	_stand_by(main, bear, Vector3(0.0, 0.0, 1.6))
+	_stand_by(main, bear, Vector3(1.6, 0.0, 0.2))
 	var interval: float = float(Config.COMBAT["swing_interval"])
 	for _hit: int in 3:
 		combat.step(0.01)
@@ -67,14 +67,14 @@ func test_the_arc_and_radius_include_and_exclude() -> void:
 	var mid: float = (float(Config.MAP["field_a_min_z"]) + float(Config.MAP["field_a_max_z"])) * 0.5
 	player.global_position = Vector3(0.0, 0.0, mid)
 	player.rotation.y = 0.0
-	front.global_position = Vector3(0.0, 0.0, mid + 1.5)
-	behind.global_position = Vector3(0.0, 0.0, mid - 2.0)
-	far.global_position = Vector3(0.0, 0.0, mid + float(Config.COMBAT["hit_radius"]) + 0.2)
+	front.global_position = Vector3(1.5, 0.0, mid)
+	behind.global_position = Vector3(-2.5, 0.0, mid)
+	far.global_position = Vector3(float(Config.COMBAT["hit_radius"]) + 0.4, 0.0, mid)
 	var front_hp: int = front.hp
 	var behind_hp: int = behind.hp
 	var far_hp: int = far.hp
 	combat.step(0.01)
-	player.rotation.y = 0.0
+	player.rotation.y = atan2(1.0, 0.0)
 	combat.step(0.24)
 	assert_int(front.hp).is_equal(front_hp - 1)
 	assert_int(behind.hp).is_equal(behind_hp)
@@ -93,11 +93,11 @@ func test_two_bears_in_reach_are_both_hit() -> void:
 			other.global_position += Vector3(0.0, 0.0, -30.0)
 	var mid: float = (float(Config.MAP["field_a_min_z"]) + float(Config.MAP["field_a_max_z"])) * 0.5
 	player.global_position = Vector3(0.0, 0.0, mid)
-	player.rotation.y = 0.0
-	left.global_position = Vector3(-0.8, 0.0, mid + 1.4)
-	right.global_position = Vector3(0.8, 0.0, mid + 1.4)
+	player.rotation.y = atan2(1.0, 0.0)
+	left.global_position = Vector3(1.5, 0.0, mid - 0.6)
+	right.global_position = Vector3(1.5, 0.0, mid + 0.6)
 	combat.step(0.01)
-	player.rotation.y = 0.0
+	player.rotation.y = atan2(1.0, 0.0)
 	combat.step(0.24)
 	assert_int(left.hp).is_equal(2)
 	assert_int(right.hp).is_equal(2)
@@ -113,15 +113,16 @@ func test_combat_facing_turns_toward_the_bear() -> void:
 	for other: Node3D in field.bears:
 		if other != bear:
 			other.global_position += Vector3(0.0, 0.0, -30.0)
-	player.global_position = bear.global_position + Vector3(0.0, 0.0, 1.6)
+	player.global_position = bear.global_position + Vector3(1.6, 0.0, 0.2)
 	player.rotation.y = 0.0
 	combat.step(0.01)
 	assert_int(combat.swing_count).is_equal(1)
-	var after_one: float = absf(wrapf(player.rotation.y - PI, -PI, PI))
+	var desired: float = atan2(-1.6, -0.2)
+	var after_one: float = absf(wrapf(player.rotation.y - desired, -PI, PI))
 	assert_float(after_one).is_less(PI - 0.05)
 	assert_float(after_one).is_greater(0.4)
 	combat.step(0.16)
-	assert_float(absf(wrapf(player.rotation.y - PI, -PI, PI))).is_less(0.12)
+	assert_float(absf(wrapf(player.rotation.y - desired, -PI, PI))).is_less(0.12)
 
 
 func test_swing_rate_does_not_depend_on_frame_rate() -> void:
@@ -137,11 +138,11 @@ func _swings_in_one_second(delta: float) -> int:
 	var field: Node = main.get_node("BearField")
 	var combat: Node = main.get_node("Player/Combat")
 	var bear: Node3D = field.bears[0]
-	_stand_by(main, bear, Vector3(0.0, 0.0, 1.6))
+	_stand_by(main, bear, Vector3(1.6, 0.0, 0.2))
 	var steps: int = int(round(0.75 / delta))
 	for _i: int in steps:
 		combat.step(delta)
-		bear.global_position = (main.get_node("Player") as Node3D).global_position + Vector3(0.0, 0.0, -1.6)
+		bear.global_position = (main.get_node("Player") as Node3D).global_position + Vector3(-1.6, 0.0, -0.2)
 	var count: int = combat.swing_count
 	main.queue_free()
 	await get_tree().process_frame
@@ -161,7 +162,7 @@ func test_no_swing_south_of_the_field() -> void:
 	for other: Node3D in field.bears:
 		if other != bear:
 			other.global_position += Vector3(0.0, 0.0, -30.0)
-	bear.global_position = Vector3(0.0, 0.0, float(Config.MAP["field_a_max_z"]))
+	bear.global_position = Vector3(1.6, 0.0, float(Config.MAP["field_a_max_z"]))
 	player.global_position = Vector3(0.0, 0.0, float(Config.MAP["field_a_max_z"]) + 1.6)
 	player.rotation.y = PI
 	combat.step(0.05)
@@ -177,7 +178,7 @@ func test_no_swing_while_kill_meat_is_still_in_the_air() -> void:
 	var combat: Node = main.get_node("Player/Combat")
 	var player: Node3D = main.get_node("Player") as Node3D
 	var pool: Node = main.get_node("MeatPool")
-	_stand_by(main, field.bears[0], Vector3(0.0, 0.0, 1.6))
+	_stand_by(main, field.bears[0], Vector3(1.6, 0.0, 0.2))
 	Events.bear_died.emit(player.global_position + Vector3(1.0, 0.0, 0.0))
 	for _i: int in 8:
 		pool.step(1.0 / 60.0)
@@ -194,7 +195,7 @@ func test_no_swing_while_nearby_meat_can_still_fit() -> void:
 	var combat: Node = main.get_node("Player/Combat")
 	var player: Node3D = main.get_node("Player") as Node3D
 	var pool: Node = main.get_node("MeatPool")
-	_stand_by(main, field.bears[0], Vector3(0.0, 0.0, 1.6))
+	_stand_by(main, field.bears[0], Vector3(1.6, 0.0, 0.2))
 	Events.bear_died.emit(player.global_position + Vector3(1.0, 0.0, 0.0))
 	for _i: int in 80:
 		pool.step(1.0 / 60.0)
@@ -211,7 +212,7 @@ func test_no_swing_while_a_steak_is_still_flying() -> void:
 	var combat: Node = main.get_node("Player/Combat")
 	var player: Node3D = main.get_node("Player") as Node3D
 	var pool: Node = main.get_node("MeatPool")
-	_stand_by(main, field.bears[0], Vector3(0.0, 0.0, 1.6))
+	_stand_by(main, field.bears[0], Vector3(1.6, 0.0, 0.2))
 	Events.bear_died.emit(player.global_position + Vector3(1.0, 0.0, 0.0))
 	for _i: int in 80:
 		pool.step(1.0 / 60.0)
@@ -234,9 +235,9 @@ func test_a_full_pack_swing_kills_only_what_the_pack_can_nearly_hold() -> void:
 	var player: Node3D = main.get_node("Player") as Node3D
 	var first: Node3D = field.bears[0]
 	var second: Node3D = field.bears[1]
-	_stand_by(main, first, Vector3(0.0, 0.0, 1.6))
-	second.global_position = player.global_position + Vector3(1.2, 0.0, 0.0)
-	player.rotation.y = atan2(0.0, -1.0)
+	_stand_by(main, first, Vector3(1.6, 0.0, 0.2))
+	second.global_position = player.global_position + Vector3(-1.2, 0.0, 0.0)
+	player.rotation.y = atan2(-1.0, 0.0)
 	first.hp = 1
 	second.hp = 1
 	var carry: Node = main.get_node("Carry")
@@ -257,12 +258,24 @@ func test_no_swing_while_the_stack_is_full() -> void:
 	var main: Node = await _open()
 	var field: Node = main.get_node("BearField")
 	var combat: Node = main.get_node("Player/Combat")
-	_stand_by(main, field.bears[0], Vector3(0.0, 0.0, 1.6))
+	_stand_by(main, field.bears[0], Vector3(1.6, 0.0, 0.2))
 	Events.stack_changed.emit(5, 5)
 	combat.step(0.05)
 	assert_int(combat.swing_count).is_equal(0)
 	Events.stack_changed.emit(0, 5)
 	combat.step(0.05)
+	assert_int(combat.swing_count).is_equal(1)
+
+
+func test_no_swing_while_the_bear_is_straight_ahead() -> void:
+	var main: Node = await _open()
+	var field: Node = main.get_node("BearField")
+	var combat: Node = main.get_node("Player/Combat")
+	var bear: Node3D = field.bears[0]
+	_stand_by(main, bear, Vector3(0.0, 0.0, 1.6))
+	combat.step(0.05)
+	assert_int(combat.swing_count).is_equal(0)
+	combat.step(float(Config.COMBAT["flank_wait"]))
 	assert_int(combat.swing_count).is_equal(1)
 
 
@@ -294,8 +307,8 @@ func test_the_blade_meets_the_bear_when_the_hit_lands() -> void:
 			other.global_position += Vector3(0.0, 0.0, -40.0)
 			other.set_physics_process(false)
 	bear.set_physics_process(false)
-	player.global_position = bear.global_position + Vector3(0.0, 0.0, float(Config.BEARS["player_gap"]))
-	player.rotation.y = PI
+	player.global_position = bear.global_position + Vector3(float(Config.BEARS["player_gap"]), 0.0, 0.2)
+	player.rotation.y = atan2(-1.0, 0.0)
 	var waited: float = 0.0
 	var struck: bool = false
 	for _i: int in 40:
@@ -311,7 +324,7 @@ func test_the_blade_meets_the_bear_when_the_hit_lands() -> void:
 	var skel: Skeleton3D = hunter.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
 	var bone: int = skel.find_bone("spear")
 	var pose: Transform3D = skel.global_transform * skel.get_bone_global_pose(bone)
-	var tip: Vector3 = pose * Vector3(0.0, -1.02, 0.0)
+	var tip: Vector3 = pose * Vector3(0.0, -1.14, 0.0)
 	var planar: float = Vector2(tip.x - bear.global_position.x, tip.z - bear.global_position.z).length()
 	assert_float(tip.y).is_greater(0.35)
 	assert_float(planar).is_less(0.85)
