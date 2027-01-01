@@ -33,7 +33,7 @@ const CAMERA: Dictionary = {
 	"pitch_deg": 39.5,            # degrees below the horizon (rig applies it as -X rotation)
 	"follow_lerp_weight": 8.0,    # 1/s, exponential smoothing: 1.0 - exp(-weight * delta)
 	"fov": 55.0,                  # degrees, horizontal because the rig keeps width (SPEC 7)
-	"look_height": 1.6,           # m above the feet, so the hunt sits nearer the middle of the screen
+	"look_height": 2.2,           # m above the feet, so the hunt sits nearer the middle of the screen
 	"stack_zoom": 0.15,
 	"arena_zoom": 1.30,           # framing scale in the giant's arena
 	"hit_nudge": 0.05,            # m, camera kick when a bear is hit
@@ -245,8 +245,8 @@ const CARRY: Dictionary = {
 	"flight": 0.55,
 	"lifetime": 60.0,
 	"loose_limit": 120,
-	"pop_up_min": 9.0,
-	"pop_up_max": 10.5,
+	"pop_up_min": 10.0,
+	"pop_up_max": 11.0,
 	"pop_side_min": 1.6,
 	"pop_side_max": 2.2,
 	"gravity": 30.0,
@@ -257,7 +257,7 @@ const CARRY: Dictionary = {
 	"slide": 0.12,
 	"spin": 9.0,
 	"fade_time": 0.6,
-	"flight_arc": 2.1,
+	"flight_arc": 3.2,
 	"tag_height": 3.3,
 	"tag_bob": 0.08,
 	"tag_bob_speed": 3.4,
@@ -293,10 +293,12 @@ const CARRY: Dictionary = {
 	"stack_thin": 0.62,           # thickness share of the pieces above them
 	"stack_wide_max": 1.25,       # extra width of a 50-piece tower
 	"land_side": 0.40,            # m to each side of a far corpse
-	"land_beside": 0.80,          # m beside the hunter, off the corpse and inside the magnet
-	"burst_off": 0.90,            # m the fountain starts off the corpse
+	"land_beside": 1.18,          # m beside the hunter, off the corpse and inside the magnet
+	"burst_off": 1.45,            # m the fountain starts off the corpse
 	"hide_y": -40.0,              # m parked below the snow when a pooled steak is hidden
 	"tag_side": 0.55,             # m beside the tower so the tag belongs to the hunter
+	"fly_scale": 1.15,            # flying steaks stay readable without covering the hunter
+	"seek_meat": 24.0,            # m the bot walks to leftover steaks after a pour
 }
 
 ## M4 — raw -> cooked timers, rack stock.

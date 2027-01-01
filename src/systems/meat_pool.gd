@@ -63,7 +63,7 @@ func step(delta: float) -> void:
 			piece.global_position = pos
 			piece.rotation.z = 0.0
 			piece.rotation.y += delta * spin
-			var fly_scale: float = meat_scale * 1.35
+			var fly_scale: float = meat_scale * float(Config.CARRY["fly_scale"])
 			piece.scale = Vector3(fly_scale, fly_scale, fly_scale)
 			if u >= 1.0:
 				_arrivals += 1

@@ -193,7 +193,7 @@ func _play_core() -> void:
 		_trip_started_s = -1.0
 		_was_carrying = false
 	var meat: Vector3 = _nearest_meat()
-	if meat.y > -100.0 and player.global_position.distance_to(meat) < 14.0:
+	if meat.y > -100.0 and player.global_position.distance_to(meat) < float(Config.CARRY["seek_meat"]):
 		# Let the burst land, then walk only close enough for the magnet.
 		if elapsed - _last_kill_s < 0.5 or Vector2(meat.x - player.global_position.x, meat.z - player.global_position.z).length() < float(Config.CARRY["magnet"]) * 0.7:
 			_release_move()
