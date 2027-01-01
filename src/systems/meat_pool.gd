@@ -223,7 +223,7 @@ func readable_flight() -> bool:
 			continue
 		var piece: Node3D = pieces[i]
 		var side: float = absf(piece.global_position.x - _hunter_at.x)
-		if piece.global_position.y > 2.3 and side > 0.50:
+		if piece.global_position.y > 2.8 and side > 0.90:
 			return true
 	return false
 

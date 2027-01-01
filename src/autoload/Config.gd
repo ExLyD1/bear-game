@@ -18,7 +18,7 @@ const PLAYER: Dictionary = {
 	"acceleration": 40.0,         # m/s^2 toward the joystick vector (~0.11 s to top speed)
 	"deceleration": 55.0,         # m/s^2 when the joystick is released (snappier than accel)
 	"turn_speed": 5.0,
-	"visual_scale": 1.75,
+	"visual_scale": 2.05,
 	"clip_blend": 0.08,           # s, crossfade between locomotion clips
 	"run_clip_speed": 4.5,        # m/s at which the run clip plays at normal rate
 }
@@ -34,7 +34,7 @@ const CAMERA: Dictionary = {
 	"follow_lerp_weight": 8.0,    # 1/s, exponential smoothing: 1.0 - exp(-weight * delta)
 	"fov": 55.0,                  # degrees, horizontal because the rig keeps width (SPEC 7)
 	"look_height": 1.05,          # m above the feet, so the hunt sits nearer the middle of the screen
-	"stack_zoom": 0.28,           # pull back so a 50-piece tower and FULL stay on 1080x1920
+	"stack_zoom": 0.15,
 	"arena_zoom": 1.30,           # framing scale in the giant's arena
 	"hit_nudge": 0.05,            # m, camera kick when a bear is hit
 	"zoom_from": 6,
@@ -62,7 +62,7 @@ const MAP: Dictionary = {
 	"field_a_min_x": -8.0,
 	"field_a_max_x": 8.0,
 	"field_a_min_z": -32.0,
-	"field_a_max_z": -22.0,
+	"field_a_max_z": -16.0,
 	"bear_look_range": 6.5,
 	"pine_count": 72,
 	"rock_count": 18,
@@ -126,8 +126,8 @@ const BEARS: Dictionary = {
 	"respawn_min": 6.0,
 	"respawn_max": 8.0,
 	"giant_respawn": 25.0,
-	"separation": 2.90,
-	"player_gap": 1.85,
+	"separation": 3.15,
+	"player_gap": 2.20,
 	"spawn_gap": 1.9,
 	"turn_speed": 3.2,
 	"climb_seconds": 0.7,
@@ -159,7 +159,7 @@ const BEARS: Dictionary = {
 	"flank_deg": 35.0,
 	"fight_turn": 7.0,
 	"approach_speed": 3.2,
-	"approach_stop": 2.15,
+	"approach_stop": 2.20,
 	"pair_spread": 1.95,
 	"wander_min": 2.5,
 	"wander_max": 5.0,
@@ -191,8 +191,8 @@ const BEARS: Dictionary = {
 const COMBAT: Dictionary = {
 	"swing_interval": 0.62,
 	"damage_at": 0.18,
-	"start_range": 2.55,
-	"hit_radius": 3.20,
+	"start_range": 2.70,
+	"hit_radius": 3.30,
 	"hit_arc_deg": 200.0,
 	"face_speed": 18.0,           # rad/s, yaw toward the bear while a swing is live
 	"rest_when_full": true,       # no new swings while the stack is full
@@ -219,9 +219,9 @@ const FEEDBACK: Dictionary = {
 	"spark_height": 1.1,
 	"spark_pull": 0.7,
 	"spark_color": "#ffb02e",
-	"pip_height": 2.0,
-	"pip_size": 0.28,
-	"pip_gap": 0.36,
+	"pip_height": 1.55,
+	"pip_size": 0.14,
+	"pip_gap": 0.20,
 	"pip_on": "#ff5a4a",
 	"pip_off": "#3a4654",
 	"ring_time": 0.35,
@@ -265,9 +265,9 @@ const CARRY: Dictionary = {
 	"tag_outline": 20,
 	"tag_pixel": 0.009,
 	"stack_drawn": 20,
-	"stack_piece_h": 0.32,
-	"stack_back": 0.70,
-	"stack_base": 2.275,
+	"stack_piece_h": 0.38,
+	"stack_back": 0.82,
+	"stack_base": 2.665,
 	"stack_spring": 38.0,
 	"stack_damp": 2.3,
 	"stack_lean": 0.28,
@@ -275,7 +275,7 @@ const CARRY: Dictionary = {
 	"stack_squash_time": 0.12,
 	"stack_yaw": 0.35,
 	"stack_scale": 1.42,
-	"stack_tall_max": 1.6,
+	"stack_tall_max": 1.45,
 	"fan_deg": 40.0,
 	"burst_pop_time": 0.12,
 	"tumble": 0.6,
@@ -293,8 +293,8 @@ const CARRY: Dictionary = {
 	"stack_thin": 0.62,           # thickness share of the pieces above them
 	"stack_wide_max": 1.25,       # extra width of a 50-piece tower
 	"land_side": 0.40,            # m to each side of a far corpse
-	"land_beside": 1.05,          # m beside the hunter, off the corpse and inside the magnet
-	"burst_off": 1.75,            # m the fountain starts off the corpse
+	"land_beside": 1.45,          # m beside the hunter, off the corpse and inside the magnet
+	"burst_off": 2.15,            # m the fountain starts off the corpse
 	"hide_y": -40.0,              # m parked below the snow when a pooled steak is hidden
 	"tag_side": 0.38,             # m beside the tower so the tag belongs to the hunter
 	"fly_scale": 1.08,            # flying steaks stay readable without covering the hunter
@@ -302,7 +302,9 @@ const CARRY: Dictionary = {
 	"rest_tilt": -1.05,           # rad a steak leans, so the thick rim faces the camera
 	"seek_meat": 48.0,            # m the bot walks to leftover steaks after a pour
 	"collect_hold": 4.0,          # m, no new swing while settled meat this close can still fit
-	"flight_side": 1.85,          # m the pickup arc bows away from the hunter
+	"flight_side": 2.35,          # m the pickup arc bows away from the hunter
+	"stack_tilt": -0.42,          # rad each stacked steak leans, so the rim faces the camera
+	"stack_piece_lag": 0.28,      # higher pieces use a softer spring, so the tower curves
 }
 
 ## M4 — raw -> cooked timers, rack stock.

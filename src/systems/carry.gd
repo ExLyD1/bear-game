@@ -19,6 +19,8 @@ var _stack: Array[Node3D] = []
 var _yaw := PackedFloat32Array()
 var _lean: Vector3 = Vector3.ZERO
 var _lean_vel: Vector3 = Vector3.ZERO
+var _piece_lean: PackedVector3Array = PackedVector3Array()
+var _piece_vel: PackedVector3Array = PackedVector3Array()
 var _prev_pos: Vector3 = Vector3.ZERO
 var _base: Vector3 = Vector3.ZERO
 var _squash: float = 0.0
@@ -80,9 +82,14 @@ func step(delta: float) -> void:
 	_update_tag(delta)
 
 
-## World position where the next piece lands, and where a poured piece leaves.
+## World position where the next piece lands.
 func stack_top() -> Vector3:
 	return _slot(_drawn_count())
+
+
+## World position of the steak a pour lifts off the tower.
+func pour_from() -> Vector3:
+	return _slot(maxi(_drawn_count() - 1, 0))
 
 
 func _shelf() -> Vector3:
@@ -124,6 +131,9 @@ func take_one() -> bool:
 func settle_stack() -> void:
 	_lean = Vector3.ZERO
 	_lean_vel = Vector3.ZERO
+	for i: int in _piece_lean.size():
+		_piece_lean[i] = Vector3.ZERO
+		_piece_vel[i] = Vector3.ZERO
 	if _player != null:
 		_prev_pos = _player.global_position
 		_base = _shelf()
@@ -150,6 +160,19 @@ func _build_stack() -> void:
 		_set_shown(piece, false)
 		_stack.append(piece)
 		_yaw.append(0.0 if i == 0 else rng.randf_range(-turn, turn))
+		_piece_lean.append(Vector3.ZERO)
+		_piece_vel.append(Vector3.ZERO)
+
+
+## Each piece springs toward the lean. Higher pieces are softer, so the tower curves instead of tipping as one pole.
+func _lag_pieces(delta: float) -> void:
+	var spring: float = float(Config.CARRY["stack_spring"])
+	var damp: float = float(Config.CARRY["stack_damp"])
+	var lag: float = float(Config.CARRY["stack_piece_lag"])
+	for i: int in _piece_lean.size():
+		var follow: float = spring / (1.0 + float(i) * lag)
+		_piece_vel[i] += ((_lean - _piece_lean[i]) * follow - _piece_vel[i] * damp) * delta
+		_piece_lean[i] += _piece_vel[i] * delta
 
 
 func _drawn_count() -> int:
@@ -184,7 +207,10 @@ func _slot(i: int) -> Vector3:
 	var side := Vector3.ZERO
 	if _player != null:
 		side = _player.global_transform.basis.x * float(Config.CARRY["stack_side"])
-	return _base + _lean * bend + Vector3(0.0, height, 0.0) + side
+	var lag: Vector3 = _lean
+	if i >= 0 and i < _piece_lean.size():
+		lag = _piece_lean[i]
+	return _base + lag * bend + Vector3(0.0, height, 0.0) + side
 
 
 func _update_stack(delta: float) -> void:
@@ -198,6 +224,7 @@ func _update_stack(delta: float) -> void:
 	target = target.limit_length(float(Config.CARRY["stack_max_lean"]) * 0.7 / maxf(_height(_drawn_count()), 1.0))
 	_lean_vel += ((target - _lean) * float(Config.CARRY["stack_spring"]) - _lean_vel * float(Config.CARRY["stack_damp"])) * delta
 	_lean += _lean_vel * delta
+	_lag_pieces(delta)
 	var drawn: int = _drawn_count()
 	var tall: float = _height(drawn)
 	var limit: float = float(Config.CARRY["stack_max_lean"]) / maxf(tall, 1.0)
@@ -216,6 +243,7 @@ func _update_stack(delta: float) -> void:
 			continue
 		piece.global_position = _slot(i)
 		piece.scale = Vector3(width, base_scale * _gap(i) / float(Config.CARRY["stack_piece_h"]), width)
+		piece.rotation.x = float(Config.CARRY["stack_tilt"])
 		piece.rotation.y = facing + _yaw[i]
 
 

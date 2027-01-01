@@ -45,7 +45,7 @@ func step(delta: float) -> void:
 		return
 	if not bool(_fire.call("can_accept", _in_air)):
 		return
-	var from: Vector3 = _carry.call("stack_top")
+	var from: Vector3 = _carry.call("pour_from")
 	if not bool(_carry.call("take_one")):
 		return
 	_launch(from)
@@ -88,7 +88,7 @@ func _launch(from: Vector3) -> void:
 		_flying[i] = 1
 		_in_air += 1
 		_fly_t[i] = 0.0
-		_fly_from[i] = from - Vector3(0.0, float(Config.CARRY["stack_piece_h"]), 0.0)
+		_fly_from[i] = from
 		_bits[i].visible = true
 		_bits[i].global_position = _fly_from[i]
 		return
