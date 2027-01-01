@@ -1,6 +1,8 @@
 extends Node3D
 ## First campfire. Holds raw meat until cooking starts in F4.1. SPEC 6.6.
 
+const Steak := preload("res://src/systems/steak.gd")
+
 var raw: int = 0
 
 var _rack: Array[Node3D] = []
@@ -13,14 +15,11 @@ var _cook: float = 0.0
 
 func _ready() -> void:
 	_build_flames()
-	var packed: PackedScene = load("res://assets/models/meat.glb") as PackedScene
-	if packed == null:
+	if Steak.mesh() == null:
 		return
 	var meat_scale: float = float(Config.COOKING["rack_piece_scale"])
 	for i: int in int(Config.COOKING["rack_shown"]):
-		var piece: Node3D = packed.instantiate() as Node3D
-		piece.name = "Raw_%d" % i
-		piece.scale = Vector3(meat_scale, meat_scale, meat_scale)
+		var piece: MeshInstance3D = Steak.make("Raw_%d" % i, meat_scale)
 		add_child(piece)
 		_set_shown(piece, false)
 		_rack.append(piece)
@@ -145,19 +144,7 @@ func _place(i: int) -> void:
 	_rack[i].rotation.y = float(i % 3 - 1) * 0.3
 
 
-## Drop the mesh when a steak is hidden. The software renderer can keep drawing
-## an imported steak after visibility is turned off.
 func _set_shown(piece: Node3D, shown: bool) -> void:
 	piece.visible = shown
-	for child: Node in piece.find_children("*", "MeshInstance3D", true, false):
-		var mesh: MeshInstance3D = child as MeshInstance3D
-		mesh.visible = shown
-		if shown:
-			if mesh.mesh == null and mesh.has_meta("held_mesh"):
-				mesh.mesh = mesh.get_meta("held_mesh") as Mesh
-		else:
-			if mesh.mesh != null:
-				mesh.set_meta("held_mesh", mesh.mesh)
-			mesh.mesh = null
 	if not shown:
 		piece.position = Vector3(0.0, float(Config.CARRY["hide_y"]), 0.0)

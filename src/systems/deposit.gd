@@ -1,6 +1,8 @@
 extends Node3D
 ## Drop zone. Standing in it pours the stack into the fire. SPEC 6.6.
 
+const Steak := preload("res://src/systems/steak.gd")
+
 @export var player_path: NodePath = NodePath("../Player")
 @export var carry_path: NodePath = NodePath("../Carry")
 @export var fire_path: NodePath = NodePath("../Fire1")
@@ -65,24 +67,15 @@ func _in_zone() -> bool:
 
 
 func _build_pool() -> void:
-	var packed: PackedScene = load("res://assets/models/meat.glb") as PackedScene
-	if packed == null:
+	if Steak.mesh() == null:
 		return
 	var count: int = int(Config.COOKING["deposit_pool"])
 	_fly_t.resize(count)
 	_fly_from.resize(count)
 	_flying.resize(count)
 	var meat_scale: float = float(Config.CARRY["piece_scale"])
-	var source: Node3D = packed.instantiate() as Node3D
-	var source_mesh: MeshInstance3D = source.find_children("*", "MeshInstance3D", true, false)[0] as MeshInstance3D
-	var steak: Mesh = source_mesh.mesh
-	source.free()
 	for i: int in count:
-		var piece := MeshInstance3D.new()
-		piece.name = "Pour_%d" % i
-		piece.mesh = steak
-		piece.scale = Vector3(meat_scale, meat_scale, meat_scale)
-		piece.visible = false
+		var piece: MeshInstance3D = Steak.make("Pour_%d" % i, meat_scale)
 		add_child(piece)
 		_bits.append(piece)
 		_flying[i] = 0

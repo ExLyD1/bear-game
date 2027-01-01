@@ -2,6 +2,7 @@ extends Node3D
 ## Magnet pickup, the carry count and the swaying tower. SPEC 6.5 and 11.
 
 const Words := preload("res://src/ui/strings.gd")
+const Steak := preload("res://src/systems/steak.gd")
 
 @export var player_path: NodePath = NodePath("../Player")
 @export var pool_path: NodePath = NodePath("../MeatPool")
@@ -137,15 +138,14 @@ func visible_stack_count() -> int:
 
 
 func _build_stack() -> void:
-	var packed: PackedScene = load("res://assets/models/meat.glb") as PackedScene
-	if packed == null:
+	if Steak.mesh() == null:
 		return
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 3303
 	var turn: float = float(Config.CARRY["stack_yaw"])
+	var meat_scale: float = float(Config.CARRY["stack_scale"])
 	for i: int in int(Config.CARRY["stack_drawn"]):
-		var piece: Node3D = packed.instantiate() as Node3D
-		piece.name = "Stack_%d" % i
+		var piece: MeshInstance3D = Steak.make("Stack_%d" % i, meat_scale)
 		add_child(piece)
 		_set_shown(piece, false)
 		_stack.append(piece)
@@ -216,20 +216,8 @@ func _update_stack(delta: float) -> void:
 		piece.rotation.y = facing + _yaw[i]
 
 
-## Drop the mesh when a steak is hidden. The software renderer can keep drawing
-## an imported steak after visibility is turned off.
 func _set_shown(piece: Node3D, shown: bool) -> void:
 	piece.visible = shown
-	for child: Node in piece.find_children("*", "MeshInstance3D", true, false):
-		var mesh: MeshInstance3D = child as MeshInstance3D
-		mesh.visible = shown
-		if shown:
-			if mesh.mesh == null and mesh.has_meta("held_mesh"):
-				mesh.mesh = mesh.get_meta("held_mesh") as Mesh
-		else:
-			if mesh.mesh != null:
-				mesh.set_meta("held_mesh", mesh.mesh)
-			mesh.mesh = null
 	if not shown:
 		piece.position = Vector3(0.0, float(Config.CARRY["hide_y"]), 0.0)
 
