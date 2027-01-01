@@ -184,6 +184,14 @@ func flying_count() -> int:
 	return n
 
 
+func highest_flying_y() -> float:
+	var best: float = -999.0
+	for i: int in pieces.size():
+		if _flying[i] == 1 and _fly_t[i] >= 0.0:
+			best = maxf(best, pieces[i].global_position.y)
+	return best
+
+
 func take_arrivals() -> int:
 	var n: int = _arrivals
 	_arrivals = 0
