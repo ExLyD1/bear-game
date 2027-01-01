@@ -145,13 +145,14 @@ func _place(i: int) -> void:
 	_rack[i].rotation.y = float(i % 3 - 1) * 0.3
 
 
-## The imported steak keeps its own draw flags, so hiding the tray root is not enough.
+## Park first while the steak is still drawn, then hide. The software renderer
+## can keep the last visible transform if a hidden mesh is moved afterwards.
 func _set_shown(piece: Node3D, shown: bool) -> void:
+	if not shown:
+		piece.position = Vector3(0.0, float(Config.CARRY["hide_y"]), 0.0)
 	piece.visible = shown
 	for child: Node in piece.find_children("*", "", true, false):
 		if child is Node3D:
 			(child as Node3D).visible = shown
 		if child is GeometryInstance3D:
 			(child as GeometryInstance3D).layers = 1 if shown else 0
-	if not shown:
-		piece.position = Vector3(0.0, float(Config.CARRY["hide_y"]), 0.0)

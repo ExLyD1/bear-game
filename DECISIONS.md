@@ -136,3 +136,4 @@ One line each: date, decision, reason.
 - 2027-01-01, kill meat starts 0.9 m off the corpse, lands 0.8 m beside the hunter, and bounce slide is 0.12, because steaks were sitting on the dying bear and then sliding past the magnet.
 - 2027-01-01, fighting bears stand 2.9 m apart and 3.0 m off the hunter, because the kill still piled bodies, steaks and rings into one clump. SPEC 8.3 start range 2.4 and hit radius 2.2 stay widened so that spaced pack can still be hit.
 - 2027-01-01, hidden pooled steaks drop their mesh layers and park at y -40, because the software renderer still drew imported meat after the node was marked invisible. The pickup still waits until a steak is in the air.
+- 2027-01-01, a hidden steak is parked before its mesh is hidden, because moving it afterwards left the last field transform on screen.

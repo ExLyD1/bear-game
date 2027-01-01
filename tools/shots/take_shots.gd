@@ -85,11 +85,11 @@ func _live() -> void:
 	await _until(func() -> bool: return kills >= 1)
 	await _frames(12)
 	await _shot("meat_drop")
+	await _frames(10)
+	await _shot("bear_death")
 	await _until(func() -> bool: return int(pool.call("flying_count")) >= 1)
 	await _frames(12)
 	await _shot("meat_pickup")
-	await _frames(10)
-	await _shot("bear_death")
 	var seen: int = swings
 	await _until(func() -> bool: return swings > seen)
 	await _sheet("hunter_swing")
