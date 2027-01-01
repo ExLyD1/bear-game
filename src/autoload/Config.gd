@@ -178,8 +178,8 @@ const BEARS: Dictionary = {
 	"rest_min": 0.8,
 	"rest_max": 2.5,
 	"home_bias": 0.55,            # pull of wander targets toward the middle of the field
-	"death_knock": 1.05,
-	"body_scale": 0.96,
+	"death_knock": 1.70,
+	"body_scale": 1.12,
 	"depth_weight": 1.0,
 	"group_size": 3,
 	"shove_speed": 6.0,           # m/s a bear gives way when the hunter walks into it
@@ -244,10 +244,10 @@ const CARRY: Dictionary = {
 	"flight": 0.62,
 	"lifetime": 60.0,
 	"loose_limit": 120,
-	"pop_up_min": 10.0,
-	"pop_up_max": 11.0,
-	"pop_side_min": 1.6,
-	"pop_side_max": 2.2,
+	"pop_up_min": 7.6,
+	"pop_up_max": 8.4,
+	"pop_side_min": 2.6,
+	"pop_side_max": 3.2,
 	"gravity": 30.0,
 	"piece_scale": 1.0,
 	"spawn_y": 0.9,
@@ -264,7 +264,7 @@ const CARRY: Dictionary = {
 	"tag_outline": 20,
 	"tag_pixel": 0.009,
 	"stack_drawn": 20,
-	"stack_piece_h": 0.34,
+	"stack_piece_h": 0.46,
 	"stack_back": 0.728,
 	"stack_base": 2.366,
 	"stack_spring": 38.0,
@@ -273,7 +273,7 @@ const CARRY: Dictionary = {
 	"stack_squash": 0.82,
 	"stack_squash_time": 0.12,
 	"stack_yaw": 0.72,
-	"stack_scale": 1.08,
+	"stack_scale": 1.02,
 	"stack_tall_max": 1.45,
 	"fan_deg": 40.0,
 	"burst_pop_time": 0.12,
@@ -293,8 +293,8 @@ const CARRY: Dictionary = {
 	"stack_wide_max": 1.25,       # extra width of a 50-piece tower
 	"land_side": 0.40,            # m to each side of a far corpse
 	"land_beside": 1.48,          # m beside the hunter, off the corpse and inside the magnet
-	"burst_off": 0.42,            # m the fountain starts off the corpse
-	"burst_bow": 1.1,             # m/s the fountain bows away from the hunter
+	"burst_off": 0.72,            # m the fountain starts off the corpse
+	"burst_bow": 2.4,             # m/s the fountain bows sideways, off the hunter's hood
 	"hide_y": -40.0,              # m parked below the snow when a pooled steak is hidden
 	"tag_side": 0.38,             # m beside the tower so the tag belongs to the hunter
 	"fly_scale": 0.86,            # flying steaks stay readable without covering the hunter
@@ -303,7 +303,7 @@ const CARRY: Dictionary = {
 	"seek_meat": 48.0,            # m the bot walks to leftover steaks after a pour
 	"collect_hold": 2.2,          # m, no new swing while settled meat this close can still fit
 	"flight_side": 1.25,          # m the pickup arc bows away from the hunter
-	"stack_tilt": -0.16,          # rad each stacked steak leans, so the red face stays visible
+	"stack_tilt": -0.38,          # rad each stacked steak leans, so the red face stays visible
 	"stack_piece_lag": 0.28,      # higher pieces use a softer spring, so the tower curves
 }
 
@@ -326,8 +326,8 @@ const COOKING: Dictionary = {
 	"standin_keep": 8,            # raw pieces that stay on the tray between trips
 	"standin_cook": 3.0,          # s per extra raw piece until F4.1 cooking
 	"flame_y": 0.3,
-	"flame_height": 0.95,
-	"flame_radius": 0.28,
+	"flame_height": 0.78,
+	"flame_radius": 0.20,
 	"flame_flicker": 0.14,
 	"flame_speed": 11.0,
 	"flare_time": 0.35,

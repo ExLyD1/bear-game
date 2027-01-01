@@ -147,5 +147,7 @@ func test_kill_meat_leaves_the_corpse_in_the_first_quarter_second() -> void:
 		if piece.visible:
 			seen += 1
 			assert_float(piece.global_position.distance_to(at)).is_greater(0.85)
+			var from_hunter: float = Vector2(piece.global_position.x - player.global_position.x, piece.global_position.z - player.global_position.z).length()
+			assert_float(from_hunter).is_greater(0.85)
 	assert_int(seen).is_equal(2)
 

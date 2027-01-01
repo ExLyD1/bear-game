@@ -31,19 +31,20 @@ func _build_flames() -> void:
 	var inner := Color(str(Config.COOKING["flame_inner"]))
 	var r: float = float(Config.COOKING["flame_radius"])
 	var y: float = float(Config.COOKING["flame_y"])
-	_add_flame(Vector3(0.0, y, -r * 0.3), outer)
-	_add_flame(Vector3(-r * 0.6, y, r * 0.2), outer)
-	_add_flame(Vector3(r * 0.6, y, r * 0.2), outer)
-	_add_flame(Vector3(0.0, y, r * 0.55), inner)
+	_add_flame(Vector3(0.0, y, -r * 0.2), outer)
+	_add_flame(Vector3(-r * 0.7, y, r * 0.15), outer)
+	_add_flame(Vector3(r * 0.65, y, r * 0.1), outer)
+	_add_flame(Vector3(-r * 0.15, y, r * 0.45), inner)
+	_add_flame(Vector3(r * 0.25, y, -r * 0.35), inner)
+	_add_flame(Vector3(0.0, y, r * 0.05), inner)
 
 
 func _add_flame(at: Vector3, color: Color) -> void:
-	var mesh := CylinderMesh.new()
-	mesh.top_radius = 0.0
-	mesh.bottom_radius = 1.0
+	var mesh := SphereMesh.new()
+	mesh.radius = 0.5
 	mesh.height = 1.0
-	mesh.radial_segments = 6
-	mesh.rings = 1
+	mesh.radial_segments = 8
+	mesh.rings = 4
 	var mat := StandardMaterial3D.new()
 	mat.albedo_color = color
 	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
@@ -66,14 +67,15 @@ func _process(delta: float) -> void:
 	var flicker: float = float(Config.COOKING["flame_flicker"])
 	var y: float = float(Config.COOKING["flame_y"])
 	for i: int in _flames.size():
-		var share: float = 1.0 if i == 0 else 0.68
+		var share: float = 1.0 if i < 3 else 0.62
 		var wave: float = sin(_time + float(i) * 1.9) + 0.5 * sin(_time * 1.7 + float(i))
 		var h: float = float(Config.COOKING["flame_height"]) * share * grow * (1.0 + flicker * wave)
-		var r: float = float(Config.COOKING["flame_radius"]) * (0.4 + 0.6 * share) * (1.0 + (grow - 1.0) * 0.5)
+		var r: float = float(Config.COOKING["flame_radius"]) * (0.55 + 0.45 * share) * (1.0 + (grow - 1.0) * 0.5)
 		var flame: MeshInstance3D = _flames[i]
-		flame.scale = Vector3(r, h, r)
-		flame.position.y = y + h * 0.5
-		flame.rotation.z = wave * flicker * 0.4
+		flame.scale = Vector3(r * 1.6, h, r * 1.6)
+		flame.position.y = y + h * 0.42
+		flame.rotation.z = wave * flicker * 0.55
+		flame.rotation.x = wave * flicker * 0.25
 
 
 func flare() -> void:

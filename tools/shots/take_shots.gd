@@ -77,15 +77,15 @@ func _live() -> void:
 	await _frames(75)
 	await _sheet("hunter_walk")
 	await _until(func() -> bool: return swings >= 1)
+	await _until(func() -> bool: return _facing_bear())
 	# Contact is held past damage_at. The first damage frame still reads as the windup from this camera.
 	await _frames(int(round(float(Config.COMBAT["damage_at"]) * 60.0)) + 3)
 	await _shot("mid_swing")
-	await _until(func() -> bool: return hits >= 1)
-	await _frames(1)
+	await _until(func() -> bool: return hits >= 1 and _bear_flashing())
+	await _frames(2)
 	await _shot("bear_hit")
 	await _until(func() -> bool: return kills >= 1)
-	# The first frames hide the steaks behind the hunter. A short beat later they clear the hood.
-	await _frames(20)
+	await _until(func() -> bool: return bool(pool.call("burst_airborne")))
 	await _shot("meat_drop")
 	await _until(func() -> bool: return _bear_half_sunk())
 	await _shot("bear_death")
@@ -101,7 +101,7 @@ func _live() -> void:
 	await _frames(70)
 	await _shot("stack_5")
 	var drop: Node = main.get_node("Deposit")
-	await _until(func() -> bool: return int(carry.get("carried")) <= 3 and int(drop.get("_in_air")) >= 1)
+	await _until(func() -> bool: return _in_drop_zone() and int(carry.get("carried")) <= 3 and _pour_readable(drop))
 	await _shot("deposit_5")
 
 
@@ -189,7 +189,58 @@ func _frames(n: int) -> void:
 
 func _bear_half_sunk() -> bool:
 	for bear: Node3D in field.bears:
-		if int(bear.get("state")) == 4 and bear.position.y < -0.45:
+		if int(bear.get("state")) == 4 and bear.position.y < -0.35:
+			var body: Node3D = bear.get("_body") as Node3D
+			var side: float = 0.0
+			if body != null:
+				side = Vector2(body.position.x, body.position.z).length()
+			if side > 0.55:
+				return true
+	return false
+
+
+func _bear_flashing() -> bool:
+	for bear: Node3D in field.bears:
+		if float(bear.get("_flash")) > 0.08:
+			return true
+	return false
+
+
+func _facing_bear() -> bool:
+	var best: Node3D = null
+	var best_d: float = 8.0
+	for bear: Node3D in field.bears:
+		if not bool(bear.get("alive")):
+			continue
+		var dist: float = player.global_position.distance_to(bear.global_position)
+		if dist < best_d:
+			best_d = dist
+			best = bear
+	if best == null:
+		return false
+	var flat := Vector3(best.global_position.x - player.global_position.x, 0.0, best.global_position.z - player.global_position.z)
+	if flat.length_squared() < 0.0001:
+		return false
+	var desired: float = atan2(flat.x, flat.z)
+	return absf(wrapf(player.rotation.y - desired, -PI, PI)) < 0.22
+
+
+func _in_drop_zone() -> bool:
+	var zone: Vector3 = Config.MAP["drop_zone"]
+	var dx: float = player.global_position.x - zone.x
+	var dz: float = player.global_position.z - zone.z
+	var radius: float = float(Config.MAP["drop_radius"])
+	return dx * dx + dz * dz <= radius * radius
+
+
+func _pour_readable(drop: Node) -> bool:
+	if int(drop.get("_in_air")) < 1:
+		return false
+	for child: Node in drop.get_children():
+		var piece := child as Node3D
+		if piece == null or not piece.visible:
+			continue
+		if str(piece.name).begins_with("Pour_") and piece.global_position.y > 1.15:
 			return true
 	return false
 

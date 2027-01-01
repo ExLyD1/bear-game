@@ -14,6 +14,7 @@ var _live: PackedByteArray = PackedByteArray()
 var _flying: PackedByteArray = PackedByteArray()
 var _fly_t: PackedFloat32Array = PackedFloat32Array()
 var _fly_from: PackedVector3Array = PackedVector3Array()
+var _burst_side: PackedVector3Array = PackedVector3Array()
 var _rng := RandomNumberGenerator.new()
 var _cursor: int = 0
 var _arrivals: int = 0
@@ -81,10 +82,8 @@ func step(delta: float) -> void:
 			vel.y -= gravity * delta
 			piece.global_position += vel * delta
 			# Bow the fountain off the hunter so the steaks leave the corpse in view.
-			if _has_hunter and _age[i] < 0.20:
-				var away := Vector3(piece.global_position.x - _hunter_at.x, 0.0, piece.global_position.z - _hunter_at.z)
-				if away.length() > 0.05:
-					piece.global_position += away.normalized() * float(Config.CARRY["burst_bow"]) * delta
+			if _has_hunter and _age[i] < 0.28 and _burst_side[i].length_squared() > 0.01:
+				piece.global_position += _burst_side[i] * float(Config.CARRY["burst_bow"]) * delta
 			piece.rotation.x = float(Config.CARRY["rest_tilt"])
 			piece.rotation.y += delta * spin
 			piece.rotation.z = sin(_age[i] * 12.0) * tumble * 0.35 * (1.0 - float(_bounces[i]) * 0.7)
@@ -149,7 +148,7 @@ func _on_bear_died(pos: Vector3) -> void:
 		var g: float = float(Config.CARRY["gravity"])
 		var air: float = (up + sqrt(up * up + 2.0 * g * float(Config.CARRY["spawn_y"]))) / g
 		var vel := Vector3((land.x - start.x) / air, up, (land.z - start.z) / air)
-		_burst(start, vel)
+		_burst(start, vel, side_dir * side_sign)
 
 
 func _build_pool() -> void:
@@ -164,6 +163,7 @@ func _build_pool() -> void:
 	_flying.resize(count)
 	_fly_t.resize(count)
 	_fly_from.resize(count)
+	_burst_side.resize(count)
 	var meat_scale: float = float(Config.CARRY["piece_scale"])
 	for i: int in count:
 		var piece: MeshInstance3D = Steak.make("Meat_%d" % i, meat_scale)
@@ -306,7 +306,7 @@ func begin_pickups(from: Vector3, room: int) -> int:
 	return started
 
 
-func _burst(pos: Vector3, vel: Vector3) -> void:
+func _burst(pos: Vector3, vel: Vector3, side: Vector3 = Vector3.ZERO) -> void:
 	var i: int = _cursor
 	_cursor = (_cursor + 1) % pieces.size()
 	if _live[i] == 1:
@@ -319,6 +319,7 @@ func _burst(pos: Vector3, vel: Vector3) -> void:
 	piece.rotation = Vector3(float(Config.CARRY["rest_tilt"]), _rng.randf() * TAU, 0.0)
 	_place_shadow(i, piece)
 	_fly_from[i] = piece.global_position
+	_burst_side[i] = side.normalized() if side.length_squared() > 0.01 else Vector3.ZERO
 	_vel[i] = vel
 	_age[i] = 0.0
 	_bounces[i] = 0

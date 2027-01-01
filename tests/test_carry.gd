@@ -104,6 +104,11 @@ func test_a_landing_squashes_the_stack() -> void:
 	assert_float(piece.scale.y).is_less(float(Config.CARRY["stack_scale"]))
 
 
+func test_stacked_steaks_stand_taller_than_one_cut() -> void:
+	# meat.glb is 0.34 m thick. A tighter gap turns the tower into one striped column.
+	assert_float(float(Config.CARRY["stack_piece_h"])).is_greater(0.40)
+
+
 func test_the_first_steak_sits_on_the_pack() -> void:
 	# The shelf in tools/blender/make_hunter.py is 1.30 up and 0.40 behind.
 	var visual: float = float(Config.PLAYER["visual_scale"])
