@@ -270,7 +270,6 @@ func _step_death(delta: float) -> void:
 	position.y = -float(Config.BEARS["sink_depth"]) * down * down
 	var thrown: float = 1.0 - (1.0 - minf(t * 3.0, 1.0)) * (1.0 - minf(t * 3.0, 1.0))
 	_set_body_offset(_recoil_dir * float(Config.BEARS["death_knock"]) * thrown)
-	size *= lerpf(1.0, 0.3, down)
 	scale = Vector3(size, size, size)
 	if t >= 1.0:
 		visible = false

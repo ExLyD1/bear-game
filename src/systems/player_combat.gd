@@ -54,7 +54,7 @@ func step(delta: float) -> void:
 		return
 	if _pack_still_closing(target):
 		_pack_wait += delta
-		if _pack_wait < 0.40:
+		if _pack_wait < 0.70:
 			return
 	_pack_wait = 0.0
 	_begin_swing(target, delta)
@@ -118,7 +118,7 @@ func _pack_still_closing(target: Node3D) -> bool:
 		others += 1
 		if dist <= radius:
 			ready += 1
-	return others > 0 and ready == 0
+	return others > 0 and ready < 1
 
 
 func _hunter_in_field() -> bool:

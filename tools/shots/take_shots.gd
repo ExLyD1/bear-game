@@ -71,7 +71,7 @@ func _run() -> void:
 
 
 func _live() -> void:
-	await _frames(90)
+	await _frames(150)
 	await _shot("first_second")
 	driving = true
 	await _frames(75)
@@ -87,8 +87,8 @@ func _live() -> void:
 	await _shot("bear_death")
 	await _frames(10)
 	await _shot("meat_drop")
-	await _until(func() -> bool: return int(carry.get("carried")) >= 1)
-	await _frames(2)
+	await _until(func() -> bool: return int(pool.call("flying_count")) >= 1)
+	await _frames(10)
 	await _shot("meat_pickup")
 	var seen: int = swings
 	await _until(func() -> bool: return swings > seen)

@@ -193,7 +193,7 @@ func _play_core() -> void:
 		_trip_started_s = -1.0
 		_was_carrying = false
 	var meat: Vector3 = _nearest_meat()
-	if meat.y > -100.0 and player.global_position.distance_to(meat) < 4.0:
+	if meat.y > -100.0 and player.global_position.distance_to(meat) < 14.0:
 		# Let the burst land, then walk only close enough for the magnet.
 		if elapsed - _last_kill_s < 0.5 or Vector2(meat.x - player.global_position.x, meat.z - player.global_position.z).length() < float(Config.CARRY["magnet"]) * 0.7:
 			_release_move()
@@ -284,9 +284,9 @@ func _hunt() -> void:
 			best = bear
 	if best == null:
 		return
-	# Walk into the pack. Stop only once the hunter is among the bears, not on the field lip.
-	var in_field: bool = player.global_position.z <= float(Config.MAP["field_a_max_z"]) - 1.2
-	if in_field and best_d <= 1.7:
+	# Stand off the pack so the swing reads, and stay inside the field.
+	var in_field: bool = player.global_position.z <= float(Config.MAP["field_a_max_z"]) - 0.6
+	if in_field and best_d <= float(Config.BEARS["approach_stop"]) - 0.15:
 		return
 	var goal: Vector3 = _through_gate(best.global_position)
 	var delta_pos: Vector3 = goal - player.global_position

@@ -28,9 +28,9 @@ const PLAYER: Dictionary = {
 ## All values are M0 placeholders, framing is verified on a phone in portrait.
 ## Geometry is self-consistent: atan(height / distance_behind) ~= pitch_deg.
 const CAMERA: Dictionary = {
-	"distance_behind": 7.5,       # m, horizontal offset behind the player on +Z (forward is -Z)
-	"height": 7.1,                # m, vertical offset above the player
-	"pitch_deg": 43.5,            # degrees below the horizon (rig applies it as -X rotation)
+	"distance_behind": 8.0,       # m, horizontal offset behind the player on +Z (forward is -Z)
+	"height": 6.6,                # m, vertical offset above the player
+	"pitch_deg": 39.5,            # degrees below the horizon (rig applies it as -X rotation)
 	"follow_lerp_weight": 8.0,    # 1/s, exponential smoothing: 1.0 - exp(-weight * delta)
 	"fov": 55.0,                  # degrees, horizontal because the rig keeps width (SPEC 7)
 	"look_height": 1.6,           # m above the feet, so the hunt sits nearer the middle of the screen
@@ -48,7 +48,7 @@ const MAP: Dictionary = {
 	"camp_min_z": -5.0,
 	"camp_max_z": 6.0,
 	"gate_width": 4.0,
-	"player_start": Vector3(0.0, 0.0, -3.0),
+	"player_start": Vector3(0.0, 0.0, -4.4),
 	"drop_zone": Vector3(0.0, 0.0, 0.0),
 	"drop_radius": 1.5,
 	"fire_1": Vector3(-2.0, 0.0, -2.2),
@@ -61,8 +61,8 @@ const MAP: Dictionary = {
 	"wall_inset": 16.0,
 	"field_a_min_x": -8.0,
 	"field_a_max_x": 8.0,
-	"field_a_min_z": -28.0,
-	"field_a_max_z": -18.0,
+	"field_a_min_z": -31.0,
+	"field_a_max_z": -21.0,
 	"bear_look_range": 6.5,
 	"pine_count": 72,
 	"rock_count": 18,
@@ -126,7 +126,7 @@ const BEARS: Dictionary = {
 	"respawn_min": 6.0,
 	"respawn_max": 8.0,
 	"giant_respawn": 25.0,
-	"separation": 2.35,
+	"separation": 2.55,
 	"player_gap": 2.05,
 	"spawn_gap": 1.9,
 	"turn_speed": 3.2,
@@ -158,8 +158,8 @@ const BEARS: Dictionary = {
 	"fight_range": 3.6,
 	"flank_deg": 35.0,
 	"fight_turn": 7.0,
-	"approach_speed": 4.0,
-	"approach_stop": 2.35,
+	"approach_speed": 3.2,
+	"approach_stop": 2.70,
 	"pair_spread": 1.95,
 	"wander_min": 2.5,
 	"wander_max": 5.0,
@@ -179,7 +179,7 @@ const BEARS: Dictionary = {
 	"rest_max": 2.5,
 	"home_bias": 0.55,            # pull of wander targets toward the middle of the field
 	"death_knock": 1.05,
-	"body_scale": 0.75,
+	"body_scale": 0.68,
 	"depth_weight": 1.0,
 	"group_size": 3,
 	"shove_speed": 6.0,           # m/s a bear gives way when the hunter walks into it
@@ -191,8 +191,8 @@ const BEARS: Dictionary = {
 const COMBAT: Dictionary = {
 	"swing_interval": 0.5,
 	"damage_at": 0.18,
-	"start_range": 2.4,
-	"hit_radius": 3.25,
+	"start_range": 2.9,
+	"hit_radius": 3.55,
 	"hit_arc_deg": 200.0,
 	"face_speed": 18.0,           # rad/s, yaw toward the bear while a swing is live
 	"rest_when_full": true,       # no new swings while the stack is full
@@ -242,7 +242,7 @@ const CARRY: Dictionary = {
 	"start_capacity": 5,
 	"magnet": 1.6,
 	"collect_after": 0.35,
-	"flight": 0.42,
+	"flight": 0.55,
 	"lifetime": 60.0,
 	"loose_limit": 120,
 	"pop_up_min": 9.0,
@@ -250,14 +250,14 @@ const CARRY: Dictionary = {
 	"pop_side_min": 1.6,
 	"pop_side_max": 2.2,
 	"gravity": 30.0,
-	"piece_scale": 1.0,
+	"piece_scale": 1.15,
 	"spawn_y": 0.9,
 	"rest_y": 0.02,
 	"bounce": 0.4,
 	"slide": 0.5,
 	"spin": 9.0,
 	"fade_time": 0.6,
-	"flight_arc": 1.5,
+	"flight_arc": 2.1,
 	"tag_height": 3.3,
 	"tag_bob": 0.08,
 	"tag_bob_speed": 3.4,
@@ -288,7 +288,7 @@ const CARRY: Dictionary = {
 	"stack_tall_from": 20,        # above this the tower grows toward stack_tall_max at 50
 	"tag_fall": 3.0,              # 1/s, how quickly the tag follows a shrinking tower
 	"land_near": 1.15,            # m from the corpse toward the hunter, inside the magnet
-	"meat_glow": 0.35,
+	"meat_glow": 0.7,
 	"stack_chunky": 6,            # pieces kept at full thickness
 	"stack_thin": 0.62,           # thickness share of the pieces above them
 	"stack_wide_max": 1.25,       # extra width of a 50-piece tower
@@ -299,18 +299,18 @@ const CARRY: Dictionary = {
 ## M4 — raw -> cooked timers, rack stock.
 const COOKING: Dictionary = {
 	"raw_limit": 40,
-	"deposit_slow": 0.48,
-	"deposit_fast": 0.16,
+	"deposit_slow": 0.12,
+	"deposit_fast": 0.04,
 	"deposit_flight": 0.36,
 	"deposit_arc": 1.2,
 	"deposit_pool": 16,
 	"rack_shown": 40,
-	"rack_piece_scale": 0.82,
+	"rack_piece_scale": 0.58,
 	"rack_offset_x": -1.30,
 	"rack_y": 0.46,
 	"rack_z": -0.20,
 	"rack_cols": 3,
-	"rack_col_gap": 0.34,
+	"rack_col_gap": 0.38,
 	"pour_y": 0.9,
 	"standin_keep": 4,            # raw pieces that stay on the tray between trips
 	"standin_cook": 1.6,          # s per extra raw piece until F4.1 cooking

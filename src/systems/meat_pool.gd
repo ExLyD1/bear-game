@@ -61,6 +61,8 @@ func step(delta: float) -> void:
 			piece.global_position = pos
 			piece.rotation.z = 0.0
 			piece.rotation.y += delta * spin
+			var fly_scale: float = meat_scale * 1.45
+			piece.scale = Vector3(fly_scale, fly_scale, fly_scale)
 			if u >= 1.0:
 				_arrivals += 1
 				_hide(i)
@@ -123,7 +125,8 @@ func _on_bear_died(pos: Vector3) -> void:
 			if from_hunter.length() > 0.2 and from_hunter.length() < 6.0:
 				var inward: Vector3 = from_hunter.normalized()
 				land = Vector3(_hunter_at.x, 0.0, _hunter_at.z) - inward * 1.15 + side_dir * float(Config.CARRY["land_side"]) * (share * 2.0 - 1.0)
-		var start: Vector3 = pos + Vector3(0.0, float(Config.CARRY["spawn_y"]), 0.0)
+		var burst_side: float = float(Config.CARRY["land_side"]) * (share * 2.0 - 1.0)
+		var start: Vector3 = pos + side_dir * burst_side + Vector3(0.0, float(Config.CARRY["spawn_y"]), 0.0)
 		var g: float = float(Config.CARRY["gravity"])
 		var air: float = (up + sqrt(up * up + 2.0 * g * float(Config.CARRY["spawn_y"]))) / g
 		var vel := Vector3((land.x - start.x) / air, up, (land.z - start.z) / air)
