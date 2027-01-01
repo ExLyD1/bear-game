@@ -83,6 +83,11 @@ func _live() -> void:
 	await _shot("bear_hit")
 	await _until(func() -> bool: return kills >= 1)
 	await _until(func() -> bool: return bool(pool.call("burst_airborne")) and not _bear_flashing())
+	# A few frames later the fountain has left the corpse. Waiting for the whole clear missed the burst.
+	for _i: int in 8:
+		if bool(pool.call("steaks_clear_of_bears")):
+			break
+		await process_frame
 	await _shot("meat_drop")
 	await _until(func() -> bool: return _bear_half_sunk())
 	await _shot("bear_death")
