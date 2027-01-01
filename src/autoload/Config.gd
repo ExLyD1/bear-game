@@ -61,8 +61,8 @@ const MAP: Dictionary = {
 	"wall_inset": 16.0,
 	"field_a_min_x": -8.0,
 	"field_a_max_x": 8.0,
-	"field_a_min_z": -31.0,
-	"field_a_max_z": -21.0,
+	"field_a_min_z": -34.0,
+	"field_a_max_z": -24.0,
 	"bear_look_range": 6.5,
 	"pine_count": 72,
 	"rock_count": 18,
@@ -305,7 +305,7 @@ const CARRY: Dictionary = {
 ## M4 — raw -> cooked timers, rack stock.
 const COOKING: Dictionary = {
 	"raw_limit": 40,
-	"deposit_slow": 0.12,
+	"deposit_slow": 0.18,
 	"deposit_fast": 0.04,
 	"deposit_flight": 0.36,
 	"deposit_arc": 1.2,
@@ -329,7 +329,7 @@ const COOKING: Dictionary = {
 	"flare_grow": 0.6,
 	"flame_outer": "#ff7a1f",
 	"flame_inner": "#ffd04a",
-	"deposit_total": 2.6,         # s a full stack takes to pour, within the slow and fast limits
+	"deposit_total": 3.2,         # s a full stack takes to pour, within the slow and fast limits
 	"hop_time": 0.25,
 	"hop_height": 0.8,
 	"rack_gap": 0.22,             # m between raw pieces on the tray
