@@ -138,3 +138,4 @@ One line each: date, decision, reason.
 - 2027-01-01, hidden pooled steaks drop their mesh layers and park at y -40, because the software renderer still drew imported meat after the node was marked invisible. The pickup still waits until a steak is in the air.
 - 2027-01-01, a hidden steak is parked before its mesh is hidden, because moving it afterwards left the last field transform on screen.
 - 2027-01-01, hidden steaks stay drawable and park at y -40, because the software renderer kept drawing imported meat after visibility was turned off. Gameplay still reads piece.visible.
+- 2027-01-01, a hidden steak drops its mesh, because the software renderer kept drawing imported meat after visibility changes and underground parking. The mesh is restored when the steak is shown again.

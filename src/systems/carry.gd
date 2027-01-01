@@ -146,8 +146,8 @@ func _build_stack() -> void:
 	for i: int in int(Config.CARRY["stack_drawn"]):
 		var piece: Node3D = packed.instantiate() as Node3D
 		piece.name = "Stack_%d" % i
-		_set_shown(piece, false)
 		add_child(piece)
+		_set_shown(piece, false)
 		_stack.append(piece)
 		_yaw.append(0.0 if i == 0 else rng.randf_range(-turn, turn))
 
@@ -216,15 +216,20 @@ func _update_stack(delta: float) -> void:
 		piece.rotation.y = facing + _yaw[i]
 
 
-## Gameplay reads piece.visible. The imported mesh stays drawable and parks
-## underground, because the software renderer can keep a hidden steak on screen.
+## Drop the mesh when a steak is hidden. The software renderer can keep drawing
+## an imported steak after visibility is turned off.
 func _set_shown(piece: Node3D, shown: bool) -> void:
 	piece.visible = shown
-	for child: Node in piece.find_children("*", "", true, false):
-		if child is Node3D:
-			(child as Node3D).visible = true
-		if child is GeometryInstance3D:
-			(child as GeometryInstance3D).layers = 1
+	for child: Node in piece.find_children("*", "MeshInstance3D", true, false):
+		var mesh: MeshInstance3D = child as MeshInstance3D
+		mesh.visible = shown
+		if shown:
+			if mesh.mesh == null and mesh.has_meta("held_mesh"):
+				mesh.mesh = mesh.get_meta("held_mesh") as Mesh
+		else:
+			if mesh.mesh != null:
+				mesh.set_meta("held_mesh", mesh.mesh)
+			mesh.mesh = null
 	if not shown:
 		piece.position = Vector3(0.0, float(Config.CARRY["hide_y"]), 0.0)
 
