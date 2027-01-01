@@ -73,12 +73,17 @@ func _build_pool() -> void:
 	_fly_from.resize(count)
 	_flying.resize(count)
 	var meat_scale: float = float(Config.CARRY["piece_scale"])
+	var source: Node3D = packed.instantiate() as Node3D
+	var source_mesh: MeshInstance3D = source.find_children("*", "MeshInstance3D", true, false)[0] as MeshInstance3D
+	var steak: Mesh = source_mesh.mesh
+	source.free()
 	for i: int in count:
-		var piece: Node3D = packed.instantiate() as Node3D
+		var piece := MeshInstance3D.new()
 		piece.name = "Pour_%d" % i
+		piece.mesh = steak
 		piece.scale = Vector3(meat_scale, meat_scale, meat_scale)
+		piece.visible = false
 		add_child(piece)
-		_set_shown(piece, false)
 		_bits.append(piece)
 		_flying[i] = 0
 
@@ -91,7 +96,7 @@ func _launch(from: Vector3) -> void:
 		_in_air += 1
 		_fly_t[i] = 0.0
 		_fly_from[i] = from - Vector3(0.0, float(Config.CARRY["stack_piece_h"]), 0.0)
-		_set_shown(_bits[i], true)
+		_bits[i].visible = true
 		_bits[i].global_position = _fly_from[i]
 		return
 	# Pool is busy: the piece still counts, it just skips the arc.
@@ -117,25 +122,9 @@ func _step_flights(delta: float) -> void:
 		if u >= 1.0:
 			_flying[i] = 0
 			_in_air -= 1
-			_set_shown(_bits[i], false)
+			_bits[i].visible = false
 			_fire.call("add_raw")
 			_fire.call("flare")
 			Events.meat_deposited.emit(1)
 
 
-## Drop the mesh when a steak is hidden. The software renderer can keep drawing
-## an imported steak after visibility is turned off.
-func _set_shown(piece: Node3D, shown: bool) -> void:
-	piece.visible = shown
-	for child: Node in piece.find_children("*", "MeshInstance3D", true, false):
-		var mesh: MeshInstance3D = child as MeshInstance3D
-		mesh.visible = shown
-		if shown:
-			if mesh.mesh == null and mesh.has_meta("held_mesh"):
-				mesh.mesh = mesh.get_meta("held_mesh") as Mesh
-		else:
-			if mesh.mesh != null:
-				mesh.set_meta("held_mesh", mesh.mesh)
-			mesh.mesh = null
-	if not shown:
-		piece.position = Vector3(0.0, float(Config.CARRY["hide_y"]), 0.0)
