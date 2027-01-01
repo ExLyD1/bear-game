@@ -34,6 +34,7 @@ const CAMERA: Dictionary = {
 	"follow_lerp_weight": 8.0,    # 1/s, exponential smoothing: 1.0 - exp(-weight * delta)
 	"fov": 55.0,                  # degrees, horizontal because the rig keeps width (SPEC 7)
 	"look_height": 1.05,          # m above the feet, so the hunt sits nearer the middle of the screen
+	"look_lift": 2.60,            # m the look point rises with a full tower, so 50 and FULL stay on 16:9
 	"stack_zoom": 0.55,
 	"arena_zoom": 1.30,           # framing scale in the giant's arena
 	"hit_nudge": 0.05,            # m, camera kick when a bear is hit
@@ -310,6 +311,7 @@ const CARRY: Dictionary = {
 	"stack_tilt": -0.58,          # rad each stacked steak leans, so the red cut faces the camera
 	"stack_piece_lag": 0.28,      # higher pieces use a softer spring, so the tower curves
 	"bear_clear": 1.70,           # m a steak stays off a bear, past the body
+	"path_clear": 4.0,            # m a leftover sits north of the field edge once the hunter walks home
 }
 
 ## M4 — raw -> cooked timers, rack stock.

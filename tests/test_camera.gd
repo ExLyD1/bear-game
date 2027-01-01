@@ -48,3 +48,21 @@ func test_zoom_follows_the_height_of_the_tower() -> void:
 	assert_float(camera.stack_ratio).is_equal(0.0)
 	Events.stack_changed.emit(50, 50)
 	assert_float(camera.stack_ratio).is_equal(1.0)
+
+
+func test_a_tall_tower_raises_the_look_point() -> void:
+	var camera: Camera3D = _camera()
+	camera.in_arena = false
+	camera.stack_ratio = 1.0
+	camera._placed = false
+	camera._process(0.5)
+	var look: float = float(Config.CAMERA["look_height"]) + float(Config.CAMERA["look_lift"])
+	var zoom: float = 1.0 + float(Config.CAMERA["stack_zoom"])
+	var expected := Vector3(
+		0.0,
+		look + float(Config.CAMERA["height"]) * zoom,
+		float(Config.CAMERA["distance_behind"]) * zoom
+	).length()
+	var after: float = camera.global_position.distance_to(camera.get_parent().global_position)
+	assert_float(after).is_equal_approx(expected, 0.05)
+	assert_float(float(Config.CAMERA["look_lift"])).is_greater(2.0)

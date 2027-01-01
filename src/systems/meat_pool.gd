@@ -162,8 +162,17 @@ func _clear_spot(at: Vector3) -> Vector3:
 	return best
 
 
+func _field_south() -> float:
+	var edge: float = float(Config.MAP["field_a_max_z"])
+	# While the hunter is still in the field, leftovers stay near the kill.
+	# Once the hunter walks home, leftovers sit deeper so the path stays clear.
+	if _has_hunter and _hunter_at.z > edge:
+		return edge - float(Config.CARRY["path_clear"])
+	return edge - 1.4
+
+
 func _keep_in_field(piece: Node3D) -> void:
-	var south: float = float(Config.MAP["field_a_max_z"]) - 1.4
+	var south: float = _field_south()
 	if piece.global_position.z > south and piece.global_position.z < -5.4:
 		piece.global_position.z = south
 
@@ -184,7 +193,7 @@ func _keep_in_magnet(piece: Node3D) -> void:
 func _hold_in_play(at: Vector3) -> Vector3:
 	var held: Vector3 = at
 	# Keep a field steak off the path home. Camera-side shoves were parking leftovers on the gate road.
-	var south: float = float(Config.MAP["field_a_max_z"]) - 1.4
+	var south: float = _field_south()
 	# Field leftovers stay in the field. The gate road is not a meat shelf.
 	if held.z > south and held.z < -5.4:
 		held.z = south

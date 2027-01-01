@@ -47,6 +47,8 @@ var in_arena: bool = false
 
 var _base_offset: Vector3 = Vector3.ZERO
 var _look_height: float = 0.0
+var _look_lift: float = 0.0
+var _look: float = 0.0
 var _zoom: float = 1.0
 var _stack_zoom: float = 0.15
 var _arena_zoom: float = 1.3
@@ -107,6 +109,8 @@ func _cache_config() -> void:
 
 	_base_offset = Vector3(0.0, height, distance_behind)
 	_look_height = float(Config.CAMERA["look_height"])
+	_look_lift = float(Config.CAMERA["look_lift"])
+	_look = _look_height
 	_offset = _base_offset
 	# Negative X rotation tilts the lens downward by pitch_deg. Yaw and roll are 0
 	# and stay 0 forever — that is what makes the framing fixed.
@@ -118,20 +122,27 @@ func _cache_config() -> void:
 ## camera from the tick rate, so it has to run on every drawn frame.
 func _process(delta: float) -> void:
 	var target_zoom: float = 1.0 + clampf(stack_ratio, 0.0, 1.0) * _stack_zoom
+	var target_look: float = _look_height
 	if in_arena:
 		target_zoom = _arena_zoom
+	else:
+		# A tall tower needs the frame to rise, or the top and FULL leave the 16:9 picture.
+		target_look += _look_lift * clampf(stack_ratio, 0.0, 1.0)
 	var t: float = 1.0 - exp(-_follow_weight * delta)
 	_zoom = lerpf(_zoom, target_zoom, t)
+	_look = lerpf(_look, target_look, t)
 	_offset = _base_offset * _zoom
 	# The offset is world-space, added to the target's position only. The target's
 	# basis is never consulted, so the player's yaw cannot reach the camera.
-	var anchor: Vector3 = _target.global_position + Vector3(0.0, _look_height, 0.0)
+	var anchor: Vector3 = _target.global_position + Vector3(0.0, _look, 0.0)
 	var desired: Vector3 = anchor + _offset
 
 	if not _placed:
 		_placed = true
 		_zoom = target_zoom
+		_look = target_look
 		_offset = _base_offset * _zoom
+		anchor = _target.global_position + Vector3(0.0, _look, 0.0)
 		global_position = anchor + _offset
 		global_rotation = _fixed_rotation
 		return
