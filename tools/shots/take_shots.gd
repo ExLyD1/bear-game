@@ -77,7 +77,7 @@ func _live() -> void:
 	await _frames(75)
 	await _sheet("hunter_walk")
 	await _until(func() -> bool: return swings >= 1)
-	await _frames(int(round(float(Config.COMBAT["swing_interval"]) * 0.42 * 60.0)))
+	await _frames(int(round(float(Config.COMBAT["damage_at"]) * 60.0)))
 	await _shot("mid_swing")
 	await _until(func() -> bool: return hits >= 1)
 	await _frames(2)

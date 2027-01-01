@@ -119,6 +119,9 @@ func test_the_first_steak_sits_on_the_pack() -> void:
 	var first: Node3D = carry.get_node("Stack_0") as Node3D
 	assert_bool(first.visible).is_true()
 	assert_float(first.global_position.y).is_equal_approx(float(Config.CARRY["stack_base"]), 0.15)
+	var shelf: Vector3 = player.shelf_position()
+	var side: float = first.global_position.distance_to(Vector3(shelf.x, first.global_position.y, shelf.z))
+	assert_float(side).is_equal_approx(float(Config.CARRY["stack_side"]), 0.08)
 
 
 func test_running_bends_the_top_and_keeps_the_base_on_the_pack() -> void:
@@ -135,10 +138,11 @@ func test_running_bends_the_top_and_keeps_the_base_on_the_pack() -> void:
 		player.global_position.x += 4.5 / 60.0
 		carry.step(1.0 / 60.0)
 	var shelf: Vector3 = player.shelf_position()
+	var side: Vector3 = player.global_transform.basis.x * float(Config.CARRY["stack_side"])
 	var base: Node3D = carry.get_node("Stack_0") as Node3D
 	var top: Node3D = carry.get_node("Stack_4") as Node3D
-	assert_float(base.global_position.distance_to(shelf)).is_less(0.01)
-	assert_float(top.global_position.x).is_less(shelf.x - 0.1)
+	assert_float(base.global_position.distance_to(shelf + side)).is_less(0.01)
+	assert_float(top.global_position.x).is_less(base.global_position.x - 0.1)
 	var tag: Label3D = carry.get_node("CarryTag") as Label3D
 	var slot: Vector3 = carry.stack_top()
 	assert_float(tag.global_position.x).is_equal_approx(slot.x + float(Config.CARRY["tag_side"]), 0.01)

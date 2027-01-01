@@ -3,7 +3,7 @@
 One line is one feature and at least one commit with its ID in square brackets. Tick a box only when
 `python3 tools/gate.py fast` is green and you saw the feature work. Details are in SPEC.md.
 
-**Next step:** F3.5 is not done. The last critic failed. Live stills after the retune still show the spear sweeping beside the bear and pickup steaks over the hunter. Fix those, retake shots, then ask a new critic.
+**Next step:** F3.5 is not done. The strike now lands at the damage frame and the stack sits beside the hunter. Later trips still leave 3 to 4 steaks. Clear those leftovers, retake full shots, then ask a new critic.
 
 ## Phase 0: Foundation
 - [x] F0.1 `tools/setup.sh` installs the whole toolchain into `.toolchain/` (section 5)

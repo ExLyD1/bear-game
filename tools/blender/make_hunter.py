@@ -127,8 +127,8 @@ def body(lean=0.0, twist=0.0, lift=0.0, lunge=0.0):
 
 def legs(left, right):
     # Outward swing so the boots show beside the shortened coat from the high camera.
-    turn(pose["leg_l"], rz(0.48 * left) @ rx(-left))
-    turn(pose["leg_r"], rz(-0.48 * right) @ rx(-right))
+    turn(pose["leg_l"], rz(0.62 * left) @ rx(-left))
+    turn(pose["leg_r"], rz(-0.62 * right) @ rx(-right))
 
 
 def arm_to(name, direction, rot):
@@ -167,7 +167,7 @@ def idle(t: float) -> None:
 def stride(t: float, lean: float):
     s = sine(t)
     rot = body(lean=lean, twist=0.50 * s, lift=0.28 * abs(sine(t + 0.25)))
-    legs(2.45 * s, -2.45 * s)
+    legs(2.85 * s, -2.85 * s)
     return rot, s
 
 
@@ -178,15 +178,16 @@ def run(t: float) -> None:
 
 
 # t, lean, twist, lunge, lift, hand yaw, hand pitch, spear yaw, spear pitch, slide, stride
-# Contact keeps the spear across the view. A forward thrust foreshortens from the high camera.
+# Contact lands at Config.COMBAT damage_at, with the blade toward the bear.
+# Clip time = damage_at / swing_interval = 0.18 / 0.62.
 KEYS = [
     (0.00, 0.00, 0.00, 0.00, 0.00, 135, -60, 25, 30, 0.00, 0.00),
-    (0.14, -0.10, 0.55, -0.05, 0.06, 80, 42, 115, 62, -0.05, -0.32),   # windup, spear high and out
-    (0.18, -0.10, 0.58, -0.06, 0.06, 84, 44, 118, 64, -0.05, -0.34),   # hold
-    (0.36, 0.14, -0.32, 0.14, 0.00, -20, 2, -90, 6, 0.18, 0.48),       # contact, spear flat across the view
-    (0.52, 0.12, -0.46, 0.08, 0.00, -36, 0, -112, 4, 0.08, 0.52),      # follow-through, shaft across the other side
-    (0.66, 0.08, -0.38, 0.06, 0.00, -28, 0, -104, 6, 0.00, 0.42),      # hold
-    (0.84, 0.04, -0.12, 0.03, 0.00, 40, -28, 5, 20, 0.00, 0.15),
+    (0.12, -0.10, 0.55, -0.05, 0.06, 80, 42, 115, 62, -0.05, -0.32),   # windup, spear high and out
+    (0.16, -0.10, 0.58, -0.06, 0.06, 84, 44, 118, 64, -0.05, -0.34),   # hold
+    (0.29, 0.14, -0.32, 0.14, 0.00, -20, 2, -90, 6, 0.18, 0.48),       # contact, blade on the bear
+    (0.42, 0.12, -0.46, 0.08, 0.00, -36, 0, -112, 4, 0.08, 0.52),      # follow-through
+    (0.58, 0.08, -0.38, 0.06, 0.00, -28, 0, -104, 6, 0.00, 0.42),      # hold
+    (0.80, 0.04, -0.08, 0.03, 0.00, 40, -28, 5, 20, 0.00, 0.15),
     (1.00, 0.00, 0.00, 0.00, 0.00, 135, -60, 25, 30, 0.00, 0.00),
 ]
 

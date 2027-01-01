@@ -133,6 +133,8 @@ func _meat_waiting() -> bool:
 		return false
 	if int(carry.get("carried")) >= GameState.capacity:
 		return false
+	if int(pool.call("flying_count")) > 0:
+		return true
 	return bool(pool.call("settled_near", _player.global_position, float(Config.CARRY["collect_hold"])))
 
 

@@ -181,7 +181,10 @@ func _height(i: int) -> float:
 func _slot(i: int) -> Vector3:
 	var height: float = _height(i)
 	var bend: float = height * (0.5 + 0.5 * float(i) / float(maxi(_drawn_count(), 1)))
-	return _base + _lean * bend + Vector3(0.0, height, 0.0)
+	var side := Vector3.ZERO
+	if _player != null:
+		side = _player.global_transform.basis.x * float(Config.CARRY["stack_side"])
+	return _base + _lean * bend + Vector3(0.0, height, 0.0) + side
 
 
 func _update_stack(delta: float) -> void:

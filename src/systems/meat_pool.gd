@@ -91,6 +91,7 @@ func step(delta: float) -> void:
 					vel = Vector3.ZERO
 					_bounces[i] = 2
 					piece.rotation.z = 0.0
+					piece.rotation.x = float(Config.CARRY["rest_tilt"])
 			_vel[i] = vel
 		var shown: float = meat_scale
 		if _age[i] < pop_time:

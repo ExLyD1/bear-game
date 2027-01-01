@@ -167,7 +167,7 @@ const BEARS: Dictionary = {
 	"recoil": 0.4,
 	"recoil_time": 0.3,
 	"clip_blend": 0.1,
-	"death_pop": 0.32,
+	"death_pop": 0.10,
 	"death_pop_time": 0.2,
 	"death_sink_from": 0.62,
 	"puff_speed": 3.2,
@@ -274,7 +274,7 @@ const CARRY: Dictionary = {
 	"stack_squash": 0.82,
 	"stack_squash_time": 0.12,
 	"stack_yaw": 0.35,
-	"stack_scale": 1.72,
+	"stack_scale": 1.42,
 	"stack_tall_max": 1.6,
 	"fan_deg": 40.0,
 	"burst_pop_time": 0.12,
@@ -297,10 +297,12 @@ const CARRY: Dictionary = {
 	"burst_off": 1.75,            # m the fountain starts off the corpse
 	"hide_y": -40.0,              # m parked below the snow when a pooled steak is hidden
 	"tag_side": 0.38,             # m beside the tower so the tag belongs to the hunter
-	"fly_scale": 1.22,            # flying steaks stay readable without covering the hunter
+	"fly_scale": 1.08,            # flying steaks stay readable without covering the hunter
+	"stack_side": 0.72,           # m beside the hunter so the tower leaves the hood clear
+	"rest_tilt": 0.62,            # rad a settled steak leans, so the thick rim reads from the camera
 	"seek_meat": 48.0,            # m the bot walks to leftover steaks after a pour
 	"collect_hold": 4.0,          # m, no new swing while settled meat this close can still fit
-	"flight_side": 1.15,          # m the pickup arc bows away from the hunter
+	"flight_side": 1.85,          # m the pickup arc bows away from the hunter
 }
 
 ## M4 — raw -> cooked timers, rack stock.
