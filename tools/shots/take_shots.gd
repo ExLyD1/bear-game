@@ -192,12 +192,13 @@ func _frames(n: int) -> void:
 
 func _bear_half_sunk() -> bool:
 	for bear: Node3D in field.bears:
-		if int(bear.get("state")) == 4 and bear.position.y < -0.35:
+		if int(bear.get("state")) == 4 and bear.position.y < -0.35 and bear.position.y > -1.15:
 			var body: Node3D = bear.get("_body") as Node3D
-			var side: float = 0.0
-			if body != null:
-				side = Vector2(body.position.x, body.position.z).length()
-			if side > 0.55:
+			if body == null:
+				continue
+			var side: float = absf(body.global_position.x - player.global_position.x)
+			var toward_cam: float = body.global_position.z - player.global_position.z
+			if side > 0.85 and toward_cam > -0.4:
 				return true
 	return false
 

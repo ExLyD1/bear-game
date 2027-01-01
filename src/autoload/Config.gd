@@ -34,7 +34,7 @@ const CAMERA: Dictionary = {
 	"follow_lerp_weight": 8.0,    # 1/s, exponential smoothing: 1.0 - exp(-weight * delta)
 	"fov": 55.0,                  # degrees, horizontal because the rig keeps width (SPEC 7)
 	"look_height": 1.05,          # m above the feet, so the hunt sits nearer the middle of the screen
-	"stack_zoom": 0.28,
+	"stack_zoom": 0.55,
 	"arena_zoom": 1.30,           # framing scale in the giant's arena
 	"hit_nudge": 0.05,            # m, camera kick when a bear is hit
 	"zoom_from": 6,
@@ -295,6 +295,7 @@ const CARRY: Dictionary = {
 	"land_beside": 1.22,          # m beside the hunter, off the corpse and inside the magnet
 	"burst_off": 1.28,            # m the fountain starts beside the hunter, clear of the hood
 	"burst_bow": 0.7,             # m/s the fountain bows sideways, off the hunter's hood
+	"burst_cam": 0.42,            # m toward the camera, so the fountain stays in front of the hunter
 	"hide_y": -40.0,              # m parked below the snow when a pooled steak is hidden
 	"tag_side": 0.38,             # m beside the tower so the tag belongs to the hunter
 	"fly_scale": 0.86,            # flying steaks stay readable without covering the hunter

@@ -144,9 +144,10 @@ func _on_bear_died(pos: Vector3) -> void:
 		if _has_hunter:
 			var from_hunter := Vector3(_hunter_at.x - pos.x, 0.0, _hunter_at.z - pos.z)
 			if from_hunter.length() > 0.2 and from_hunter.length() < 6.0:
-				# Land on the camera's left and right, clear of the hunter's back.
-				land = Vector3(_hunter_at.x + float(Config.CARRY["land_beside"]) * side_sign, 0.0, _hunter_at.z - 0.35)
-				start = Vector3(_hunter_at.x + float(Config.CARRY["burst_off"]) * side_sign, float(Config.CARRY["spawn_y"]), pos.z)
+				# Camera sits on +Z. Start and land on that side so the fountain is not hidden behind the hunter.
+				var cam: float = float(Config.CARRY["burst_cam"])
+				land = Vector3(_hunter_at.x + float(Config.CARRY["land_beside"]) * side_sign, 0.0, _hunter_at.z + cam)
+				start = Vector3(_hunter_at.x + float(Config.CARRY["burst_off"]) * side_sign, float(Config.CARRY["spawn_y"]), _hunter_at.z + cam + 0.12)
 				side_dir = Vector3(side_sign, 0.0, 0.0)
 		var g: float = float(Config.CARRY["gravity"])
 		var air: float = (up + sqrt(up * up + 2.0 * g * float(Config.CARRY["spawn_y"]))) / g
@@ -254,7 +255,8 @@ func burst_airborne() -> bool:
 		var piece: Node3D = pieces[i]
 		var gap: float = Vector2(piece.global_position.x - _hunter_at.x, piece.global_position.z - _hunter_at.z).length()
 		var side: float = absf(piece.global_position.x - _hunter_at.x)
-		if piece.global_position.y > 1.05 and gap > 1.05 and side > 1.05:
+		var toward_cam: float = piece.global_position.z - _hunter_at.z
+		if piece.global_position.y > 1.05 and gap > 1.05 and side > 1.05 and toward_cam > 0.15:
 			high += 1
 	return high >= 1
 

@@ -277,11 +277,12 @@ func _step_death(delta: float) -> void:
 	var down: float = clampf((t - from) / (1.0 - from), 0.0, 1.0)
 	position.y = -float(Config.BEARS["sink_depth"]) * down
 	var thrown: float = 1.0 - (1.0 - minf(t * 3.0, 1.0)) * (1.0 - minf(t * 3.0, 1.0))
-	# Slide the body sideways so the sink stays in view beside the hunter.
-	var side := Vector3(-_recoil_dir.z, 0.0, _recoil_dir.x)
-	if side.length_squared() < 0.0001:
-		side = Vector3.RIGHT
-	_set_body_offset(side.normalized() * float(Config.BEARS["death_knock"]) * thrown)
+	# Slide toward the camera and to the side the bear already occupies, so the sink stays in view.
+	var side_x: float = 1.0
+	if player != null and global_position.x < player.global_position.x:
+		side_x = -1.0
+	var knock := Vector3(side_x, 0.0, 0.45).normalized()
+	_set_body_offset(knock * float(Config.BEARS["death_knock"]) * thrown)
 	scale = Vector3(size, size, size)
 	if t >= 1.0:
 		visible = false

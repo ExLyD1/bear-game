@@ -41,6 +41,8 @@ func test_death_sinks_before_the_bear_hides() -> void:
 	bear.step(0.55, field.bears)
 	assert_float(bear.position.y).is_less(-0.1)
 	assert_bool(bear.visible).is_true()
+	var body: Node3D = bear.get_child(0) as Node3D
+	assert_float(Vector2(body.position.x, body.position.z).length()).is_greater(0.8)
 	bear.step(0.30, field.bears)
 	assert_bool(bear.visible).is_false()
 	assert_int(bear.state).is_equal(bear.State.DEAD)
