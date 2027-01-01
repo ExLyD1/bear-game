@@ -60,8 +60,9 @@ func test_a_bear_steps_aside_when_the_hunter_stands_on_it() -> void:
 	var main: Node = field.get_parent()
 	var player: Node3D = main.get_node("Player") as Node3D
 	var bear: Node3D = field.bears[0]
-	player.global_position = Vector3(0.0, 0.0, -16.0)
-	bear.global_position = Vector3(0.1, 0.0, -16.0)
+	var mid: float = (float(Config.MAP["field_a_min_z"]) + float(Config.MAP["field_a_max_z"])) * 0.5
+	player.global_position = Vector3(0.0, 0.0, mid)
+	bear.global_position = Vector3(0.1, 0.0, mid)
 	var none: Array[Node3D] = []
 	bear.step(1.0 / 60.0, none)
 	# It clears the body at once, then gives way over a few frames.

@@ -115,3 +115,8 @@ One line each: date, decision, reason.
 - 2026-12-29, screenshots of the hunt come from live bot play, and the bot steers with an analog stick and stands still to fight, because staged poses hid real problems.
 - 2026-12-29, the fire's flame is animated in code and the pan is left out until cooking in F4.1, because the static flame looked like an egg and the pan was hidden under it.
 - 2026-12-29, polar bears are drawn at 0.85 and pairs walk abreast, because 3 m bodies overlapped in a 16 m field.
+- 2027-01-01, field A sits at z -22 to -32 and curious bears wait at the field edge, because a closer field made the smoke trip 9 s and the phase gate needs at least 12 s. The hunting trip is about 13 s; cash in phase 4 adds the rest of the 15 to 30 s target.
+- 2027-01-01, the clearing walls and the fire are solid, and trunks stay 3.5 m outside those walls, because a hunter pressed against the treeline disappeared behind a pine.
+- 2027-01-01, meat the fire cannot hold stays on the back, including pieces already in the air, because a full fire was deleting the haul.
+- 2027-01-01, above 20 pieces the tower keeps growing and widens, because the last backpack upgrades otherwise added almost no height.
+- 2027-01-01, the slash follows the spear keys and the hunter mirrors the spear to the far side, because the crescent used to arrive before the blade and the west-facing swing hid the spear.
