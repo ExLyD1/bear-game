@@ -80,3 +80,34 @@ func test_poured_meat_leaves_from_the_top_of_the_stack() -> void:
 	fire.flare()
 	fire._process(0.01)
 	assert_vector(fire.scale).is_equal(Vector3.ONE)
+
+
+func test_meat_the_fire_cannot_hold_stays_on_the_back() -> void:
+	var main: Node = await _open()
+	var carry: Node = main.get_node("Carry")
+	var fire: Node = main.get_node("Fire1")
+	var deposit: Node = main.get_node("Deposit")
+	var limit: int = int(Config.COOKING["raw_limit"])
+	GameState.set_capacity(50)
+	carry.carried = 50
+	(main.get_node("Player") as Node3D).global_position = Config.MAP["drop_zone"]
+	for _i: int in 240:
+		deposit.step(1.0 / 60.0)
+	assert_int(fire.raw).is_equal(limit)
+	assert_int(carry.carried).is_equal(50 - limit)
+	GameState.set_capacity(int(Config.CARRY["start_capacity"]))
+
+
+func test_a_small_pour_keeps_its_pieces_apart() -> void:
+	var main: Node = await _open()
+	var carry: Node = main.get_node("Carry")
+	var deposit: Node = main.get_node("Deposit")
+	carry.carried = 5
+	(main.get_node("Player") as Node3D).global_position = Config.MAP["drop_zone"]
+	for _i: int in 60:
+		deposit.step(1.0 / 60.0)
+		assert_int(deposit._in_air).is_less_equal(3)
+	var fire: Node = main.get_node("Fire1")
+	fire._process(1.0)
+	var piece: Node3D = fire.get_node("Raw_0") as Node3D
+	assert_float(piece.position.x).is_equal_approx(float(Config.COOKING["rack_offset_x"]), 0.01)

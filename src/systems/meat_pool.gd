@@ -59,7 +59,7 @@ func step(delta: float) -> void:
 			var pos: Vector3 = _fly_from[i].lerp(flight_target, u)
 			pos.y += sin(u * PI) * arc
 			piece.global_position = pos
-			piece.rotation.x = 0.0
+			piece.rotation.z = 0.0
 			piece.rotation.y += delta * spin
 			if u >= 1.0:
 				_arrivals += 1
@@ -70,7 +70,7 @@ func step(delta: float) -> void:
 			vel.y -= gravity * delta
 			piece.global_position += vel * delta
 			piece.rotation.y += delta * spin
-			piece.rotation.x = sin(_age[i] * 14.0) * tumble * (1.0 - float(_bounces[i]) * 0.6)
+			piece.rotation.z = sin(_age[i] * 12.0) * tumble * (1.0 - float(_bounces[i]) * 0.7)
 			if piece.global_position.y <= rest_y and vel.y < 0.0:
 				piece.global_position.y = rest_y
 				if _bounces[i] == 0:
@@ -79,7 +79,7 @@ func step(delta: float) -> void:
 				else:
 					vel = Vector3.ZERO
 					_bounces[i] = 2
-					piece.rotation.x = 0.0
+					piece.rotation.z = 0.0
 			_vel[i] = vel
 		var shown: float = meat_scale
 		if _age[i] < pop_time:
@@ -107,27 +107,22 @@ func living_count() -> int:
 func _on_bear_died(pos: Vector3) -> void:
 	var count: int = int(Config.BEARS["polar_meat"])
 	var centre: float = _rng.randf_range(0.0, TAU)
-	var fan: float = PI
 	var toward := Vector3(_hunter_at.x - pos.x, 0.0, _hunter_at.z - pos.z)
-	# Throw the fountain toward whoever made the kill, so the reward is in reach.
-	if _has_hunter and toward.length() > 0.5 and toward.length() < float(Config.COMBAT["hit_radius"]) * 1.5:
-		centre = atan2(toward.z, toward.x)
-		fan = deg_to_rad(float(Config.CARRY["fan_deg"]))
+	var aimed: bool = _has_hunter and toward.length() > 0.5 and toward.length() < float(Config.COMBAT["hit_radius"]) * 1.5
 	for n: int in count:
-		var share: float = (float(n) + 0.5) / float(count) * 2.0 - 1.0
-		var angle: float = centre + share * fan * 1.4 + _rng.randf_range(-0.2, 0.2)
-		_burst(pos, _keep_inside(pos, angle), float(n) / float(maxi(count - 1, 1)))
-
-
-func _keep_inside(pos: Vector3, angle: float) -> float:
-	var margin: float = float(Config.CARRY["loose_margin"])
-	var lo := Vector2(float(Config.MAP["field_a_min_x"]) - margin, float(Config.MAP["field_a_min_z"]) - margin)
-	var hi := Vector2(float(Config.MAP["field_a_max_x"]) + margin, float(Config.MAP["field_a_max_z"]) + margin)
-	var here := Vector2(pos.x, pos.z)
-	var area := Rect2(lo, hi - lo)
-	if not area.has_point(here) or area.has_point(here + Vector2.from_angle(angle) * margin):
-		return angle
-	return (area.get_center() - here).angle() + _rng.randf_range(-0.6, 0.6)
+		var share: float = float(n) / float(maxi(count - 1, 1))
+		var up: float = lerpf(float(Config.CARRY["pop_up_min"]), float(Config.CARRY["pop_up_max"]), share)
+		var angle: float = centre + TAU * float(n) / float(count)
+		var side: float = _rng.randf_range(float(Config.CARRY["pop_side_min"]), float(Config.CARRY["pop_side_max"]))
+		var vel := Vector3(cos(angle) * side, up, sin(angle) * side)
+		if aimed:
+			# Land in a fan at the hunter's feet, inside the magnet.
+			var spread: float = deg_to_rad(float(Config.CARRY["fan_deg"])) * (share * 2.0 - 1.0)
+			var land: Vector3 = _hunter_at - toward.normalized().rotated(Vector3.UP, spread) * float(Config.CARRY["land_near"])
+			var g: float = float(Config.CARRY["gravity"])
+			var air: float = (up + sqrt(up * up + 2.0 * g * float(Config.CARRY["spawn_y"]))) / g
+			vel = Vector3((land.x - pos.x) / air, up, (land.z - pos.z) / air)
+		_burst(pos, vel)
 
 
 func _build_pool() -> void:
@@ -151,8 +146,22 @@ func _build_pool() -> void:
 		piece.scale = Vector3(meat_scale, meat_scale, meat_scale)
 		add_child(piece)
 		pieces.append(piece)
+		if i == 0:
+			_add_glow(piece)
 		_live[i] = 0
 		_flying[i] = 0
+
+
+## A little self-light keeps tumbling steaks red on their shaded side.
+func _add_glow(piece: Node) -> void:
+	for node: Node in piece.find_children("*", "MeshInstance3D", true, false):
+		var mesh: Mesh = (node as MeshInstance3D).mesh
+		for k: int in mesh.get_surface_count():
+			var mat: StandardMaterial3D = mesh.surface_get_material(k) as StandardMaterial3D
+			if mat != null:
+				mat.emission_enabled = true
+				mat.emission = mat.albedo_color
+				mat.emission_energy_multiplier = float(Config.CARRY["meat_glow"])
 
 
 func flying_count() -> int:
@@ -197,7 +206,7 @@ func begin_pickups(from: Vector3, room: int) -> int:
 	return started
 
 
-func _burst(pos: Vector3, angle: float, share: float) -> void:
+func _burst(pos: Vector3, vel: Vector3) -> void:
 	var i: int = _cursor
 	_cursor = (_cursor + 1) % pieces.size()
 	if _live[i] == 1:
@@ -207,10 +216,8 @@ func _burst(pos: Vector3, angle: float, share: float) -> void:
 	piece.scale = Vector3(meat_scale, meat_scale, meat_scale)
 	piece.visible = true
 	piece.global_position = Vector3(pos.x, float(Config.CARRY["spawn_y"]), pos.z)
-	var side: float = _rng.randf_range(float(Config.CARRY["pop_side_min"]), float(Config.CARRY["pop_side_max"]))
-	var up: float = lerpf(float(Config.CARRY["pop_up_min"]), float(Config.CARRY["pop_up_max"]), share)
 	piece.rotation = Vector3(0.0, _rng.randf() * TAU, 0.0)
-	_vel[i] = Vector3(cos(angle) * side, up, sin(angle) * side)
+	_vel[i] = vel
 	_age[i] = 0.0
 	_bounces[i] = 0
 	_live[i] = 1
@@ -223,6 +230,6 @@ func _hide(i: int) -> void:
 	_flying[i] = 0
 	pieces[i].visible = false
 	_vel[i] = Vector3.ZERO
-	pieces[i].rotation.x = 0.0
+	pieces[i].rotation.z = 0.0
 	var meat_scale: float = float(Config.CARRY["piece_scale"])
 	pieces[i].scale = Vector3(meat_scale, meat_scale, meat_scale)

@@ -86,19 +86,20 @@ def flinch(t: float) -> None:
 
 
 def death(t: float) -> None:
-    # Quick hop and roll onto the back, legs kicking, before the body sinks.
-    k = min(1.0, t / 0.35)
-    k = 1 - (1 - k) ** 3
-    hop = math.sin(math.pi * min(1.0, t / 0.35)) * 0.45
-    roll = 1.75 * k
+    # Hop, flip onto the back and kick, before the body sinks.
+    k = min(1.0, t / 0.4)
+    e = 1 - (1 - k) ** 2
+    hop = math.sin(math.pi * k) * 0.8
+    roll = 2.9 * e
     pose["root"].rotation_euler.z = roll
     # Pivot about the middle of the body so it lands where it stood.
-    pose["root"].location.y = 1.0 - math.cos(roll) - 0.4 * k + hop
+    pose["root"].location.y = 1.0 - math.cos(roll) - 0.35 * e + hop
     pose["root"].location.x = math.sin(roll)
-    pose["head"].rotation_euler.z = 0.4 * k
-    kick = 0.35 * sine(t * 3) * (1 - t)
+    pose["head"].rotation_euler.x = 0.3 * e
+    kick = 0.4 * sine(t * 3)
     for i, bone in enumerate(("leg_fl", "leg_fr", "leg_bl", "leg_br")):
-        pose[bone].rotation_euler.x = (0.4 if i < 2 else -0.4) * k + (kick if i % 2 else -kick)
+        pose[bone].rotation_euler.x = (0.45 if i < 2 else -0.45) * e + (kick if i % 2 else -kick)
+        pose[bone].rotation_euler.z = (0.4 if i % 2 else -0.4) * e
 
 
 add_clip(rig, "walk", 24, walk)

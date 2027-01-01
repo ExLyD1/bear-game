@@ -1,112 +1,73 @@
-# F3.5 core review: is hunting and carrying fun to watch?
+# Core review (F3.5): is hunting and carrying fun to watch?
 
-Independent critic for the kill point after phase 3 (SPEC.md section 17), judging commit `0f5757d`. I could view images. I looked at all 48 PNGs under `reports/shots/`: 13 stills at each of 1080x1920 and 1080x2400, the four contact sheets at both sizes, and 14 frames in `probe_swing/`. I read `reports/shots/stats.json`, `reports/bot/smoke.json`, and the code that produces the pictures.
+Reviewed commit `cf77549`. Scope: movement, bears, swing, hits, death, meat burst, pickup, stack and pouring into the fire. Later-phase work was not judged.
 
-**Answer: no.** The loop works and keeps roughly the right schedule, but the two things a player watches most are broken in motion. On the walk home the meat stack floats in the air away from the hunter, and the run animation stops after one second so the hunter glides. The swing, the hit and the kill have little weight, and the reward takes about two seconds to arrive.
+The loop works and each single beat has feedback. Over a minute of play it is still thin to watch. The area attack is nearly always a duel, a kill pays out two steaks, and about eleven seconds pass between one trip's last kill and the next trip's first. The economy cannot fix that rhythm later (SPEC 17).
 
-Cooking, money, sound, HUD polish and the guide arrow are later work and play no part in this verdict. Neither does the empty camp yard, which later phases fill.
+## Evidence used
 
-## How I measured
+- All stills in `reports/shots/`, the 1080x1920 contact sheets, the 1080x2400 swing and death sheets, `stats.json` (no meaningful clipping) and `reports/bot/smoke.json`.
+- I reran the smoke bot. It reproduced `first_kill_s` 4.65, `trip_median_s` 13.12, 0 stuck events and 0 errors.
+- My own probes are in `/tmp/critic-f35-q7/`. `probe.gd` and `p3.gd` extend the bot, record its rhythm and empty the fire so runs last three minutes. `reseed=N` changes the game's random seeds, because the bot's `seed` argument does not reach them. `dmg=N` adds damage in the probe only, since `player_combat.gd:72` always uses level 0. `lab.gd` runs isolated checks. `vis.gd` renders extra sequences at 540x960.
 
-- Screenshot names below are in `reports/shots/`. Pixel positions refer to the 1080x1920 still unless stated.
-- "Bot run" means the unmodified `tools/bot/run_bot.gd` (smoke, seed 1), extended by a scratch script in `/tmp/c9/` that only records events. It reproduced the official numbers: first kill 3.70 s, median trip 17.78 s.
-- "Live frame" means a frame I rendered from that same unstaged bot run with the Mobile renderer at 540x960, saved to `/tmp/c9/live/`. I added these because the official stills avoid the angles that real play uses (problem 10).
+## 1. The area attack is almost always a one-on-one fight
 
-## What the pictures show
+- **Where:** `src/autoload/Config.gd:128-129, 161-164, 184, 191-193`; `src/systems/bear.gd:97-121, 286-312`; `src/systems/player_combat.gd:71-90`.
+- **Evidence:** In three 3-minute bot runs (default seeds, `reseed=11`, `reseed=22`), 236 of 267 swings (88%) hit exactly one bear, an average of 1.12 bears per swing. The first trip's nine swings were all single hits. Pushing continuously into the herd gave 1.09. Deliberately steering between the closest pair gave only 1.30 and 1.31. `tools/econ_sim.py:32` assumes 1.6. The geometry explains it: bears stay 2.3 m apart east-west and about 3.1 m north-south, are held 2.3 m from the hunter, and the swing starts at 2.6 m, so the hunter engages the nearest bear before a second one is in reach. Each bear also sidesteps to its own side of the hunter, which can split a pair.
+- **Why it matters:** SPEC 1 asks for an "automatic area attack". Sweeping through a group is the main spectacle of this genre. Here the player repeats the same three-hit duel.
 
-The 1080x2400 set has the same content at the same scale, with 240 px more above and below. In the combat stills that extra space is sky and bare snow.
+## 2. Most of every trip is walking across empty snow
 
-- **`first_second`**: The hunter stands at the open gate with his back to the camera. Six cream bears stand in two rows of three beyond a wide strip of snow. A faceted yellow egg of a flame sits over the fire pit, and a pale disc marks the drop zone. The blue coat is easy to find. The hunter is about 205 px tall (hood top y 835, boots y 1040), 11% of the frame.
-- **`bear_field` and `north_forest`**: The herd stands in front of the pines. The weapon hangs head-up beside the left side of the screen, a short plank with a dark lump on top. Footprints are hard-edged slate rectangles.
-- **`mid_swing`**: One bear, side-on, up and to the left. The hunter's hood covers the bear's muzzle. The plank sticks out behind the hunter to the right, about 75 px long.
-- **`bear_hit`**: The bear is paler and slightly wider. The dark head of the weapon sits at the bear's chest with three small white puffs around it, and the plank points down and away from the bear.
-- **`hunter_swing` sheets**: Frames 1 to 2 still show the staged flash. Frames 3 to 7 show the weapon hanging. Frames 8 to 9 swing it behind the hunter, and frame 10 puts it beside the bear's head. The bear does not react in frames 10 to 12. Legs and torso barely change.
-- **`bear_death` and `meat_drop`**: Two steaks rise together over a bear that is still standing. The two stills are nearly the same moment.
-- **`bear_death` sheets**: The bear widens and sinks while still facing the camera, and is gone by frame 7, about half a second in. The steaks climb toward the treeline and are still in the air at frame 12.
-- **`meat_pickup`**: One steak rests between the hood and the top of the pack, with "1/5" off to the upper right. No second steak is visible in flight.
-- **`full_tag` and `stack_5`**: Five steaks in a short column, about 120 px tall, covering the right half of the hood. "FULL" floats up and to the right. Three frozen white puffs hang nearby.
-- **`stack_18` and `stack_50`**: A tall, evenly twisted red column that hides the hunter's head. This is the strongest image in the set. The 50 stack is about 615 px tall against 445 px for 18.
-- **`stack_sway` sheets**: The hunter runs left. The tower starts leaning hard to the left, in the direction of travel, swings upright by frame 11 and only begins to lean back in frame 12. Its base hangs in the air above and behind the pack.
-- **`hunter_walk` sheets**: One second of running north. The legs alternate, the body stays upright, and a dotted line of tiny puffs runs between the footprints.
-- **`deposit`**: An arc of steaks runs from the hunter's head into the flame. The remaining stack floats to the right of the hunter with "9/18" printed across it.
-- **`probe_swing/`**: Fourteen older, untracked frames from about five hours before the current set, with a smaller hunter and a longer spear. I did not use them as evidence.
+- **Where:** `src/autoload/Config.gd:62-65` (field A at z -18 to -29, moved there per `DECISIONS.md:114`); `src/systems/bear_field.gd:122-131` (respawns in the northern 60%).
+- **Evidence:** In the default 3-minute run, the gap from a trip's last kill to the next trip's first kill had a median of 11.3 s (10.1 to 12.8 s). Those gaps fill 135 s of the 180. The hunter spent 44-47% of the time south of z -15.5 and only 24-27% swinging. In `live.png`, sampled every 2.5 s for 30 s, about half the frames show the hunter alone on the path. The round trip is roughly 40 m. `econ_sim.py:12` models 26 m. Total trip length is still close to the model (13-14 s against 12.5 s before cash and slack), because the fighting itself is quicker.
+- **Why it matters:** The opening minutes, when a player decides whether to stay, are mostly commuting. Collecting cash in phase 4 adds a short errand but leaves the long walk in place. The opening timings look fine (full at 10.6 s, first deposit at 15.4 s) partly because the hunter starts 3 m north of the drop zone.
 
-Answers to SPEC 16.3: the eye finds the blue coat first in the opening and the red tower first in the tall-stack stills. A stranger can guess that the bears are the target. The player is clear of the background. The tag text is small. Things float and clip, as listed below. Only the tall-stack stills come close to an image someone would tap.
+## 3. A player who stands still to fight often leaves the meat behind
 
-## The first 60 seconds
+- **Where:** `src/systems/meat_pool.gd:107-119, 184-190`; `src/autoload/Config.gd:234, 241-242, 270`.
+- **Evidence:** The two pieces leave at about ±52° from the line to the hunter (`fan_deg` 75 × 0.5 × 1.4), so much of their travel is sideways. In `lab.gd`, 20 of 60 pieces settled inside the 2.0 m magnet after a kill at 2.6 m, the average hit distance, and 2 of 60 at 2.9 m. In live play where the hunter waited 1.6 s after a kill (`p3.gd m2=hold`), 16 of 34 pieces were still on the ground. `dW.png` and `dE.png` end with both steaks lying out of reach. The stock bot hides this by stepping forward 0.5 s after each kill (`tools/bot/run_bot.gd:198-201`).
+- **Why it matters:** `DECISIONS.md:111` and `:115` intend the reward to come to a hunter who stands and fights. Instead the payoff stalls just outside reach and the player has to nudge forward to finish it.
 
-From the bot run: first kill 3.7 s, first steak on the back 5.8 s, full at 12.8 s, first deposit 18.6 s. That is close to SPEC 6.3. Over the minute the bot made 35 swings, landed 31 hits and killed 10 bears. It spent 18.1 s swinging, 18.1 s in the field without swinging, 23.1 s travelling out and home, and 0.8 s pouring. About 70% of the minute is movement.
+## 4. Pouring destroys meat when the fire nears its limit
 
-## Ten worst remaining problems
+- **Where:** `src/systems/deposit.gd:43-48, 94-95, 114`; `src/systems/fire.gd:79-85`.
+- **Evidence:** `can_accept()` ignores pieces already in the air, and `add_raw()` silently drops any that arrive at a full fire. Measured in `lab.gd`: 5 carried with 38 in the fire loses 3; 12 carried with 36 loses 8; 50 carried into an empty fire loses 10. `tests/test_deposit.gd` has no test at the limit.
+- **Why it matters:** SPEC 6.6 says the rest stays on the player's back, and SPEC 6.1 says the player is never punished. Once cooking arrives and a backed-up fire is the intended bottleneck, this deletes the player's haul. The limit itself is fine. Losing the overflow is the defect.
 
-### 1. The stack floats free of the hunter, worst on the walk home
+## 5. The kill reads as clutter over the body, with little meat
 
-- **Where:** `src/systems/carry.gd:162, 182-192`; `src/autoload/Config.gd:192-193, 196`.
-- **Evidence:** The first steak is anchored 3.02 m up and 0.92 m behind the hunter. The hood top is about 2.9 m (1.6 × 1.82) and the pack top about 2.3 m. From behind, perspective hides the gap. From the side it shows: in `deposit_1080x1920.png` and every frame of `stack_sway_1080x1920_sheet.png` there is open air between the pack and the lowest steak. On the run home the stack also trails 1.44 m backward (4.5 m/s × 0.32, confirmed in the bot run). In the live frame at 17.0 s the five steaks hover above the hunter with a gap of roughly half his height, and at 15.0 s they trail off to one side. The official stack stills all force the hunter to face north (`tools/shots/take_shots.gd:715-720`).
-- **Why it matters:** SPEC 6.5 calls the stack the star of the game. The player carries a full stack only on the way south, which is the direction where it looks least attached.
+- **Where:** `src/systems/bear_field.gd:68-89`; `src/systems/bear.gd:218-232`; `tools/blender/make_bear.py:88-101`; `src/autoload/Config.gd:239-243, 272`.
+- **Evidence:** Two steaks rise only 0.8-1.2 m above their spawn point and tilt at most 0.25 rad, so they float as flat discs. In `bear_death_1080x1920.png` they overlap each other on top of the bear and render a dull mauve (about RGB 106, 74, 85, against 186, 89, 98 in `meat_drop`). Sparks, seven hard snowballs and a ring all land on the body in the same 0.3 s in which it rolls. The roll stops near 100°, so the legs never point up as the clip comment promises. In `bear_death_1080x1920_sheet.png` frames 2-8 the corpse merges with the bear behind it, and in `dW.png` the fallen pose is hard to tell from a standing one. The body then shrinks to 30% scale. The side view in `dE.png` is the one case where the fall reads well.
+- **Why it matters:** SPEC 12.2 puts the most effort on the hit and death, and SPEC 14 asks for a "meat fountain". With one kill every few seconds, this is the reward moment, and it is the muddiest frame in the loop.
 
-### 2. Run, walk and idle animations play once and stop
+## 6. The swing depends on direction, and the slash runs ahead of the spear
 
-- **Where:** `scenes/player/player.gd:73-78`; `src/systems/bear.gd:256-261`; `assets/models/hunter.glb.import`.
-- **Evidence:** Every clip on both models loads with `loop_mode=0`. `run`, `carry_run` and the bear's `walk` last 1.0 s. `_play_clip` returns early when the clip name is unchanged, so nothing restarts it. In the bot run the hunter's clip had stopped for 17.7 of 37.7 s of movement (47%), and bears slid with a stopped walk clip for 36% of their walking time. The live frames at 15.0 s and 17.0 s show the same frozen pose. `hunter_walk_1080x1920_sheet.png` covers only the first second (`take_shots.gd:94-99`), so it cannot show this.
-- **Why it matters:** Movement fills most of the minute. A character gliding across the snow in a fixed pose looks broken to any player.
+- **Where:** `tools/blender/make_hunter.py:180-209`; `src/ui/feedback.gd:146-164`; `src/autoload/Config.gd:200-205`.
+- **Evidence:** The spear tip covers about 180° in five frames (0.13 to 0.22 s in `lab.gd`), so the white crescent does most of the work. The crescent starts at 0.13 s with its leading edge already in front and eases out, while the spear is still behind. In `sw_W12.png` frame 4 and `sw_E12.png` frame 4 the crescent has reached the bear and the spear has not. Facing west (`sw_W.png`, `hunter_swing_1080x1920_sheet.png` frames 2 and 8) the spear is mostly hidden behind the body during the windup. Facing north, the windup in `mid_swing_1080x1920.png` looks like a T-pose. The follow-through holds the spear about 65° off the target, and in `bear_death_1080x1920.png` it lies across the hunter's face. The same full-body clip plays while moving (`scenes/player/player.gd:127`), so the legs stop running.
+- **Why it matters:** This motion "is seen ten thousand times" (SPEC 12.2). Bears are steered to the hunter's left and right, so the weaker west-facing view comes up constantly.
 
-### 3. The swing is a flick of a mallet, and the hunter hides the target
+## 7. The tower stops growing after 20 pieces
 
-- **Where:** `tools/blender/make_hunter.py:57-58, 92-146`; `src/systems/player_combat.gd:109-118`; `src/autoload/Config.gd:21, 120, 152-156`.
-- **Evidence:** The "spear" is a 0.13 × 0.13 × 0.48 box capped by a dark blob wider than the shaft. The strike takes 6% of the clip, 0.03 s at game speed, so on screen the weapon jumps from one pose to the next (`hunter_swing` sheet frames 9 to 10). The follow-through moves the arm by 0.1 to 0.22 rad, and the legs move at most 0.12 rad. In `bear_hit_1080x1920.png` the shaft points back toward the camera. In the live frames of the first fight (2.45 to 2.85 s) the hunter walks straight north and his hood and shoulders cover the lower half of the bear. The comments at `make_hunter.py:93-96` tune the poses to the two times the screenshot script seeks. `DECISIONS.md` records the hunter growing to 1.82 while the shaft shrank from 1.05 m to 0.48 m and the gap grew to 2.72 m.
-- **Why it matters:** SPEC 12.2 says the swing is seen ten thousand times and deserves the most effort. It currently has no weight and no clear contact.
+- **Where:** `src/systems/carry.gd:155-163`; `src/autoload/Config.gd:40-41, 258, 269, 280`; `src/ui/camera_rig.gd:154-157`.
+- **Evidence:** Tower height is 5.00 m at 20, 5.10 m at 26, 5.27 m at 36 and 5.50 m at 50, always with the same 20 drawn steaks. On screen, `stack_50_1080x1920.png` is only about 13% taller than `stack_18_1080x1920.png` (544 px against 483 px), because the camera keeps pulling back until 40. The sway itself is good: about 1.4 m of lean and a 0.7 m overshoot on a stop.
+- **Why it matters:** "The stack is the star of the game" (SPEC 6.5). The last three backpack upgrades, and the final 30 pickups of a big trip, add almost nothing visible. That removes the main visual reward the economy is meant to sell.
 
-### 4. Hits barely register on the bear
+## 8. The first pour is one brief clump
 
-- **Where:** `src/systems/bear.gd:56-66, 87-100`; `src/autoload/Config.gd:136-142`.
-- **Evidence:** `take_hit` starts the 0.375 s `flinch` clip, but as soon as the 0.03 s freeze ends, line 63 replaces it with `idle`. The bot run measured 0.05 s of flinch, which is the first sliver of a sine curve. The push is 0.08 m, about 7 px, applied in one step. What remains is a 0.22 s flash that lifts the fur from about (186, 177, 163) to (216, 212, 205) in `bear_hit_1080x1920.png`, a squash, and three white puffs that sit against the pale bear. Nothing shows whether a bear has taken one hit or two.
-- **Why it matters:** SPEC 6.4 requires a flinch and a push on every hit, and phase 2 is defined as "Hitting bears feels good." Thirty hits a minute with this little response feel flat.
+- **Where:** `src/systems/deposit.gd:49-54, 99-116`; `src/autoload/Config.gd:287-290`.
+- **Evidence:** Five pieces leave the stack in 0.23 s and each flies for 0.42 s, so all five are airborne together. In `deposit_5_1080x1920.png` and `dep5.png` they travel as an overlapping lump. The count drops at launch, so the tag vanishes before the first piece lands. Each piece disappears in the flame and reappears on the tray 1.45 m to the left. The 18-piece pour in `deposit_1080x1920.png` reads much better.
+- **Why it matters:** SPEC 14 asks for pieces that "arc in quick rhythm". The five-piece pour is the player's first payoff and lasts well under a second after a trip of about 14 s.
 
-### 5. Meat hangs in the air and scatters, so the reward comes late
+## 9. Bears skate, get shoved, and can crowd the hunter
 
-- **Where:** `src/systems/meat_pool.gd:146, 160-177`; `src/autoload/Config.gd:165-174`.
-- **Evidence:** Launch speed is 9.6 to 11.4 m/s up and 2.2 to 3.1 sideways. SPEC 8.3 gives 2.5 to 4 and 1 to 2. Pickup waits until the piece has fully stopped. In the bot run pieces peaked at 4.35 m, took 1.84 s on average to settle, and landed 4.26 m from the kill. The first kill at 3.7 s paid out at 5.8 s. Five of 20 pieces landed outside the clearing kept free of pines (`tools/build/build_main.gd:254-255`). Both steaks in `bear_death_1080x1920_sheet.png` are still airborne when the sheet ends. `DECISIONS.md:25, 38` says the pop was raised so the drop shot would catch it in the air.
-- **Why it matters:** The kill and its reward are separated by two seconds of waiting and chasing. That chase is a large part of the 18 s spent in the field without swinging.
+- **Where:** `src/systems/bear.gd:81-85, 114-121, 136-139, 303-312`; `src/systems/bear_field.gd:122-131`; `src/autoload/Config.gd:131, 160`.
+- **Evidence:** Bears translate immediately while turning at 3.2 rad/s, and sidestep at 3.0 m/s using the same 1 s walk clip as the 0.8 m/s wander. In the bot runs, roughly a fifth of moving time was more than 60° off the bear's facing, rising to 39% of fight movement when the hunter kept pushing. `_keep_off_player()` displaces a bear instantly, so a hunter walking into one bulldozes it, even mid-flinch. That pushing run also produced 9 misses in 103 swings. At a field corner the clamp wins and the gap fell to 1.41 m. With 12 capacity and 2 damage, 3 of 55 respawns appeared within 2.3 m of the hunter, because `_free_spot` ignores the player. The respawn "puff" is a single flattened sphere (`respawn.png`).
+- **Why it matters:** Calm, believable bears are the backdrop of every fight. Sliding and shoving make the herd look like objects being pushed around.
 
-### 6. Death is a melt into the snow
+## 10. Nothing keeps the hunter in the clearing
 
-- **Where:** `src/systems/bear.gd:103-113, 143-158`; `tools/blender/make_bear.py:83-95`; `src/systems/bear_field.gd:76-80`.
-- **Evidence:** `kill()` cancels the flash of the killing blow. Sinking and flattening start at once, while the roll in the `death` clip is eased in with `k * k` over about 0.47 s. The body is therefore mostly underground before it tips. In `bear_death_1080x1920_sheet.png` the bear spreads, slides down face-first and disappears between frames 6 and 7. The "pop" only widens the body. The death burst reuses the three hit puffs at a smaller scale. Two steaks are the right count for a polar bear (SPEC 6.4), so the burst has to come from the presentation.
-- **Why it matters:** SPEC 6.3 promises "a satisfying burst" and SPEC 14 a pop. This is the payoff of every fight, ten times a minute.
-
-### 7. The camera pulls back 28% for five steaks, over featureless snow
-
-- **Where:** `src/ui/camera_rig.gd:120, 153-157`; `src/autoload/Config.gd:35`.
-- **Evidence:** Zoom follows `count / capacity`, so the starter stack of five gets the full pull-back that `DECISIONS.md:60` introduced for 50. SPEC 7 says up to 15%. In `stack_5_1080x1920.png` the column is about 70 × 120 px, 6% of the frame height. The ground has one flat colour, (162, 182, 200): 52% of `bear_field` and 71% of `mid_swing` are that exact shade, and everything more than 150 px below centre in `mid_swing` is empty. Falling snow exists only north of the hunter (`src/ui/snow_fx.gd:173, 183`).
-- **Why it matters:** Filling the first stack should feel like a triumph. Here the hunter shrinks and the reward stays a stub in an empty field. Flat ground also weakens the sense of speed.
-
-### 8. The herd stands still and every fight is one-on-one
-
-- **Where:** `src/systems/bear.gd:59-66`; `src/autoload/Config.gd:62, 119, 154-155`; `src/systems/player_combat.gd:46-49`.
-- **Evidence:** Bears stop and stare from 14 m, in a field 16 × 9 m. They spent 75% of the first minute in that state. They keep 2.8 m apart while hits reach 2.82 m, so none of the 35 swings in the first minute hit two bears (2 of 94 over three minutes). Swings start at 3.05 m but only connect within 2.82 m, and 4 of 35 missed, all with the nearest bear at 2.82 to 3.39 m. Combat also ignores a full stack: 5 swings and one kill happened while the bot was already full and heading home.
-- **Why it matters:** The herd looks like statues, the automatic area attack from SPEC 1 never shows its area, and turning to fight on the way home works against the player.
-
-### 9. The carry tag and the deposit are disconnected from the stack
-
-- **Where:** `src/systems/carry.gd:52, 80-82, 142-143`; `src/systems/deposit.gd:89`; `src/systems/fire.gd:25-31`.
-- **Evidence:** The tag is always 0.85 m to the world right of the hunter, whatever way he faces. "FULL" has glyphs about 24 px tall in `full_tag_1080x1920.png`, sits on top of a bear in the live frame at 15.0 s, and "9/18" crosses the stack in `deposit`. Pickups fly to a point above the hunter's centre and then jump to the offset stack. Deposited pieces leave from the hunter's head, so in `deposit_1080x1920.png` the stream starts away from the floating stack. The flare scales the whole fire, stones included, and the flame itself is a static faceted egg (`tools/blender/make_fire.py:40`).
-- **Why it matters:** The tag is the only readout of carrying, and the pour is the end of every trip. Both read, but the jumps and offsets make them look unfinished.
-
-### 10. The screenshot staging hides what players see
-
-- **Where:** `tools/shots/take_shots.gd:132-136, 183-186, 220-235, 619-633, 715-720, 776-782`.
-- **Evidence:** The staged bear is held 2.97 m away, outside the 2.82 m hit radius, so the live swing in `hunter_swing_1080x1920_sheet.png` never lands and the hit still is triggered by hand. The other five bears are removed. `_stand_for_sway` teleports the hunter without settling the stack, and `carry.gd:156` turns that jump into velocity, so most of the lean in the sway sheet is an artefact pointing the wrong way. The sheet ends before the hunter stops, so the wobble SPEC 6.5 asks for is never shown. `_freeze_pickup_flight` leaves frozen puffs in later stills. There is no view of carrying south or of running longer than one second.
-- **Why it matters:** Many entries in `DECISIONS.md` tune the game to these frames. While the frames avoid real play, each fix can improve the screenshots and leave the game worse.
-
-## What is good enough to keep
-
-- **The loop and its schedule.** `smoke.json` reports 0 script errors, 0 stuck events, a first kill at 3.70 s and a 17.78 s median trip, inside the 15 to 30 s band.
-- **The tall tower.** `stack_18` and `stack_50` read instantly and stay on screen. The spring model in `carry.gd:182-190` is a sound base.
-- **The steak.** The red slab with a pale rim is readable on snow and on earth.
-- **The hunter's colours.** Blue coat and white hood separate cleanly from snow, earth and pines.
-- **The bears and the world.** The faceted bear, pines, fence and soft blue shadows share one style. All 34 entries in `stats.json` have `clipped` and `dark` at 0.0.
-- **The pour.** The quick arc of steaks into the fire in `deposit` has the right rhythm.
-- **Consistent framing.** Keeping the width fixed makes both phone shapes show the same play area.
+- **Where:** `tools/build/build_main.gd:197-203, 497-508`; `src/autoload/Config.gd:55, 61, 70`.
+- **Evidence:** The only walls outside the fence are 44 m from the origin, while the treeline starts near x = ±11 and z = -33. Pines, rocks and the fire have no collision. Walking 1.3 s north from z = -30 or 1.2 s east from x = 9 put the hunter inside the trees and out of sight (`forestN_540x960.png`, `forestE_540x960.png`).
+- **Why it matters:** SPEC 7 says the forest closes the world and trees must not hide the player. A fight at the edge of the field is only a few metres from that treeline, and a thumb that drifts there loses the hunter.
 
 VERDICT: FAIL

@@ -43,6 +43,9 @@ var _anim: AnimationPlayer = null
 var _playing: String = ""
 var swinging: bool = false
 var carrying: bool = false
+var steering: bool = false
+## 1 holds the spear on local +X, -1 mirrors the model.
+var hand: float = 1.0
 var _skeleton: Skeleton3D = null
 var _spine: int = -1
 var _shelf_local: Vector3 = Vector3.ZERO
@@ -100,6 +103,15 @@ func shelf_position() -> Vector3:
 	return _skeleton.global_transform * (_skeleton.get_bone_global_pose(_spine) * _shelf_local)
 
 
+## Keep the spear on the side away from the camera, where the sweep reads best.
+func choose_hand(aim: Vector3) -> void:
+	var hunter: Node3D = get_node_or_null("Hunter") as Node3D
+	if hunter == null or absf(aim.x) < 0.5:
+		return
+	hand = 1.0 if aim.x > 0.0 else -1.0
+	hunter.scale.x = absf(hunter.scale.x) * hand
+
+
 func _play_clip(clip_name: String) -> void:
 	if _anim == null or (_playing == clip_name and _anim.is_playing()):
 		return
@@ -115,6 +127,7 @@ func _physics_process(delta: float) -> void:
 	# Screen-up on the stick is -Z in the world, which is where the fixed camera looks.
 	var direction: Vector3 = Vector3(input.x, 0.0, input.y)
 
+	steering = direction.length_squared() >= INPUT_EPSILON
 	_apply_ground_movement(direction, delta)
 	_face_movement(direction, delta)
 	_apply_gravity(delta)

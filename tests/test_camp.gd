@@ -76,3 +76,22 @@ func test_sun_matches_snow_light_values() -> void:
 	var sun: DirectionalLight3D = main.get_node("DirectionalLight3D") as DirectionalLight3D
 	assert_float(sun.light_energy).is_equal_approx(0.70, 0.001)
 	assert_bool(sun.shadow_enabled).is_true()
+
+
+func test_the_treeline_and_the_fire_are_solid() -> void:
+	var main: Node3D = (load("res://scenes/main.tscn") as PackedScene).instantiate() as Node3D
+	add_child(main)
+	auto_free(main)
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	var space: PhysicsDirectSpaceState3D = main.get_world_3d().direct_space_state
+	var edge: float = float(Config.MAP["clearing_half_x"])
+	var from := Vector3(0.0, 1.0, -15.0)
+	for to: Vector3 in [Vector3(edge + 5.0, 1.0, -15.0), Vector3(-edge - 5.0, 1.0, -15.0), Vector3(0.0, 1.0, -40.0)]:
+		var hit: Dictionary = space.intersect_ray(PhysicsRayQueryParameters3D.create(from, to))
+		assert_bool(hit.is_empty()).is_false()
+		assert_float(absf((hit["position"] as Vector3).x)).is_less_equal(edge + 0.01)
+		assert_float((hit["position"] as Vector3).z).is_greater(-30.0)
+	var fire: Vector3 = Config.MAP["fire_1"]
+	var across := PhysicsRayQueryParameters3D.create(fire + Vector3(-1.5, 0.5, 0.0), fire + Vector3(0.0, 0.5, 0.0))
+	assert_bool(space.intersect_ray(across).is_empty()).is_false()

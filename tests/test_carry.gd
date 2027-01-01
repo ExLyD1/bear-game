@@ -143,3 +143,30 @@ func test_running_bends_the_top_and_keeps_the_base_on_the_pack() -> void:
 	var slot: Vector3 = carry.stack_top()
 	assert_float(tag.global_position.x).is_equal_approx(slot.x, 0.01)
 	assert_float(tag.global_position.y).is_greater(slot.y)
+
+
+func test_a_hunter_who_stands_still_collects_the_kill() -> void:
+	var main: Node = await _open()
+	var player: Node3D = main.get_node("Player") as Node3D
+	var carry: Node = main.get_node("Carry")
+	player.global_position = Vector3(0.0, 0.0, -14.0)
+	_step(main, 2)
+	Events.bear_died.emit(player.global_position + Vector3(float(Config.COMBAT["hit_radius"]), 0.0, 0.0))
+	_step(main, 100)
+	assert_int(carry.carried).is_equal(2)
+
+
+func test_the_tower_keeps_growing_past_twenty() -> void:
+	var main: Node = await _open()
+	var player: Node3D = main.get_node("Player") as Node3D
+	var carry: Node = main.get_node("Carry")
+	GameState.set_capacity(50)
+	carry.carried = 20
+	_step(main, 2)
+	var shelf: Vector3 = player.shelf_position()
+	var mid: float = (carry.stack_top() as Vector3).y - shelf.y
+	carry.carried = 50
+	_step(main, 2)
+	assert_int(carry.visible_stack_count()).is_equal(int(Config.CARRY["stack_drawn"]))
+	assert_float((carry.stack_top() as Vector3).y - shelf.y).is_greater(mid * 1.4)
+	GameState.set_capacity(int(Config.CARRY["start_capacity"]))

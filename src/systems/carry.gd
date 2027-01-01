@@ -156,23 +156,30 @@ func _drawn_count() -> int:
 	return clampi(carried, 0, int(Config.CARRY["stack_drawn"]))
 
 
-func _stretch() -> float:
+func _growth() -> float:
 	var from: float = float(Config.CARRY["stack_tall_from"])
 	var levels: Array = Config.LEVELS["capacity"]
 	var most: float = float(levels[levels.size() - 1])
-	return lerpf(1.0, float(Config.CARRY["stack_tall_max"]), clampf((float(carried) - from) / (most - from), 0.0, 1.0))
+	return clampf((float(carried) - from) / (most - from), 0.0, 1.0)
 
 
-func _gap() -> float:
-	var gap: float = float(Config.CARRY["stack_piece_h"]) * _stretch()
+func _gap(i: int = 0) -> float:
+	var gap: float = float(Config.CARRY["stack_piece_h"]) * lerpf(1.0, float(Config.CARRY["stack_tall_max"]), _growth())
+	if i >= int(Config.CARRY["stack_chunky"]):
+		gap *= float(Config.CARRY["stack_thin"])
 	if _squash > 0.0:
 		gap *= lerpf(1.0, float(Config.CARRY["stack_squash"]), _squash / float(Config.CARRY["stack_squash_time"]))
 	return gap
 
 
+func _height(i: int) -> float:
+	var low: int = mini(i, int(Config.CARRY["stack_chunky"]))
+	return float(low) * _gap(0) + float(i - low) * _gap(int(Config.CARRY["stack_chunky"]))
+
+
 ## The first piece never leaves the shelf; each one above bends a little further.
 func _slot(i: int) -> Vector3:
-	var height: float = float(i) * _gap()
+	var height: float = _height(i)
 	var bend: float = height * (0.5 + 0.5 * float(i) / float(maxi(_drawn_count(), 1)))
 	return _base + _lean * bend + Vector3(0.0, height, 0.0)
 
@@ -185,18 +192,18 @@ func _update_stack(delta: float) -> void:
 	vel.y = 0.0
 	vel = vel.limit_length(float(GameState.walk_speed))
 	var target: Vector3 = -vel * float(Config.CARRY["stack_lean"])
-	target = target.limit_length(float(Config.CARRY["stack_max_lean"]) * 0.7 / maxf(float(_drawn_count()) * _gap(), 1.0))
+	target = target.limit_length(float(Config.CARRY["stack_max_lean"]) * 0.7 / maxf(_height(_drawn_count()), 1.0))
 	_lean_vel += ((target - _lean) * float(Config.CARRY["stack_spring"]) - _lean_vel * float(Config.CARRY["stack_damp"])) * delta
 	_lean += _lean_vel * delta
 	var drawn: int = _drawn_count()
-	var tall: float = float(drawn) * _gap()
+	var tall: float = _height(drawn)
 	var limit: float = float(Config.CARRY["stack_max_lean"]) / maxf(tall, 1.0)
 	if _lean.length() > limit:
 		_lean = _lean.limit_length(limit)
 		_lean_vel *= 0.5
 	_squash = maxf(_squash - delta, 0.0)
-	var width: float = float(Config.CARRY["stack_scale"])
-	var thick: float = width * _gap() / float(Config.CARRY["stack_piece_h"])
+	var base_scale: float = float(Config.CARRY["stack_scale"])
+	var width: float = base_scale * lerpf(1.0, float(Config.CARRY["stack_wide_max"]), _growth())
 	var facing: float = _player.rotation.y
 	for i: int in _stack.size():
 		var piece: Node3D = _stack[i]
@@ -204,7 +211,7 @@ func _update_stack(delta: float) -> void:
 		if i >= drawn:
 			continue
 		piece.global_position = _slot(i)
-		piece.scale = Vector3(width, thick, width)
+		piece.scale = Vector3(width, base_scale * _gap(i) / float(Config.CARRY["stack_piece_h"]), width)
 		piece.rotation.y = facing + _yaw[i]
 
 

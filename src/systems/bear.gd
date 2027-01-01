@@ -9,7 +9,7 @@ var state: int = State.WANDER
 var field_min: Vector3 = Vector3(-8, 0, -24)
 var field_max: Vector3 = Vector3(8, 0, -15)
 var player: Node3D = null
-var partner: Node3D = null
+var group: Array[Node3D] = []
 var curious: bool = true
 var home: Vector3 = Vector3.ZERO
 var rng: RandomNumberGenerator = RandomNumberGenerator.new()
@@ -29,7 +29,6 @@ var _flinch: float = 0.0
 var _recoil: float = 0.0
 var _recoil_dir: Vector3 = Vector3.ZERO
 var _sink: float = 0.0
-var _side: float = 1.0
 var _flash_mat: StandardMaterial3D = null
 
 
@@ -45,7 +44,6 @@ func setup(seed_value: int, min_corner: Vector3, max_corner: Vector3, who: Node3
 	scale = Vector3.ONE
 	position.y = 0.0
 	home = global_position
-	_side = 1.0 if seed_value % 2 == 0 else -1.0
 	_anim = _find_player(self)
 	if _anim != null:
 		for clip_name: String in ["idle", "walk"]:
@@ -81,44 +79,68 @@ func step(delta: float, neighbours: Array[Node3D]) -> void:
 	if _flinch > 0.0:
 		_flinch -= delta
 		state = State.LOOK
-		_keep_off_player()
+		_keep_off_player(delta)
 		return
-	var look: float = float(Config.MAP["bear_look_range"])
-	if player != null and global_position.distance_to(player.global_position) <= look:
+	if player != null and _notices_player():
 		state = State.LOOK
 		_step_look(delta)
 	else:
 		state = State.WANDER
 		_step_wander(delta)
+		_clamp_to_field(delta)
 	_separate(neighbours)
-	_keep_off_player()
+	_keep_off_player(delta)
+
+
+## A whole group notices the hunter together, so fights are against a pack.
+func _notices_player() -> bool:
+	var look: float = float(Config.MAP["bear_look_range"])
+	var dist: float = global_position.distance_to(player.global_position)
+	if dist <= look:
+		return true
+	if not curious or dist > look * 1.6:
+		return false
+	for mate: Node3D in group:
+		if mate != self and mate.alive and mate.global_position.distance_to(player.global_position) <= look:
+			return true
+	return false
 
 
 func _step_look(delta: float) -> void:
 	var to_player: Vector3 = _flat(player.global_position - global_position)
 	var dist: float = to_player.length()
-	var moved: bool = false
 	var stop: float = float(Config.BEARS["approach_stop"])
-	if curious and dist > stop:
-		global_position += to_player / dist * minf(float(Config.BEARS["approach_speed"]) * delta, dist - stop)
-		moved = true
-	var turn: float = float(Config.BEARS["turn_speed"])
 	var yaw: float = atan2(to_player.x, to_player.z)
+	if curious and dist > stop + 0.15:
+		var goal: Vector3 = player.global_position - to_player / dist * stop
+		_walk_toward(goal, float(Config.BEARS["approach_speed"]), float(Config.BEARS["fight_turn"]), delta)
+		return
+	var turn: float = float(Config.BEARS["turn_speed"])
 	if dist <= float(Config.BEARS["fight_range"]):
 		turn = float(Config.BEARS["fight_turn"])
-		if absf(to_player.x) > 0.2:
-			_side = -signf(to_player.x)
 		# Show the flank to the hunter, with the head toward the camera where possible.
 		var flank: float = deg_to_rad(float(Config.BEARS["flank_deg"]))
 		yaw += flank if cos(yaw + flank) >= cos(yaw - flank) else -flank
-		var wanted: float = float(Config.BEARS["sidestep_x"])
-		if curious and absf(to_player.x) < wanted:
-			var slide: float = minf(float(Config.BEARS["sidestep_speed"]) * delta, wanted - absf(to_player.x))
-			global_position.x += _side * slide
-			moved = true
-	_clamp_to_field()
 	rotation.y = rotate_toward(rotation.y, yaw, turn * delta)
-	_play("walk" if moved else "idle")
+	_play("idle")
+
+
+## Turn first and walk along the facing, so bears do not skate sideways.
+func _walk_toward(goal: Vector3, speed: float, turn: float, delta: float) -> void:
+	var to_goal: Vector3 = _flat(goal - global_position)
+	var dist: float = to_goal.length()
+	if dist < 0.01:
+		return
+	var yaw: float = atan2(to_goal.x, to_goal.z)
+	rotation.y = rotate_toward(rotation.y, yaw, turn * delta)
+	var off: float = absf(wrapf(yaw - rotation.y, -PI, PI))
+	var pace: float = speed * clampf(1.0 - off / 1.6, 0.15, 1.0)
+	var heading := Vector3(sin(rotation.y), 0.0, cos(rotation.y))
+	global_position += heading * minf(pace * delta, dist)
+	_clamp_hard()
+	_play("walk")
+	if _anim != null:
+		_anim.speed_scale = clampf(pace / float(Config.BEARS["walk_clip_speed"]), 0.6, 2.4)
 
 
 func _step_wander(delta: float) -> void:
@@ -127,17 +149,12 @@ func _step_wander(delta: float) -> void:
 		_play("idle")
 		return
 	_wait -= delta
-	var to_target: Vector3 = _flat(_target - global_position)
-	if to_target.length() < 0.35 or _wait <= 0.0:
+	if _flat(_target - global_position).length() < 0.35 or _wait <= 0.0:
 		_pick_target()
 		_rest = rng.randf_range(float(Config.BEARS["rest_min"]), float(Config.BEARS["rest_max"]))
 		_play("idle")
 		return
-	var step_vec: Vector3 = to_target.normalized() * float(Config.BEARS["wander_speed"]) * delta
-	global_position += step_vec
-	_clamp_to_field()
-	_face(global_position + step_vec, delta)
-	_play("walk")
+	_walk_toward(_target, float(Config.BEARS["wander_speed"]), float(Config.BEARS["turn_speed"]), delta)
 
 
 func take_hit(damage: int, from: Vector3) -> void:
@@ -154,7 +171,7 @@ func take_hit(damage: int, from: Vector3) -> void:
 		_recoil_dir = away.normalized()
 		_recoil = float(Config.BEARS["recoil_time"])
 		global_position += _recoil_dir * float(Config.BEARS["hit_push"])
-		_clamp_to_field()
+		_clamp_hard()
 	_restart("flinch")
 
 
@@ -297,10 +314,10 @@ func _separate(neighbours: Array[Node3D]) -> void:
 		push = push / dist * (gap - dist) * 0.5
 		push.z /= weight
 		global_position += push
-	_clamp_to_field()
+	_clamp_hard()
 
 
-func _keep_off_player() -> void:
+func _keep_off_player(delta: float) -> void:
 	if player == null:
 		return
 	var gap: float = float(Config.BEARS["player_gap"])
@@ -308,23 +325,37 @@ func _keep_off_player() -> void:
 	var dist: float = away.length()
 	if dist < 0.001 or dist >= gap:
 		return
-	global_position += away / dist * (gap - dist)
-	_clamp_to_field()
+	var give: float = minf(gap - dist, maxf(float(Config.BEARS["shove_speed"]) * delta, gap * 0.6 - dist))
+	global_position += away / dist * give
+	_clamp_hard()
 
 
-func _clamp_to_field() -> void:
-	global_position.x = clampf(global_position.x, field_min.x, field_max.x)
-	global_position.z = clampf(global_position.z, field_min.z, field_max.z)
+func _clamp_to_field(delta: float) -> void:
+	var inside := Vector3(clampf(global_position.x, field_min.x, field_max.x), 0.0, clampf(global_position.z, field_min.z, field_max.z))
+	global_position = global_position.move_toward(inside, float(Config.BEARS["wander_speed"]) * delta)
+
+
+func _clamp_hard() -> void:
+	var give: float = float(Config.BEARS["edge_give"])
+	global_position.x = clampf(global_position.x, field_min.x - give, field_max.x + give)
+	global_position.z = clampf(global_position.z, field_min.z - give, field_max.z + give)
 	if state != State.CLIMB:
 		global_position.y = 0.0
 
 
 func _pick_target() -> void:
-	if partner != null and partner.alive:
-		# Walk abreast of the partner so both fit in one swing.
-		var lead: Vector3 = partner.get("_target")
-		var side: float = 1.0 if lead.x < (field_min.x + field_max.x) * 0.5 else -1.0
-		_target = lead + Vector3(side * float(Config.BEARS["pair_spread"]), 0.0, rng.randf_range(-0.8, 0.8))
+	var slot: int = group.find(self)
+	var leader: Node3D = null
+	for mate: Node3D in group:
+		if mate == self:
+			break
+		if mate.alive:
+			leader = mate
+			break
+	if leader != null:
+		var angle: float = float(slot) * TAU / float(group.size())
+		var lead: Vector3 = leader.get("_target")
+		_target = lead + Vector3(cos(angle), 0.0, sin(angle)) * float(Config.BEARS["pair_spread"])
 	else:
 		var reach: float = float(Config.BEARS["wander_reach"])
 		_target = global_position + Vector3(rng.randf_range(-reach, reach), 0.0, rng.randf_range(-reach, reach))
@@ -334,13 +365,6 @@ func _pick_target() -> void:
 	_wait = rng.randf_range(float(Config.BEARS["wander_min"]), float(Config.BEARS["wander_max"]))
 
 
-func _face(point: Vector3, delta: float) -> void:
-	var flat: Vector3 = _flat(point - global_position)
-	if flat.length_squared() < 0.0001:
-		return
-	rotation.y = rotate_toward(rotation.y, atan2(flat.x, flat.z), float(Config.BEARS["turn_speed"]) * delta)
-
-
 func _flat(v: Vector3) -> Vector3:
 	return Vector3(v.x, 0.0, v.z)
 
@@ -348,6 +372,7 @@ func _flat(v: Vector3) -> Vector3:
 func _restart(clip_name: String) -> void:
 	if _anim == null or not _anim.has_animation(clip_name):
 		return
+	_anim.speed_scale = 1.0
 	_anim.stop()
 	_anim.play(clip_name, 0.0)
 	_playing = clip_name
@@ -357,6 +382,7 @@ func _play(clip_name: String) -> void:
 	if _anim == null or _playing == clip_name:
 		return
 	if _anim.has_animation(clip_name):
+		_anim.speed_scale = 1.0
 		_anim.play(clip_name, float(Config.BEARS["clip_blend"]))
 		_playing = clip_name
 

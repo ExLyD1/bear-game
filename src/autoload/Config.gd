@@ -17,7 +17,7 @@ const PLAYER: Dictionary = {
 	"walk_speed": 4.5,            # m/s, top ground speed
 	"acceleration": 40.0,         # m/s^2 toward the joystick vector (~0.11 s to top speed)
 	"deceleration": 55.0,         # m/s^2 when the joystick is released (snappier than accel)
-	"turn_speed": 14.0,           # rad/s, yaw rotation toward the movement direction
+	"turn_speed": 5.0,
 	"visual_scale": 1.6,
 	"clip_blend": 0.08,           # s, crossfade between locomotion clips
 	"run_clip_speed": 4.5,        # m/s at which the run clip plays at normal rate
@@ -37,8 +37,8 @@ const CAMERA: Dictionary = {
 	"stack_zoom": 0.15,
 	"arena_zoom": 1.30,           # framing scale in the giant's arena
 	"hit_nudge": 0.05,            # m, camera kick when a bear is hit
-	"zoom_from": 8,               # carried pieces before the camera starts to pull back
-	"zoom_full": 40,              # carried pieces at the full pull-back
+	"zoom_from": 6,
+	"zoom_full": 24,
 }
 
 ## F1.3 / section 7 — map metres. North is -Z.
@@ -61,9 +61,9 @@ const MAP: Dictionary = {
 	"wall_inset": 16.0,
 	"field_a_min_x": -8.0,
 	"field_a_max_x": 8.0,
-	"field_a_min_z": -29.0,
-	"field_a_max_z": -18.0,
-	"bear_look_range": 5.5,
+	"field_a_min_z": -21.0,
+	"field_a_max_z": -11.0,
+	"bear_look_range": 6.5,
 	"pine_count": 72,
 	"rock_count": 18,
 	"fog_density": 0.006,
@@ -125,9 +125,9 @@ const BEARS: Dictionary = {
 	"respawn_min": 6.0,
 	"respawn_max": 8.0,
 	"giant_respawn": 25.0,
-	"separation": 2.3,
-	"player_gap": 2.3,
-	"spawn_gap": 2.4,
+	"separation": 1.7,
+	"player_gap": 2.0,
+	"spawn_gap": 1.9,
 	"turn_speed": 3.2,
 	"climb_seconds": 0.7,
 	"sink_depth": 1.15,
@@ -138,14 +138,14 @@ const BEARS: Dictionary = {
 	"hit_puff_scale": 0.38,
 	"hit_puff_count": 3,
 	"hit_puff_spread": 0.38,
-	"hit_puff_height": 1.1,
-	"hit_puff_pull": 0.9,
+	"hit_puff_height": 0.8,
+	"hit_puff_pull": 0.7,
 	"hit_puff_color": "#e8f3fb",
 	"respawn_puff_scale": 1.0,
 	"hit_freeze": 0.03,
 	"hit_squash": 0.85,
 	"hit_squash_time": 0.18,
-	"hit_push": 0.15,
+	"hit_push": 0.1,
 	"flash_time": 0.14,
 	"flash_alpha": 0.55,
 	"flash_emit": 0.80,
@@ -154,69 +154,73 @@ const BEARS: Dictionary = {
 	"prime_chance": 0.06,
 	"golden_chance": 0.005,
 	"golden_pity": 150,
-	"fight_range": 5.0,
-	"flank_deg": 50.0,
+	"fight_range": 3.6,
+	"flank_deg": 35.0,
 	"fight_turn": 7.0,
-	"sidestep_speed": 3.0,
-	"sidestep_x": 1.7,
-	"approach_speed": 1.1,
-	"approach_stop": 2.6,
-	"pair_spread": 2.5,
+	"approach_speed": 2.4,
+	"approach_stop": 2.3,
+	"pair_spread": 1.9,
 	"wander_min": 2.5,
 	"wander_max": 5.0,
 	"flinch_time": 0.34,
-	"recoil": 0.55,               # m the body is thrown back before it settles
+	"recoil": 0.4,
 	"recoil_time": 0.3,
 	"clip_blend": 0.1,
-	"death_pop": 0.22,
+	"death_pop": 0.25,
 	"death_pop_time": 0.2,
 	"death_sink_from": 0.62,
 	"puff_speed": 3.2,
-	"death_puff_count": 7,
-	"death_puff_scale": 0.6,
-	"death_puff_speed": 5.0,
+	"death_puff_count": 8,
+	"death_puff_scale": 0.55,
+	"death_puff_speed": 4.0,
 	"wander_reach": 3.5,
 	"rest_min": 0.8,
 	"rest_max": 2.5,
 	"home_bias": 0.35,            # pull of wander targets toward the middle of the field
-	"death_knock": 0.4,
-	"body_scale": 0.85,           # drawn size of a polar bear
-	"depth_weight": 0.75,         # <1 keeps bears further apart north-south, where bodies overlap on screen
+	"death_knock": 0.5,
+	"body_scale": 0.75,
+	"depth_weight": 0.85,
+	"group_size": 3,
+	"shove_speed": 6.0,           # m/s a bear gives way when the hunter walks into it
+	"edge_give": 1.5,             # m beyond the field a bear may be pushed
+	"walk_clip_speed": 1.0,
 }
 
 ## M1 — proximity scan, swing cadence, AOE resolve. SPEC 8.3.
 const COMBAT: Dictionary = {
 	"swing_interval": 0.5,
 	"damage_at": 0.18,
-	"start_range": 2.6,
-	"hit_radius": 3.0,
+	"start_range": 2.4,
+	"hit_radius": 3.3,
 	"hit_arc_deg": 200.0,
 	"face_speed": 18.0,           # rad/s, yaw toward the bear while a swing is live
 	"rest_when_full": true,       # no new swings while the stack is full
+	"group_aim_deg": 70.0,        # bears this close to the target's bearing pull the aim
+	"lock_slack": 0.8,            # extra reach on the bear the swing was aimed at
 }
 
 ## F3.5 — hit sparks, slash arc and health pips (src/ui/feedback.gd).
 const FEEDBACK: Dictionary = {
-	"slash_from": 0.13,
-	"slash_time": 0.16,
-	"slash_inner": 1.75,
-	"slash_outer": 2.2,
-	"slash_span_deg": 130.0,
-	"slash_sweep_deg": 110.0,
+	"slash_from": 0.09,
+	"slash_time": 0.25,
+	"slash_inner": 1.5,
+	"slash_outer": 2.1,
+	"slash_span_deg": 110.0,
+	"slash_sweep_deg": 65.0,
 	"slash_height": 1.35,
 	"slash_color": "#f4fbff",
 	"spark_pool": 60,
 	"spark_hit": 7,
-	"spark_death": 14,
+	"spark_death": 8,
 	"spark_life": 0.32,
 	"spark_speed": 7.0,
 	"spark_size": 0.14,
-	"spark_height": 1.4,
-	"spark_pull": 1.0,
+	"spark_height": 1.1,
+	"spark_pull": 0.7,
 	"spark_color": "#ffb02e",
-	"pip_height": 2.3,
-	"pip_size": 0.34,
-	"pip_gap": 0.44,
+	"pip_height": 2.0,
+	"pip_size": 0.28,
+	"pip_gap": 0.36,
 	"pip_on": "#ff5a4a",
 	"pip_off": "#3a4654",
 	"ring_time": 0.35,
@@ -224,6 +228,8 @@ const FEEDBACK: Dictionary = {
 	"ring_pool": 4,
 	"slash_alpha": 0.75,
 	"ring_color": "#eef6fc",
+	"slash_start_deg": 120.0,
+	"slash_follow": 0.08,         # s the spear takes from contact to the end of the sweep
 }
 
 ## M2/M3 — carried count, capacity, deposit.
@@ -231,18 +237,18 @@ const FEEDBACK: Dictionary = {
 ## save model default in docs/02-architecture.md. GameState reads it as its default.
 const CARRY: Dictionary = {
 	"start_capacity": 5,
-	"magnet": 2.0,
-	"collect_after": 0.35,
+	"magnet": 3.0,
+	"collect_after": 0.5,
 	"flight": 0.26,
 	"lifetime": 60.0,
 	"loose_limit": 120,
-	"pop_up_min": 6.5,
-	"pop_up_max": 8.0,
-	"pop_side_min": 1.8,
-	"pop_side_max": 2.4,
-	"gravity": 26.0,
+	"pop_up_min": 9.0,
+	"pop_up_max": 10.5,
+	"pop_side_min": 1.6,
+	"pop_side_max": 2.2,
+	"gravity": 30.0,
 	"piece_scale": 1.5,
-	"spawn_y": 1.2,
+	"spawn_y": 0.9,
 	"rest_y": 0.02,
 	"bounce": 0.4,
 	"slide": 0.5,
@@ -256,7 +262,7 @@ const CARRY: Dictionary = {
 	"tag_outline": 20,
 	"tag_pixel": 0.011,
 	"stack_drawn": 20,
-	"stack_piece_h": 0.25,
+	"stack_piece_h": 0.26,
 	"stack_back": 0.64,
 	"stack_base": 2.08,
 	"stack_spring": 60.0,
@@ -266,12 +272,11 @@ const CARRY: Dictionary = {
 	"stack_squash_time": 0.12,
 	"stack_yaw": 0.35,
 	"stack_scale": 1.5,
-	"stack_tall_max": 1.1,
-	"fan_deg": 75.0,
+	"stack_tall_max": 1.6,
+	"fan_deg": 40.0,
 	"burst_pop_time": 0.12,
-	"tumble": 0.25,
+	"tumble": 0.6,
 	"pickup_stagger": 0.07,
-	"loose_margin": 1.8,          # m outside the field that meat may land
 	"tag_gap": 1.2,
 	"tag_color": "#fff3d6",
 	"tag_full_color": "#ffc93c",
@@ -279,19 +284,24 @@ const CARRY: Dictionary = {
 	"stack_max_lean": 2.0,
 	"stack_tall_from": 20,        # above this the tower grows toward stack_tall_max at 50
 	"tag_fall": 3.0,              # 1/s, how quickly the tag follows a shrinking tower
+	"land_near": 1.3,             # m from the hunter where a kill's meat comes down
+	"meat_glow": 0.35,
+	"stack_chunky": 6,            # pieces kept at full thickness
+	"stack_thin": 0.62,           # thickness share of the pieces above them
+	"stack_wide_max": 1.25,       # extra width of a 50-piece tower
 }
 
 ## M4 — raw -> cooked timers, rack stock.
 const COOKING: Dictionary = {
 	"raw_limit": 40,
-	"deposit_slow": 0.08,
-	"deposit_fast": 0.02,
-	"deposit_flight": 0.42,
-	"deposit_arc": 1.45,
+	"deposit_slow": 0.16,
+	"deposit_fast": 0.03,
+	"deposit_flight": 0.36,
+	"deposit_arc": 1.2,
 	"deposit_pool": 16,
 	"rack_shown": 6,
 	"rack_piece_scale": 1.3,
-	"rack_offset_x": -1.45,
+	"rack_offset_x": -1.3,
 	"rack_y": 0.41,
 	"rack_z": 0.2,
 	"pour_y": 0.9,
@@ -304,6 +314,9 @@ const COOKING: Dictionary = {
 	"flare_grow": 0.6,
 	"flame_outer": "#ff7a1f",
 	"flame_inner": "#ffd04a",
+	"deposit_total": 1.3,         # s a full stack takes to pour, within the slow and fast limits
+	"hop_time": 0.25,
+	"hop_height": 0.8,
 }
 
 ## M4 — spawn cadence, queue slots, purchase, payout.

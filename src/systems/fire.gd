@@ -7,6 +7,7 @@ var _rack: Array[Node3D] = []
 var _flames: Array[MeshInstance3D] = []
 var _flare: float = 0.0
 var _time: float = 0.0
+var _hop: PackedFloat32Array = PackedFloat32Array()
 
 
 func _ready() -> void:
@@ -22,6 +23,7 @@ func _ready() -> void:
 		piece.scale = Vector3(meat_scale, meat_scale, meat_scale)
 		add_child(piece)
 		_rack.append(piece)
+		_hop.append(1.0)
 
 
 func _build_flames() -> void:
@@ -56,6 +58,7 @@ func _add_flame(at: Vector3, color: Color) -> void:
 
 
 func _process(delta: float) -> void:
+	_step_hops(delta)
 	_time += delta * float(Config.COOKING["flame_speed"])
 	_flare = maxf(_flare - delta, 0.0)
 	var grow: float = 1.0 + float(Config.COOKING["flare_grow"]) * (_flare / float(Config.COOKING["flare_time"]))
@@ -76,23 +79,35 @@ func flare() -> void:
 	_flare = float(Config.COOKING["flare_time"])
 
 
-func can_accept() -> bool:
-	return raw < int(Config.COOKING["raw_limit"])
+## `reserved` counts pieces already flying here, so none arrives to a full fire.
+func can_accept(reserved: int = 0) -> bool:
+	return raw + reserved < int(Config.COOKING["raw_limit"])
 
 
 func add_raw() -> void:
 	if not can_accept():
 		return
 	raw += 1
-	_show_rack()
+	var slot: int = mini(raw, _rack.size()) - 1
+	if slot >= 0:
+		_hop[slot] = 0.0
+		_rack[slot].visible = true
+		_place(slot)
 
 
-func _show_rack() -> void:
-	var shown: int = mini(raw, _rack.size())
-	var gap: float = float(Config.CARRY["stack_piece_h"]) * float(Config.COOKING["rack_piece_scale"]) / float(Config.CARRY["stack_scale"])
+func _step_hops(delta: float) -> void:
 	for i: int in _rack.size():
-		var piece: Node3D = _rack[i]
-		piece.visible = i < shown
-		if piece.visible:
-			piece.position = Vector3(float(Config.COOKING["rack_offset_x"]), float(Config.COOKING["rack_y"]) + float(i) * gap, float(Config.COOKING["rack_z"]))
-			piece.rotation.y = float(i % 3 - 1) * 0.3
+		if _hop[i] < 1.0:
+			_hop[i] = minf(_hop[i] + delta / float(Config.COOKING["hop_time"]), 1.0)
+			_place(i)
+
+
+## Each piece hops from the fire onto the tray beside it.
+func _place(i: int) -> void:
+	var gap: float = float(Config.CARRY["stack_piece_h"]) * float(Config.COOKING["rack_piece_scale"]) / float(Config.CARRY["stack_scale"])
+	var rest := Vector3(float(Config.COOKING["rack_offset_x"]), float(Config.COOKING["rack_y"]) + float(i) * gap, float(Config.COOKING["rack_z"]))
+	var u: float = _hop[i]
+	var at: Vector3 = Vector3(0.0, float(Config.COOKING["pour_y"]), 0.0).lerp(rest, u)
+	at.y += sin(u * PI) * float(Config.COOKING["hop_height"])
+	_rack[i].position = at
+	_rack[i].rotation.y = float(i % 3 - 1) * 0.3

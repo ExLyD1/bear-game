@@ -60,6 +60,8 @@ func _begin_swing(target: Node3D, delta: float) -> void:
 	swing_count += 1
 	_player.set("swinging", true)
 	_face_target(target, delta)
+	if _player.has_method("choose_hand"):
+		_player.call("choose_hand", (target.global_position - _player.global_position).normalized())
 	_play_swing()
 	Events.swing_started.emit()
 
@@ -79,7 +81,8 @@ func _resolve_hits() -> void:
 			continue
 		var offset := Vector3(bear.global_position.x - _player.global_position.x, 0.0, bear.global_position.z - _player.global_position.z)
 		var dist: float = offset.length()
-		if dist > radius or dist < 0.001:
+		var reach: float = radius + (float(Config.COMBAT["lock_slack"]) if bear == _target else 0.0)
+		if dist > reach or dist < 0.001:
 			continue
 		var angle: float = forward.angle_to(offset / dist)
 		if angle > half_arc:
@@ -108,23 +111,46 @@ func _face_target(target: Node3D, delta: float) -> void:
 	var flat := Vector3(target.global_position.x - _player.global_position.x, 0.0, target.global_position.z - _player.global_position.z)
 	if flat.length_squared() < 0.0001:
 		return
+	flat = _group_aim(flat.normalized())
 	var desired: float = atan2(flat.x, flat.z)
 	var speed: float = float(Config.COMBAT["face_speed"])
 	_player.rotation.y = rotate_toward(_player.rotation.y, desired, speed * maxf(delta, 0.0))
 
 
+## Aim into the middle of a pack so one sweep covers all of it.
+func _group_aim(aim: Vector3) -> Vector3:
+	var radius: float = float(Config.COMBAT["hit_radius"])
+	var limit: float = deg_to_rad(float(Config.COMBAT["group_aim_deg"]))
+	var sum: Vector3 = Vector3.ZERO
+	var bears: Array = _field.bears
+	for bear: Node3D in bears:
+		if not bear.alive or bear.state == bear.State.CLIMB:
+			continue
+		var offset := Vector3(bear.global_position.x - _player.global_position.x, 0.0, bear.global_position.z - _player.global_position.z)
+		if offset.length() > radius or offset.length() < 0.001:
+			continue
+		offset = offset.normalized()
+		if aim.angle_to(offset) <= limit:
+			sum += offset
+	return sum.normalized() if sum.length_squared() > 0.01 else aim
+
+
 func _play_swing() -> void:
-	if _anim == null or not _anim.has_animation("swing"):
+	var moving: bool = Vector2(_player.velocity.x, _player.velocity.z).length() > 1.0
+	if _player.get("steering") != null:
+		moving = moving and bool(_player.get("steering"))
+	var clip_name: String = "swing_run" if moving else "swing"
+	if _anim == null or not _anim.has_animation(clip_name):
 		return
-	var clip: Animation = _anim.get_animation("swing")
+	var clip: Animation = _anim.get_animation(clip_name)
 	var interval: float = float(Config.COMBAT["swing_interval"])
 	var speed: float = 1.0
 	if clip != null and clip.length > 0.0 and interval > 0.0:
 		speed = clip.length / interval
 	_anim.speed_scale = 1.0
 	_anim.stop()
-	_anim.play("swing", 0.0, speed)
-	_player.set("_playing", "swing")
+	_anim.play(clip_name, 0.0, speed)
+	_player.set("_playing", clip_name)
 
 
 func _find_anim(node: Node) -> AnimationPlayer:

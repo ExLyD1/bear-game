@@ -60,9 +60,14 @@ func test_a_bear_steps_aside_when_the_hunter_stands_on_it() -> void:
 	var main: Node = field.get_parent()
 	var player: Node3D = main.get_node("Player") as Node3D
 	var bear: Node3D = field.bears[0]
-	player.global_position = Vector3(0.0, 0.0, -10.0)
-	bear.global_position = Vector3(0.1, 0.0, -10.0)
-	bear.step(0.1, field.bears)
+	player.global_position = Vector3(0.0, 0.0, -16.0)
+	bear.global_position = Vector3(0.1, 0.0, -16.0)
+	var none: Array[Node3D] = []
+	bear.step(1.0 / 60.0, none)
+	# It clears the body at once, then gives way over a few frames.
+	assert_float(bear.global_position.x).is_between(1.0, float(Config.BEARS["player_gap"]) - 0.1)
+	for _i: int in 20:
+		bear.step(1.0 / 60.0, none)
 	var dx: float = bear.global_position.x - player.global_position.x
 	var dz: float = bear.global_position.z - player.global_position.z
 	assert_float(sqrt(dx * dx + dz * dz)).is_greater_equal(float(Config.BEARS["player_gap"]) - 0.02)
@@ -156,15 +161,50 @@ func test_bear_walk_and_idle_clips_loop() -> void:
 	assert_int(anim.get_animation("flinch").loop_mode).is_equal(Animation.LOOP_NONE)
 
 
-func test_a_bear_in_a_fight_steps_off_the_camera_axis() -> void:
+func test_a_bear_walks_the_way_it_faces() -> void:
 	var field: Node = await _open_field()
 	var player: Node3D = field.get_parent().get_node("Player") as Node3D
 	var bear: Node3D = field.bears[0]
 	var mid: float = (float(Config.MAP["field_a_min_z"]) + float(Config.MAP["field_a_max_z"])) * 0.5
-	player.global_position = Vector3(0.0, 0.0, mid + 2.4)
-	bear.global_position = Vector3(0.0, 0.0, mid)
+	player.global_position = Vector3(-2.5, 0.0, mid)
+	bear.global_position = Vector3(2.5, 0.0, mid)
+	bear.rotation.y = PI * 0.5
 	var none: Array[Node3D] = []
-	for _i: int in 60:
+	for _i: int in 120:
+		var before: Vector3 = bear.global_position
 		bear.step(1.0 / 60.0, none)
-	assert_float(absf(bear.global_position.x)).is_greater(1.0)
-	assert_float(bear.global_position.distance_to(player.global_position)).is_less_equal(float(Config.COMBAT["hit_radius"]))
+		var moved: Vector3 = bear.global_position - before
+		if moved.length() > 0.001:
+			assert_float(moved.normalized().dot(bear.global_transform.basis.z)).is_greater(0.95)
+	assert_float(bear.global_position.distance_to(player.global_position)).is_less_equal(float(Config.COMBAT["start_range"]) + 0.1)
+
+
+func test_a_whole_pack_notices_the_hunter() -> void:
+	var field: Node = await _open_field()
+	var player: Node3D = field.get_parent().get_node("Player") as Node3D
+	var look: float = float(Config.MAP["bear_look_range"])
+	var near: Node3D = field.bears[0]
+	var mate: Node3D = field.bears[1]
+	var stranger: Node3D = field.bears[3]
+	player.global_position = Vector3(0.0, 0.0, -8.0)
+	near.global_position = Vector3(0.0, 0.0, -8.0 - look + 1.0)
+	mate.global_position = Vector3(1.0, 0.0, -8.0 - look - 1.5)
+	stranger.global_position = Vector3(-1.0, 0.0, -8.0 - look - 1.5)
+	var none: Array[Node3D] = []
+	mate.step(1.0 / 60.0, none)
+	stranger.step(1.0 / 60.0, none)
+	assert_int(mate.state).is_equal(mate.State.LOOK)
+	assert_int(stranger.state).is_equal(stranger.State.WANDER)
+
+
+func test_bears_do_not_respawn_on_the_hunter() -> void:
+	var field: Node = await _open_field()
+	var player: Node3D = field.get_parent().get_node("Player") as Node3D
+	var bear: Node3D = field.bears[0]
+	for _i: int in 10:
+		player.global_position = field.bears[1].global_position
+		field.kill_bear(bear)
+		field._return_bear(bear)
+		var at := Vector3(bear.global_position.x, 0.0, bear.global_position.z)
+		assert_float(at.distance_to(player.global_position)).is_greater(float(Config.COMBAT["hit_radius"]))
+		bear._step_climb(1.0)

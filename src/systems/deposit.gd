@@ -14,6 +14,7 @@ var _bits: Array[Node3D] = []
 var _fly_t: PackedFloat32Array = PackedFloat32Array()
 var _fly_from: PackedVector3Array = PackedVector3Array()
 var _flying: PackedByteArray = PackedByteArray()
+var _in_air: int = 0
 
 
 func _ready() -> void:
@@ -40,7 +41,7 @@ func step(delta: float) -> void:
 		return
 	if int(_carry.get("carried")) <= 0:
 		return
-	if not bool(_fire.call("can_accept")):
+	if not bool(_fire.call("can_accept", _in_air)):
 		return
 	var from: Vector3 = _carry.call("stack_top")
 	if not bool(_carry.call("take_one")):
@@ -51,7 +52,8 @@ func step(delta: float) -> void:
 	var fast: float = float(Config.COOKING["deposit_fast"])
 	var span: float = maxf(float(GameState.capacity), 1.0)
 	var t: float = clampf(float(_poured) / span, 0.0, 1.0)
-	_wait = lerpf(slow, fast, t)
+	var pace: float = clampf(float(Config.COOKING["deposit_total"]) / span, fast, slow)
+	_wait = maxf(pace * lerpf(1.2, 0.8, t), fast)
 
 
 func _in_zone() -> bool:
@@ -86,6 +88,7 @@ func _launch(from: Vector3) -> void:
 		if _flying[i] == 1:
 			continue
 		_flying[i] = 1
+		_in_air += 1
 		_fly_t[i] = 0.0
 		_fly_from[i] = from - Vector3(0.0, float(Config.CARRY["stack_piece_h"]), 0.0)
 		_bits[i].visible = true
@@ -110,6 +113,7 @@ func _step_flights(delta: float) -> void:
 		_bits[i].rotation.y = u * PI
 		if u >= 1.0:
 			_flying[i] = 0
+			_in_air -= 1
 			_bits[i].visible = false
 			_fire.call("add_raw")
 			_fire.call("flare")

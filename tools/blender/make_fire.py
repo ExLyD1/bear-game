@@ -36,8 +36,8 @@ box("log_a", (0.0, 0.0, 0.22), (1.15, 0.16, 0.16), "root", LOG, parts)
 box("log_b", (0.0, 0.0, 0.34), (0.16, 1.15, 0.16), "root", LOG, parts)
 blob("ember", (0.0, 0.0, 0.28), (0.48, 0.48, 0.22), "root", EMBER, parts, subdiv=1)
 # The flame itself is animated in src/systems/fire.gd.
-box("tray", (-1.45, -0.2, 0.36), (0.95, 0.75, 0.10), "root", LOG, parts)
-for x in (-1.1, -1.8):
+box("tray", (-1.3, -0.2, 0.36), (0.95, 0.75, 0.10), "root", LOG, parts)
+for x in (-0.95, -1.65):
     for y in (-0.48, 0.08):
         box("tray_leg", (x, y, 0.16), (0.12, 0.12, 0.32), "root", LOG, parts)
 

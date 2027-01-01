@@ -154,14 +154,22 @@ func _step_slash(delta: float) -> void:
 		return
 	if t < 0.0:
 		return
-	# The spear travels from the hunter's +X side across to -X.
+	# The spear travels from the hunter's +X side across to -X. These three
+	# points repeat the keys of the swing clip in tools/blender/make_hunter.py.
 	var sweep: float = deg_to_rad(float(Config.FEEDBACK["slash_sweep_deg"]))
+	var start: float = deg_to_rad(float(Config.FEEDBACK["slash_start_deg"]))
+	var to_hit: float = float(Config.COMBAT["damage_at"]) - float(Config.FEEDBACK["slash_from"])
+	var lead: float = lerpf(start, 0.0, minf(_slash_age / to_hit, 1.0))
+	if _slash_age > to_hit:
+		var k: float = 1.0 - minf((_slash_age - to_hit) / float(Config.FEEDBACK["slash_follow"]), 1.0)
+		lead = -sweep * (1.0 - k * k)
+	var hand: float = float(_player.get("hand")) if _player.get("hand") != null else 1.0
 	_slash.visible = true
 	_slash.position = _player.global_position + Vector3.UP * float(Config.FEEDBACK["slash_height"])
-	_slash.rotation.y = _player.rotation.y + lerpf(sweep * 0.15, -sweep * 0.85, 1.0 - (1.0 - t) * (1.0 - t))
-	(_slash.material_override as StandardMaterial3D).albedo_color.a = float(Config.FEEDBACK["slash_alpha"]) * (1.0 - t * t)
+	_slash.rotation.y = _player.rotation.y + lead * hand
+	(_slash.material_override as StandardMaterial3D).albedo_color.a = float(Config.FEEDBACK["slash_alpha"]) * (1.0 - t * t) * minf(t * 5.0, 1.0)
 	var size: float = lerpf(0.9, 1.1, t)
-	_slash.scale = Vector3(size, 1.0, size)
+	_slash.scale = Vector3(size * hand, 1.0, size)
 
 
 func _build_sparks() -> void:

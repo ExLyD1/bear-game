@@ -60,7 +60,7 @@ func test_the_arc_and_radius_include_and_exclude() -> void:
 	player.rotation.y = 0.0
 	front.global_position = Vector3(0.0, 0.0, -10.5)
 	behind.global_position = Vector3(0.0, 0.0, -14.0)
-	far.global_position = Vector3(0.0, 0.0, -8.8)
+	far.global_position = Vector3(0.0, 0.0, -12.0 + float(Config.COMBAT["hit_radius"]) + 0.2)
 	var front_hp: int = front.hp
 	var behind_hp: int = behind.hp
 	var far_hp: int = far.hp
@@ -145,3 +145,14 @@ func test_no_swing_while_the_stack_is_full() -> void:
 	Events.stack_changed.emit(0, 5)
 	combat.step(0.05)
 	assert_int(combat.swing_count).is_equal(1)
+
+
+func test_the_spear_stays_on_the_far_side_in_either_direction() -> void:
+	var main: Node = await _open()
+	var player: Node3D = main.get_node("Player") as Node3D
+	var hunter: Node3D = player.get_node("Hunter") as Node3D
+	for side: float in [-1.0, 1.0]:
+		var aim := Vector3(side, 0.0, 0.0)
+		player.rotation.y = atan2(aim.x, aim.z)
+		player.choose_hand(aim)
+		assert_float(hunter.global_transform.basis.x.z).is_less(0.0)

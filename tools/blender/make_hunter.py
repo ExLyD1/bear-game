@@ -1,6 +1,6 @@
 """Bear Camp hunter / worker body. Usage:
   .toolchain/venv/bin/python tools/blender/make_hunter.py assets/models/hunter.glb
-Clips: idle, run, swing, carry_idle, carry_run, hire_wave. Faces +Z in Godot.
+Clips: idle, run, swing, swing_run, carry_idle, carry_run, hire_wave. Faces +Z in Godot.
 Poses are written in model axes: -Y forward, +Z up, +X the spear side.
 """
 from __future__ import annotations
@@ -179,33 +179,33 @@ def run(t: float) -> None:
 # t, lean, twist, lunge, lift, hand yaw, hand pitch, spear yaw, spear pitch, slide, stride
 KEYS = [
     (0.00, 0.00, 0.00, 0.00, 0.00, 135, -60, 25, 30, 0.00, 0.00),
-    (0.20, -0.08, 0.6, -0.08, 0.02, 120, 5, 135, 18, -0.10, -0.35),   # windup
-    (0.27, -0.10, 0.7, -0.10, 0.02, 125, 8, 140, 20, -0.12, -0.40),   # hold
-    (0.36, 0.12, 0.05, 0.14, 0.00, 25, -8, 0, -6, 0.10, 0.55),         # contact
-    (0.46, 0.14, -0.6, 0.16, 0.00, -55, -10, -95, -4, 0.05, 0.60),    # follow-through
-    (0.66, 0.12, -0.65, 0.12, 0.00, -60, -14, -105, 0, 0.00, 0.50),    # hold
-    (0.84, 0.08, -0.30, 0.04, 0.00, 20, -40, -40, 15, 0.00, 0.20),
+    (0.14, -0.10, 0.60, -0.06, 0.02, 110, 15, 115, 32, -0.10, -0.35),   # windup, raised
+    (0.18, -0.10, 0.65, -0.08, 0.02, 112, 18, 120, 32, -0.10, -0.40),   # hold
+    (0.36, 0.14, 0.00, 0.12, 0.00, 25, -5, 0, -8, 0.08, 0.55),          # contact
+    (0.52, 0.16, -0.50, 0.14, 0.00, -35, -18, -65, -12, 0.04, 0.60),    # follow-through
+    (0.66, 0.14, -0.52, 0.12, 0.00, -38, -20, -70, -10, 0.00, 0.55),    # hold
+    (0.84, 0.06, -0.20, 0.04, 0.00, 30, -40, -15, 12, 0.00, 0.20),
     (1.00, 0.00, 0.00, 0.00, 0.00, 135, -60, 25, 30, 0.00, 0.00),
 ]
 
 
-def swing(t: float) -> None:
+def swing(t: float, running: bool = False) -> None:
     for a, b in zip(KEYS, KEYS[1:]):
         if t <= b[0]:
             break
     k = (t - a[0]) / (b[0] - a[0])
-    if b[0] == 0.20:
+    if b[0] == 0.14:
         k = k * k * (3 - 2 * k)
-    elif b[0] == 0.46:
+    elif b[0] == 0.52:
         k = 1 - (1 - k) ** 2
     lean, twist, lunge, lift, hy, hp, sy, sp, slide, st = [p + (q - p) * k for p, q in zip(a[1:], b[1:])]
-    if t == 0.0 or t >= 1.0:
-        idle(0.0)
-        return
     rot = body(lean, twist, lift, lunge)
     turn(pose["head"], rz(-twist * 0.7) @ rx(-lean * 0.6))
-    legs(st, -st)
-    arm_to("arm_l", rz(twist) @ Vector((-0.8, -0.5 + twist, -0.3)), rot)
+    if running:
+        legs(0.8 * sine(t * 2), -0.8 * sine(t * 2))
+    else:
+        legs(st, -st)
+    arm_to("arm_l", rz(twist) @ Vector((-0.45, -0.3 + twist * 0.6, -0.8)), rot)
     hold(rot, heading(hy, hp), heading(sy, sp), slide)
 
 
@@ -233,6 +233,7 @@ def hire_wave(t: float) -> None:
 add_clip(rig, "idle", 48, idle)
 add_clip(rig, "run", 14, run, step=1)
 add_clip(rig, "swing", 24, swing, step=1)
+add_clip(rig, "swing_run", 24, lambda t: swing(t, True), step=1)
 add_clip(rig, "carry_idle", 48, carry_idle)
 add_clip(rig, "carry_run", 14, carry_run, step=1)
 add_clip(rig, "hire_wave", 24, hire_wave)

@@ -66,18 +66,19 @@ func _on_bear_hit(_bear: Node3D, pos: Vector3) -> void:
 
 
 func _on_bear_died(pos: Vector3) -> void:
+	# Snow rolls outward along the ground and leaves the body in view.
 	_spray(pos, int(Config.BEARS["death_puff_count"]), float(Config.BEARS["death_puff_scale"]),
-		float(Config.BEARS["hit_puff_height"]), float(Config.BEARS["death_puff_speed"]))
+		0.3, float(Config.BEARS["death_puff_speed"]), 0.1)
 
 
-func _spray(at: Vector3, count: int, size: float, height: float, speed: float) -> void:
+func _spray(at: Vector3, count: int, size: float, height: float, speed: float, lift: float = 0.4) -> void:
 	var start: float = _rng.randf() * TAU
 	for n: int in count:
 		var angle: float = start + TAU * float(n) / float(count)
 		var out := Vector3(cos(angle), 0.0, sin(angle))
 		var i: int = _puff_cursor
-		_burst(at + out * float(Config.BEARS["hit_puff_spread"]) * (1.0 + float(count) / 5.0), size, height + _rng.randf_range(-0.3, 0.3))
-		_puff_vel[i] = out * speed + Vector3.UP * speed * 0.4
+		_burst(at + out * float(Config.BEARS["hit_puff_spread"]) * (1.0 + float(count) / 5.0), size, height + _rng.randf_range(0.0, 0.3))
+		_puff_vel[i] = out * speed + Vector3.UP * speed * lift
 
 
 func kill_bear(bear: Node3D) -> void:
@@ -104,31 +105,49 @@ func _spawn_pool() -> void:
 		bear.setup(1000 + i * 17, _min, _max, _player)
 		bears.append(bear)
 		Events.bear_spawned.emit("polar", bear.global_position)
-	for i: int in range(1, bears.size(), 2):
-		bears[i].partner = bears[i - 1]
+	var size: int = int(Config.BEARS["group_size"])
+	for g: int in range(0, bears.size(), size):
+		var members: Array[Node3D] = bears.slice(g, g + size)
+		for bear: Node3D in members:
+			bear.group = members
+			bear.home = _group_home(g / size)
 
 
-## Bears start in pairs, the middle pair nearest the gate.
-func _grid_spot(index: int, count: int) -> Vector3:
-	var pair: int = index / 2
-	var pairs: int = maxi(count / 2, 1)
-	var spread: float = float(Config.BEARS["pair_spread"])
-	var x: float = lerpf(_min.x + 2.6, _max.x - 2.6, float(pair) / float(maxi(pairs - 1, 1)))
-	var z: float = _max.z - 1.5 if pair == pairs / 2 else lerpf(_max.z, _min.z, 0.6 + 0.12 * float(pair))
-	var side: float = 1.0 if index % 2 == 1 else -1.0
-	return Vector3(x + side * spread * 0.5, 0.0, z - side * 0.5)
+## Two packs: one near the gate, one deeper on the other side.
+func _group_home(g: int) -> Vector3:
+	var mid: Vector3 = (_min + _max) * 0.5
+	var half: Vector3 = (_max - _min) * 0.5
+	if g == 0:
+		return Vector3(mid.x - half.x * 0.25, 0.0, mid.z + half.z * 0.45)
+	return Vector3(mid.x + half.x * (0.45 if g % 2 == 1 else -0.5), 0.0, mid.z - half.z * 0.4)
 
 
-func _free_spot(gap: float) -> Vector3:
-	for _attempt: int in 24:
+func _grid_spot(index: int, _count: int) -> Vector3:
+	var size: int = int(Config.BEARS["group_size"])
+	var angle: float = float(index % size) * TAU / float(size)
+	return _group_home(index / size) + Vector3(cos(angle), 0.0, sin(angle)) * float(Config.BEARS["pair_spread"]) * 0.65
+
+
+func _free_spot(gap: float, near: Vector3) -> Vector3:
+	var best: Vector3 = near
+	var best_d: float = -1.0
+	for attempt: int in 32:
 		var spot := Vector3(
 			_rng.randf_range(_min.x + 1.0, _max.x - 1.0),
 			0.0,
-			_rng.randf_range(_min.z + 1.0, lerpf(_min.z, _max.z, 0.6))
+			_rng.randf_range(_min.z + 1.0, _max.z - 1.0)
 		)
-		if _clear_of_bears(spot, gap):
+		if attempt < 16:
+			spot = near + Vector3(_rng.randf_range(-2.5, 2.5), 0.0, _rng.randf_range(-2.5, 2.5))
+			spot.x = clampf(spot.x, _min.x, _max.x)
+			spot.z = clampf(spot.z, _min.z, _max.z)
+		var d: float = 99.0 if _player == null else spot.distance_to(_player.global_position)
+		if d > float(Config.MAP["bear_look_range"]) and _clear_of_bears(spot, gap):
 			return spot
-	return Vector3((_min.x + _max.x) * 0.5, 0.0, (_min.z + _max.z) * 0.5)
+		if d > best_d:
+			best_d = d
+			best = spot
+	return best
 
 
 func _clear_of_bears(spot: Vector3, gap: float) -> bool:
@@ -170,34 +189,16 @@ func _step_floor(delta: float) -> void:
 
 
 func _return_bear(bear: Node3D) -> void:
-	var spot: Vector3 = _free_spot(float(Config.BEARS["spawn_gap"]))
-	spot = _near_herd(spot)
-	_burst(spot, float(Config.BEARS["respawn_puff_scale"]))
+	var near: Vector3 = bear.home
+	for mate: Node3D in bear.group:
+		if mate.alive:
+			near = mate.global_position
+			break
+	var spot: Vector3 = _free_spot(float(Config.BEARS["spawn_gap"]), near)
+	_spray(spot, int(Config.BEARS["death_puff_count"]), float(Config.BEARS["respawn_puff_scale"]), 0.3, float(Config.BEARS["puff_speed"]), 0.15)
 	bear.begin_climb(spot)
 	bear.respawn_left = 0.0
 	Events.bear_spawned.emit("polar", spot)
-
-
-## Return beside another bear, away from the hunter, so the herd stays in groups.
-func _near_herd(fallback: Vector3) -> Vector3:
-	var gap: float = float(Config.BEARS["spawn_gap"])
-	var start: int = _rng.randi_range(0, bears.size() - 1)
-	for n: int in bears.size():
-		var other: Node3D = bears[(start + n) % bears.size()]
-		if not other.alive:
-			continue
-		if _player != null and other.global_position.distance_to(_player.global_position) < float(Config.MAP["bear_look_range"]):
-			continue
-		if other.global_position.z > lerpf(_min.z, _max.z, 0.7):
-			continue
-		var angle: float = (0.0 if other.global_position.x < 0.0 else PI) + _rng.randf_range(-0.4, 0.4)
-		var spot: Vector3 = other.global_position + Vector3(cos(angle), 0.0, sin(angle)) * (gap + 0.2)
-		spot.x = clampf(spot.x, _min.x, _max.x)
-		spot.z = clampf(spot.z, _min.z, _max.z)
-		spot.y = 0.0
-		if _clear_of_bears(spot, gap):
-			return spot
-	return fallback
 
 
 func _build_puffs() -> void:

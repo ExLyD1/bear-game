@@ -202,6 +202,34 @@ func _add_border(main: Node3D) -> void:
 	_add_wall(border, "WallW", Vector3(-half, 2, 0), Vector3(1, 4, half * 2.0))
 	_add_wall(border, "WallE", Vector3(half, 2, 0), Vector3(1, 4, half * 2.0))
 
+	# The treeline closes the play area.
+	var edge: float = float(Config.MAP["clearing_half_x"])
+	var north: float = float(Config.MAP["field_a_min_z"]) - float(Config.MAP["clearing_north"])
+	var south: float = float(Config.MAP["camp_min_z"])
+	var mid_z: float = (north + south) * 0.5
+	_add_wall(border, "EdgeN", Vector3(0, 2, north - 0.5), Vector3(edge * 2.0 + 2.0, 4, 1))
+	# Low snow banks beside the camp keep the hunter north of the fence line.
+	var bank_len: float = edge - float(Config.MAP["camp_max_x"])
+	for side: float in [-1.0, 1.0]:
+		var bank_x: float = side * (edge - bank_len * 0.5)
+		_add_wall(border, "EdgeS%s" % ("W" if side < 0.0 else "E"), Vector3(bank_x, 2, south + 0.5), Vector3(bank_len, 4, 1))
+		var bank := MeshInstance3D.new()
+		bank.name = "Bank%s" % ("W" if side < 0.0 else "E")
+		var mound := SphereMesh.new()
+		mound.radius = 1.0
+		mound.height = 1.0
+		mound.radial_segments = 10
+		mound.rings = 4
+		var mat := StandardMaterial3D.new()
+		mat.albedo_color = Color("#d3e1ec")
+		mat.roughness = 0.95
+		mound.material = mat
+		bank.mesh = mound
+		bank.transform = Transform3D(Basis.from_scale(Vector3(bank_len * 0.5 + 1.2, 1.3, 1.1)), Vector3(bank_x + side * 1.0, 0, south + 0.9))
+		border.add_child(bank)
+	_add_wall(border, "EdgeW", Vector3(-edge - 0.5, 2, mid_z), Vector3(1, 4, south - north + 2.0))
+	_add_wall(border, "EdgeE", Vector3(edge + 0.5, 2, mid_z), Vector3(1, 4, south - north + 2.0))
+
 	_add_multimesh_pines(border)
 	_add_multimesh_rocks(border)
 	_add_hills(border)
@@ -320,7 +348,7 @@ func _pine_spots() -> Array[Vector3]:
 	var north: float = float(Config.MAP["field_a_min_z"]) - float(Config.MAP["clearing_north"]) - 1.0
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 1404
-	var z: float = -9.0
+	var z: float = float(Config.MAP["camp_min_z"]) - 1.5
 	while z > north:
 		for side: float in [-1.0, 1.0]:
 			spots.append(Vector3(side * (edge + rng.randf_range(0.0, 2.0)), 0.0, z + rng.randf_range(-1.0, 1.0)))
@@ -340,7 +368,7 @@ func _pine_blocked(pos: Vector3) -> bool:
 		return true
 	# Keep the north field and the gate approach open for bears.
 	var field_north: float = float(Config.MAP["field_a_min_z"]) - float(Config.MAP["clearing_north"])
-	if pos.z < -4.0 and pos.z > field_north and absf(pos.x) < float(Config.MAP["clearing_half_x"]):
+	if pos.z > field_north and absf(pos.x) < float(Config.MAP["clearing_half_x"]):
 		return true
 	return false
 
@@ -427,6 +455,8 @@ func _add_multimesh_rocks(parent: Node) -> void:
 	var snow_x: Array[Transform3D] = []
 	for i: int in spots.size():
 		var s: float = 1.15 + float(i % 4) * 0.28
+		var reach: float = rock.radius * s * 1.35
+		spots[i].x = signf(spots[i].x) * maxf(absf(spots[i].x), float(Config.MAP["clearing_half_x"]) + reach)
 		var basis := Basis.IDENTITY.scaled(Vector3(s * 1.35, s * 0.75, s))
 		rock_x.append(Transform3D(basis, spots[i] + Vector3(0, 0.38 * s, 0)))
 		snow_x.append(Transform3D(Basis.IDENTITY.scaled(Vector3(s * 0.9, s * 0.7, s * 0.9)), spots[i] + Vector3(0, 0.85 * s, 0)))
@@ -505,6 +535,17 @@ func _add_fire(main: Node3D) -> void:
 		var model: Node = packed.instantiate()
 		model.name = "Model"
 		fire.add_child(model)
+	var body := StaticBody3D.new()
+	body.name = "Block"
+	var shape := CylinderShape3D.new()
+	shape.radius = 0.7
+	shape.height = 1.0
+	var col := CollisionShape3D.new()
+	col.name = "CollisionShape3D"
+	col.shape = shape
+	col.position.y = 0.5
+	body.add_child(col)
+	fire.add_child(body)
 	main.add_child(fire)
 
 
