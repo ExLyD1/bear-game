@@ -81,9 +81,9 @@ def along(d: float):
     return tuple(GRIP + Vector((0, -d, 0)))
 
 
-spindle("shaft", along(-0.36), along(REACH - 0.34), [(0, 0.055), (1, 0.055)], 6, "spear", WOOD, parts)
-spindle("wrap", along(REACH - 0.46), along(REACH - 0.34), [(0, 0.07), (1, 0.07)], 6, "spear", PACK, parts)
-spindle("blade", along(REACH - 0.36), along(REACH), [(0, 0.06), (0.28, 0.26), (1, 0.0)], 4, "spear", STEEL, parts, flat=0.35)
+spindle("shaft", along(-0.36), along(REACH - 0.34), [(0, 0.08), (1, 0.08)], 6, "spear", WOOD, parts)
+spindle("wrap", along(REACH - 0.46), along(REACH - 0.34), [(0, 0.095), (1, 0.095)], 6, "spear", PACK, parts)
+spindle("blade", along(REACH - 0.36), along(REACH), [(0, 0.07), (0.28, 0.28), (1, 0.0)], 4, "spear", STEEL, parts, flat=0.32)
 
 mesh = join_parts(parts, "Hunter")
 arm, rig = make_armature()
@@ -184,8 +184,8 @@ KEYS = [
     (0.00, 0.00, 0.00, 0.00, 0.00, 135, -60, 25, 30, 0.00, 0.00),
     (0.10, -0.10, 0.55, -0.05, 0.06, 80, 42, 115, 62, -0.05, -0.32),   # windup, spear high and out
     (0.14, -0.10, 0.58, -0.06, 0.06, 84, 44, 118, 64, -0.05, -0.34),   # hold
-    (0.24, 0.10, -0.18, 0.22, 0.00, -18, 8, -52, 28, 0.22, 0.40),     # contact, blade across the view onto the bear
-    (0.42, 0.10, -0.18, 0.22, 0.00, -18, 8, -52, 28, 0.22, 0.40),     # hold the blade on the bear
+    (0.24, 0.10, -0.18, 0.26, 0.02, -18, 10, -50, 28, 0.26, 0.40),    # contact, blade clear of the hood and on the bear
+    (0.42, 0.10, -0.18, 0.26, 0.02, -18, 10, -50, 28, 0.26, 0.40),    # hold the blade on the bear
     (0.52, 0.08, -0.16, 0.08, 0.00, -16, 8, -46, 28, 0.04, 0.36),     # follow-through
     (0.66, 0.06, -0.22, 0.06, 0.00, -16, 2, -64, 16, 0.00, 0.36),      # hold
     (0.80, 0.04, -0.08, 0.03, 0.00, 40, -28, 5, 20, 0.00, 0.15),

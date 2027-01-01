@@ -231,7 +231,7 @@ const FEEDBACK: Dictionary = {
 	"slash_start_deg": 100.0,
 	"slash_follow": 0.08,         # s the spear takes from contact to the end of the sweep
 	"slash_ahead": 1.55,          # m in front of the hunter the crescent sits
-	"slash_contact_deg": -52.0,   # spear yaw at contact, from make_hunter.py
+	"slash_contact_deg": -50.0,   # spear yaw at contact, from make_hunter.py
 }
 
 ## M2/M3 — carried count, capacity, deposit.
