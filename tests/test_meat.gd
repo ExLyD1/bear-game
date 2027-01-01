@@ -81,3 +81,19 @@ func test_meat_lands_quickly_and_close_to_the_kill() -> void:
 		if piece.visible:
 			assert_float(piece.global_position.y).is_less(0.12)
 			assert_float(piece.global_position.distance_to(at)).is_less(3.0)
+
+
+func test_kill_meat_lands_off_the_hunter() -> void:
+	var main: Node = await _open()
+	var player: Node3D = main.get_node("Player") as Node3D
+	var pool: Node = main.get_node("MeatPool")
+	player.global_position = Vector3(0.0, 0.0, -21.0)
+	var at := Vector3(0.0, 0.0, -23.0)
+	pool.step(1.0 / 60.0)
+	Events.bear_died.emit(at)
+	for _step: int in 72:
+		pool.step(1.0 / 60.0)
+	for piece: Node3D in pool.pieces:
+		if piece.visible:
+			assert_float(piece.global_position.distance_to(player.global_position)).is_greater(1.2)
+			assert_float(piece.global_position.distance_to(at)).is_less(3.0)

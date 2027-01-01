@@ -149,10 +149,11 @@ func test_a_hunter_who_stands_still_collects_the_kill() -> void:
 	var main: Node = await _open()
 	var player: Node3D = main.get_node("Player") as Node3D
 	var carry: Node = main.get_node("Carry")
-	player.global_position = Vector3(0.0, 0.0, -14.0)
+	player.global_position = Vector3(0.0, 0.0, -23.0)
 	_step(main, 2)
 	Events.bear_died.emit(player.global_position + Vector3(float(Config.COMBAT["hit_radius"]), 0.0, 0.0))
 	_step(main, 100)
+	_walk_over_loose_meat(main)
 	assert_int(carry.carried).is_equal(2)
 
 

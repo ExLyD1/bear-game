@@ -101,7 +101,7 @@ func _launch(from: Vector3) -> void:
 
 func _step_flights(delta: float) -> void:
 	var flight: float = float(Config.COOKING["deposit_flight"])
-	var target: Vector3 = _fire.global_position + Vector3(0.0, float(Config.COOKING["pour_y"]), 0.0)
+	var target: Vector3 = _fire.global_position + Vector3(float(Config.COOKING["rack_offset_x"]), float(Config.COOKING["pour_y"]), float(Config.COOKING["rack_z"]))
 	for i: int in _bits.size():
 		if _flying[i] == 0:
 			continue

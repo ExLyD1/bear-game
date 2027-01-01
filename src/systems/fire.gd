@@ -8,6 +8,7 @@ var _flames: Array[MeshInstance3D] = []
 var _flare: float = 0.0
 var _time: float = 0.0
 var _hop: PackedFloat32Array = PackedFloat32Array()
+var _cook: float = 0.0
 
 
 func _ready() -> void:
@@ -58,6 +59,7 @@ func _add_flame(at: Vector3, color: Color) -> void:
 
 
 func _process(delta: float) -> void:
+	_step_burn(delta)
 	_step_hops(delta)
 	_time += delta * float(Config.COOKING["flame_speed"])
 	_flare = maxf(_flare - delta, 0.0)
@@ -95,6 +97,30 @@ func add_raw() -> void:
 		_place(slot)
 
 
+## Until F4.1 cooking, the fire slowly burns raw meat so the carry loop never stalls.
+func _step_burn(delta: float) -> void:
+	if raw <= 0:
+		_cook = 0.0
+		return
+	_cook += delta
+	var pace: float = float(Config.COOKING["standin_cook"])
+	if pace <= 0.0 or _cook < pace:
+		return
+	_cook -= pace
+	raw -= 1
+	_refresh_rack()
+	flare()
+
+
+func _refresh_rack() -> void:
+	for i: int in _rack.size():
+		var show: bool = i < raw
+		_rack[i].visible = show
+		if show:
+			_hop[i] = 1.0
+			_place(i)
+
+
 func _step_hops(delta: float) -> void:
 	for i: int in _rack.size():
 		if _hop[i] < 1.0:
@@ -102,12 +128,18 @@ func _step_hops(delta: float) -> void:
 			_place(i)
 
 
-## Each piece hops from the fire onto the tray beside it.
+## Each piece hops onto the tray beside the fire. Columns keep a full queue readable.
 func _place(i: int) -> void:
-	var gap: float = float(Config.COOKING["rack_gap"])
-	var rest := Vector3(float(Config.COOKING["rack_offset_x"]), float(Config.COOKING["rack_y"]) + float(i) * gap, float(Config.COOKING["rack_z"]))
+	var cols: int = maxi(int(Config.COOKING["rack_cols"]), 1)
+	var col: int = i % cols
+	var row: int = int(i / cols)
+	var rest := Vector3(
+		float(Config.COOKING["rack_offset_x"]) + (float(col) - float(cols - 1) * 0.5) * float(Config.COOKING["rack_col_gap"]),
+		float(Config.COOKING["rack_y"]) + float(row) * float(Config.COOKING["rack_gap"]),
+		float(Config.COOKING["rack_z"])
+	)
 	var u: float = _hop[i]
-	var at: Vector3 = Vector3(0.0, float(Config.COOKING["pour_y"]), 0.0).lerp(rest, u)
+	var at: Vector3 = Vector3(float(Config.COOKING["rack_offset_x"]), float(Config.COOKING["pour_y"]), float(Config.COOKING["rack_z"])).lerp(rest, u)
 	at.y += sin(u * PI) * float(Config.COOKING["hop_height"])
 	_rack[i].position = at
 	_rack[i].rotation.y = float(i % 3 - 1) * 0.3

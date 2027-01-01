@@ -45,6 +45,8 @@ func step(delta: float) -> void:
 		return
 	if _cooldown > 0.0 or _full:
 		return
+	if not _hunter_in_field():
+		return
 	var target: Node3D = _nearest_in_start_range()
 	if target == null:
 		return
@@ -91,6 +93,13 @@ func _resolve_hits() -> void:
 		Events.bear_hit.emit(bear, bear.global_position)
 		if bear.hp <= 0:
 			_field.kill_bear(bear)
+
+
+func _hunter_in_field() -> bool:
+	var at: Vector3 = _player.global_position
+	return at.z <= float(Config.MAP["field_a_max_z"]) + 0.25 \
+		and at.z >= float(Config.MAP["field_a_min_z"]) - 0.25 \
+		and absf(at.x) <= float(Config.MAP["field_a_max_x"]) + 0.5
 
 
 func _nearest_in_start_range() -> Node3D:

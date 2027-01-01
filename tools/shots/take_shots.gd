@@ -83,12 +83,12 @@ func _live() -> void:
 	await _frames(2)
 	await _shot("bear_hit")
 	await _until(func() -> bool: return kills >= 1)
-	await _frames(8)
+	await _frames(16)
 	await _shot("bear_death")
 	await _frames(10)
 	await _shot("meat_drop")
-	await _until(func() -> bool: return int(pool.call("flying_count")) > 0)
-	await _frames(5)
+	await _until(func() -> bool: return int(carry.get("carried")) >= 1)
+	await _frames(8)
 	await _shot("meat_pickup")
 	var seen: int = swings
 	await _until(func() -> bool: return swings > seen)
@@ -143,7 +143,11 @@ func _staged() -> void:
 		await _place(Vector3(-3.0, 0.0, south + 8.0), PI * 0.5)
 		for _i: int in size / 2 + 1:
 			events.call("emit_signal", "bear_died", player.global_position)
-		await _frames(150)
+		await _frames(40)
+		driving = true
+		await _until(func() -> bool: return int(carry.get("carried")) >= size)
+		driving = false
+		_release_move()
 		pool.call("clear_loose")
 		Input.action_press("move_right", 1.0)
 		await _frames(30)

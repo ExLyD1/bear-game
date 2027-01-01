@@ -122,6 +122,7 @@ One line each: date, decision, reason.
 - 2027-01-01, the slash follows the spear keys and the hunter mirrors the spear to the far side, because the crescent used to arrive before the blade and the west-facing swing hid the spear.
 - 2027-01-01, field A is z -18 to -28 and bears stay inside it until the hunter walks in, because waiting at the south edge turned the longer trip into an empty path.
 - 2027-01-01, until cooking in F4.1 the fire holds 120 raw pieces, because a limit of 40 filled in two minutes and the carry loop stopped. F4.1 puts the limit back to 40 when the fire starts emptying.
+- 2027-01-01, swings start only inside field A, meat fountains onto snow past the corpse, the magnet is 1.6 m, and the fire burns one raw piece every 2.4 s with the SPEC limit of 40, because the second core review still saw a path duel, a muddy kill and a stalled carry loop.
 - 2027-01-01, the mid-swing still is taken 11 frames after the swing starts, because 6 frames caught the windup and hid the strike.
 - 2027-01-01, the north-facing strike keeps the spear across the view and the shaft is longer, because a forward thrust foreshortened into a stub from the high camera.
 - 2027-01-01, fighting bears stand on an arc one separation apart, meat lands beside the hunter, and the carry tag sits 1.8 m to the side, because packs, kills and the tag were covering the fight.

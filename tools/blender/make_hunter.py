@@ -53,8 +53,8 @@ SHELF_Y, SHELF_Z = 0.40, 1.30
 GRIP = Vector((0.40, -0.10, 0.80))
 REACH = 0.96  # grip to blade tip, long enough to read from the high camera
 
-blob("torso", (0, 0.0, 0.94), (0.29, 0.22, 0.35), "spine", PARKA, parts)
-blob("hips", (0, 0.02, 0.62), (0.25, 0.20, 0.16), "spine", PARKA, parts)
+blob("torso", (0, 0.0, 1.00), (0.29, 0.22, 0.30), "spine", PARKA, parts)
+blob("hips", (0, 0.02, 0.74), (0.24, 0.19, 0.11), "spine", PARKA, parts)
 blob("belt", (0, 0.0, 0.72), (0.27, 0.215, 0.06), "spine", BOOT, parts, subdiv=1)
 blob("hood", (0, 0.03, 1.40), (0.27, 0.25, 0.23), "head", FUR, parts)
 blob("hood_cap", (0, 0.08, 1.46), (0.25, 0.23, 0.20), "head", PARKA, parts)
@@ -67,7 +67,7 @@ for side in (-1, 1):
     blob(arm + "h", (x, 0.0, SHOULDER[2] - ARM_LEN), (0.10, 0.10, 0.10), arm, BOOT, parts, subdiv=1)
     leg = "leg_l" if side < 0 else "leg_r"
     blob(leg, (side * 0.13, 0.02, 0.36), (0.12, 0.13, 0.27), leg, PARKA, parts)
-    blob(leg + "b", (side * 0.13, -0.04, 0.09), (0.13, 0.18, 0.10), leg, BOOT, parts, subdiv=1)
+    blob(leg + "b", (side * 0.15, -0.05, 0.09), (0.16, 0.22, 0.12), leg, BOOT, parts, subdiv=1)
 
 # Pack with a flat wooden shelf on top, so the first steak sits on something.
 blob("pack", (0, 0.33, 0.96), (0.25, 0.17, 0.34), "spine", PACK, parts)
@@ -126,9 +126,9 @@ def body(lean=0.0, twist=0.0, lift=0.0, lunge=0.0):
 
 
 def legs(left, right):
-    # A little outward swing so the boots show beside the coat from the high camera.
-    turn(pose["leg_l"], rz(0.22 * left) @ rx(-left))
-    turn(pose["leg_r"], rz(-0.22 * right) @ rx(-right))
+    # Outward swing so the boots show beside the shortened coat from the high camera.
+    turn(pose["leg_l"], rz(0.48 * left) @ rx(-left))
+    turn(pose["leg_r"], rz(-0.48 * right) @ rx(-right))
 
 
 def arm_to(name, direction, rot):
@@ -166,26 +166,26 @@ def idle(t: float) -> None:
 
 def stride(t: float, lean: float):
     s = sine(t)
-    rot = body(lean=lean, twist=0.28 * s, lift=0.12 * abs(sine(t + 0.25)))
-    legs(1.45 * s, -1.45 * s)
+    rot = body(lean=lean, twist=0.42 * s, lift=0.20 * abs(sine(t + 0.25)))
+    legs(1.85 * s, -1.85 * s)
     return rot, s
 
 
 def run(t: float) -> None:
     rot, s = stride(t, 0.22)
-    arm_to("arm_l", (-0.55, 1.05 * s, -0.55), rot)
-    hold(rot, (0.42, -0.35 - 0.28 * s, -0.75), heading(38, 22 + 10 * s))
+    arm_to("arm_l", (-0.55, 1.25 * s, -0.55), rot)
+    hold(rot, (0.42, -0.35 - 0.38 * s, -0.75), heading(38, 22 + 16 * s))
 
 
 # t, lean, twist, lunge, lift, hand yaw, hand pitch, spear yaw, spear pitch, slide, stride
 # Contact keeps the spear across the view. A forward thrust foreshortens from the high camera.
 KEYS = [
     (0.00, 0.00, 0.00, 0.00, 0.00, 135, -60, 25, 30, 0.00, 0.00),
-    (0.14, -0.08, 0.50, -0.04, 0.05, 70, 35, 100, 58, -0.04, -0.30),   # windup, spear high and out
-    (0.18, -0.08, 0.55, -0.05, 0.05, 75, 38, 105, 60, -0.04, -0.32),   # hold
-    (0.36, 0.12, -0.28, 0.12, 0.00, -8, 4, -46, 12, 0.16, 0.45),       # contact, spear crossed and visible
-    (0.52, 0.12, -0.42, 0.08, 0.00, -30, 2, -84, 6, 0.08, 0.50),       # follow-through, shaft across the other side
-    (0.66, 0.08, -0.36, 0.06, 0.00, -22, 0, -76, 8, 0.00, 0.40),       # hold
+    (0.14, -0.10, 0.55, -0.05, 0.06, 80, 42, 115, 62, -0.05, -0.32),   # windup, spear high and out
+    (0.18, -0.10, 0.58, -0.06, 0.06, 84, 44, 118, 64, -0.05, -0.34),   # hold
+    (0.36, 0.14, -0.32, 0.14, 0.00, -20, 2, -90, 6, 0.18, 0.48),       # contact, spear flat across the view
+    (0.52, 0.12, -0.46, 0.08, 0.00, -36, 0, -112, 4, 0.08, 0.52),      # follow-through, shaft across the other side
+    (0.66, 0.08, -0.38, 0.06, 0.00, -28, 0, -104, 6, 0.00, 0.42),      # hold
     (0.84, 0.04, -0.12, 0.03, 0.00, 40, -28, 5, 20, 0.00, 0.15),
     (1.00, 0.00, 0.00, 0.00, 0.00, 135, -60, 25, 30, 0.00, 0.00),
 ]
@@ -220,8 +220,8 @@ def carry_idle(t: float) -> None:
 
 def carry_run(t: float) -> None:
     s = sine(t)
-    rot = body(lean=0.08, twist=0.22 * s, lift=0.08 * abs(s))
-    legs(1.25 * s, -1.25 * s)
+    rot = body(lean=0.08, twist=0.36 * s, lift=0.16 * abs(s))
+    legs(1.70 * s, -1.70 * s)
     arm_to("arm_l", (-0.5, 0.9 * s - 0.15, -0.6), rot)
     hold(rot, (0.42, -0.3 - 0.22 * s, -0.8), heading(32, 32 + 8 * s))
 

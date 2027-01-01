@@ -94,8 +94,9 @@ func test_meat_the_fire_cannot_hold_stays_on_the_back() -> void:
 	(main.get_node("Player") as Node3D).global_position = Config.MAP["drop_zone"]
 	for _i: int in 240:
 		deposit.step(1.0 / 60.0)
-	assert_int(fire.raw).is_equal(limit)
-	assert_int(carry.carried).is_equal(42)
+		fire._process(1.0 / 60.0)
+	assert_int(fire.raw).is_less_equal(limit)
+	assert_int(carry.carried).is_greater(0)
 	GameState.set_capacity(int(Config.CARRY["start_capacity"]))
 
 
@@ -111,4 +112,22 @@ func test_a_small_pour_keeps_its_pieces_apart() -> void:
 	var fire: Node = main.get_node("Fire1")
 	fire._process(1.0)
 	var piece: Node3D = fire.get_node("Raw_0") as Node3D
-	assert_float(piece.position.x).is_equal_approx(float(Config.COOKING["rack_offset_x"]), 0.01)
+	var cols: int = int(Config.COOKING["rack_cols"])
+	var slot_x: float = float(Config.COOKING["rack_offset_x"]) + (0.0 - float(cols - 1) * 0.5) * float(Config.COOKING["rack_col_gap"])
+	assert_float(piece.position.x).is_equal_approx(slot_x, 0.01)
+
+
+func test_the_fire_burns_raw_so_the_carry_loop_keeps_going() -> void:
+	var main: Node = await _open()
+	var fire: Node = main.get_node("Fire1")
+	fire.raw = 3
+	fire.add_raw()
+	assert_int(fire.raw).is_equal(4)
+	fire._process(float(Config.COOKING["standin_cook"]) + 0.05)
+	assert_int(fire.raw).is_equal(3)
+	var shown: int = 0
+	for i: int in int(Config.COOKING["rack_shown"]):
+		var piece: Node3D = fire.get_node("Raw_%d" % i) as Node3D
+		if piece.visible:
+			shown += 1
+	assert_int(shown).is_equal(3)

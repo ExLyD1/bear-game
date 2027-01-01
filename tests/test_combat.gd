@@ -56,11 +56,11 @@ func test_the_arc_and_radius_include_and_exclude() -> void:
 	var front: Node3D = field.bears[0]
 	var behind: Node3D = field.bears[1]
 	var far: Node3D = field.bears[2]
-	player.global_position = Vector3(0.0, 0.0, -12.0)
+	player.global_position = Vector3(0.0, 0.0, -23.0)
 	player.rotation.y = 0.0
-	front.global_position = Vector3(0.0, 0.0, -10.5)
-	behind.global_position = Vector3(0.0, 0.0, -14.0)
-	far.global_position = Vector3(0.0, 0.0, -12.0 + float(Config.COMBAT["hit_radius"]) + 0.2)
+	front.global_position = Vector3(0.0, 0.0, -21.5)
+	behind.global_position = Vector3(0.0, 0.0, -25.0)
+	far.global_position = Vector3(0.0, 0.0, -23.0 + float(Config.COMBAT["hit_radius"]) + 0.2)
 	var front_hp: int = front.hp
 	var behind_hp: int = behind.hp
 	var far_hp: int = far.hp
@@ -79,10 +79,10 @@ func test_two_bears_in_reach_are_both_hit() -> void:
 	var player: Node3D = main.get_node("Player") as Node3D
 	var left: Node3D = field.bears[0]
 	var right: Node3D = field.bears[1]
-	player.global_position = Vector3(0.0, 0.0, -12.0)
+	player.global_position = Vector3(0.0, 0.0, -23.0)
 	player.rotation.y = 0.0
-	left.global_position = Vector3(-0.8, 0.0, -10.6)
-	right.global_position = Vector3(0.8, 0.0, -10.6)
+	left.global_position = Vector3(-0.8, 0.0, -21.6)
+	right.global_position = Vector3(0.8, 0.0, -21.6)
 	combat.step(0.01)
 	player.rotation.y = 0.0
 	combat.step(0.24)
@@ -136,6 +136,22 @@ func _swings_in_one_second(delta: float) -> int:
 
 func test_every_swing_that_starts_can_land() -> void:
 	assert_float(float(Config.COMBAT["hit_radius"])).is_greater(float(Config.COMBAT["start_range"]) + float(Config.BEARS["hit_push"]))
+
+
+func test_no_swing_south_of_the_field() -> void:
+	var main: Node = await _open()
+	var field: Node = main.get_node("BearField")
+	var combat: Node = main.get_node("Player/Combat")
+	var player: Node3D = main.get_node("Player") as Node3D
+	var bear: Node3D = field.bears[0]
+	bear.global_position = Vector3(0.0, 0.0, float(Config.MAP["field_a_max_z"]))
+	player.global_position = Vector3(0.0, 0.0, float(Config.MAP["field_a_max_z"]) + 1.6)
+	player.rotation.y = PI
+	combat.step(0.05)
+	assert_int(combat.swing_count).is_equal(0)
+	player.global_position = Vector3(0.0, 0.0, float(Config.MAP["field_a_max_z"]) - 0.2)
+	combat.step(0.05)
+	assert_int(combat.swing_count).is_equal(1)
 
 
 func test_no_swing_while_the_stack_is_full() -> void:

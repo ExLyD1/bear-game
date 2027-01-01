@@ -108,22 +108,20 @@ func _on_bear_died(pos: Vector3) -> void:
 	var count: int = int(Config.BEARS["polar_meat"])
 	var centre: float = _rng.randf_range(0.0, TAU)
 	var toward := Vector3(_hunter_at.x - pos.x, 0.0, _hunter_at.z - pos.z)
-	var aimed: bool = _has_hunter and toward.length() > 0.5 and toward.length() < float(Config.COMBAT["hit_radius"]) * 1.5
+	var away: Vector3 = -toward
+	if not _has_hunter or away.length() < 0.2:
+		away = Vector3(cos(centre), 0.0, sin(centre))
+	away = away.normalized()
+	var side_dir: Vector3 = away.rotated(Vector3.UP, PI * 0.5)
 	for n: int in count:
 		var share: float = float(n) / float(maxi(count - 1, 1))
 		var up: float = lerpf(float(Config.CARRY["pop_up_min"]), float(Config.CARRY["pop_up_max"]), share)
-		var angle: float = centre + TAU * float(n) / float(count)
-		var side: float = _rng.randf_range(float(Config.CARRY["pop_side_min"]), float(Config.CARRY["pop_side_max"]))
-		var vel := Vector3(cos(angle) * side, up, sin(angle) * side)
-		var start: Vector3 = pos
-		if aimed:
-			# Leave the corpse at once and land in a fan beside the hunter, inside the magnet.
-			var side_dir: Vector3 = toward.normalized().rotated(Vector3.UP, PI * 0.5)
-			var land: Vector3 = _hunter_at - toward.normalized() * float(Config.CARRY["land_near"]) + side_dir * float(Config.CARRY["land_side"]) * (share * 2.0 - 1.0)
-			start = pos.lerp(land, 0.68)
-			var g: float = float(Config.CARRY["gravity"])
-			var air: float = (up + sqrt(up * up + 2.0 * g * float(Config.CARRY["spawn_y"]))) / g
-			vel = Vector3((land.x - start.x) / air, up, (land.z - start.z) / air)
+		# Fountain off the corpse and land on open snow, so the kill stays readable.
+		var land: Vector3 = pos + away * float(Config.CARRY["land_near"]) + side_dir * float(Config.CARRY["land_side"]) * (share * 2.0 - 1.0)
+		var start: Vector3 = pos + Vector3(0.0, float(Config.CARRY["spawn_y"]), 0.0)
+		var g: float = float(Config.CARRY["gravity"])
+		var air: float = (up + sqrt(up * up + 2.0 * g * float(Config.CARRY["spawn_y"]))) / g
+		var vel := Vector3((land.x - start.x) / air, up, (land.z - start.z) / air)
 		_burst(start, vel)
 
 

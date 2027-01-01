@@ -126,8 +126,8 @@ const BEARS: Dictionary = {
 	"respawn_min": 6.0,
 	"respawn_max": 8.0,
 	"giant_respawn": 25.0,
-	"separation": 2.40,
-	"player_gap": 2.0,
+	"separation": 1.90,
+	"player_gap": 1.75,
 	"spawn_gap": 1.9,
 	"turn_speed": 3.2,
 	"climb_seconds": 0.7,
@@ -148,8 +148,8 @@ const BEARS: Dictionary = {
 	"hit_squash_time": 0.18,
 	"hit_push": 0.1,
 	"flash_time": 0.14,
-	"flash_alpha": 0.55,
-	"flash_emit": 0.80,
+	"flash_alpha": 0.28,
+	"flash_emit": 0.32,
 	"death_sink": 0.8,
 	"death_freeze": 0.06,
 	"prime_chance": 0.06,
@@ -159,8 +159,8 @@ const BEARS: Dictionary = {
 	"flank_deg": 35.0,
 	"fight_turn": 7.0,
 	"approach_speed": 2.4,
-	"approach_stop": 2.3,
-	"pair_spread": 2.35,
+	"approach_stop": 2.05,
+	"pair_spread": 1.95,
 	"wander_min": 2.5,
 	"wander_max": 5.0,
 	"flinch_time": 0.34,
@@ -177,13 +177,13 @@ const BEARS: Dictionary = {
 	"wander_reach": 3.5,
 	"rest_min": 0.8,
 	"rest_max": 2.5,
-	"home_bias": 0.35,            # pull of wander targets toward the middle of the field
+	"home_bias": 0.55,            # pull of wander targets toward the middle of the field
 	"death_knock": 0.5,
 	"body_scale": 0.75,
 	"depth_weight": 1.0,
 	"group_size": 3,
 	"shove_speed": 6.0,           # m/s a bear gives way when the hunter walks into it
-	"edge_give": 1.5,             # m beyond the field a bear may be pushed
+	"edge_give": 0.35,            # m beyond the field a bear may be pushed
 	"walk_clip_speed": 1.0,
 }
 
@@ -192,7 +192,7 @@ const COMBAT: Dictionary = {
 	"swing_interval": 0.5,
 	"damage_at": 0.18,
 	"start_range": 2.4,
-	"hit_radius": 3.3,
+	"hit_radius": 2.70,
 	"hit_arc_deg": 200.0,
 	"face_speed": 18.0,           # rad/s, yaw toward the bear while a swing is live
 	"rest_when_full": true,       # no new swings while the stack is full
@@ -227,12 +227,12 @@ const FEEDBACK: Dictionary = {
 	"ring_time": 0.35,
 	"ring_radius": 2.2,
 	"ring_pool": 4,
-	"slash_alpha": 0.55,
+	"slash_alpha": 0.32,
 	"ring_color": "#eef6fc",
 	"slash_start_deg": 100.0,
 	"slash_follow": 0.08,         # s the spear takes from contact to the end of the sweep
-	"slash_ahead": 2.05,          # m in front of the hunter the crescent sits
-	"slash_contact_deg": -46.0,   # spear yaw at contact, from make_hunter.py
+	"slash_ahead": 2.20,          # m in front of the hunter the crescent sits
+	"slash_contact_deg": -90.0,   # spear yaw at contact, from make_hunter.py
 }
 
 ## M2/M3 — carried count, capacity, deposit.
@@ -240,8 +240,8 @@ const FEEDBACK: Dictionary = {
 ## save model default in docs/02-architecture.md. GameState reads it as its default.
 const CARRY: Dictionary = {
 	"start_capacity": 5,
-	"magnet": 3.0,
-	"collect_after": 0.5,
+	"magnet": 1.6,
+	"collect_after": 0.35,
 	"flight": 0.26,
 	"lifetime": 60.0,
 	"loose_limit": 120,
@@ -287,29 +287,32 @@ const CARRY: Dictionary = {
 	"stack_max_lean": 2.0,
 	"stack_tall_from": 20,        # above this the tower grows toward stack_tall_max at 50
 	"tag_fall": 3.0,              # 1/s, how quickly the tag follows a shrinking tower
-	"land_near": -0.25,           # negative lands the meat beside the hunter, off the corpse
+	"land_near": 1.15,            # m past the corpse, away from the hunter
 	"meat_glow": 0.35,
 	"stack_chunky": 6,            # pieces kept at full thickness
 	"stack_thin": 0.62,           # thickness share of the pieces above them
 	"stack_wide_max": 1.25,       # extra width of a 50-piece tower
-	"land_side": 1.65,            # m beside the hunter where a kill's meat comes down
-	"tag_side": 1.8,              # m beside the tower so the tag stays off the fight
+	"land_side": 1.25,            # m to each side of the corpse where a kill's meat comes down
+	"tag_side": 0.55,             # m beside the tower so the tag belongs to the hunter
 }
 
 ## M4 — raw -> cooked timers, rack stock.
 const COOKING: Dictionary = {
-	"raw_limit": 120,
+	"raw_limit": 40,
 	"deposit_slow": 0.22,
 	"deposit_fast": 0.03,
 	"deposit_flight": 0.36,
 	"deposit_arc": 1.2,
 	"deposit_pool": 16,
-	"rack_shown": 12,
-	"rack_piece_scale": 1.3,
+	"rack_shown": 40,
+	"rack_piece_scale": 1.0,
 	"rack_offset_x": -1.95,
 	"rack_y": 0.41,
 	"rack_z": 0.2,
+	"rack_cols": 4,
+	"rack_col_gap": 0.28,
 	"pour_y": 0.9,
+	"standin_cook": 2.4,          # s per raw piece until F4.1 cooking empties the fire
 	"flame_y": 0.3,
 	"flame_height": 1.5,
 	"flame_radius": 0.5,
