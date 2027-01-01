@@ -19,7 +19,7 @@ MEAT = material("meat", (0.72, 0.16, 0.20))
 RIM = material("rim", (0.78, 0.58, 0.54))
 parts: list = []
 SIDES = 8
-HEIGHT = 0.24
+HEIGHT = 0.18
 
 
 def slab(name, rings, mat):
@@ -29,7 +29,7 @@ def slab(name, rings, mat):
         for i in range(SIDES):
             a = (i + 0.5) * math.tau / SIDES
             wobble = 1.0 + 0.10 * math.cos(a) * math.sin(2 * a + 0.6)
-            verts.append((math.cos(a) * 0.42 * r * wobble, math.sin(a) * 0.30 * r * wobble, z))
+            verts.append((math.cos(a) * 0.50 * r * wobble, math.sin(a) * 0.26 * r * wobble, z))
     for k in range(len(rings) - 1):
         for i in range(SIDES):
             j = (i + 1) % SIDES

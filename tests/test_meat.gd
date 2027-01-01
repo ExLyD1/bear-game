@@ -111,6 +111,41 @@ func test_kill_meat_lands_off_the_hunter() -> void:
 			assert_float(piece.global_position.distance_to(at)).is_less(3.8)
 
 
+func test_settled_meat_stays_off_a_dying_bear() -> void:
+	var main: Node = await _open()
+	var field: Node = main.get_node("BearField")
+	var pool: Node = main.get_node("MeatPool")
+	var bear: Node3D = field.bears[0]
+	var mid: float = (float(Config.MAP["field_a_min_z"]) + float(Config.MAP["field_a_max_z"])) * 0.5
+	bear.global_position = Vector3(0.0, 0.0, mid)
+	bear.set_physics_process(false)
+	bear.call("kill")
+	Events.bear_died.emit(bear.global_position)
+	for _step: int in 80:
+		pool.step(1.0 / 60.0)
+	var clear: float = float(Config.CARRY["bear_clear"])
+	for piece: Node3D in pool.pieces:
+		if not piece.visible:
+			continue
+		var gap: float = Vector2(piece.global_position.x - bear.global_position.x, piece.global_position.z - bear.global_position.z).length()
+		assert_float(gap).is_greater_equal(clear - 0.02)
+
+
+func test_settled_field_meat_stays_off_the_path_home() -> void:
+	var main: Node = await _open()
+	var player: Node3D = main.get_node("Player") as Node3D
+	var pool: Node = main.get_node("MeatPool")
+	var south: float = float(Config.MAP["field_a_max_z"])
+	player.global_position = Vector3(0.0, 0.0, south - 0.4)
+	pool.call("begin_pickups", player.global_position, 0)
+	Events.bear_died.emit(Vector3(0.0, 0.0, south - 1.2))
+	for _step: int in 80:
+		pool.step(1.0 / 60.0)
+	for piece: Node3D in pool.pieces:
+		if piece.visible:
+			assert_float(piece.global_position.z).is_less_equal(south - 1.2)
+
+
 func test_settled_meat_stays_off_a_living_bear() -> void:
 	var main: Node = await _open()
 	var field: Node = main.get_node("BearField")

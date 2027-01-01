@@ -309,7 +309,7 @@ const CARRY: Dictionary = {
 	"flight_side": 1.25,          # m the pickup arc bows away from the hunter
 	"stack_tilt": -0.58,          # rad each stacked steak leans, so the red cut faces the camera
 	"stack_piece_lag": 0.28,      # higher pieces use a softer spring, so the tower curves
-	"bear_clear": 1.70,           # m a steak stays off a living bear, past the body
+	"bear_clear": 1.70,           # m a steak stays off a bear, past the body
 }
 
 ## M4 — raw -> cooked timers, rack stock.
