@@ -299,6 +299,7 @@ const CARRY: Dictionary = {
 	"tag_side": 0.55,             # m beside the tower so the tag belongs to the hunter
 	"fly_scale": 1.15,            # flying steaks stay readable without covering the hunter
 	"seek_meat": 24.0,            # m the bot walks to leftover steaks after a pour
+	"flight_side": 0.85,          # m the pickup arc bows away from the hunter
 }
 
 ## M4 — raw -> cooked timers, rack stock.

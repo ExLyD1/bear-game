@@ -60,6 +60,9 @@ func step(delta: float) -> void:
 			var u: float = clampf(_fly_t[i] / flight, 0.0, 1.0)
 			var pos: Vector3 = _fly_from[i].lerp(flight_target, u)
 			pos.y += sin(u * PI) * arc
+			var away := Vector3(_fly_from[i].x - _hunter_at.x, 0.0, _fly_from[i].z - _hunter_at.z)
+			if away.length() > 0.05:
+				pos += away.normalized() * sin(u * PI) * float(Config.CARRY["flight_side"])
 			piece.global_position = pos
 			piece.rotation.z = 0.0
 			piece.rotation.y += delta * spin

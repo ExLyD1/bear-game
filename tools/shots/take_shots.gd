@@ -88,7 +88,7 @@ func _live() -> void:
 	await _frames(8)
 	await _shot("bear_death")
 	await _until(func() -> bool: return int(pool.call("flying_count")) >= 1)
-	await _frames(10)
+	await _until(_steak_in_air)
 	await _shot("meat_pickup")
 	var seen: int = swings
 	await _until(func() -> bool: return swings > seen)
@@ -183,6 +183,13 @@ func _place(at: Vector3, yaw: float) -> void:
 func _frames(n: int) -> void:
 	for _i: int in n:
 		await process_frame
+
+
+func _steak_in_air() -> bool:
+	for piece: Node3D in pool.pieces:
+		if piece.visible and piece.global_position.y > 1.35:
+			return true
+	return false
 
 
 func _until(done: Callable) -> void:
