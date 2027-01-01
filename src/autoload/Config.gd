@@ -126,7 +126,7 @@ const BEARS: Dictionary = {
 	"respawn_min": 6.0,
 	"respawn_max": 8.0,
 	"giant_respawn": 25.0,
-	"separation": 2.05,
+	"separation": 2.40,
 	"player_gap": 2.0,
 	"spawn_gap": 1.9,
 	"turn_speed": 3.2,
@@ -160,7 +160,7 @@ const BEARS: Dictionary = {
 	"fight_turn": 7.0,
 	"approach_speed": 2.4,
 	"approach_stop": 2.3,
-	"pair_spread": 1.9,
+	"pair_spread": 2.35,
 	"wander_min": 2.5,
 	"wander_max": 5.0,
 	"flinch_time": 0.34,
@@ -180,7 +180,7 @@ const BEARS: Dictionary = {
 	"home_bias": 0.35,            # pull of wander targets toward the middle of the field
 	"death_knock": 0.5,
 	"body_scale": 0.75,
-	"depth_weight": 0.85,
+	"depth_weight": 1.0,
 	"group_size": 3,
 	"shove_speed": 6.0,           # m/s a bear gives way when the hunter walks into it
 	"edge_give": 1.5,             # m beyond the field a bear may be pushed
@@ -204,11 +204,11 @@ const COMBAT: Dictionary = {
 const FEEDBACK: Dictionary = {
 	"slash_from": 0.09,
 	"slash_time": 0.25,
-	"slash_inner": 1.15,
-	"slash_outer": 1.65,
-	"slash_span_deg": 110.0,
-	"slash_sweep_deg": 65.0,
-	"slash_height": 1.55,
+	"slash_inner": 0.95,
+	"slash_outer": 1.40,
+	"slash_span_deg": 90.0,
+	"slash_sweep_deg": 80.0,
+	"slash_height": 1.05,
 	"slash_color": "#f4fbff",
 	"spark_pool": 60,
 	"spark_hit": 7,
@@ -227,11 +227,12 @@ const FEEDBACK: Dictionary = {
 	"ring_time": 0.35,
 	"ring_radius": 2.2,
 	"ring_pool": 4,
-	"slash_alpha": 0.75,
+	"slash_alpha": 0.55,
 	"ring_color": "#eef6fc",
-	"slash_start_deg": 120.0,
+	"slash_start_deg": 100.0,
 	"slash_follow": 0.08,         # s the spear takes from contact to the end of the sweep
-	"slash_ahead": 0.85,          # m in front of the hunter the crescent sits
+	"slash_ahead": 2.05,          # m in front of the hunter the crescent sits
+	"slash_contact_deg": -46.0,   # spear yaw at contact, from make_hunter.py
 }
 
 ## M2/M3 — carried count, capacity, deposit.
@@ -286,12 +287,13 @@ const CARRY: Dictionary = {
 	"stack_max_lean": 2.0,
 	"stack_tall_from": 20,        # above this the tower grows toward stack_tall_max at 50
 	"tag_fall": 3.0,              # 1/s, how quickly the tag follows a shrinking tower
-	"land_near": 0.55,
+	"land_near": -0.25,           # negative lands the meat beside the hunter, off the corpse
 	"meat_glow": 0.35,
 	"stack_chunky": 6,            # pieces kept at full thickness
 	"stack_thin": 0.62,           # thickness share of the pieces above them
 	"stack_wide_max": 1.25,       # extra width of a 50-piece tower
-	"land_side": 0.85,            # m beside the hunter where a kill's meat comes down
+	"land_side": 1.35,            # m beside the hunter where a kill's meat comes down
+	"tag_side": 1.8,              # m beside the tower so the tag stays off the fight
 }
 
 ## M4 — raw -> cooked timers, rack stock.
@@ -304,7 +306,7 @@ const COOKING: Dictionary = {
 	"deposit_pool": 16,
 	"rack_shown": 12,
 	"rack_piece_scale": 1.3,
-	"rack_offset_x": -1.3,
+	"rack_offset_x": -1.95,
 	"rack_y": 0.41,
 	"rack_z": 0.2,
 	"pour_y": 0.9,

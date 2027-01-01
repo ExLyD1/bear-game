@@ -51,7 +51,7 @@ ARM_LEN = 0.44
 # The stack rests on this shelf. Config.CARRY stack_base / stack_back mirror it.
 SHELF_Y, SHELF_Z = 0.40, 1.30
 GRIP = Vector((0.40, -0.10, 0.80))
-REACH = 0.78  # grip to blade tip
+REACH = 0.96  # grip to blade tip, long enough to read from the high camera
 
 blob("torso", (0, 0.0, 0.94), (0.29, 0.22, 0.35), "spine", PARKA, parts)
 blob("hips", (0, 0.02, 0.62), (0.25, 0.20, 0.16), "spine", PARKA, parts)
@@ -81,9 +81,9 @@ def along(d: float):
     return tuple(GRIP + Vector((0, -d, 0)))
 
 
-spindle("shaft", along(-0.36), along(REACH - 0.26), [(0, 0.06), (1, 0.06)], 6, "spear", WOOD, parts)
-spindle("wrap", along(REACH - 0.36), along(REACH - 0.26), [(0, 0.075), (1, 0.075)], 6, "spear", PACK, parts)
-spindle("blade", along(REACH - 0.28), along(REACH), [(0, 0.06), (0.35, 0.17), (1, 0.0)], 4, "spear", STEEL, parts, flat=0.45)
+spindle("shaft", along(-0.36), along(REACH - 0.28), [(0, 0.075), (1, 0.075)], 6, "spear", WOOD, parts)
+spindle("wrap", along(REACH - 0.40), along(REACH - 0.28), [(0, 0.09), (1, 0.09)], 6, "spear", PACK, parts)
+spindle("blade", along(REACH - 0.30), along(REACH), [(0, 0.07), (0.35, 0.20), (1, 0.0)], 4, "spear", STEEL, parts, flat=0.45)
 
 mesh = join_parts(parts, "Hunter")
 arm, rig = make_armature()
@@ -165,26 +165,27 @@ def idle(t: float) -> None:
 
 def stride(t: float, lean: float):
     s = sine(t)
-    rot = body(lean=lean, twist=0.14 * s, lift=0.07 * abs(sine(t + 0.25)))
-    legs(1.15 * s, -1.15 * s)
+    rot = body(lean=lean, twist=0.28 * s, lift=0.12 * abs(sine(t + 0.25)))
+    legs(1.45 * s, -1.45 * s)
     return rot, s
 
 
 def run(t: float) -> None:
     rot, s = stride(t, 0.22)
-    arm_to("arm_l", (-0.3, 0.8 * s, -0.8), rot)
-    hold(rot, (0.35, -0.45 - 0.2 * s, -0.8), heading(28, 25 + 5 * s))
+    arm_to("arm_l", (-0.55, 1.05 * s, -0.55), rot)
+    hold(rot, (0.42, -0.35 - 0.28 * s, -0.75), heading(38, 22 + 10 * s))
 
 
 # t, lean, twist, lunge, lift, hand yaw, hand pitch, spear yaw, spear pitch, slide, stride
+# Contact keeps the spear across the view. A forward thrust foreshortens from the high camera.
 KEYS = [
     (0.00, 0.00, 0.00, 0.00, 0.00, 135, -60, 25, 30, 0.00, 0.00),
-    (0.14, -0.10, 0.60, -0.06, 0.02, 110, 15, 115, 32, -0.10, -0.35),   # windup, raised
-    (0.18, -0.10, 0.65, -0.08, 0.02, 112, 18, 120, 32, -0.10, -0.40),   # hold
-    (0.36, 0.10, 0.00, 0.10, 0.00, 15, 8, -8, 28, 0.06, 0.45),         # contact, spear raised
-    (0.52, 0.16, -0.50, 0.14, 0.00, -35, -18, -65, -12, 0.04, 0.60),    # follow-through
-    (0.66, 0.14, -0.52, 0.12, 0.00, -38, -20, -70, -10, 0.00, 0.55),    # hold
-    (0.84, 0.06, -0.20, 0.04, 0.00, 30, -40, -15, 12, 0.00, 0.20),
+    (0.14, -0.08, 0.50, -0.04, 0.05, 70, 35, 100, 58, -0.04, -0.30),   # windup, spear high and out
+    (0.18, -0.08, 0.55, -0.05, 0.05, 75, 38, 105, 60, -0.04, -0.32),   # hold
+    (0.36, 0.12, -0.28, 0.12, 0.00, -8, 4, -46, 12, 0.16, 0.45),       # contact, spear crossed and visible
+    (0.52, 0.12, -0.42, 0.08, 0.00, -30, 2, -84, 6, 0.08, 0.50),       # follow-through, shaft across the other side
+    (0.66, 0.08, -0.36, 0.06, 0.00, -22, 0, -76, 8, 0.00, 0.40),       # hold
+    (0.84, 0.04, -0.12, 0.03, 0.00, 40, -28, 5, 20, 0.00, 0.15),
     (1.00, 0.00, 0.00, 0.00, 0.00, 135, -60, 25, 30, 0.00, 0.00),
 ]
 
@@ -218,10 +219,10 @@ def carry_idle(t: float) -> None:
 
 def carry_run(t: float) -> None:
     s = sine(t)
-    rot = body(lean=0.08, twist=0.04 * s)
-    legs(0.8 * s, -0.8 * s)
-    arm_to("arm_l", (-0.4, 0.6 * s - 0.2, -0.8), rot)
-    hold(rot, (0.4, -0.35 - 0.15 * s, -0.85), heading(22, 36 + 4 * s))
+    rot = body(lean=0.08, twist=0.22 * s, lift=0.08 * abs(s))
+    legs(1.25 * s, -1.25 * s)
+    arm_to("arm_l", (-0.5, 0.9 * s - 0.15, -0.6), rot)
+    hold(rot, (0.42, -0.3 - 0.22 * s, -0.8), heading(32, 32 + 8 * s))
 
 
 def hire_wave(t: float) -> None:

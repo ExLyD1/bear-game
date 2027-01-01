@@ -159,10 +159,11 @@ func _step_slash(delta: float) -> void:
 	var sweep: float = deg_to_rad(float(Config.FEEDBACK["slash_sweep_deg"]))
 	var start: float = deg_to_rad(float(Config.FEEDBACK["slash_start_deg"]))
 	var to_hit: float = float(Config.COMBAT["damage_at"]) - float(Config.FEEDBACK["slash_from"])
-	var lead: float = lerpf(start, 0.0, minf(_slash_age / to_hit, 1.0))
+	var contact: float = deg_to_rad(float(Config.FEEDBACK["slash_contact_deg"]))
+	var lead: float = lerpf(start, contact, minf(_slash_age / to_hit, 1.0))
 	if _slash_age > to_hit:
 		var k: float = 1.0 - minf((_slash_age - to_hit) / float(Config.FEEDBACK["slash_follow"]), 1.0)
-		lead = -sweep * (1.0 - k * k)
+		lead = contact - sweep * (1.0 - k * k)
 	var hand: float = float(_player.get("hand")) if _player.get("hand") != null else 1.0
 	_slash.visible = true
 	_slash.position = _player.global_position + Vector3.UP * float(Config.FEEDBACK["slash_height"]) + Vector3(sin(_player.rotation.y), 0.0, cos(_player.rotation.y)) * float(Config.FEEDBACK["slash_ahead"])

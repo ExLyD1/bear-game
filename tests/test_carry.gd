@@ -141,7 +141,7 @@ func test_running_bends_the_top_and_keeps_the_base_on_the_pack() -> void:
 	assert_float(top.global_position.x).is_less(shelf.x - 0.1)
 	var tag: Label3D = carry.get_node("CarryTag") as Label3D
 	var slot: Vector3 = carry.stack_top()
-	assert_float(tag.global_position.x).is_equal_approx(slot.x + 0.9, 0.01)
+	assert_float(tag.global_position.x).is_equal_approx(slot.x + float(Config.CARRY["tag_side"]), 0.01)
 	assert_float(tag.global_position.y).is_greater(slot.y)
 
 

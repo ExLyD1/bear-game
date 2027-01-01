@@ -119,7 +119,7 @@ func _step_look(delta: float) -> void:
 			rotation.y = rotate_toward(rotation.y, yaw, float(Config.BEARS["turn_speed"]) * delta)
 			_play("idle")
 			return
-		var goal: Vector3 = player.global_position - to_player / dist * stop
+		var goal: Vector3 = _fight_goal(stop)
 		_walk_toward(goal, float(Config.BEARS["approach_speed"]), float(Config.BEARS["fight_turn"]), delta)
 		return
 	var turn: float = float(Config.BEARS["turn_speed"])
@@ -148,6 +148,24 @@ func _walk_toward(goal: Vector3, speed: float, turn: float, delta: float) -> voi
 	_play("walk")
 	if _anim != null:
 		_anim.speed_scale = clampf(pace / float(Config.BEARS["walk_clip_speed"]), 0.6, 2.4)
+
+
+## Stand in a fan in front of the hunter so a pack does not pile onto one point.
+func _fight_goal(stop: float) -> Vector3:
+	var living: Array[Node3D] = []
+	for mate: Node3D in group:
+		if mate.alive and mate.state != State.CLIMB and mate.state != State.DEAD and mate.state != State.DYING:
+			living.append(mate)
+	var index: int = living.find(self)
+	var to_player: Vector3 = _flat(player.global_position - global_position)
+	if to_player.length() < 0.001:
+		return player.global_position
+	var forward: Vector3 = to_player.normalized()
+	if living.size() > 1 and index >= 0 and stop > 0.1:
+		var step: float = float(Config.BEARS["separation"]) / stop
+		var angle: float = (float(index) - float(living.size() - 1) * 0.5) * step
+		forward = forward.rotated(Vector3.UP, angle)
+	return player.global_position - forward * stop
 
 
 func _step_wander(delta: float) -> void:

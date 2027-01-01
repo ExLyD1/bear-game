@@ -198,6 +198,26 @@ func test_a_whole_pack_notices_the_hunter() -> void:
 	assert_int(stranger.state).is_equal(stranger.State.WANDER)
 
 
+func test_a_fighting_pack_keeps_its_spacing() -> void:
+	var field: Node = await _open_field()
+	var player: Node3D = field.get_parent().get_node("Player") as Node3D
+	var mid: float = (float(Config.MAP["field_a_min_z"]) + float(Config.MAP["field_a_max_z"])) * 0.5
+	player.global_position = Vector3(0.0, 0.0, mid)
+	var pack: Array[Node3D] = [field.bears[0], field.bears[1], field.bears[2]]
+	pack[0].global_position = Vector3(-1.2, 0.0, mid - 3.0)
+	pack[1].global_position = Vector3(0.0, 0.0, mid - 3.4)
+	pack[2].global_position = Vector3(1.2, 0.0, mid - 3.0)
+	for _i: int in 180:
+		for bear: Node3D in pack:
+			bear.step(1.0 / 60.0, field.bears)
+	var gap: float = float(Config.BEARS["separation"]) - 0.15
+	for i: int in pack.size():
+		for j: int in range(i + 1, pack.size()):
+			var dx: float = pack[i].global_position.x - pack[j].global_position.x
+			var dz: float = pack[i].global_position.z - pack[j].global_position.z
+			assert_float(sqrt(dx * dx + dz * dz)).is_greater_equal(gap)
+
+
 func test_bears_do_not_respawn_on_the_hunter() -> void:
 	var field: Node = await _open_field()
 	var player: Node3D = field.get_parent().get_node("Player") as Node3D
