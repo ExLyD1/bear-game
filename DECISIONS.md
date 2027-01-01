@@ -134,3 +134,4 @@ One line each: date, decision, reason.
 - 2027-01-01, the north-facing strike keeps the spear across the view and the shaft is longer, because a forward thrust foreshortened into a stub from the high camera.
 - 2027-01-01, fighting bears stand on an arc one separation apart, meat lands beside the hunter, and the carry tag sits 1.8 m to the side, because packs, kills and the tag were covering the fight.
 - 2027-01-01, kill meat starts 0.9 m off the corpse, lands 0.8 m beside the hunter, and bounce slide is 0.12, because steaks were sitting on the dying bear and then sliding past the magnet.
+- 2027-01-01, fighting bears stand 2.9 m apart and 3.0 m off the hunter, because the kill still piled bodies, steaks and rings into one clump. SPEC 8.3 start range 2.4 and hit radius 2.2 stay widened so that spaced pack can still be hit.
