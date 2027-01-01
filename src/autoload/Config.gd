@@ -147,9 +147,9 @@ const BEARS: Dictionary = {
 	"hit_squash": 0.85,
 	"hit_squash_time": 0.18,
 	"hit_push": 0.1,
-	"flash_time": 0.28,
-	"flash_alpha": 0.82,
-	"flash_emit": 1.4,
+	"flash_time": 0.34,
+	"flash_alpha": 0.96,
+	"flash_emit": 2.4,
 	"death_sink": 0.8,
 	"death_freeze": 0.06,
 	"prime_chance": 0.06,
@@ -231,7 +231,7 @@ const FEEDBACK: Dictionary = {
 	"slash_start_deg": 100.0,
 	"slash_follow": 0.08,         # s the spear takes from contact to the end of the sweep
 	"slash_ahead": 1.55,          # m in front of the hunter the crescent sits
-	"slash_contact_deg": -90.0,   # spear yaw at contact, from make_hunter.py
+	"slash_contact_deg": -52.0,   # spear yaw at contact, from make_hunter.py
 }
 
 ## M2/M3 — carried count, capacity, deposit.
@@ -244,8 +244,8 @@ const CARRY: Dictionary = {
 	"flight": 0.62,
 	"lifetime": 60.0,
 	"loose_limit": 120,
-	"pop_up_min": 7.6,
-	"pop_up_max": 8.4,
+	"pop_up_min": 9.4,
+	"pop_up_max": 10.2,
 	"pop_side_min": 2.6,
 	"pop_side_max": 3.2,
 	"gravity": 30.0,
@@ -264,7 +264,7 @@ const CARRY: Dictionary = {
 	"tag_outline": 20,
 	"tag_pixel": 0.009,
 	"stack_drawn": 20,
-	"stack_piece_h": 0.46,
+	"stack_piece_h": 0.52,
 	"stack_back": 0.728,
 	"stack_base": 2.366,
 	"stack_spring": 38.0,
@@ -292,10 +292,10 @@ const CARRY: Dictionary = {
 	"stack_thin": 0.62,           # thickness share of the pieces above them
 	"stack_wide_max": 1.25,       # extra width of a 50-piece tower
 	"land_side": 0.40,            # m to each side of a far corpse
-	"land_beside": 1.22,          # m beside the hunter, off the corpse and inside the magnet
-	"burst_off": 1.28,            # m the fountain starts beside the hunter, clear of the hood
+	"land_beside": 1.18,          # m beside the hunter, off the corpse and inside the magnet
+	"burst_off": 1.32,            # m the fountain starts beside the hunter, clear of the hood
 	"burst_bow": 0.7,             # m/s the fountain bows sideways, off the hunter's hood
-	"burst_cam": 0.42,            # m toward the camera, so the fountain stays in front of the hunter
+	"burst_cam": 0.48,            # m toward the camera, so the fountain stays in front of the hunter
 	"hide_y": -40.0,              # m parked below the snow when a pooled steak is hidden
 	"tag_side": 0.38,             # m beside the tower so the tag belongs to the hunter
 	"fly_scale": 0.86,            # flying steaks stay readable without covering the hunter
@@ -304,7 +304,7 @@ const CARRY: Dictionary = {
 	"seek_meat": 48.0,            # m the bot walks to leftover steaks after a pour
 	"collect_hold": 2.2,          # m, no new swing while settled meat this close can still fit
 	"flight_side": 1.25,          # m the pickup arc bows away from the hunter
-	"stack_tilt": -0.55,          # rad each stacked steak leans, so the red face stays visible
+	"stack_tilt": -0.32,          # rad each stacked steak leans, so neighbouring cuts stay separate
 	"stack_piece_lag": 0.28,      # higher pieces use a softer spring, so the tower curves
 }
 

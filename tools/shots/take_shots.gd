@@ -78,14 +78,13 @@ func _live() -> void:
 	await _sheet("hunter_walk")
 	await _until(func() -> bool: return swings >= 1)
 	await _until(func() -> bool: return bool(combat.get("swinging")) and _facing_bear())
-	# Contact is held past damage_at. The first damage frame still reads as the windup from this camera.
-	await _frames(int(round(float(Config.COMBAT["damage_at"]) * 60.0)) + 3)
+	# Photograph the held contact before damage, while the bear is still cream and the blade is on it.
+	await _frames(maxi(1, int(round(float(Config.COMBAT["damage_at"]) * 60.0)) - 1))
 	if not bool(combat.get("swinging")):
 		await _until(func() -> bool: return bool(combat.get("swinging")) and _facing_bear())
-		await _frames(int(round(float(Config.COMBAT["damage_at"]) * 60.0)) + 3)
+		await _frames(maxi(1, int(round(float(Config.COMBAT["damage_at"]) * 60.0)) - 1))
 	await _shot("mid_swing")
 	await _until(func() -> bool: return hits >= 1 and _bear_flashing())
-	await _frames(2)
 	await _shot("bear_hit")
 	await _until(func() -> bool: return kills >= 1)
 	await _until(func() -> bool: return bool(pool.call("burst_airborne")))
@@ -193,14 +192,11 @@ func _frames(n: int) -> void:
 
 func _bear_half_sunk() -> bool:
 	for bear: Node3D in field.bears:
-		if int(bear.get("state")) == 4 and bear.position.y < -0.85 and bear.position.y > -1.45:
-			var body: Node3D = bear.get("_body") as Node3D
-			if body == null:
-				continue
-			var side: float = absf(body.global_position.x - player.global_position.x)
-			var toward_cam: float = body.global_position.z - player.global_position.z
-			if side > 0.85 and toward_cam > -0.4:
-				return true
+		if int(bear.get("state")) != 4 or not bear.visible:
+			continue
+		# Catch the first sink. A later kill already has steaks on the back and hides this beat.
+		if bear.position.y < -0.35 and bear.position.y > -1.55:
+			return true
 	return false
 
 

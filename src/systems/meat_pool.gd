@@ -140,14 +140,15 @@ func _on_bear_died(pos: Vector3) -> void:
 		var side_sign: float = share * 2.0 - 1.0
 		# Fountain off the corpse and land on open snow beside the hunter.
 		var land: Vector3 = pos - away * float(Config.CARRY["land_near"]) + side_dir * float(Config.CARRY["land_side"]) * side_sign
-		var start: Vector3 = pos + side_dir * float(Config.CARRY["burst_off"]) * side_sign + Vector3(0.0, float(Config.CARRY["spawn_y"]), 0.0)
+		# Leave the corpse, then arc onto open snow. A start beside the hunter parked the steaks on the hood.
+		var start: Vector3 = pos + side_dir * 0.28 * side_sign + Vector3(0.0, float(Config.CARRY["spawn_y"]), 0.0)
 		if _has_hunter:
 			var from_hunter := Vector3(_hunter_at.x - pos.x, 0.0, _hunter_at.z - pos.z)
 			if from_hunter.length() > 0.2 and from_hunter.length() < 6.0:
-				# Camera sits on +Z. Start and land on that side so the fountain is not hidden behind the hunter.
+				# Camera sits on +Z. Start high, beside the hunter and toward the camera, so the fountain stays in view.
 				var cam: float = float(Config.CARRY["burst_cam"])
 				land = Vector3(_hunter_at.x + float(Config.CARRY["land_beside"]) * side_sign, 0.0, _hunter_at.z + cam)
-				start = Vector3(_hunter_at.x + float(Config.CARRY["burst_off"]) * side_sign, float(Config.CARRY["spawn_y"]), _hunter_at.z + cam + 0.12)
+				start = Vector3(_hunter_at.x + float(Config.CARRY["burst_off"]) * side_sign, float(Config.CARRY["spawn_y"]) + 0.85, _hunter_at.z + cam)
 				side_dir = Vector3(side_sign, 0.0, 0.0)
 		var g: float = float(Config.CARRY["gravity"])
 		var air: float = (up + sqrt(up * up + 2.0 * g * float(Config.CARRY["spawn_y"]))) / g
@@ -250,13 +251,12 @@ func burst_airborne() -> bool:
 	for i: int in pieces.size():
 		if _live[i] == 0 or _flying[i] == 1 or _bounces[i] > 0:
 			continue
-		if _age[i] < 0.16 or _age[i] > 0.34:
+		if _age[i] < 0.12 or _age[i] > 0.32:
 			continue
 		var piece: Node3D = pieces[i]
 		var gap: float = Vector2(piece.global_position.x - _hunter_at.x, piece.global_position.z - _hunter_at.z).length()
 		var side: float = absf(piece.global_position.x - _hunter_at.x)
-		var toward_cam: float = piece.global_position.z - _hunter_at.z
-		if piece.global_position.y > 1.45 and gap > 1.05 and side > 1.05 and toward_cam > 0.15:
+		if piece.global_position.y > 2.05 and gap > 0.85 and side > 0.55:
 			high += 1
 	return high >= 1
 
@@ -320,7 +320,7 @@ func _burst(pos: Vector3, vel: Vector3, side: Vector3 = Vector3.ZERO) -> void:
 	var meat_scale: float = float(Config.CARRY["piece_scale"])
 	piece.scale = Vector3(meat_scale, meat_scale, meat_scale)
 	_set_shown(piece, true)
-	piece.global_position = Vector3(pos.x, float(Config.CARRY["spawn_y"]), pos.z)
+	piece.global_position = Vector3(pos.x, pos.y, pos.z)
 	piece.rotation = Vector3(float(Config.CARRY["rest_tilt"]), _rng.randf() * TAU, 0.0)
 	_place_shadow(i, piece)
 	_fly_from[i] = piece.global_position

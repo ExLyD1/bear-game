@@ -285,11 +285,16 @@ func _hunt() -> void:
 			best = bear
 	if best == null:
 		return
-	# Stand off the pack so the swing reads, and stay inside the field.
+	# Stand beside the bear so the strike stays clear of the hood.
 	var in_field: bool = player.global_position.z <= float(Config.MAP["field_a_max_z"]) - 0.6
-	if in_field and best_d <= float(Config.BEARS["approach_stop"]) - 0.15:
+	var side: float = -1.0 if player.global_position.x <= best.global_position.x else 1.0
+	var stand: Vector3 = best.global_position + Vector3(side * float(Config.BEARS["approach_stop"]), 0.0, 0.55)
+	stand.x = clampf(stand.x, float(Config.MAP["field_a_min_x"]) + 0.4, float(Config.MAP["field_a_max_x"]) - 0.4)
+	stand.z = clampf(stand.z, float(Config.MAP["field_a_min_z"]) + 0.4, float(Config.MAP["field_a_max_z"]) - 0.4)
+	var stand_d: float = player.global_position.distance_to(stand)
+	if in_field and best_d <= float(Config.COMBAT["start_range"]) and stand_d < 0.55:
 		return
-	var goal: Vector3 = _through_gate(best.global_position)
+	var goal: Vector3 = _through_gate(stand if in_field else best.global_position)
 	var delta_pos: Vector3 = goal - player.global_position
 	if human:
 		delta_pos = delta_pos.rotated(Vector3.UP, deg_to_rad(rng.randf_range(-15.0, 15.0)))

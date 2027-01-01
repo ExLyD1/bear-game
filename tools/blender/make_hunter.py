@@ -43,7 +43,7 @@ DARK = material("dark", (0.07, 0.06, 0.06))
 WOOD = material("wood", (0.30, 0.14, 0.06))
 PACK = material("pack", (0.55, 0.27, 0.09))
 BOOT = material("boot", (0.14, 0.09, 0.07))
-STEEL = material("steel", (0.30, 0.36, 0.45), 0.6)
+STEEL = material("steel", (0.78, 0.84, 0.90), 0.35)
 parts: list = []
 
 SHOULDER = 0.30, 0.0, 1.12
@@ -81,9 +81,9 @@ def along(d: float):
     return tuple(GRIP + Vector((0, -d, 0)))
 
 
-spindle("shaft", along(-0.36), along(REACH - 0.28), [(0, 0.075), (1, 0.075)], 6, "spear", WOOD, parts)
-spindle("wrap", along(REACH - 0.40), along(REACH - 0.28), [(0, 0.09), (1, 0.09)], 6, "spear", PACK, parts)
-spindle("blade", along(REACH - 0.30), along(REACH), [(0, 0.07), (0.35, 0.20), (1, 0.0)], 4, "spear", STEEL, parts, flat=0.45)
+spindle("shaft", along(-0.36), along(REACH - 0.34), [(0, 0.055), (1, 0.055)], 6, "spear", WOOD, parts)
+spindle("wrap", along(REACH - 0.46), along(REACH - 0.34), [(0, 0.07), (1, 0.07)], 6, "spear", PACK, parts)
+spindle("blade", along(REACH - 0.36), along(REACH), [(0, 0.06), (0.28, 0.26), (1, 0.0)], 4, "spear", STEEL, parts, flat=0.35)
 
 mesh = join_parts(parts, "Hunter")
 arm, rig = make_armature()
@@ -161,7 +161,7 @@ def idle(t: float) -> None:
     rot = body(lean=0.03 * sine(t), lift=0.0)
     turn(pose["head"], rz(0.12 * sine(t)))
     arm_to("arm_l", (-0.3, -0.1 + 0.06 * sine(t), -1), rot)
-    hold(rot, REST_HAND, REST_SPEAR)
+    hold(rot, heading(48, 18), heading(52, 22))
 
 
 def stride(t: float, lean: float):
@@ -174,7 +174,7 @@ def stride(t: float, lean: float):
 def run(t: float) -> None:
     rot, s = stride(t, 0.22)
     arm_to("arm_l", (-0.55, 1.25 * s, -0.55), rot)
-    hold(rot, (0.42, -0.15 - 0.22 * s, -0.85), heading(12, 8 + 6 * s))
+    hold(rot, (0.38, -0.12 - 0.16 * s, -0.55), heading(46, 24 + 5 * s))
 
 
 # t, lean, twist, lunge, lift, hand yaw, hand pitch, spear yaw, spear pitch, slide, stride
@@ -184,8 +184,8 @@ KEYS = [
     (0.00, 0.00, 0.00, 0.00, 0.00, 135, -60, 25, 30, 0.00, 0.00),
     (0.10, -0.10, 0.55, -0.05, 0.06, 80, 42, 115, 62, -0.05, -0.32),   # windup, spear high and out
     (0.14, -0.10, 0.58, -0.06, 0.06, 84, 44, 118, 64, -0.05, -0.34),   # hold
-    (0.24, 0.10, -0.12, 0.18, 0.00, -8, 10, -28, 36, 0.16, 0.40),     # contact, blade on the bear's chest
-    (0.42, 0.10, -0.12, 0.18, 0.00, -8, 10, -28, 36, 0.16, 0.40),     # hold the blade on the bear
+    (0.24, 0.10, -0.18, 0.22, 0.00, -18, 8, -52, 28, 0.22, 0.40),     # contact, blade across the view onto the bear
+    (0.42, 0.10, -0.18, 0.22, 0.00, -18, 8, -52, 28, 0.22, 0.40),     # hold the blade on the bear
     (0.52, 0.08, -0.16, 0.08, 0.00, -16, 8, -46, 28, 0.04, 0.36),     # follow-through
     (0.66, 0.06, -0.22, 0.06, 0.00, -16, 2, -64, 16, 0.00, 0.36),      # hold
     (0.80, 0.04, -0.08, 0.03, 0.00, 40, -28, 5, 20, 0.00, 0.15),
@@ -217,7 +217,7 @@ def carry_idle(t: float) -> None:
     rot = body(lean=0.06)
     turn(pose["head"], rz(0.08 * sine(t)))
     arm_to("arm_l", (-0.45, -0.5, -0.7), rot)
-    hold(rot, (0.4, -0.18, -0.9), heading(10, 8))
+    hold(rot, (0.38, -0.14, -0.52), heading(50, 26))
 
 
 def carry_run(t: float) -> None:
@@ -225,13 +225,13 @@ def carry_run(t: float) -> None:
     rot = body(lean=0.08, twist=0.36 * s, lift=0.16 * abs(s))
     legs(1.70 * s, -1.70 * s)
     arm_to("arm_l", (-0.5, 0.9 * s - 0.15, -0.6), rot)
-    hold(rot, (0.42, -0.16 - 0.12 * s, -0.88), heading(12, 8 + 4 * s))
+    hold(rot, (0.38, -0.12 - 0.10 * s, -0.52), heading(48, 24 + 4 * s))
 
 
 def hire_wave(t: float) -> None:
     rot = body()
     arm_to("arm_l", (-0.6 + 0.35 * sine(t * 2), -0.1, 0.8), rot)
-    hold(rot, REST_HAND, REST_SPEAR)
+    hold(rot, heading(48, 18), heading(52, 22))
 
 
 add_clip(rig, "idle", 48, idle)
