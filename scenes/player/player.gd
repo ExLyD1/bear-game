@@ -108,8 +108,9 @@ func choose_hand(aim: Vector3) -> void:
 	var hunter: Node3D = get_node_or_null("Hunter") as Node3D
 	if hunter == null:
 		return
-	# Facing north, keep the spear on the camera's right so the strike stays visible.
-	if absf(aim.x) < 0.5:
+	# Put the spear on the bear's side. A small sideways aim still counts,
+	# otherwise a north-facing swing sweeps away from a bear that stands a little left.
+	if absf(aim.x) < 0.12:
 		hand = 1.0
 	else:
 		hand = 1.0 if aim.x > 0.0 else -1.0

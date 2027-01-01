@@ -3,7 +3,7 @@
 One line is one feature and at least one commit with its ID in square brackets. Tick a box only when
 `python3 tools/gate.py fast` is green and you saw the feature work. Details are in SPEC.md.
 
-**Next step:** F3.5 is not done. Leftovers are down to one steak and the strike still shows the blade at the bear. Run the full shot set and the smoke bot, then ask a new critic.
+**Next step:** F3.5 is not done. The spear now mirrors onto a bear that stands a little to the side. Loose steaks still read as flat lids. Thicken that read, retake the shots, then ask a new critic.
 
 ## Phase 0: Foundation
 - [x] F0.1 `tools/setup.sh` installs the whole toolchain into `.toolchain/` (section 5)
