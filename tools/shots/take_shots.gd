@@ -246,16 +246,19 @@ func _spear_across() -> bool:
 func _pour_over_fire() -> bool:
 	var deposit: Node = main.get_node_or_null("Deposit")
 	var fire: Node3D = main.get_node_or_null("Fire1") as Node3D
-	if deposit == null or fire == null:
+	var cam: Camera3D = player.get_node_or_null("CameraRig") as Camera3D
+	if deposit == null or fire == null or cam == null:
 		return false
+	# Height projects up the path, so judge the pour on screen, beside the flame.
+	var flame: Vector2 = cam.unproject_position(fire.global_position + Vector3(0.0, 0.9, 0.0))
 	for child: Node in deposit.get_children():
 		if not (child is MeshInstance3D):
 			continue
 		var bit: MeshInstance3D = child as MeshInstance3D
 		if not bit.visible or bit.mesh == null:
 			continue
-		var gap: float = Vector2(bit.global_position.x - fire.global_position.x, bit.global_position.z - fire.global_position.z).length()
-		if gap < 1.35 and bit.global_position.y > 1.15:
+		var at: Vector2 = cam.unproject_position(bit.global_position)
+		if at.distance_to(flame) < 150.0 and bit.global_position.y > 0.7:
 			return true
 	return false
 

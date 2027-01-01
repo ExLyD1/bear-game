@@ -101,14 +101,13 @@ func test_meat_the_fire_cannot_hold_stays_on_the_back() -> void:
 	GameState.set_capacity(int(Config.CARRY["start_capacity"]))
 
 
-func test_a_poured_steak_stays_above_the_path() -> void:
+func test_a_poured_steak_stays_in_the_camp() -> void:
 	var main: Node = await _open()
 	_fill_stack(main)
 	var carry: Node = main.get_node("Carry")
 	var deposit: Node = main.get_node("Deposit")
-	var fire: Node3D = main.get_node("Fire1") as Node3D
 	var player: Node3D = main.get_node("Player") as Node3D
-	# Filling the stack can walk the hunter through the drop zone and start a low pour.
+	# Filling the stack can walk the hunter through the drop zone and start a pour.
 	player.global_position = Vector3(4.0, 0.0, 4.0)
 	for _clear: int in 40:
 		deposit.step(1.0 / 60.0)
@@ -116,21 +115,18 @@ func test_a_poured_steak_stays_above_the_path() -> void:
 	carry.step(1.0 / 60.0)
 	assert_int(int(carry.get("carried"))).is_greater(0)
 	var floor_y: float = float(Config.COOKING["deposit_floor"])
+	var gate: float = float(Config.MAP["camp_min_z"])
 	var saw_flight: bool = false
-	for _i: int in 8:
-		deposit.step(1.0 / 60.0)
-	for _i: int in 32:
+	for _i: int in 36:
 		deposit.step(1.0 / 60.0)
 		for child: Node in deposit.get_children():
 			var bit: MeshInstance3D = child as MeshInstance3D
 			if bit == null or not str(bit.name).begins_with("Pour_") or not bit.visible or bit.mesh == null:
 				continue
-			var gap: float = Vector2(bit.global_position.x - fire.global_position.x, bit.global_position.z - fire.global_position.z).length()
-			var from_hunter: float = Vector2(bit.global_position.x - player.global_position.x, bit.global_position.z - player.global_position.z).length()
-			# The first frames lift off the stack. After that the steak stays above the path.
-			if gap > 1.4 and from_hunter > 1.8:
-				saw_flight = true
-				assert_float(bit.global_position.y).is_greater_equal(floor_y - 0.02)
+			saw_flight = true
+			# A steak north of the camp fence reads as litter on the path.
+			assert_float(bit.global_position.z).is_greater(gate)
+			assert_float(bit.global_position.y).is_greater_equal(floor_y - 0.02)
 	assert_bool(saw_flight).is_true()
 
 

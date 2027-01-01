@@ -303,7 +303,7 @@ const CARRY: Dictionary = {
 	"hide_y": -40.0,              # m parked below the snow when a pooled steak is hidden
 	"tag_side": 0.38,             # m beside the tower so the tag belongs to the hunter
 	"fly_scale": 0.86,            # flying steaks stay readable without covering the hunter
-	"stack_side": 0.98,           # m beside the hunter so the tower leaves the hood clear
+	"stack_side": 0.46,           # m beside the hunter. A wider offset lays the tower on the path at camp
 	"rest_tilt": -1.05,           # rad a steak leans, so the thick rim faces the camera
 	"seek_meat": 48.0,            # m the bot walks to leftover steaks after a pour
 	"collect_hold": 2.2,          # m, no new swing while settled meat this close can still fit
@@ -321,9 +321,10 @@ const COOKING: Dictionary = {
 	"deposit_slow": 0.08,
 	"deposit_fast": 0.02,
 	"deposit_flight": 0.36,
-	"deposit_arc": 1.8,
-	"deposit_floor": 2.4,         # m a poured steak stays above the snow until it nears the fire
-	"deposit_bow": 1.15,          # m the pour bows toward the fire, off the path
+	"deposit_arc": 0.55,          # m the pour rises. More height projects onto the path
+	"deposit_floor": 0.85,        # m a poured steak stays above the snow
+	"deposit_bow": 0.85,          # m the pour bows toward the fire
+	"deposit_front": 0.70,        # m the pour bows toward the camera, over the camp dirt
 	"deposit_pool": 16,
 	"rack_shown": 40,
 	"rack_piece_scale": 0.58,

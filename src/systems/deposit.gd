@@ -107,18 +107,14 @@ func _step_flights(delta: float) -> void:
 		_fly_t[i] += delta
 		var u: float = clampf(_fly_t[i] / flight, 0.0, 1.0)
 		var pos: Vector3 = _fly_from[i].lerp(target, u)
+		# A small arc. Extra height projects onto the path behind the camp.
 		pos.y += sin(u * PI) * float(Config.COOKING["deposit_arc"])
-		# Lift off the stack, stay above the path, then drop onto the fire.
-		var held: float = float(Config.COOKING["deposit_floor"])
-		var floor_y: float = lerpf(_fly_from[i].y, held, smoothstep(0.0, 0.08, u))
-		if u > 0.72:
-			floor_y = lerpf(held, float(Config.COOKING["pour_y"]), smoothstep(0.72, 1.0, u))
-		pos.y = maxf(pos.y, floor_y)
-		# Bow toward the fire, not north onto the path, and clear the hunter's hood.
+		pos.y = maxf(pos.y, float(Config.COOKING["deposit_floor"]))
+		# Bow toward the fire and toward the camera, so the steak stays over the camp.
 		var to_fire := Vector3(target.x - _fly_from[i].x, 0.0, target.z - _fly_from[i].z)
 		if to_fire.length() > 0.05:
 			pos += to_fire.normalized() * sin(u * PI) * float(Config.COOKING["deposit_bow"])
-		pos.x -= sin(u * PI) * 0.25
+		pos.z += sin(u * PI) * float(Config.COOKING["deposit_front"])
 		_bits[i].global_position = pos
 		# The cut faces the camera, the same lean as a steak on the snow.
 		_bits[i].rotation.x = float(Config.CARRY["rest_tilt"])
