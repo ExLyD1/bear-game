@@ -103,7 +103,6 @@ func _live() -> void:
 	await _shot("full_tag")
 	await _frames(70)
 	await _shot("stack_5")
-	var drop: Node = main.get_node("Deposit")
 	await _until(func() -> bool: return _in_drop_zone() and int(carry.get("carried")) < 5)
 	# Same beat as the staged pour: wait until steaks have left the tower and are still in the air.
 	await _frames(16)
@@ -237,21 +236,6 @@ func _in_drop_zone() -> bool:
 	var dz: float = player.global_position.z - zone.z
 	var radius: float = float(Config.MAP["drop_radius"])
 	return dx * dx + dz * dz <= radius * radius
-
-
-func _pour_readable(drop: Node) -> bool:
-	if int(drop.get("_in_air")) < 1:
-		return false
-	for child: Node in drop.get_children():
-		var piece := child as Node3D
-		if piece == null or not piece.visible:
-			continue
-		if not str(piece.name).begins_with("Pour_") or piece.global_position.y < 1.8:
-			continue
-		# The stack sits beside the hunter. Wait until the steak has left that column toward the fire.
-		if piece.global_position.x < player.global_position.x - 0.7:
-			return true
-	return false
 
 
 func _until(done: Callable) -> void:
