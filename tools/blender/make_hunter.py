@@ -161,7 +161,7 @@ def idle(t: float) -> None:
     rot = body(lean=0.03 * sine(t), lift=0.0)
     turn(pose["head"], rz(0.12 * sine(t)))
     arm_to("arm_l", (-0.3, -0.1 + 0.06 * sine(t), -1), rot)
-    hold(rot, heading(48, 18), heading(52, 22))
+    hold(rot, heading(22, 38), heading(12, 48))
 
 
 def stride(t: float, lean: float):
@@ -174,7 +174,7 @@ def stride(t: float, lean: float):
 def run(t: float) -> None:
     rot, s = stride(t, 0.22)
     arm_to("arm_l", (-0.55, 1.25 * s, -0.55), rot)
-    hold(rot, (0.38, -0.12 - 0.16 * s, -0.55), heading(46, 24 + 5 * s))
+    hold(rot, heading(18, 36), heading(10, 46 + 4 * s))
 
 
 # t, lean, twist, lunge, lift, hand yaw, hand pitch, spear yaw, spear pitch, slide, stride
@@ -217,7 +217,7 @@ def carry_idle(t: float) -> None:
     rot = body(lean=0.06)
     turn(pose["head"], rz(0.08 * sine(t)))
     arm_to("arm_l", (-0.45, -0.5, -0.7), rot)
-    hold(rot, (0.38, -0.14, -0.52), heading(50, 26))
+    hold(rot, heading(20, 36), heading(12, 46))
 
 
 def carry_run(t: float) -> None:
@@ -225,13 +225,13 @@ def carry_run(t: float) -> None:
     rot = body(lean=0.08, twist=0.36 * s, lift=0.16 * abs(s))
     legs(1.70 * s, -1.70 * s)
     arm_to("arm_l", (-0.5, 0.9 * s - 0.15, -0.6), rot)
-    hold(rot, (0.38, -0.12 - 0.10 * s, -0.52), heading(48, 24 + 4 * s))
+    hold(rot, heading(18, 34), heading(10, 44 + 3 * s))
 
 
 def hire_wave(t: float) -> None:
     rot = body()
     arm_to("arm_l", (-0.6 + 0.35 * sine(t * 2), -0.1, 0.8), rot)
-    hold(rot, heading(48, 18), heading(52, 22))
+    hold(rot, heading(22, 38), heading(12, 48))
 
 
 add_clip(rig, "idle", 48, idle)

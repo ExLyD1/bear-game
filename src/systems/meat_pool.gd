@@ -104,12 +104,13 @@ func step(delta: float) -> void:
 					piece.rotation.y = 0.0
 					piece.rotation.x = float(Config.CARRY["rest_tilt"])
 			_vel[i] = vel
-		if _flying[i] == 0 and piece.global_position.y < 1.55:
-			# A low steak slides off a bear. Clearing from the first airborne frame parked meat on the kill.
+		if _flying[i] == 0 and _age[i] >= 0.08:
+			# Leave the corpse first, then keep every steak off a bear, including in the air.
 			_clear_bears(piece)
 		if _flying[i] == 0 and (_bounces[i] >= 1 or piece.global_position.y < 2.15):
 			_clear_bears(piece)
 			_keep_in_magnet(piece)
+			_keep_off_feet(piece)
 			_clear_bears(piece)
 			_keep_in_field(piece)
 		var shown: float = meat_scale
@@ -134,36 +135,32 @@ func _clear_bears(piece: Node3D) -> void:
 ## A spot at least bear_clear from every bear that is still on the snow, kept in the field and inside the magnet.
 func _clear_spot(at: Vector3) -> Vector3:
 	var clear: float = float(Config.CARRY["bear_clear"])
-	var best: Vector3 = _hold_in_play(at)
-	var best_gap: float = _min_bear_gap(best)
-	if best_gap >= clear:
-		return best
+	var spot: Vector3 = _hold_in_play(at)
+	if _min_bear_gap(spot) >= clear:
+		return spot
 	var field: Node = get_parent().get_node_or_null("BearField") if get_parent() != null else null
 	if field == null:
-		return best
-	for bear: Node3D in field.bears:
-		if not _bear_blocks(bear):
-			continue
-		for k: int in 16:
-			var ang: float = float(k) * TAU / 16.0
-			var cand := Vector3(bear.global_position.x + cos(ang) * clear, at.y, bear.global_position.z + sin(ang) * clear)
-			cand = _hold_in_play(cand)
-			var gap: float = _min_bear_gap(cand)
-			if _has_hunter:
-				var hunter_gap: float = Vector2(cand.x - _hunter_at.x, cand.z - _hunter_at.z).length()
-				if hunter_gap < 1.05:
-					gap -= 4.0
-				# Keep a steak on the side it burst toward. Crossing the hunter parks it on the hood.
-				var side_at: float = at.x - _hunter_at.x
-				var side_cand: float = cand.x - _hunter_at.x
-				if side_at * side_cand < 0.0 and absf(side_at) > 0.2:
-					gap -= 6.0
-			if _has_burst and Vector2(cand.x - _burst_at.x, cand.z - _burst_at.z).length() < 1.75:
-				gap -= 2.5
-			if gap > best_gap + 0.001:
-				best_gap = gap
-				best = cand
-	return best
+		return spot
+	# Push off the nearest bear until the gap holds. A packed field can hide every sampled ring.
+	for _step: int in 10:
+		var nearest: Node3D = _nearest_block(spot)
+		if nearest == null:
+			return spot
+		var away := Vector3(spot.x - nearest.global_position.x, 0.0, spot.z - nearest.global_position.z)
+		if away.length() < 0.05:
+			away = Vector3(1.0, 0.0, 0.35)
+		spot = nearest.global_position + away.normalized() * clear
+		spot.y = at.y
+		spot = _hold_in_play(spot)
+		if _has_hunter:
+			var side_at: float = at.x - _hunter_at.x
+			var side_spot: float = spot.x - _hunter_at.x
+			if side_at * side_spot < 0.0 and absf(side_at) > 0.2:
+				spot.x = _hunter_at.x + side_at
+				spot = _hold_in_play(spot)
+		if _min_bear_gap(spot) >= clear:
+			return spot
+	return spot
 
 
 func _field_south() -> float:
@@ -191,6 +188,20 @@ func _slide_off_path(piece: Node3D) -> void:
 		piece.global_position.x = side if piece.global_position.x >= 0.0 else -side
 
 
+func _keep_off_feet(piece: Node3D) -> void:
+	if not _has_hunter or _room > 0:
+		return
+	var from_hunter := Vector2(piece.global_position.x - _hunter_at.x, piece.global_position.z - _hunter_at.z)
+	var foot: float = 1.52
+	if from_hunter.length() >= foot or from_hunter.length() < 0.05:
+		if from_hunter.length() >= 0.05:
+			return
+		from_hunter = Vector2(1.0, 0.45)
+	var out: Vector2 = from_hunter.normalized() * foot
+	piece.global_position.x = _hunter_at.x + out.x
+	piece.global_position.z = _hunter_at.z + out.y
+
+
 func _keep_in_magnet(piece: Node3D) -> void:
 	if not _has_hunter:
 		return
@@ -215,11 +226,12 @@ func _hold_in_play(at: Vector3) -> Vector3:
 		var from_hunter := Vector2(held.x - _hunter_at.x, held.z - _hunter_at.z)
 		var reach: float = float(Config.CARRY["magnet"]) * 0.92
 		# Keep the steak off the hunter's feet, on the camera side, then inside the magnet.
-		if from_hunter.length() < 0.95:
+		var foot: float = 1.52 if _room <= 0 else 1.05
+		if from_hunter.length() < foot:
 			var side_x: float = 1.0 if held.x >= _hunter_at.x else -1.0
 			var out := Vector2(side_x, 0.45).normalized()
-			held.x = _hunter_at.x + out.x * 1.05
-			held.z = _hunter_at.z + out.y * 1.05
+			held.x = _hunter_at.x + out.x * foot
+			held.z = _hunter_at.z + out.y * foot
 			from_hunter = Vector2(held.x - _hunter_at.x, held.z - _hunter_at.z)
 		# Only pull a steak the hunter can already reach. A far hunter must not vacuum the field.
 		var near: float = reach + float(Config.CARRY["bear_clear"])
@@ -241,6 +253,22 @@ func _bear_blocks(bear: Node3D) -> bool:
 		return false
 	# Dying bears still occupy the snow until they finish sinking.
 	return int(bear.get("state")) != 3
+
+
+func _nearest_block(at: Vector3) -> Node3D:
+	var field: Node = get_parent().get_node_or_null("BearField") if get_parent() != null else null
+	if field == null:
+		return null
+	var best: Node3D = null
+	var best_gap: float = 999.0
+	for bear: Node3D in field.bears:
+		if not _bear_blocks(bear):
+			continue
+		var gap: float = Vector2(at.x - bear.global_position.x, at.z - bear.global_position.z).length()
+		if gap < best_gap:
+			best_gap = gap
+			best = bear
+	return best
 
 
 func _min_bear_gap(at: Vector3) -> float:

@@ -62,14 +62,14 @@ const MAP: Dictionary = {
 	"wall_inset": 16.0,
 	"field_a_min_x": -8.0,
 	"field_a_max_x": 8.0,
-	"field_a_min_z": -26.0,
+	"field_a_min_z": -25.0,
 	"field_a_max_z": -13.0,
 	"bear_look_range": 6.5,
 	"pine_count": 72,
 	"rock_count": 18,
 	"fog_density": 0.006,
 	"clearing_half_x": 10.5,      # no pines or rocks inside this strip north of camp
-	"clearing_north": 3.0,        # m of open snow kept beyond the field's north edge
+	"clearing_north": 7.0,        # m of open snow kept beyond the field's north edge
 	"drift_count": 110,
 	"pebble_count": 45,
 	"tree_margin": 3.5,           # m beyond the clearing walls kept free of trunks
@@ -128,7 +128,7 @@ const BEARS: Dictionary = {
 	"respawn_max": 8.0,
 	"giant_respawn": 25.0,
 	"separation": 3.15,
-	"player_gap": 2.50,           # m bears keep off the hunter, so the strike silhouette stays clear
+	"player_gap": 2.85,           # m bears keep off the hunter, so the strike silhouette stays clear
 	"spawn_gap": 1.9,
 	"turn_speed": 3.2,
 	"climb_seconds": 0.7,
@@ -160,7 +160,7 @@ const BEARS: Dictionary = {
 	"flank_deg": 35.0,
 	"fight_turn": 7.0,
 	"approach_speed": 3.2,
-	"approach_stop": 2.20,
+	"approach_stop": 2.55,
 	"pair_spread": 1.95,
 	"wander_min": 2.5,
 	"wander_max": 5.0,
@@ -192,7 +192,7 @@ const BEARS: Dictionary = {
 const COMBAT: Dictionary = {
 	"swing_interval": 0.62,
 	"damage_at": 0.18,
-	"start_range": 2.70,
+	"start_range": 3.05,
 	"hit_radius": 3.30,
 	"hit_arc_deg": 200.0,
 	"face_speed": 18.0,           # rad/s, yaw toward the bear while a swing is live
@@ -310,7 +310,7 @@ const CARRY: Dictionary = {
 	"flight_side": 1.25,          # m the pickup arc bows away from the hunter
 	"stack_tilt": -0.22,          # rad each stacked steak leans, so the pile shows thickness
 	"stack_piece_lag": 0.28,      # higher pieces use a softer spring, so the tower curves
-	"bear_clear": 1.70,           # m a steak stays off a bear, past the body
+	"bear_clear": 2.25,           # m a steak stays off a bear, past the head and the body
 	"path_clear": 14.0,           # m a leftover sits north of the field edge once the hunter walks home
 	"path_side": 7.2,             # m a leftover sits off the centre path once the hunter walks home
 }
@@ -336,9 +336,9 @@ const COOKING: Dictionary = {
 	"pour_y": 0.9,
 	"standin_keep": 8,            # raw pieces that stay on the tray between trips
 	"standin_cook": 3.0,          # s per extra raw piece until F4.1 cooking
-	"flame_y": 0.3,
-	"flame_height": 1.05,
-	"flame_radius": 0.20,
+	"flame_y": 0.72,
+	"flame_height": 0.78,
+	"flame_radius": 0.12,
 	"flame_flicker": 0.14,
 	"flame_speed": 11.0,
 	"flare_time": 0.35,

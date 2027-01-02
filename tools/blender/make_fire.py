@@ -32,9 +32,11 @@ for i in range(8):
         subdiv=1,
     )
 
-box("log_a", (0.0, 0.0, 0.22), (1.15, 0.16, 0.16), "root", LOG, parts)
-box("log_b", (0.0, 0.0, 0.34), (0.16, 1.15, 0.16), "root", LOG, parts)
-blob("ember", (0.0, 0.0, 0.28), (0.48, 0.48, 0.22), "root", EMBER, parts, subdiv=1)
+box("log_a", (0.0, 0.0, 0.28), (1.35, 0.26, 0.26), "root", LOG, parts)
+box("log_b", (0.0, 0.0, 0.48), (0.26, 1.35, 0.26), "root", LOG, parts)
+blob("ember", (0.0, 0.0, 0.34), (0.36, 0.36, 0.12), "root", EMBER, parts, subdiv=1)
+# A shallow pan sits over the logs, so the fire reads as a cooking place from the game camera.
+blob("pan", (0.0, 0.0, 0.64), (0.42, 0.42, 0.07), "root", STONE, parts, subdiv=1)
 # The flame itself is animated in src/systems/fire.gd.
 box("tray", (-1.3, -0.2, 0.36), (0.95, 0.75, 0.10), "root", LOG, parts)
 for x in (-0.95, -1.65):

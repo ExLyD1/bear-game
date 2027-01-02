@@ -83,8 +83,8 @@ func _live() -> void:
 	await _shot("bear_hit")
 	await _until(func() -> bool: return kills >= 1)
 	await _until(func() -> bool: return bool(pool.call("burst_airborne")) and not _bear_flashing())
-	# Wait until the fountain is beside the hunter and off every bear, including in the air.
-	await _until(func() -> bool: return bool(pool.call("steaks_clear_of_bears")) and _burst_beside_hunter())
+	# Catch the fountain while steaks are still high and already off every bear.
+	await _until(func() -> bool: return _burst_in_air_clear())
 	await _shot("meat_drop")
 	await _until(func() -> bool: return _bear_half_sunk())
 	await _shot("bear_death")
@@ -199,6 +199,29 @@ func _bear_half_sunk() -> bool:
 		if bear.position.y < -0.40 and bear.position.y > -1.20:
 			return true
 	return false
+
+
+func _burst_in_air_clear() -> bool:
+	var cam: Camera3D = player.get_node_or_null("CameraRig") as Camera3D
+	if cam == null:
+		return false
+	var pool_pieces: Array = pool.get("pieces")
+	var high: int = 0
+	for piece: Node3D in pool_pieces:
+		if not piece.visible:
+			continue
+		if piece.global_position.y < 1.55:
+			return false
+		if piece.global_position.y > 1.85:
+			high += 1
+		var meat_at: Vector2 = cam.unproject_position(piece.global_position)
+		for bear: Node3D in field.bears:
+			if not bear.visible:
+				continue
+			var bear_at: Vector2 = cam.unproject_position(bear.global_position + Vector3(0.0, 0.8, 0.0))
+			if meat_at.distance_to(bear_at) < 78.0:
+				return false
+	return high >= 1
 
 
 func _burst_beside_hunter() -> bool:
