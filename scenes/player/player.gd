@@ -139,6 +139,8 @@ func _physics_process(delta: float) -> void:
 	_update_locomotion_clip()
 
 	move_and_slide()
+	_keep_off_bears()
+	_stay_in_play()
 
 
 func _update_locomotion_clip() -> void:
@@ -160,6 +162,29 @@ func _update_locomotion_clip() -> void:
 		_play_clip("run")
 	else:
 		_play_clip("idle")
+
+
+## The hunt stays on the snow in front of the pines. SPEC 7 keeps the north edge closed.
+func _stay_in_play() -> void:
+	var north: float = float(Config.MAP["field_a_min_z"])
+	if global_position.z < north:
+		global_position.z = north
+
+
+## Bears are not physics bodies, so the hunter would otherwise walk into them.
+func _keep_off_bears() -> void:
+	var field: Node = get_parent().get_node_or_null("BearField") if get_parent() != null else null
+	if field == null:
+		return
+	var gap: float = float(Config.BEARS["player_gap"])
+	for bear: Node3D in field.bears:
+		if not bool(bear.get("alive")):
+			continue
+		var away := Vector3(global_position.x - bear.global_position.x, 0.0, global_position.z - bear.global_position.z)
+		var dist: float = away.length()
+		if dist < 0.001 or dist >= gap:
+			continue
+		global_position += away / dist * (gap - dist)
 
 
 func _on_stack_changed(count: int, _capacity: int) -> void:

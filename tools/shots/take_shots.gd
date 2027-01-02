@@ -146,7 +146,8 @@ func _staged() -> void:
 
 	for size: int in [18, 50]:
 		state.call("set_capacity", size)
-		await _place(Vector3(-3.0, 0.0, south + 8.0), PI * 0.5)
+		# south + 8 used to sit in camp. With Field A ending at z -8 it lands on the drop zone and pours the stack.
+		await _place(Vector3(-3.0, 0.0, south + 4.2), PI * 0.5)
 		for _i: int in int(ceili(float(size) / 2.0)):
 			events.call("emit_signal", "bear_died", player.global_position)
 		await _frames(40)
@@ -169,9 +170,7 @@ func _staged() -> void:
 			Input.action_press("move_down", 1.0)
 			await _until(func() -> bool: return int(carry.get("carried")) < 18)
 			_release_move()
-			await _frames(22)
-			pool.call("clear_loose")
-			await _frames(6)
+			await _until(func() -> bool: return _pour_in_flight())
 			await _shot("deposit")
 			await _frames(120)
 
@@ -281,7 +280,7 @@ func _spear_across() -> bool:
 	if bone < 0:
 		return false
 	var pose: Transform3D = skel.global_transform * skel.get_bone_global_pose(bone)
-	var tip: Vector3 = pose * Vector3(0.0, -1.14, 0.0)
+	var tip: Vector3 = pose * Vector3(0.0, -1.46, 0.0)
 	var shaft := Vector2(tip.x - pose.origin.x, tip.z - pose.origin.z)
 	return absf(shaft.x) > 0.70 and tip.y > 0.55 and tip.y < 1.20
 
@@ -336,7 +335,7 @@ func _blade_on_bear() -> bool:
 	if bone < 0:
 		return false
 	var pose: Transform3D = skel.global_transform * skel.get_bone_global_pose(bone)
-	var tip: Vector3 = pose * Vector3(0.0, -1.14, 0.0)
+	var tip: Vector3 = pose * Vector3(0.0, -1.46, 0.0)
 	for bear: Node3D in field.bears:
 		if not bool(bear.get("alive")):
 			continue

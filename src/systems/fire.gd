@@ -40,14 +40,18 @@ func _build_flames() -> void:
 
 
 func _add_flame(at: Vector3, color: Color) -> void:
-	var mesh := SphereMesh.new()
-	mesh.radius = 0.5
+	var mesh := CylinderMesh.new()
+	mesh.top_radius = 0.04
+	mesh.bottom_radius = 0.42
 	mesh.height = 1.0
-	mesh.radial_segments = 8
-	mesh.rings = 4
+	mesh.radial_segments = 7
+	mesh.rings = 1
 	var mat := StandardMaterial3D.new()
 	mat.albedo_color = color
-	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.emission_enabled = true
+	mat.emission = color
+	mat.emission_energy_multiplier = 1.4
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_PER_PIXEL
 	var flame := MeshInstance3D.new()
 	flame.name = "Flame_%d" % _flames.size()
 	flame.mesh = mesh
@@ -72,7 +76,7 @@ func _process(delta: float) -> void:
 		var h: float = float(Config.COOKING["flame_height"]) * share * grow * (1.0 + flicker * wave)
 		var r: float = float(Config.COOKING["flame_radius"]) * (0.55 + 0.45 * share) * (1.0 + (grow - 1.0) * 0.5)
 		var flame: MeshInstance3D = _flames[i]
-		flame.scale = Vector3(r * 1.6, h, r * 1.6)
+		flame.scale = Vector3(r * 2.2, h, r * 2.2)
 		flame.position.y = y + h * 0.42
 		flame.rotation.z = wave * flicker * 0.55
 		flame.rotation.x = wave * flicker * 0.25

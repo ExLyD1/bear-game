@@ -111,6 +111,8 @@ func step(delta: float) -> void:
 			_clear_bears(piece)
 			_keep_in_magnet(piece)
 			_keep_off_feet(piece)
+			_keep_in_field(piece)
+			# Bears and the magnet both move a steak. Clear the fur, then keep the field.
 			_clear_bears(piece)
 			_keep_in_field(piece)
 		var shown: float = meat_scale
@@ -175,7 +177,18 @@ func _field_south() -> float:
 func _keep_in_field(piece: Node3D) -> void:
 	var south: float = _field_south()
 	if piece.global_position.z > south and piece.global_position.z < -5.4:
-		piece.global_position.z = south
+		var cand: Vector3 = piece.global_position
+		cand.z = south
+		# A field clamp that lands on a bear is worse than a steak near the path.
+		if _min_bear_gap(cand) >= float(Config.CARRY["bear_clear"]):
+			piece.global_position.z = south
+		else:
+			for side: float in [1.6, -1.6, 2.8, -2.8]:
+				cand.x = piece.global_position.x + side
+				if _min_bear_gap(cand) >= float(Config.CARRY["bear_clear"]):
+					piece.global_position.x = cand.x
+					piece.global_position.z = south
+					break
 	_slide_off_path(piece)
 
 
@@ -185,19 +198,25 @@ func _slide_off_path(piece: Node3D) -> void:
 		return
 	var side: float = float(Config.CARRY["path_side"])
 	if piece.global_position.z < float(Config.MAP["field_a_max_z"]) and absf(piece.global_position.x) < side:
-		piece.global_position.x = side if piece.global_position.x >= 0.0 else -side
+		var cand: Vector3 = piece.global_position
+		cand.x = side if piece.global_position.x >= 0.0 else -side
+		if _min_bear_gap(cand) >= float(Config.CARRY["bear_clear"]):
+			piece.global_position.x = cand.x
 
 
 func _keep_off_feet(piece: Node3D) -> void:
 	if not _has_hunter or _room > 0:
 		return
 	var from_hunter := Vector2(piece.global_position.x - _hunter_at.x, piece.global_position.z - _hunter_at.z)
-	var foot: float = 1.52
+	var foot: float = 2.35
 	if from_hunter.length() >= foot or from_hunter.length() < 0.05:
 		if from_hunter.length() >= 0.05:
 			return
 		from_hunter = Vector2(1.0, 0.45)
 	var out: Vector2 = from_hunter.normalized() * foot
+	var edge: float = float(Config.MAP["field_a_max_z"])
+	if _hunter_at.z + out.y > edge:
+		out = Vector2(1.0 if from_hunter.x >= 0.0 else -1.0, -0.35).normalized() * foot
 	piece.global_position.x = _hunter_at.x + out.x
 	piece.global_position.z = _hunter_at.z + out.y
 
@@ -210,9 +229,14 @@ func _keep_in_magnet(piece: Node3D) -> void:
 	var near: float = reach + float(Config.CARRY["bear_clear"])
 	if from_hunter.length() <= reach or from_hunter.length() > near or from_hunter.length() < 0.05:
 		return
+	if _room <= 0:
+		return
 	var pulled: Vector2 = from_hunter.normalized() * reach
-	piece.global_position.x = _hunter_at.x + pulled.x
-	piece.global_position.z = _hunter_at.z + pulled.y
+	var cand := Vector3(_hunter_at.x + pulled.x, piece.global_position.y, _hunter_at.z + pulled.y)
+	if _min_bear_gap(cand) < float(Config.CARRY["bear_clear"]):
+		return
+	piece.global_position.x = cand.x
+	piece.global_position.z = cand.z
 
 
 func _hold_in_play(at: Vector3) -> Vector3:
@@ -226,21 +250,26 @@ func _hold_in_play(at: Vector3) -> Vector3:
 		var from_hunter := Vector2(held.x - _hunter_at.x, held.z - _hunter_at.z)
 		var reach: float = float(Config.CARRY["magnet"]) * 0.92
 		# Keep the steak off the hunter's feet, on the camera side, then inside the magnet.
-		var foot: float = 1.52 if _room <= 0 else 1.05
+		var foot: float = 2.35 if _room <= 0 else 1.05
 		if from_hunter.length() < foot:
 			var side_x: float = 1.0 if held.x >= _hunter_at.x else -1.0
 			var out := Vector2(side_x, 0.45).normalized()
+			if _hunter_at.z + out.y * foot > float(Config.MAP["field_a_max_z"]):
+				out = Vector2(side_x, -0.35).normalized()
 			held.x = _hunter_at.x + out.x * foot
 			held.z = _hunter_at.z + out.y * foot
 			from_hunter = Vector2(held.x - _hunter_at.x, held.z - _hunter_at.z)
 		# Only pull a steak the hunter can already reach. A far hunter must not vacuum the field.
 		var near: float = reach + float(Config.CARRY["bear_clear"])
-		if from_hunter.length() > reach and from_hunter.length() <= near:
+		if _room > 0 and from_hunter.length() > reach and from_hunter.length() <= near:
 			var pulled: Vector2 = from_hunter.normalized() * reach
-			held.x = _hunter_at.x + pulled.x
-			held.z = _hunter_at.z + pulled.y
-			if held.z > south and held.z < -5.4:
-				held.z = south
+			var cand := Vector3(_hunter_at.x + pulled.x, held.y, _hunter_at.z + pulled.y)
+			if _min_bear_gap(cand) >= float(Config.CARRY["bear_clear"]):
+				held.x = cand.x
+				held.z = cand.z
+		# Foot and magnet moves can walk a steak back onto the path. The field keeps the last word.
+		if held.z > south and held.z < -5.4:
+			held.z = south
 	if _has_hunter and _room <= 0 and _hunter_at.z > float(Config.MAP["field_a_max_z"]):
 		var side: float = float(Config.CARRY["path_side"])
 		if held.z < float(Config.MAP["field_a_max_z"]) and absf(held.x) < side:

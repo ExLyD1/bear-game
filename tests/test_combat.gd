@@ -195,7 +195,8 @@ func test_no_swing_while_nearby_meat_can_still_fit() -> void:
 	var combat: Node = main.get_node("Player/Combat")
 	var player: Node3D = main.get_node("Player") as Node3D
 	var pool: Node = main.get_node("MeatPool")
-	_stand_by(main, field.bears[0], Vector3(1.6, 0.0, 0.2))
+	var gap: float = float(Config.BEARS["player_gap"])
+	_stand_by(main, field.bears[0], Vector3(gap, 0.0, 0.2))
 	Events.bear_died.emit(player.global_position + Vector3(1.0, 0.0, 0.0))
 	for _i: int in 80:
 		pool.step(1.0 / 60.0)
@@ -212,7 +213,8 @@ func test_no_swing_while_a_steak_is_still_flying() -> void:
 	var combat: Node = main.get_node("Player/Combat")
 	var player: Node3D = main.get_node("Player") as Node3D
 	var pool: Node = main.get_node("MeatPool")
-	_stand_by(main, field.bears[0], Vector3(1.6, 0.0, 0.2))
+	var gap: float = float(Config.BEARS["player_gap"])
+	_stand_by(main, field.bears[0], Vector3(gap, 0.0, 0.2))
 	Events.bear_died.emit(player.global_position + Vector3(1.0, 0.0, 0.0))
 	for _i: int in 80:
 		pool.step(1.0 / 60.0)
@@ -324,7 +326,7 @@ func test_the_blade_meets_the_bear_when_the_hit_lands() -> void:
 	var skel: Skeleton3D = hunter.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
 	var bone: int = skel.find_bone("spear")
 	var pose: Transform3D = skel.global_transform * skel.get_bone_global_pose(bone)
-	var tip: Vector3 = pose * Vector3(0.0, -1.14, 0.0)
+	var tip: Vector3 = pose * Vector3(0.0, -1.46, 0.0)
 	var planar: float = Vector2(tip.x - bear.global_position.x, tip.z - bear.global_position.z).length()
 	assert_float(tip.y).is_greater(0.35)
 	assert_float(planar).is_less(0.85)

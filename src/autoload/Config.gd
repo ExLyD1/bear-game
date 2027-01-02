@@ -34,8 +34,8 @@ const CAMERA: Dictionary = {
 	"follow_lerp_weight": 8.0,    # 1/s, exponential smoothing: 1.0 - exp(-weight * delta)
 	"fov": 55.0,                  # degrees, horizontal because the rig keeps width (SPEC 7)
 	"look_height": 1.05,          # m above the feet, so the hunt sits nearer the middle of the screen
-	"look_lift": 2.60,            # m the look point rises with a full tower, so 50 and FULL stay on 16:9
-	"stack_zoom": 0.55,
+	"look_lift": 5.10,            # m the look point rises with a full tower, so 50 and FULL stay on 16:9
+	"stack_zoom": 0.15,           # SPEC 7: the rig glides out by up to 15% as the stack grows
 	"arena_zoom": 1.30,           # framing scale in the giant's arena
 	"hit_nudge": 0.05,            # m, camera kick when a bear is hit
 	"zoom_from": 6,
@@ -62,14 +62,14 @@ const MAP: Dictionary = {
 	"wall_inset": 16.0,
 	"field_a_min_x": -8.0,
 	"field_a_max_x": 8.0,
-	"field_a_min_z": -25.0,
-	"field_a_max_z": -13.0,
+	"field_a_min_z": -21.0,
+	"field_a_max_z": -8.0,
 	"bear_look_range": 6.5,
 	"pine_count": 72,
 	"rock_count": 18,
 	"fog_density": 0.006,
 	"clearing_half_x": 10.5,      # no pines or rocks inside this strip north of camp
-	"clearing_north": 7.0,        # m of open snow kept beyond the field's north edge
+	"clearing_north": 12.0,       # m of open snow kept beyond the field's north edge
 	"drift_count": 110,
 	"pebble_count": 45,
 	"tree_margin": 3.5,           # m beyond the clearing walls kept free of trunks
@@ -128,7 +128,7 @@ const BEARS: Dictionary = {
 	"respawn_max": 8.0,
 	"giant_respawn": 25.0,
 	"separation": 3.15,
-	"player_gap": 2.85,           # m bears keep off the hunter, so the strike silhouette stays clear
+	"player_gap": 3.55,           # m bears keep off the hunter, so the strike silhouette stays clear
 	"spawn_gap": 1.9,
 	"turn_speed": 3.2,
 	"climb_seconds": 0.7,
@@ -160,7 +160,7 @@ const BEARS: Dictionary = {
 	"flank_deg": 35.0,
 	"fight_turn": 7.0,
 	"approach_speed": 3.2,
-	"approach_stop": 2.55,
+	"approach_stop": 3.15,
 	"pair_spread": 1.95,
 	"wander_min": 2.5,
 	"wander_max": 5.0,
@@ -190,10 +190,10 @@ const BEARS: Dictionary = {
 
 ## M1 — proximity scan, swing cadence, AOE resolve. SPEC 8.3.
 const COMBAT: Dictionary = {
-	"swing_interval": 0.62,
+	"swing_interval": 0.50,
 	"damage_at": 0.18,
-	"start_range": 3.05,
-	"hit_radius": 3.30,
+	"start_range": 3.75,
+	"hit_radius": 4.00,
 	"hit_arc_deg": 200.0,
 	"face_speed": 18.0,           # rad/s, yaw toward the bear while a swing is live
 	"rest_when_full": true,       # no new swings while the stack is full
@@ -245,13 +245,13 @@ const CARRY: Dictionary = {
 	"start_capacity": 5,
 	"magnet": 1.6,
 	"collect_after": 0.35,
-	"flight": 0.62,
+	"flight": 0.22,
 	"lifetime": 60.0,
 	"loose_limit": 120,
-	"pop_up_min": 9.4,
-	"pop_up_max": 10.2,
-	"pop_side_min": 2.6,
-	"pop_side_max": 3.2,
+	"pop_up_min": 3.2,
+	"pop_up_max": 4.0,
+	"pop_side_min": 1.2,
+	"pop_side_max": 1.8,
 	"gravity": 30.0,
 	"piece_scale": 1.0,
 	"spawn_y": 0.9,
@@ -310,7 +310,7 @@ const CARRY: Dictionary = {
 	"flight_side": 1.25,          # m the pickup arc bows away from the hunter
 	"stack_tilt": -0.22,          # rad each stacked steak leans, so the pile shows thickness
 	"stack_piece_lag": 0.28,      # higher pieces use a softer spring, so the tower curves
-	"bear_clear": 2.25,           # m a steak stays off a bear, past the head and the body
+	"bear_clear": 3.05,           # m a steak stays off a bear, past the head and the body
 	"path_clear": 14.0,           # m a leftover sits north of the field edge once the hunter walks home
 	"path_side": 7.2,             # m a leftover sits off the centre path once the hunter walks home
 }
@@ -321,9 +321,9 @@ const COOKING: Dictionary = {
 	"deposit_slow": 0.08,
 	"deposit_fast": 0.02,
 	"deposit_flight": 0.36,
-	"deposit_arc": 0.42,          # m the pour rises. More height projects onto the path
+	"deposit_arc": 0.22,          # m the pour rises. More height projects onto the path
 	"deposit_floor": 0.85,        # m a poured steak stays above the snow
-	"deposit_bow": 0.35,          # m the pour bows toward the fire
+	"deposit_bow": 0.12,          # m the pour bows toward the fire
 	"deposit_front": 0.10,        # m the pour bows toward the camera, without circling the hunter
 	"deposit_pool": 16,
 	"rack_shown": 40,
@@ -337,8 +337,8 @@ const COOKING: Dictionary = {
 	"standin_keep": 8,            # raw pieces that stay on the tray between trips
 	"standin_cook": 3.0,          # s per extra raw piece until F4.1 cooking
 	"flame_y": 0.72,
-	"flame_height": 0.78,
-	"flame_radius": 0.12,
+	"flame_height": 0.70,
+	"flame_radius": 0.06,
 	"flame_flicker": 0.14,
 	"flame_speed": 11.0,
 	"flare_time": 0.35,

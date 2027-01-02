@@ -294,7 +294,8 @@ func _hunt() -> void:
 	var stand_d: float = player.global_position.distance_to(stand)
 	if in_field and best_d <= float(Config.COMBAT["start_range"]) and stand_d < 0.55:
 		return
-	var goal: Vector3 = _through_gate(stand if in_field else best.global_position)
+	# Walk to the flank, not the bear's centre. A bear on the south edge otherwise holds the hunter outside the field.
+	var goal: Vector3 = _through_gate(stand)
 	var delta_pos: Vector3 = goal - player.global_position
 	if human:
 		delta_pos = delta_pos.rotated(Vector3.UP, deg_to_rad(rng.randf_range(-15.0, 15.0)))

@@ -1,14 +1,14 @@
 # Core review (F3.5): is hunting and carrying fun to watch?
 
-Reviewed commit `8b2df7e` (`wip(core): thicken steaks, seat the tower, and bring the hunt closer [F3.5]`) on branch `cursor/bear-camp-complete-ea8f`. Workspace HEAD at review time was `8b2df7e8f752362ab45333991b58e5f5d12edcb5`. Scope: 60 seconds of hunting and carrying. World, hunter, bears, combat, meat burst, pickup, carry stack, drop zone and the stand-in fire. Cooking, customers, cash, pads, workers, the green guide arrow and the pulsing joystick hand are later features and were left out. Sound was not judged. There is no phone. Those two gaps are stated here and are not the reason for the verdict.
+Reviewed commit `b07e8ea` (`wip(core): clear the burst, raise the spear, and open the kill [F3.5]`) on branch `cursor/bear-camp-complete-ea8f`. Workspace HEAD at review time was `b07e8eab9942374236788829b1aacb6482efc9bc`. Scope: 60 seconds of hunting and carrying. World, hunter, bears, combat, meat burst, pickup, carry stack, drop zone and the stand-in fire. Cooking, customers, cash, pads, workers, the green guide arrow and the pulsing joystick hand are later features and were left out. Sound was not judged: this machine has no audio device, and the live run fell back to a dummy driver. There is no phone. Those two gaps are stated here and are not the reason for the verdict.
 
-I opened and looked at every PNG. Several beats now read: the strike crosses the bear, the hit keeps the cream animal, stacked meat reads as thick steaks, the capacity-5 tower sits on the pack, and a capacity-5 pour reaches the fire. The 60 seconds are still dull to watch. The official burst still misses the fountain. The death sheet puts steaks on bear heads. Leftover steaks sit on the snow beside a FULL pack. The spear is a walking stick for most of the minute. The hunt still runs to the treeline of a field stretched past SPEC 7. Doubt is enough. This core fails the kill point in SPEC 17.
+I opened and looked at every PNG. A few beats now read better than a staged still can hide: stacked meat reads as thick steaks with a pale rim, the capacity-5 tower sits on the pack, the official burst still catches steaks in the air, and a capacity-5 pour can reach the fire. The 60 seconds are still dull to watch. Live play still parks a steak on a bear. A FULL pack still leaves a steak on the snow by the hunter's boots. The hunt still happens in the pines at the north edge of a field stretched past SPEC 7. The fire is still two unshaded orange blobs. The 50-piece tower still swallows the hunter. Doubt is enough. This core fails the kill point in SPEC 17.
 
 ## What I reviewed and the evidence
 
-I opened and looked at every PNG in `reports/shots/` (38 stills and contact sheets at 1080x1920 and 1080x2400). Filenames were ignored. The 2400 stills show the same hunt, stack, pour and fire as the 1920 stills, with more sky and dirt. I read `reports/shots/stats.json` and `reports/bot/smoke.json`. I read the loop code in `src/autoload/Config.gd`, `src/systems/player_combat.gd`, `src/systems/bear.gd`, `src/systems/meat_pool.gd`, `src/systems/carry.gd`, `src/systems/deposit.gd`, `src/systems/fire.gd`, `src/systems/steak.gd`, `tools/shots/take_shots.gd` and `DECISIONS.md`.
+I opened and looked at every PNG in `reports/shots/` (38 stills and contact sheets at 1080x1920 and 1080x2400). Filenames were ignored. The 2400 stills show the same hunt, stack, pour and fire as the 1920 stills, with more sky and dirt. I read `reports/shots/stats.json` and `reports/bot/smoke.json`. I read the loop code in `src/autoload/Config.gd`, `src/systems/player_combat.gd`, `src/systems/bear.gd`, `src/systems/meat_pool.gd`, `src/systems/carry.gd`, `src/systems/deposit.gd`, `src/systems/fire.gd`, `tools/shots/take_shots.gd` and `DECISIONS.md`.
 
-Commands I ran myself:
+Commands I ran myself, after `. /workspace/.toolchain/env.sh`:
 
 - `godot --headless --path /workspace --fixed-fps 60 -s tools/bot/run_bot.gd -- mode=smoke seed=1` finished with exit 0. Output:
 
@@ -19,7 +19,7 @@ bot start mode=smoke seed=1 minutes=3.00
 bot wrote res://reports/bot/smoke.json
 ```
 
-The file reports `first_kill_s` 4.49999999999999, `trip_median_s` 15.3166666666659, `stuck_events` 0, `script_errors` 0, `elapsed_s` 180.000000000035, `node_count` 589, `slowest_frame_ms` 16.6666666666667.
+The file reports `first_kill_s` 5.11666666666665, `trip_median_s` 14.7000000000117, `stuck_events` 0, `script_errors` 0, `elapsed_s` 180.000000000035, `node_count` 589, `slowest_frame_ms` 16.6666666666667. `first_purchase_s` is 9999.0 because pads are a later phase.
 
 - Extra probe under `reports/probe/` only: `godot --headless --path /workspace --fixed-fps 60 -s reports/probe/core_60s.gd`, a 60 s headless loop driven like the smoke bot. Output:
 
@@ -28,24 +28,9 @@ Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
 
 probe start
 probe wrote res://reports/probe/core_60s.json
-kills=10 first_kill=4.83 first_full=10.97 first_deposit=15.53 swings=24 deposits=15
-walk_out=7.93 hunt=39.58 walk_home=8.45 deposit=1.10 other=2.95
-max_loose=4 leftover_home_max=3 leftover_end=0 kill_z_median=-20.96 carried_end=5 trips=3 trip_median=15.52
-```
-
-- Stack-slot probe: `godot --headless --path /workspace --fixed-fps 60 -s reports/probe/stack_slots.gd`. Output:
-
-```
-Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
-
-stack probe start
-elapsed=13.30 carried=5 hunter=(5.467659, 0.0, -15.99668) shelf=(5.193757, 2.407296, -16.58406)
-visual_scale=1.82 stack_base=2.366 stack_back=0.728 stack_side=0.120
-piece_0 pos=(5.302513, 2.407296, -16.63478) visible=true dist_to_shelf=0.120 dy=2.407 dx=-0.165 dz=-0.638
-piece_1 pos=(5.339351, 2.846696, -16.67299) visible=true dist_to_shelf=0.471 dy=2.847 dx=-0.128 dz=-0.676
-piece_2 pos=(5.427909, 3.286096, -16.7142) visible=true dist_to_shelf=0.919 dy=3.286 dx=-0.040 dz=-0.718
-piece_3 pos=(5.581037, 3.725496, -16.68041) visible=true dist_to_shelf=1.377 dy=3.725 dx=0.113 dz=-0.684
-piece_4 pos=(5.775362, 4.164896, -16.58403) visible=true dist_to_shelf=1.851 dy=4.165 dx=0.308 dz=-0.587
+kills=10 first_kill=4.83 first_full=13.52 first_deposit=19.08 swings=23 deposits=15
+walk_out=7.12 hunt=41.15 walk_home=7.72 deposit=1.10 other=2.93
+max_loose=2 leftover_home_max=1 leftover_end=0 kill_z_median=-24.20 carried_end=5 trips=3 trip_median=14.95
 ```
 
 - Burst and pour probe: `godot --headless --path /workspace --fixed-fps 60 -s reports/probe/burst_pour.gd`. Output:
@@ -55,182 +40,179 @@ Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
 
 burst_pour start
 burst_pour wrote res://reports/probe/burst_pour.json
-min_gap_air=0.85 min_gap_settled=0.41 on_bear_frames=69
-first_deposit=17.25 pour_done=true fire_raw=5 max_pour_dist=2.61 min_pour_y=0.98
+min_gap_air=2.06 min_gap_settled=1.24 on_bear_frames=0
+first_deposit=16.60 pour_done=true fire_raw=5 max_pour_dist=2.64 min_pour_y=0.98
 ```
 
-After the capacity-5 pour the fire holds 5 raw pieces. Rack pieces sit near x -3.3 to -3.7, z -2.4, beside the fire at (-2.0, -2.2). The pour itself is not the fail. The burst is.
+The probe counts a steak as "on a bear" only when the piece centre is close in XZ. The pictures still show a steak sitting on a bear's back, because a cream body is wider than that test. `min_gap_settled` 1.24 m is already inside `CARRY.bear_clear` 2.25 m.
 
-`stats.json` lists every still at the named size. Clip and dark shares stay at or under 0.00001. Colour counts run from 85 (`north_forest_1080x1920.png`) to 262 (`bear_death_1080x1920_sheet.png`).
+- Windowed live capture: `xvfb-run -a -s "-screen 0 1280x2600x24" godot --path /workspace --windowed --resolution 1080x1920 --fixed-fps 60 --rendering-method gl_compatibility --rendering-driver opengl3 -s reports/probe/live_60s.gd`. Frames and log lines went to `reports/probe/live/`. The log through 34 s:
 
-## What every picture shows
+```
+live_60s start
+tick_00 t=0.02 carried=0 loose=0 z=-4.40 kills=0
+tick_01 t=2.02 carried=0 loose=0 z=-12.80 kills=0
+tick_02 t=4.02 carried=0 loose=0 z=-20.32 kills=0
+burst t=5.02 carried=0 loose=2 z=-23.05 kills=1
+tick_03 t=6.02 carried=0 loose=2 z=-22.76 kills=1
+tick_04 t=8.02 carried=2 loose=0 z=-20.55 kills=1
+tick_05 t=10.00 carried=4 loose=0 z=-20.69 kills=2
+tick_06 t=12.00 carried=4 loose=2 z=-23.41 kills=3
+full t=13.22 carried=5 loose=1 z=-22.75 kills=3
+tick_07 t=14.00 carried=5 loose=1 z=-19.79 kills=3
+tick_08 t=16.00 carried=5 loose=1 z=-11.76 kills=3
+tick_09 t=18.00 carried=5 loose=1 z=-3.29 kills=3
+pour t=18.43 carried=4 loose=1 z=-1.37 kills=3
+tick_10 t=20.00 carried=0 loose=1 z=-6.30 kills=3
+tick_11 t=22.00 carried=0 loose=1 z=-14.99 kills=3
+tick_12 t=24.02 carried=0 loose=5 z=-21.08 kills=5
+tick_13 t=26.02 carried=4 loose=1 z=-23.88 kills=5
+tick_14 t=28.02 carried=5 loose=0 z=-16.53 kills=5
+tick_15 t=30.02 carried=5 loose=0 z=-8.01 kills=5
+tick_16 t=32.02 carried=0 loose=0 z=-1.78 kills=5
+tick_17 t=34.02 carried=0 loose=0 z=-10.63 kills=5
+```
 
-**first_second, both sizes.** The hunter stands at the open north gate, back to camera, wooden pack empty. The spear is a dark stick with a pale blade, held out to the left like a walking stick. Camp ground is dark grey on 1920 and brown dirt on 2400. The fire is two unshaded orange blobs over a brown box, ringed by grey rocks, with an empty brown table to the left. Six cream bears stand in two clumps on the snow. Pines and a grey ridge close the north. A cream joystick ring sits at the bottom. No green arrow, no pulsing hand.
+`stats.json` reports clipped share at most `1e-05`, dark share 0.0, and 85 to 251 colours on every official PNG. Those numbers do not say whether the hunt is fun.
 
-**bear_field, both sizes.** The hunter has walked into the snow, still dragging the spear like a stick. Six bears wander in two clumps ahead. The camp fire now has two pink steaks on the brown table. The field is a wide empty snow sheet between the gate and the trees.
+## What every official picture shows
 
-**mid_swing, both sizes.** The hunter stands against a cream bear. A dark shaft and a pale blade cross the bear, with a white crescent slash over the chest. The hunter's body overlaps the struck bear. Three more bears stand in a clump to the right. The strike reads. The fight is a pile.
+The 1080x1920 and 1080x2400 pairs match. I describe the 1920 still and note only a real difference on 2400.
 
-**bear_hit, both sizes.** The same bear stays cream. Face, ears and fur facets stay visible. An orange spark sits on the chest, with a small white snow puff and chips. The spear is still across the animal. The hit keeps the bear. The hunter still overlaps it.
+- `first_second_1080x1920.png` and `first_second_1080x2400.png`. The hunter stands at the north gate, seen from behind. The spear is a brown stick held upright, with a pale triangular blade. Three cream bears stand far up the snow, small against the pine wall. The campfire is two orange blobs on a grey lump, beside a brown tray and a ring of grey stones. A cream drop-zone circle sits on the dirt. The 2400 still adds more dark dirt at the bottom. The eye finds the hunter, then the distant bears. A stranger can tell to walk north. The fire does not look like a fire with logs and a pan.
 
-**meat_drop, both sizes.** This is the official burst still. There is no fountain. Two steaks already sit on the snow: a dark pink slab on the left, overlapping the left bear's head, and a thicker pink slab with a pale rim to the hunter's right. Grey rocks sit on the left. The hunter holds the spear upright. Living bears stand on both sides. The kill payoff is already over.
+- `bear_field_1080x1920.png` and `bear_field_1080x2400.png`. The hunter is through the gate, spear still upright. Six cream bears wander a wide snow field. The pines sit close behind them. A steak already rests on the fire tray from a previous stand-in. The field reads as a long walk into the trees.
 
-**bear_death, both sizes.** A cream corpse lies flat on the snow to the right, head in a small puff. The hunter carries a stack of two thick steaks and a `2/5` tag. One steak hangs in the air to the right. Other bears still wander. The death reads as a sink. The burst is gone.
+- `mid_swing_1080x1920.png` and `mid_swing_1080x2400.png`. The hunter stands against a cream bear. The brown shaft crosses the bear's back. The pale blade is a small triangle past the head. Hunter and bear bodies touch. There is no clear gap of snow between them. The strike is aimed, and the two silhouettes still merge.
 
-**meat_pickup, both sizes.** Two thick steaks with pale rims fly above the hunter. A stack of three sits on the pack. The tag reads `2/5`. A bear's head overlaps the hunter's left side. The pickup flight reads. The meat reads as steaks.
+- `bear_hit_1080x1920.png` and `bear_hit_1080x2400.png`. Same framing as the mid-swing. The struck bear is paler. An orange spark and a white puff sit on its flank. The hunter still overlaps the bear. The hit keeps the animal on screen, and the contact is muddy.
 
-**full_tag, both sizes.** A tower of five thick steaks with pale rims sits on the pack. A yellow `FULL` tag bobs above. One leftover steak lies on the snow by the hunter's right foot. Bears stand on both sides. The tower sits on the pack.
+- `meat_drop_1080x1920.png` and `meat_drop_1080x2400.png`. Two thick steaks with pale rims hang in the air beside the hunter. Orange sparks sit on a dying bear to the left. One steak sits over that bear's back, close enough that the cut and the cream fur share the same patch of screen. The burst is in the air. It does not clearly fly off the kill.
 
-**stack_5, both sizes.** The same full tower, seen more from the side. Five steaks lean on the wooden pack. `FULL` is readable. The leftover steak is still on the snow at the feet. The hunter holds the spear out like a stick.
+- `bear_death_1080x1920.png` and `bear_death_1080x2400.png`. Two steaks hang beside the hunter, readable as steaks. A dying bear lies on the left. Other bears stand close. The pines fill the top of the frame. The steaks are off the corpse in this still, unlike the live burst a second later.
 
-**deposit_5, both sizes.** The hunter faces the camera in the drop zone. Four steaks remain on the pack. One steak flies left toward the fire. The tag reads `4/5`. The tray is empty in this frame. Two leftover steaks sit in the field beyond the fence. Bears still wander. The pour starts toward the fire.
+- `meat_pickup_1080x1920.png` and `meat_pickup_1080x2400.png`. A `2/5` tag sits over the hunter. Two steaks are stacked on the pack. Two more steaks hang in the air, one to each side. A cream bear stands close on the left. The pickup reads. The hunter is still crowded by bears.
 
-**deposit, both sizes.** Capacity 18, tag `9/18`. A tall candy-cane of steaks rises off the pack. Several steaks arc left toward the fire. Other steaks sit on the dirt beside the fire. The tray is hard to see under the flying pieces. The pour is a show. The landing is messy.
+- `full_tag_1080x1920.png` and `full_tag_1080x2400.png`. A yellow `FULL` tag sits over a five-steak tower on the pack. A sixth steak sits on the snow beside the hunter's boots. The spear points at two bears. The leftover is the first extra thing the eye finds after the tag.
 
-**north_forest, both sizes.** The hunter stands among pines at the north edge, spear out as a stick. Three bears stand behind, closer to camera. The hunt can walk into the trees.
+- `stack_5_1080x1920.png` and `stack_5_1080x2400.png`. Same FULL tower, seen from a three-quarter back view. The five steaks sit on the pack and read as steaks. The leftover steak is still on the snow by the boots. Bears stand to the right.
 
-**hunter_walk sheets, both sizes.** Twelve frames of the hunter walking north. In every frame the spear is held low and to the left, blade near the snow, like a walking stick. Bears wander ahead. The walk cycle moves the legs. The weapon never reads as a hunting spear.
+- `deposit_5_1080x1920.png` and `deposit_5_1080x2400.png`. The hunter stands in the drop-zone circle with a four-steak tower and a `4/5` tag. One steak hangs in the air toward the fire. The fire is still two orange blobs. A leftover steak sits on the snow in the field behind the fence. Bears wander that field. The pour aims at the fire. The leftover from the last trip is still visible.
 
-**hunter_swing sheets, both sizes.** Twelve frames. Windup with the spear raised, strike with the blade across the bear and a white crescent, orange hit spark, follow-through. The stack of four stays on the pack. The strike reads across the sheet. The hunter overlaps the bear on the contact frames.
+- `deposit_1080x1920.png` and `deposit_1080x2400.png`. Capacity 18. A tall leaning tower, a `9/18` tag, and several steaks in a wide arc toward the fire. Some steaks sit on the dirt beside the fire and on the tray. The pour is a spray across the camp floor, not a tight drop into the flame.
 
-**bear_death sheets, both sizes.** Twelve frames of a kill. In the first frames, pink steaks sit on the heads and backs of living bears. Later frames show steaks in the air, then on the snow, while the corpse sinks. The burst is a mess of meat on animals.
+- `north_forest_1080x1920.png` and `north_forest_1080x2400.png`. The hunter walks into a wall of pines. Two cream bears stand in the foreground, large and close. The spear is upright. This is the north edge of the hunt, not a distant backdrop.
 
-**stack_18, both sizes.** A tall tower of steaks, still readable as steaks with rims, rises well above the hunter. `FULL` sits over the top. Bears surround the hunter. The hunter looks small under the pile.
+- `stack_18_1080x1920.png` and `stack_18_1080x2400.png`. An 18-steak tower rises well above the hunter, with a `FULL` tag at the top. The hunter is small. Bears crowd the feet. The tower stays on screen. The hunter is no longer the first thing the eye finds.
 
-**stack_50, both sizes.** An absurdly tall candy-cane of steaks fills the portrait frame. The hunter is tiny at the bottom. `FULL` sits at the top. The camera has pulled back. The tower stays on screen. The hunt around it is hard to read.
+- `stack_50_1080x1920.png` and `stack_50_1080x2400.png`. A 50-piece tower runs from the bottom of the hunter to the top of the frame, past the hills. The hunter is a small blue figure at the base. Bears are larger than the hunter. The tower stays on screen, as SPEC 6.5 asks, and it swallows the person carrying it.
 
-**stack_sway sheets, both sizes.** Twelve frames of a tall tower leaning as the hunter moves. The pile stays attached to the pack and lags. Bears wander around the small hunter.
+- `hunter_walk_1080x1920_sheet.png` and `hunter_walk_1080x2400_sheet.png`. Twelve walk frames from behind. The spear stays a raised brown stick with a pale triangle. The walk cycle reads as steps. Bears wander nearby. The weapon never looks like a hunting spear from this camera.
 
-**stack_sway_50 sheets, both sizes.** The 50-piece tower leans and lags. The hunter stays tiny. The tower dominates every frame.
+- `hunter_swing_1080x1920_sheet.png` and `hunter_swing_1080x2400_sheet.png`. Twelve frames of a swing at `4/5`. The shaft crosses the bear. Orange sparks appear. In the last frames two steaks fly off, and one steak sits on the snow near the hunter. Hunter and bear stay in contact through the swing. A leftover steak is already on the ground while the pack is not yet full.
+
+- `bear_death_1080x1920_sheet.png` and `bear_death_1080x2400_sheet.png`. Twelve frames of a kill. Early frames show steaks already in the air, including one over a nearby bear. The dying bear sinks. Later frames show steaks hanging beside the hunter, then dropping toward the snow. The fountain happens. Several frames still put a steak against a living bear.
+
+- `stack_sway_1080x1920_sheet.png` and `stack_sway_1080x2400_sheet.png`. The filename says stack sway. The pictures show a tall FULL tower, closer to 18 than to 5, swaying as the hunter walks among bears. The hunter is small under the tower in every frame.
+
+- `stack_sway_50_1080x1920_sheet.png` and `stack_sway_50_1080x2400_sheet.png`. Twelve frames of the 50-piece tower. The candy-cane column fills each cell. The hunter is a speck. The sway is visible as a lean. The person is not.
 
 ## A hard look at 60 seconds
 
-The smoke bot's first kill is 4.50 s. The 60 s probe's first kill is 4.83 s, first FULL 10.97 s, first deposit 15.53 s. Three trips finish, median 15.52 s, inside the 15 to 30 s trip rule in SPEC 6.2. The minute spends 7.93 s walking out, 39.58 s hunting, 8.45 s walking home, and 1.10 s in the drop zone. Ten kills, 24 swings, 15 deposits. No stuck events. No script errors. The loop runs.
+Live play, Compatibility renderer, 1080x1920, seed-like bot walk, frames every 2 s plus burst, FULL and pour.
 
-Watching that minute as a stranger:
+At 0 s the hunter stands at the gate. Three bears are in view, already far up the snow, with the pine wall behind them. The spear is a walking stick. The fire is two orange blobs. There is no guide arrow; that is a later feature.
 
-The opening is readable. Hunter at the gate, fire in camp, bears on the snow. The spear is already a walking stick. The fire is orange blobs. There is no guide arrow; that is later work.
+By 2 s the hunter is already in the field, bodies close to two bears, spear still upright. At 4 s the hunter is among the pines, overlapping a bear, orange sparks on the cream flank. The first kill lands at 5.02 s, at z = -23.05. Two steaks hang in the air. One steak sits against a bear's back. At 6 s a steak sits on a living bear's head. The burst did not stay off the animals.
 
-The walk out is a commute with a stick. The walk sheet never lifts the spear into a ready hold.
+At 8 s the pack shows `2/5`. The tower sits on the pack. A bear's head is against the hunter's hip. At 10 s the pack shows `4/5`, four steaks on the back, hunter still in the pines, bears pressed in on both sides. At 12 s the pack is `4/5` with two loose steaks: one steak lies across a bear's back, another sits on the hunter's pack or hood. At 13.22 s the pack is FULL at z = -22.75, a leftover steak sits on the snow by the boots, and the spear points at a bear. Three bears dropped six steaks into a pack of five. The sixth steak stays on the snow.
 
-The strike reads. `mid_swing` and the swing sheet show a windup, a blade across the bear, a white crescent, and a follow-through. The hit keeps the bear. `bear_hit` keeps the cream face and fur. Those two PASS checks are met.
+From 14 s to 18 s the hunter walks home with a FULL tower. The leftover steak stays in the field. At 18.43 s the pour starts: one steak in the air toward the fire, four still on the back, FULL still showing, leftover still in the field. At 20 s the pack is empty and the hunter is already walking north again. The leftover steak is still on the snow in the field. At 22 s the hunter is back among bears, spear upright, leftover still visible.
 
-The kill payoff fails. SPEC 6.4 asks for a pop and meat flying out in an arc. SPEC 14 asks for a meat fountain. The official `meat_drop` still shows two steaks already sitting, one against a bear's head. The death sheet shows steaks on bear heads and backs. The burst probe's closest settled steak is 0.41 m from a bear, against `bear_clear` 1.70 m in Config. For 69 sampled frames a steak sat within 1.20 m of a bear. A stranger sees meat stuck to animals, then a late still of leftovers.
+The second trip repeats the first. At 24 s five steaks are loose on the snow at z = -21. At 26 s the pack is `4/5` at z = -23.88, hunter against a bear, pines filling the frame. At 28 s the pack is FULL and the hunter walks south. At 30 s the hunter is at the gate with FULL. At 32 s the pack is empty, the hunter stands by the fire, and five steaks sit in a pile on the tray beside the orange blobs. At 34 s the hunter is walking north again.
 
-Pickup can read. `meat_pickup` shows two thick steaks in the air and a stack of three on the pack. Meat on the stack reads as steaks: thick slabs, red cut, pale rim. That PASS check is met on the carry pictures. The burst pictures do not sell the same meat.
+The headless 60 s probe agrees with that rhythm: 10 kills, first kill 4.83 s, first FULL 13.52 s, first deposit 19.08 s, 3 trips, trip median 14.95 s, kill z median -24.20 m, leftover home max 1. About 7 s of each trip is the walk out, 8 s the walk home, and 41 s of the minute is hunting. The smoke bot's 3-minute trip median is 14.70 s, under the 15 to 30 s floor in SPEC 6.2.
 
-FULL at about 11 s shows a capacity-5 tower of five steaks sitting on the pack. The stack probe puts piece 0 at 0.120 m from the shelf. That PASS check is met. A leftover steak still lies at the hunter's feet. The 60 s probe saw up to 4 loose steaks, and up to 3 while walking home.
+What a stranger sees in that minute: a long walk into the trees, bodies stuck together, steaks that sometimes land on bears, a leftover steak every time the pack fills, a walk home, a pour into a blob fire, and the same walk again. The tower on the back is the best part. The hunt around it is a commute with clutter. That is dull. SPEC 17 says a dull core fails.
 
-The walk home is a short tower of steaks. That part is the best carry picture in the minute.
+What already works, and is not enough: meat reads as steaks; the capacity-5 tower sits on the pack; the official `meat_drop` still catches steaks in the air; a capacity-5 pour can put steaks on the fire tray; the bot never stuck and never threw a script error.
 
-The capacity-5 pour goes into the fire. `deposit_5` shows a steak leaving the tower toward the fire. The burst-pour probe ends with `fire_raw` 5 and rack pieces beside the fire. That PASS check is met for the first pack. The later `deposit` still of 18 leaves steaks on the dirt.
+## The ten worst problems
 
-The minute then repeats: hunt, leftover steaks, FULL, walk, pour. SPEC 6.3 wants first swings at 5 s, stack 5 at 12 s, pour at 20 s. This build is faster: kill 4.5 s, FULL 11 s, deposit 15.5 s. Speed is not the fail. The fail is that the hunt's payoff is messy, the walk is a stick, leftovers litter the snow, and the field still runs to the trees. A stranger can follow the loop. A stranger would not call 60 seconds of it fun to watch. Doubt is enough.
+### 1. A steak still sits on a bear during live hunting
 
-## Ten worst problems
+- **What:** The burst and the settle still put meat on a cream body.
+- **Where:** Live frames `reports/probe/live/burst_05.02.png`, `tick_03_06.02.png`, `tick_06_12.00.png`. Official `meat_drop_1080x1920.png` and the death contact sheet. `src/systems/meat_pool.gd` `_on_bear_died` and `_clear_spot`. Probe `min_gap_settled` 1.24 m against `CARRY.bear_clear` 2.25 m.
+- **What I saw:** At 5.02 s a steak hangs against a bear's back. At 6.02 s a steak sits on a living bear's head. At 12.00 s a steak lies across a bear's back while the pack is `4/5`. The official burst still puts one steak over the dying bear.
+- **Why a player would care:** The kill is supposed to throw meat off the animal. Meat on a bear looks like a bug, and the pickup then means walking into the herd to peel steaks off fur.
 
-### 1. Steaks sit on bears during the burst
+### 2. A FULL pack still leaves a steak on the snow by the boots
 
-**What.** Kill meat lands on living bears.
+- **What:** Three polar bears drop six steaks into a starting pack of five. The sixth steak stays at the hunter's feet.
+- **Where:** Official `full_tag_1080x1920.png`, `stack_5_1080x1920.png`, and the foot crops. Live `full_13.22.png` at t = 13.22 s, carried 5, loose 1, z = -22.75. SPEC 6.4 polar meat 2, SPEC 6.5 capacity 5. Headless 60 s `leftover_home_max` 1.
+- **What I saw:** The yellow FULL tag is up. Five thick steaks sit on the pack. A sixth steak sits on the snow beside the boots, close enough to step on. The same leftover is in the live FULL frame.
+- **Why a player would care:** FULL is the cue to walk home. A steak sitting at the feet says the pack is not really full, or that the game dropped something. The walk home starts with unfinished business on the snow.
 
-**Where.** `bear_death_1080x1920_sheet.png`, `bear_death_1080x2400_sheet.png`, `meat_drop_1080x1920.png`, `meat_drop_1080x2400.png`. Probe `reports/probe/burst_pour.json`. Code: `src/systems/meat_pool.gd` `_clear_bears`, Config `bear_clear` 1.70.
+### 3. The hunter still overlaps the struck bear
 
-**What I saw.** The death sheet's first frames put pink steaks on bear heads and backs. The official burst still puts the left steak against the left bear's head. The probe's closest settled steak is 0.41 m from a bear. Closest airborne steak is 0.85 m. 69 frames had a steak within 1.20 m of a bear.
+- **What:** The strike silhouette is two bodies in one lump.
+- **Where:** Official `mid_swing_1080x1920.png` and `bear_hit_1080x1920.png`, plus the body crops. Live `tick_02_04.02.png`, `tick_03_06.02.png`, `tick_05_10.00.png`. `Config.BEARS.player_gap` is 2.85 m, and the pictures still show contact.
+- **What I saw:** In the mid-swing still the hunter's blue torso sits against the bear's cream flank, with no snow gap. The hit still is the same overlap, plus a spark. Live frames at 4 s, 6 s and 10 s show a bear's head against the hunter's hip or pack.
+- **Why a player would care:** SPEC 12.2 says the swing is seen ten thousand times. If the hunter and the bear share one outline, the strike does not read, and the hit does not feel like a hit.
 
-**Why a player would care.** The burst is the reward for the kill. Meat stuck to a bear's head looks like a bug, and it hides the animal the player just beat.
+### 4. Field A still runs to the treeline
 
-### 2. The official burst still misses the fountain
+- **What:** The close field sits in the pines, past the SPEC 7 band.
+- **Where:** SPEC 7 Field A is z -8 to -17. `Config.MAP.field_a_min_z` is -25.0 and `field_a_max_z` is -13.0. Live kills at z = -23.05 and z = -22.75. Headless kill z median -24.20 m. Live frames from 4 s onward, and official hunt stills, all show the pine wall immediately behind the bears. `DECISIONS.md` keeps Field A at z -13 to -25 so the trip length holds.
+- **What I saw:** After two seconds the hunter is already among trees. Every kill frame has pines filling the top of the screen. The north-forest still is the same wall of trees, with bears in front of it.
+- **Why a player would care:** The first minute is a walk into a forest, then a fight in the trees, then a long walk home. SPEC 6.2 wants a 15 to 30 s trip. Stretching the field to hold that number makes the hunt a commute.
 
-**What.** The meat-drop picture is taken after the fountain has already landed.
+### 5. The campfire is still two unshaded orange blobs
 
-**Where.** `meat_drop_1080x1920.png`, `meat_drop_1080x2400.png`. `tools/shots/take_shots.gd` waits for `burst_airborne`, then `steaks_clear_of_bears` and `_burst_beside_hunter` before the grab.
+- **What:** The pour target does not look like a fire.
+- **Where:** Official `first_second`, `deposit_5`, `deposit`, and the fire crop. Live `tick_00`, `tick_16_32.02.png`. `src/systems/fire.gd` builds unshaded sphere flames. SPEC 12.2: the fire has logs, stones and a pan.
+- **What I saw:** Two flat orange teardrops sit on a grey lump, inside a ring of grey stones, beside a brown tray. There are no logs and no pan. After a pour, steaks pile on the tray while the blobs stay the same.
+- **Why a player would care:** The walk home ends at this object. If the destination looks like a placeholder, the carry loop has no payoff to watch.
 
-**What I saw.** Two steaks already rest on the snow. No steak is in the air. The corpse is rocks and a standing hunter. SPEC 6.4 and SPEC 14 ask for meat flying out in an arc.
+### 6. Combat and meat numbers are still stretched past SPEC 8.3
 
-**Why a player would care.** The pop is the beat that should make a kill feel good. If the camera's own burst picture cannot catch it, the live hunt is easy to miss too.
+- **What:** Reach, cadence, burst height and pickup flight do not match the spec table.
+- **Where:** `Config.COMBAT`: `swing_interval` 0.62 (SPEC 0.5), `start_range` 3.05 (SPEC 2.4), `hit_radius` 3.30 (SPEC 2.2). `Config.CARRY`: `pop_up_min` 9.4 and `pop_up_max` 10.2 (SPEC 2.5 to 4.0), `flight` 0.62 (SPEC 0.22). SPEC 8.3.
+- **What I saw:** Swings start from a gap, then the bodies close until they overlap. Steaks hang in the air long enough for a still to catch them, then take a slow arc onto the pack. The 60 s probe counted 23 swings for 10 kills.
+- **Why a player would care:** A slow swing and a long meat flight make the hunt feel delayed. SPEC 8 says these numbers come from the economy model. Stretching them to hide a picture problem changes the rhythm of the only loop that exists.
 
-### 3. Leftover steaks litter the hunt and the walk home
+### 7. The 50-piece tower still swallows the hunter
 
-**What.** Meat stays on the snow after the pack is full, and some of it stays on the path home.
+- **What:** The camera pulls back until the player is a speck under the stack.
+- **Where:** Official `stack_50_1080x1920.png`, `stack_50_1080x2400.png`, both `stack_sway_50` sheets, and the hunter crop. `Config.CAMERA.look_lift` 2.60 and `stack_zoom` 0.55. SPEC 6.5 wants 50 absurdly tall and on screen. SPEC 12.1 wants the player to be the first thing the eye finds.
+- **What I saw:** The tower runs off the top of the hunter and past the hills. The hunter is a small blue figure. Bears beside the hunter are larger than the hunter. The sway sheets repeat that framing twelve times.
+- **Why a player would care:** The stack is the star, and the player still has to be findable. A stranger watching a full pack sees a candy cane, not a hunter carrying meat. Capacity 50 is later, and the stills for this phase already show the framing.
 
-**Where.** `full_tag_1080x1920.png`, `stack_5_1080x1920.png`, `deposit_5_1080x1920.png`, matching 2400 stills. Probe `leftover_max` 4, `leftover_home_max` 3.
+### 8. The capacity-18 pour still sprays steaks onto the dirt
 
-**What I saw.** A thick steak lies by the hunter's feet under a FULL tower. During the capacity-5 pour, two more steaks sit in the field beyond the fence. SPEC 6.5 allows leftovers when full. The pictures still read as litter.
+- **What:** Pieces leave the tower in a wide arc and land around the fire, not in it.
+- **Where:** Official `deposit_1080x1920.png` and `deposit_1080x2400.png`, and the deposit-18 fire crop. `src/systems/deposit.gd` aims at the tray offset, with `deposit_arc` 0.42 and `deposit_bow` 0.35. Probe `max_pour_dist_to_fire` 2.64 m.
+- **What I saw:** Several steaks hang over the dirt path and the snow edge. Two steaks sit on the dirt beside the fire. Other steaks sit on the tray. The flame is not the place the meat arrives.
+- **Why a player would care:** SPEC 6.6 says pieces arc into the fire. A spray onto the dirt looks like dropped inventory. Capacity 18 is the third pack upgrade, and this phase already photographs that pour.
 
-**Why a player would care.** The stack is supposed to be the inventory in the world. Steaks left at the feet and on the road make the hunt look unfinished, and they pull the eye off the tower.
+### 9. From the game camera the spear is still a walking stick
 
-### 4. The spear is a walking stick for most of the minute
+- **What:** Most of the minute the weapon is a brown shaft held upright, with a pale triangle.
+- **Where:** Official `first_second`, `bear_field`, both walk sheets. Live `tick_00`, `tick_01`, `tick_11`, `tick_16`. The swing stills show a better horizontal strike, and that pose is a small part of the minute.
+- **What I saw:** At the gate, on the walk out, on the walk home, and after the pour, the spear stands up beside the hood like a staff. The pale blade reads as a flag, not a point. Only the swing frames lay the shaft across a bear.
+- **Why a player would care:** The hunter is a hunter because of the spear. If the weapon looks like a walking stick for the walk and the carry, the character does not read as hunting, even when the swing itself is better.
 
-**What.** Outside the swing, the hunter drags the spear low at the side.
+### 10. The trip is a commute with a leftover, and the median is under 15 s
 
-**Where.** `first_second_1080x1920.png`, `bear_field_1080x1920.png`, `hunter_walk_1080x1920_sheet.png`, `stack_5_1080x1920.png`, `north_forest_1080x1920.png`, matching 2400 stills and sheets.
+- **What:** The 60 seconds are walk, overlap, leftover, walk, pour, repeat. The measured trip is short of SPEC 6.2.
+- **Where:** Live log: first kill 5.02 s at z = -23.05, FULL 13.22 s at z = -22.75, pour 18.43 s, second FULL 28.02 s, second pour 32.02 s. Headless 60 s: walk_out 7.12 s, walk_home 7.72 s, hunt 41.15 s, trip median 14.95 s. Smoke `trip_median_s` 14.7000000000117. SPEC 6.2: one trip takes 15 to 30 seconds. SPEC 6.3: FULL at 12 s, pour at 20 s.
+- **What I saw:** After the first pour the leftover steak is still in the field. The second trip walks past it, fills the pack again in the pines, and walks home again. The tower sway is the only lively motion on the walk. The fire does not flare in a way the stills can show as a reward.
+- **Why a player would care:** SPEC 17 says to look hard at 60 seconds, and that nothing later repairs a dull core. A stranger watching this minute sees a fetch loop with clutter, not a hunt that is fun to watch.
 
-**What I saw.** In every walk-sheet frame the shaft points down and left, blade near the snow. The opening still and the field still show the same hold. Only the swing raises it.
+## What this review does not fail for
 
-**Why a player would care.** The player looks at this hunter for the whole minute. A stick at the hip makes the walk look unarmed, so the later strike has to work harder to sell the hunt.
+Sound cannot be checked on this machine. A phone cannot be checked. Later features (cooking, customers, cash, pads, the guide arrow) are out of scope. The verdict is about hunting and carrying as they look now.
 
-### 5. The hunter overlaps the struck bear
-
-**What.** Contact happens with the hunter's body inside the bear.
-
-**Where.** `mid_swing_1080x1920.png`, `bear_hit_1080x1920.png`, `hunter_swing_1080x1920_sheet.png`, `meat_pickup_1080x1920.png`, matching 2400 stills.
-
-**What I saw.** On the strike and the hit, the blue hunter stands in the cream bear's flank. On pickup, a bear's head covers the hunter's left side. Config `start_range` is 2.70 m and `approach_stop` is 2.20 m, yet the pictures still pile bodies together.
-
-**Why a player would care.** The strike is the most repeated action in the game. If the hunter and the bear occupy the same patch of snow, the blade, the flash and the animal fight for the same pixels.
-
-### 6. The hunt still runs to the treeline of a stretched field
-
-**What.** Field A is deeper and farther north than SPEC 7, and the north still puts the hunter in the pines.
-
-**Where.** `north_forest_1080x1920.png`, `north_forest_1080x2400.png`, `bear_field_1080x1920.png`. Config `field_a_min_z` -26, `field_a_max_z` -13. SPEC 7 Field A is z -8 to -17. Probe kill z median -20.96. `DECISIONS.md` 2027-01-02.
-
-**What I saw.** The north still is pines, trunks and bears, with the hunter among the trees. The field still is a long empty snow sheet. Median kill z -20.96 sits past the SPEC south edge of -17 and well toward the stretched north edge of -26.
-
-**Why a player would care.** SPEC 7 puts Field A close so the first hunt is a short walk. A hunt that ends in the trees feels like a commute, and the empty snow between kills is dull.
-
-### 7. The campfire is unshaded orange blobs
-
-**What.** The stand-in fire does not read as a fire with logs, stones and a pan.
-
-**Where.** `first_second_1080x1920.png`, `deposit_5_1080x1920.png`, `deposit_1080x1920.png`, matching 2400 stills. SPEC 12.2: the fire has logs, stones and a pan.
-
-**What I saw.** Two flat orange shapes sit on a brown box, inside a ring of grey rocks. A brown table stands to the left. There are no logs, no pan, and no readable flame volume. Cooking is later work. The pour still has to land in something that looks like a fire.
-
-**Why a player would care.** The first trip ends at this fire. If the destination is two orange blobs, the pour has nowhere convincing to go, even when the steaks do arrive.
-
-### 8. Combat numbers sit far from SPEC 8.3, and the swing waits on meat
-
-**What.** Reach, pop and flight were stretched, and a swing holds while nearby meat can still fit.
-
-**Where.** `src/autoload/Config.gd` `COMBAT` and `CARRY`. `src/systems/player_combat.gd` `_meat_waiting`. SPEC 8.3: swing every 0.5 s, start within 2.4 m, hit within 2.2 m, pop 2.5 to 4 m/s up, flight 0.22 s.
-
-**What I saw.** Config uses swing 0.62 s, start range 2.70 m, hit radius 3.30 m, pop 9.4 to 10.2 m/s, flight 0.62 s. `_meat_waiting` blocks a new swing while steaks are flying or settled within 1.7 m. The 60 s probe recorded 24 swings for 10 kills. The pictures show pauses between strikes while meat is collected.
-
-**Why a player would care.** Hunting should feel like a steady beat of swings. A stretched reach plus a wait on meat makes the fight hitch, and the burst that follows is a high toss rather than the SPEC pop.
-
-### 9. The capacity-18 pour leaves steaks on the dirt
-
-**What.** A later pour arcs toward the fire, then steaks rest on the camp dirt beside an empty-looking tray.
-
-**Where.** `deposit_1080x1920.png`, `deposit_1080x2400.png`. Crop of the tray area from the 1920 still.
-
-**What I saw.** Tag `9/18`. Steaks arc left from the tall tower. Two steaks sit on the brown dirt. The tray is not clearly holding the landed pieces. The capacity-5 pour does reach the fire: the burst-pour probe ends with 5 raw pieces on the rack. The 18-stack pour picture does not show that landing.
-
-**Why a player would care.** Pouring is half the carry loop. If a taller stack dumps steaks on the dirt, the fire stops looking like the place the meat belongs.
-
-### 10. The 50-piece tower swallows the portrait frame
-
-**What.** The tallest stack pulls the camera back until the hunter is tiny and the hunt is a strip at the bottom.
-
-**Where.** `stack_50_1080x1920.png`, `stack_50_1080x2400.png`, `stack_sway_50_1080x1920_sheet.png`, `stack_sway_50_1080x2400_sheet.png`. Config `look_lift` 2.60, `stack_zoom` 0.55.
-
-**What I saw.** A candy-cane of steaks fills the frame from near the top to the hunter's pack. `FULL` sits at the top. The hunter is a small blue figure. Bears are small shapes around the feet. SPEC 6.5 wants 50 to look absurdly tall and stay on screen. The tower does stay on screen. The hunt around it disappears.
-
-**Why a player would care.** Capacity 50 is later than the first minute, but the same camera lift starts as the stack grows. If the tower becomes the whole picture, walking and hitting become hard to watch.
-
-## What this review did not fail for
-
-Sound cannot be heard in this session. There is no phone, so touch, heat and a real portrait hold were not checked. Later features (cooking, customers, cash, pads, the guide arrow, the pulsing hand) were left out of the verdict. The fail is the 60 seconds of hunting and carrying as they look now.
+The official burst still is no longer a late picture of steaks already on the snow. The capacity-5 tower sits on the pack. Meat reads as steaks. Those fixes are real, and they do not make the minute fun.
 
 VERDICT: FAIL
