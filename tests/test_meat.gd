@@ -115,9 +115,10 @@ func test_kill_meat_lands_off_the_hunter() -> void:
 		if piece.visible:
 			var from_hunter: float = piece.global_position.distance_to(player.global_position)
 			# A full pack leaves the extra steak off the boots. It may sit outside the magnet.
-			assert_float(from_hunter).is_greater(2.0)
+			assert_float(from_hunter).is_greater(float(Config.CARRY["foot_clear"]) - 0.05)
 			assert_float(piece.global_position.distance_to(at)).is_greater(1.6)
-			assert_float(piece.global_position.distance_to(at)).is_less(5.2)
+			# The boot push can carry a leftover past the old 5.2 m ring around the kill.
+			assert_float(piece.global_position.distance_to(at)).is_less(float(Config.CARRY["foot_clear"]) + stop + 1.2)
 
 
 func test_settled_meat_stays_off_a_dying_bear() -> void:
@@ -153,6 +154,31 @@ func test_settled_field_meat_stays_off_the_path_home() -> void:
 	for piece: Node3D in pool.pieces:
 		if piece.visible:
 			assert_float(piece.global_position.z).is_less_equal(south)
+
+
+func test_a_full_pack_keeps_a_leftover_off_the_boots() -> void:
+	var main: Node = await _open()
+	var player: Node3D = main.get_node("Player") as Node3D
+	var pool: Node = main.get_node("MeatPool")
+	var field: Node = main.get_node("BearField")
+	var mid: float = (float(Config.MAP["field_a_min_z"]) + float(Config.MAP["field_a_max_z"])) * 0.5
+	player.global_position = Vector3(0.0, 0.0, mid)
+	for bear: Node3D in field.bears:
+		bear.global_position = Vector3(6.5, 0.0, float(Config.MAP["field_a_min_z"]) + 0.6)
+		bear.set_physics_process(false)
+	pool.call("begin_pickups", player.global_position, 0)
+	Events.bear_died.emit(player.global_position + Vector3(0.4, 0.0, -0.3))
+	for _step: int in 80:
+		pool.step(1.0 / 60.0)
+	var foot: float = float(Config.CARRY["foot_clear"])
+	var seen: int = 0
+	for piece: Node3D in pool.pieces:
+		if not piece.visible:
+			continue
+		seen += 1
+		var gap: float = Vector2(piece.global_position.x - player.global_position.x, piece.global_position.z - player.global_position.z).length()
+		assert_float(gap).is_greater_equal(foot - 0.05)
+	assert_int(seen).is_equal(2)
 
 
 func test_leftovers_sit_deeper_once_the_hunter_walks_home() -> void:

@@ -115,6 +115,8 @@ func step(delta: float) -> void:
 			# Bears and the magnet both move a steak. Clear the fur, then keep the field.
 			_clear_bears(piece)
 			_keep_in_field(piece)
+			# The bear clear can shove a leftover back onto the boots. Feet are the last word.
+			_keep_off_feet(piece)
 		var shown: float = meat_scale
 		if _age[i] < pop_time:
 			shown *= lerpf(0.4, 1.0, _age[i] / pop_time)
@@ -208,17 +210,31 @@ func _keep_off_feet(piece: Node3D) -> void:
 	if not _has_hunter or _room > 0:
 		return
 	var from_hunter := Vector2(piece.global_position.x - _hunter_at.x, piece.global_position.z - _hunter_at.z)
-	var foot: float = 2.35
-	if from_hunter.length() >= foot or from_hunter.length() < 0.05:
-		if from_hunter.length() >= 0.05:
-			return
-		from_hunter = Vector2(1.0, 0.45)
-	var out: Vector2 = from_hunter.normalized() * foot
-	var edge: float = float(Config.MAP["field_a_max_z"])
-	if _hunter_at.z + out.y > edge:
-		out = Vector2(1.0 if from_hunter.x >= 0.0 else -1.0, -0.35).normalized() * foot
-	piece.global_position.x = _hunter_at.x + out.x
-	piece.global_position.z = _hunter_at.z + out.y
+	var foot: float = float(Config.CARRY["foot_clear"])
+	if from_hunter.length() >= foot:
+		return
+	var clear: float = float(Config.CARRY["bear_clear"])
+	var south: float = _field_south()
+	var north: float = float(Config.MAP["field_a_min_z"]) + 0.4
+	var dirs: Array[Vector2] = []
+	if from_hunter.length() >= 0.05:
+		dirs.append(from_hunter.normalized())
+	dirs.append(Vector2(1.0, 0.35).normalized())
+	dirs.append(Vector2(-1.0, 0.35).normalized())
+	dirs.append(Vector2(1.0, -0.45).normalized())
+	dirs.append(Vector2(-1.0, -0.45).normalized())
+	dirs.append(Vector2(0.0, -1.0))
+	for dir: Vector2 in dirs:
+		var cand := Vector3(_hunter_at.x + dir.x * foot, piece.global_position.y, _hunter_at.z + dir.y * foot)
+		if cand.z > south or cand.z < north:
+			continue
+		if absf(cand.x) > float(Config.MAP["field_a_max_x"]) - 0.3:
+			continue
+		if _min_bear_gap(cand) < clear:
+			continue
+		piece.global_position.x = cand.x
+		piece.global_position.z = cand.z
+		return
 
 
 func _keep_in_magnet(piece: Node3D) -> void:
@@ -250,7 +266,7 @@ func _hold_in_play(at: Vector3) -> Vector3:
 		var from_hunter := Vector2(held.x - _hunter_at.x, held.z - _hunter_at.z)
 		var reach: float = float(Config.CARRY["magnet"]) * 0.92
 		# Keep the steak off the hunter's feet, on the camera side, then inside the magnet.
-		var foot: float = 2.35 if _room <= 0 else 1.05
+		var foot: float = float(Config.CARRY["foot_clear"]) if _room <= 0 else 1.05
 		if from_hunter.length() < foot:
 			var side_x: float = 1.0 if held.x >= _hunter_at.x else -1.0
 			var out := Vector2(side_x, 0.45).normalized()

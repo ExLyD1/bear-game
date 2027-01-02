@@ -105,7 +105,7 @@ func _live() -> void:
 	await _shot("stack_5")
 	await _until(func() -> bool: return _in_drop_zone() and int(carry.get("carried")) < 5)
 	# A steak leaving the tower is still high. Waiting for a low steak missed the arc.
-	await _until(func() -> bool: return _pour_in_flight())
+	await _until(func() -> bool: return int(carry.get("carried")) > 0 and _pour_in_flight())
 	await _shot("deposit_5")
 
 
@@ -170,7 +170,7 @@ func _staged() -> void:
 			Input.action_press("move_down", 1.0)
 			await _until(func() -> bool: return int(carry.get("carried")) < 18)
 			_release_move()
-			await _until(func() -> bool: return _pour_in_flight())
+			await _until(func() -> bool: return int(carry.get("carried")) > 0 and _pour_in_flight())
 			await _shot("deposit")
 			await _frames(120)
 
@@ -255,17 +255,39 @@ func _bear_flashing() -> bool:
 func _contact_before_hit() -> void:
 	# Stay on the opening fight, and save the frame where the blade is on a cream bear.
 	await _until(func() -> bool: return swings >= 1 and int(carry.get("carried")) == 0)
-	await _until(func() -> bool: return bool(combat.get("swinging")) and _facing_bear() and not _bear_flashing())
-	for _i: int in 24:
-		# Contact is damage_at. The blade is across the bear then. Earlier frames are the windup.
-		var swing_t: float = float(combat.get("_elapsed"))
-		if swing_t >= float(Config.COMBAT["damage_at"]) and swing_t <= float(Config.COMBAT["damage_at"]) + 0.06 and _spear_across():
-			return
-		if not bool(combat.get("swinging")):
-			break
-		await process_frame
+	for _swing: int in 8:
+		# The walk sheet can leave a swing already past the blade. Wait for the next one to start.
+		await _until(func() -> bool: return not bool(combat.get("swinging")))
+		await _until(func() -> bool: return bool(combat.get("swinging")) and not _bear_flashing())
+		for _i: int in 28:
+			# Contact is damage_at. A spear aimed up the field reads as a stick, so the shaft must cross the bear.
+			var swing_t: float = float(combat.get("_elapsed"))
+			if swing_t >= float(Config.COMBAT["damage_at"]) - 0.02 and swing_t <= 0.30 and _blade_across_bear():
+				return
+			if not bool(combat.get("swinging")):
+				break
+			await process_frame
 	push_error("take_shots.gd: the opening strike never put the blade on a cream bear")
 	failed = true
+
+
+func _blade_across_bear() -> bool:
+	if not _spear_across() or not _blade_on_bear():
+		return false
+	var hunter: Node3D = player.get_node_or_null("Hunter") as Node3D
+	if hunter == null:
+		return false
+	var found: Array[Node] = hunter.find_children("*", "Skeleton3D", true, false)
+	if found.is_empty():
+		return false
+	var skel: Skeleton3D = found[0] as Skeleton3D
+	var bone: int = skel.find_bone("spear")
+	if bone < 0:
+		return false
+	var pose: Transform3D = skel.global_transform * skel.get_bone_global_pose(bone)
+	var tip: Vector3 = pose * Vector3(0.0, -1.46, 0.0)
+	var shaft := Vector2(tip.x - pose.origin.x, tip.z - pose.origin.z)
+	return absf(shaft.x) > absf(shaft.y) * 1.15
 
 
 func _spear_across() -> bool:
@@ -282,21 +304,25 @@ func _spear_across() -> bool:
 	var pose: Transform3D = skel.global_transform * skel.get_bone_global_pose(bone)
 	var tip: Vector3 = pose * Vector3(0.0, -1.46, 0.0)
 	var shaft := Vector2(tip.x - pose.origin.x, tip.z - pose.origin.z)
-	return absf(shaft.x) > 0.70 and tip.y > 0.55 and tip.y < 1.20
+	return absf(shaft.x) > 1.05 and tip.y > 0.45 and tip.y < 1.35
 
 
 func _pour_in_flight() -> bool:
 	var deposit: Node = main.get_node_or_null("Deposit")
-	if deposit == null:
+	var fire: Node3D = main.get_node_or_null("Fire1") as Node3D
+	if deposit == null or fire == null:
 		return false
-	var flying: int = 0
 	for child: Node in deposit.get_children():
 		if not (child is MeshInstance3D):
 			continue
 		var bit: MeshInstance3D = child as MeshInstance3D
-		if bit.visible and bit.mesh != null and bit.global_position.y > 0.8:
-			flying += 1
-	return flying >= 2
+		if not bit.visible or bit.mesh == null:
+			continue
+		# Catch the steak as it arrives, not while it is still leaving the tower.
+		var flat: float = Vector2(bit.global_position.x - fire.global_position.x, bit.global_position.z - fire.global_position.z).length()
+		if flat < 1.7 and bit.global_position.y > 0.85 and bit.global_position.y < 2.1:
+			return true
+	return false
 
 
 func _pour_over_fire() -> bool:
@@ -316,9 +342,9 @@ func _pour_over_fire() -> bool:
 		if not bit.visible or bit.mesh == null:
 			continue
 		var at: Vector2 = cam.unproject_position(bit.global_position)
-		if at.distance_to(flame) < 130.0 and bit.global_position.y > 0.7 and bit.global_position.y < 1.9:
+		if at.distance_to(flame) < 160.0 and bit.global_position.y > 0.85 and bit.global_position.y < 2.2:
 			near_fire = true
-		if bit.global_position.y > 2.45:
+		if bit.global_position.y > 2.6:
 			high = true
 	return near_fire and not high
 
@@ -340,7 +366,7 @@ func _blade_on_bear() -> bool:
 		if not bool(bear.get("alive")):
 			continue
 		var planar: float = Vector2(tip.x - bear.global_position.x, tip.z - bear.global_position.z).length()
-		if planar < 0.95 and tip.y > 0.35:
+		if planar < 1.45 and tip.y > 0.35:
 			return true
 	return false
 

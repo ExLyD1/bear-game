@@ -34,7 +34,7 @@ const CAMERA: Dictionary = {
 	"follow_lerp_weight": 8.0,    # 1/s, exponential smoothing: 1.0 - exp(-weight * delta)
 	"fov": 55.0,                  # degrees, horizontal because the rig keeps width (SPEC 7)
 	"look_height": 1.05,          # m above the feet, so the hunt sits nearer the middle of the screen
-	"look_lift": 5.10,            # m the look point rises with a full tower, so 50 and FULL stay on 16:9
+	"look_lift": 4.55,            # m the look point rises with a full tower, so 50 and FULL stay on 16:9
 	"stack_zoom": 0.15,           # SPEC 7: the rig glides out by up to 15% as the stack grows
 	"arena_zoom": 1.30,           # framing scale in the giant's arena
 	"hit_nudge": 0.05,            # m, camera kick when a bear is hit
@@ -200,7 +200,7 @@ const COMBAT: Dictionary = {
 	"lock_slack": 0.8,            # extra reach on the bear the swing was aimed at
 	"flank_side": 1.15,           # m sideways before a swing, so the spear crosses the bear in view
 	"flank_depth": 1.05,          # m along the camera axis allowed while the hunter stands beside
-	"flank_wait": 0.35,           # s before a swing starts even if the hunter is still in front
+	"flank_wait": 1.40,           # s to reach the bear's side before a front swing is allowed
 }
 
 ## F3.5 — hit sparks, slash arc and health pips (src/ui/feedback.gd).
@@ -291,6 +291,7 @@ const CARRY: Dictionary = {
 	"stack_tall_from": 20,        # above this the tower grows toward stack_tall_max at 50
 	"tag_fall": 3.0,              # 1/s, how quickly the tag follows a shrinking tower
 	"land_near": 1.15,            # m from the corpse when no hunter is close
+	"foot_clear": 3.40,           # m a full pack keeps a leftover steak off the boots
 	"meat_glow": 0.22,            # self-light on the red cut only, so the pale rim stays below white
 	"stack_chunky": 6,            # pieces kept at full thickness
 	"stack_thin": 0.62,           # thickness share of the pieces above them
@@ -337,8 +338,8 @@ const COOKING: Dictionary = {
 	"standin_keep": 8,            # raw pieces that stay on the tray between trips
 	"standin_cook": 3.0,          # s per extra raw piece until F4.1 cooking
 	"flame_y": 0.72,
-	"flame_height": 0.70,
-	"flame_radius": 0.06,
+	"flame_height": 0.78,
+	"flame_radius": 0.08,
 	"flame_flicker": 0.14,
 	"flame_speed": 11.0,
 	"flare_time": 0.35,
