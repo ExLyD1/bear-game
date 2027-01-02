@@ -375,11 +375,9 @@ func _on_bear_died(pos: Vector3) -> void:
 		if _has_hunter:
 			var from_hunter := Vector3(_hunter_at.x - pos.x, 0.0, _hunter_at.z - pos.z)
 			if from_hunter.length() > 0.2 and from_hunter.length() < 6.0:
-				# Camera sits on +Z. Start high, beside the hunter and toward the camera, so the fountain stays in view.
-				var cam: float = float(Config.CARRY["burst_cam"])
-				land = Vector3(_hunter_at.x + float(Config.CARRY["land_beside"]) * side_sign, 0.0, _hunter_at.z + cam)
-				start = Vector3(_hunter_at.x + float(Config.CARRY["burst_off"]) * side_sign, float(Config.CARRY["spawn_y"]) + 1.35, _hunter_at.z + cam)
-				side_dir = Vector3(side_sign, 0.0, 0.0)
+				# Start on the corpse. Land toward the camera, past the hunter, so the fountain stays in view.
+				land = Vector3(_hunter_at.x + float(Config.CARRY["land_beside"]) * side_sign, 0.0, _hunter_at.z + float(Config.CARRY["burst_cam"]))
+				start = pos + Vector3(0.0, float(Config.CARRY["spawn_y"]) + 1.35, 0.15)
 		land = _clear_spot(land)
 		var g: float = float(Config.CARRY["gravity"])
 		var air: float = (up + sqrt(up * up + 2.0 * g * float(Config.CARRY["spawn_y"]))) / g
@@ -472,40 +470,6 @@ func readable_flight() -> bool:
 		if piece.global_position.y > 2.55 and to_stack < from_start:
 			return true
 	return false
-
-
-## True when a bursting steak is still leaving the corpse, clear of the hunter.
-func burst_airborne() -> bool:
-	if not _has_hunter:
-		return false
-	var high: int = 0
-	for i: int in pieces.size():
-		if _live[i] == 0 or _flying[i] == 1 or _bounces[i] > 0:
-			continue
-		if _age[i] < 0.12 or _age[i] > 0.32:
-			continue
-		var piece: Node3D = pieces[i]
-		var gap: float = Vector2(piece.global_position.x - _hunter_at.x, piece.global_position.z - _hunter_at.z).length()
-		var side: float = absf(piece.global_position.x - _hunter_at.x)
-		if piece.global_position.y > 2.05 and gap > 0.85 and side > 0.55:
-			high += 1
-	return high >= 1
-
-
-## True when bursting steaks have left the hunter, so the kill still shows the fountain.
-func burst_clear() -> bool:
-	if not _has_hunter:
-		return false
-	var seen: int = 0
-	for i: int in pieces.size():
-		if _live[i] == 0 or _flying[i] == 1:
-			continue
-		seen += 1
-		var piece: Node3D = pieces[i]
-		var gap: float = Vector2(piece.global_position.x - _hunter_at.x, piece.global_position.z - _hunter_at.z).length()
-		if gap < 1.15:
-			return false
-	return seen > 0
 
 
 func take_arrivals() -> int:

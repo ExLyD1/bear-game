@@ -114,7 +114,7 @@ func _step_look(delta: float) -> void:
 	var yaw: float = atan2(to_player.x, to_player.z)
 	var goal: Vector3 = _fight_goal(stop)
 	var to_goal: float = _flat(goal - global_position).length()
-	if curious and to_goal > 0.40 and dist > float(Config.BEARS["player_gap"]) - 0.05:
+	if curious and to_goal > 0.12 and dist > float(Config.BEARS["player_gap"]) - 0.05:
 		# Stay in the field. The hunter walks in; the pack does not meet them on the path.
 		var inside: bool = player.global_position.z <= field_max.z + 0.4 and player.global_position.z >= field_min.z - 0.4 \
 			and absf(player.global_position.x) <= field_max.x + 0.4
@@ -171,7 +171,7 @@ func _fight_goal(stop: float) -> Vector3:
 		if mate_side == side and living.find(mate) < index:
 			row += 1
 	var gap: float = float(Config.BEARS["separation"])
-	var goal: Vector3 = player.global_position + Vector3(side * stop, 0.0, -0.35 - float(row) * gap)
+	var goal: Vector3 = player.global_position + Vector3(side * stop, 0.0, -0.12 - float(row) * gap)
 	goal.x = clampf(goal.x, field_min.x + 0.4, field_max.x - 0.4)
 	goal.z = clampf(goal.z, field_min.z + 0.4, field_max.z - 0.4)
 	return goal

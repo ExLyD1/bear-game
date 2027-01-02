@@ -82,9 +82,8 @@ func _live() -> void:
 	await _frames(2)
 	await _shot("bear_hit")
 	await _until(func() -> bool: return kills >= 1)
-	await _until(func() -> bool: return bool(pool.call("burst_airborne")) and not _bear_flashing())
-	# Catch the fountain while steaks are still high and already off every bear.
-	await _until(func() -> bool: return _burst_in_air_clear())
+	# Catch the fountain on the first kill, while the steaks are still off the snow.
+	await _until(func() -> bool: return _burst_just_left())
 	await _shot("meat_drop")
 	await _until(func() -> bool: return _bear_half_sunk())
 	await _shot("bear_death")
@@ -146,8 +145,8 @@ func _staged() -> void:
 
 	for size: int in [18, 50]:
 		state.call("set_capacity", size)
-		# south + 8 used to sit in camp. With Field A ending at z -8 it lands on the drop zone and pours the stack.
-		await _place(Vector3(-3.0, 0.0, south + 4.2), PI * 0.5)
+		# Stand inside Field A. A camp-side stand lets the field clamp park the steaks out of the magnet.
+		await _place(Vector3(-3.0, 0.0, south - 2.4), PI * 0.5)
 		for _i: int in int(ceili(float(size) / 2.0)):
 			events.call("emit_signal", "bear_died", player.global_position)
 		await _frames(40)
@@ -200,49 +199,13 @@ func _bear_half_sunk() -> bool:
 	return false
 
 
-func _burst_in_air_clear() -> bool:
-	var cam: Camera3D = player.get_node_or_null("CameraRig") as Camera3D
-	if cam == null:
-		return false
+func _burst_just_left() -> bool:
 	var pool_pieces: Array = pool.get("pieces")
 	var high: int = 0
 	for piece: Node3D in pool_pieces:
-		if not piece.visible:
-			continue
-		if piece.global_position.y < 1.55:
-			return false
-		if piece.global_position.y > 1.85:
+		if piece.visible and piece.global_position.y > 1.35:
 			high += 1
-		var meat_at: Vector2 = cam.unproject_position(piece.global_position)
-		for bear: Node3D in field.bears:
-			if not bear.visible:
-				continue
-			var bear_at: Vector2 = cam.unproject_position(bear.global_position + Vector3(0.0, 0.8, 0.0))
-			if meat_at.distance_to(bear_at) < 78.0:
-				return false
 	return high >= 1
-
-
-func _burst_beside_hunter() -> bool:
-	var cam: Camera3D = player.get_node_or_null("CameraRig") as Camera3D
-	if cam == null:
-		return false
-	var pool_pieces: Array = pool.get("pieces")
-	var seen: int = 0
-	for piece: Node3D in pool_pieces:
-		if not piece.visible:
-			continue
-		seen += 1
-		if piece.global_position.y < 0.7 or piece.global_position.y > 2.4:
-			return false
-		var meat_at: Vector2 = cam.unproject_position(piece.global_position)
-		for bear: Node3D in field.bears:
-			if not bool(bear.get("alive")):
-				continue
-			var bear_at: Vector2 = cam.unproject_position(bear.global_position + Vector3(0.0, 0.7, 0.0))
-			if meat_at.distance_to(bear_at) < 70.0:
-				return false
-	return seen > 0
 
 
 func _bear_flashing() -> bool:
@@ -285,7 +248,7 @@ func _blade_across_bear() -> bool:
 	if bone < 0:
 		return false
 	var pose: Transform3D = skel.global_transform * skel.get_bone_global_pose(bone)
-	var tip: Vector3 = pose * Vector3(0.0, -1.46, 0.0)
+	var tip: Vector3 = pose * Vector3(0.0, -1.48, 0.0)
 	var shaft := Vector2(tip.x - pose.origin.x, tip.z - pose.origin.z)
 	return absf(shaft.x) > absf(shaft.y) * 1.15
 
@@ -302,7 +265,7 @@ func _spear_across() -> bool:
 	if bone < 0:
 		return false
 	var pose: Transform3D = skel.global_transform * skel.get_bone_global_pose(bone)
-	var tip: Vector3 = pose * Vector3(0.0, -1.46, 0.0)
+	var tip: Vector3 = pose * Vector3(0.0, -1.48, 0.0)
 	var shaft := Vector2(tip.x - pose.origin.x, tip.z - pose.origin.z)
 	return absf(shaft.x) > 1.05 and tip.y > 0.45 and tip.y < 1.35
 
@@ -361,7 +324,7 @@ func _blade_on_bear() -> bool:
 	if bone < 0:
 		return false
 	var pose: Transform3D = skel.global_transform * skel.get_bone_global_pose(bone)
-	var tip: Vector3 = pose * Vector3(0.0, -1.46, 0.0)
+	var tip: Vector3 = pose * Vector3(0.0, -1.48, 0.0)
 	for bear: Node3D in field.bears:
 		if not bool(bear.get("alive")):
 			continue

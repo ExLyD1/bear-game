@@ -18,7 +18,7 @@ const PLAYER: Dictionary = {
 	"acceleration": 40.0,         # m/s^2 toward the joystick vector (~0.11 s to top speed)
 	"deceleration": 55.0,         # m/s^2 when the joystick is released (snappier than accel)
 	"turn_speed": 5.0,
-	"visual_scale": 1.82,
+	"visual_scale": 1.42,
 	"clip_blend": 0.08,           # s, crossfade between locomotion clips
 	"run_clip_speed": 4.5,        # m/s at which the run clip plays at normal rate
 }
@@ -62,8 +62,8 @@ const MAP: Dictionary = {
 	"wall_inset": 16.0,
 	"field_a_min_x": -8.0,
 	"field_a_max_x": 8.0,
-	"field_a_min_z": -21.0,
-	"field_a_max_z": -8.0,
+	"field_a_min_z": -25.6,
+	"field_a_max_z": -11.6,
 	"bear_look_range": 6.5,
 	"pine_count": 72,
 	"rock_count": 18,
@@ -127,8 +127,8 @@ const BEARS: Dictionary = {
 	"respawn_min": 6.0,
 	"respawn_max": 8.0,
 	"giant_respawn": 25.0,
-	"separation": 3.15,
-	"player_gap": 3.55,           # m bears keep off the hunter, so the strike silhouette stays clear
+	"separation": 2.45,
+	"player_gap": 2.05,           # m bears keep off the hunter, so the strike silhouette stays clear
 	"spawn_gap": 1.9,
 	"turn_speed": 3.2,
 	"climb_seconds": 0.7,
@@ -149,18 +149,18 @@ const BEARS: Dictionary = {
 	"hit_squash_time": 0.18,
 	"hit_push": 0.1,
 	"flash_time": 0.28,
-	"flash_alpha": 0.32,
-	"flash_emit": 0.22,
+	"flash_alpha": 0.14,
+	"flash_emit": 0.06,
 	"death_sink": 0.8,
 	"death_freeze": 0.06,
 	"prime_chance": 0.06,
 	"golden_chance": 0.005,
 	"golden_pity": 150,
-	"fight_range": 3.9,
+	"fight_range": 2.55,
 	"flank_deg": 35.0,
 	"fight_turn": 7.0,
 	"approach_speed": 3.2,
-	"approach_stop": 3.15,
+	"approach_stop": 2.05,
 	"pair_spread": 1.95,
 	"wander_min": 2.5,
 	"wander_max": 5.0,
@@ -180,7 +180,7 @@ const BEARS: Dictionary = {
 	"rest_max": 2.5,
 	"home_bias": 0.55,            # pull of wander targets toward the middle of the field
 	"death_knock": 1.70,
-	"body_scale": 1.12,
+	"body_scale": 0.96,
 	"depth_weight": 1.0,
 	"group_size": 3,
 	"shove_speed": 6.0,           # m/s a bear gives way when the hunter walks into it
@@ -192,8 +192,8 @@ const BEARS: Dictionary = {
 const COMBAT: Dictionary = {
 	"swing_interval": 0.50,
 	"damage_at": 0.18,
-	"start_range": 3.75,
-	"hit_radius": 4.00,
+	"start_range": 2.08,
+	"hit_radius": 2.20,
 	"hit_arc_deg": 200.0,
 	"face_speed": 18.0,           # rad/s, yaw toward the bear while a swing is live
 	"rest_when_full": true,       # no new swings while the stack is full
@@ -214,11 +214,11 @@ const FEEDBACK: Dictionary = {
 	"slash_height": 1.05,
 	"slash_color": "#f4fbff",
 	"spark_pool": 60,
-	"spark_hit": 7,
-	"spark_death": 8,
-	"spark_life": 0.32,
-	"spark_speed": 7.0,
-	"spark_size": 0.26,
+	"spark_hit": 8,
+	"spark_death": 10,
+	"spark_life": 0.34,
+	"spark_speed": 6.5,
+	"spark_size": 0.22,
 	"spark_height": 1.1,
 	"spark_pull": 0.15,
 	"spark_color": "#ffb02e",
@@ -269,8 +269,8 @@ const CARRY: Dictionary = {
 	"tag_pixel": 0.009,
 	"stack_drawn": 20,
 	"stack_piece_h": 0.52,
-	"stack_back": 0.728,
-	"stack_base": 2.366,
+	"stack_back": 0.568,
+	"stack_base": 1.846,
 	"stack_spring": 38.0,
 	"stack_damp": 2.3,
 	"stack_lean": 0.11,
@@ -291,7 +291,7 @@ const CARRY: Dictionary = {
 	"stack_tall_from": 20,        # above this the tower grows toward stack_tall_max at 50
 	"tag_fall": 3.0,              # 1/s, how quickly the tag follows a shrinking tower
 	"land_near": 1.15,            # m from the corpse when no hunter is close
-	"foot_clear": 3.40,           # m a full pack keeps a leftover steak off the boots
+	"foot_clear": 2.20,           # m a full pack keeps a leftover steak off the boots
 	"meat_glow": 0.22,            # self-light on the red cut only, so the pale rim stays below white
 	"stack_chunky": 6,            # pieces kept at full thickness
 	"stack_thin": 0.62,           # thickness share of the pieces above them
@@ -303,7 +303,7 @@ const CARRY: Dictionary = {
 	"burst_cam": 0.58,            # m toward the camera, so the fountain stays in front of the hunter
 	"hide_y": -40.0,              # m parked below the snow when a pooled steak is hidden
 	"tag_side": 0.38,             # m beside the tower so the tag belongs to the hunter
-	"fly_scale": 0.86,            # flying steaks stay readable without covering the hunter
+	"fly_scale": 1.05,            # flying steaks stay readable without covering the hunter
 	"stack_side": 0.12,           # m beside the hunter, so the tower stays on the pack
 	"rest_tilt": -0.46,           # rad a steak leans, so the cut and the thick rim both show
 	"seek_meat": 48.0,            # m the bot walks to leftover steaks after a pour
@@ -311,7 +311,7 @@ const CARRY: Dictionary = {
 	"flight_side": 1.25,          # m the pickup arc bows away from the hunter
 	"stack_tilt": -0.22,          # rad each stacked steak leans, so the pile shows thickness
 	"stack_piece_lag": 0.28,      # higher pieces use a softer spring, so the tower curves
-	"bear_clear": 3.05,           # m a steak stays off a bear, past the head and the body
+	"bear_clear": 2.15,           # m a steak stays off a bear, past the head and the body
 	"path_clear": 14.0,           # m a leftover sits north of the field edge once the hunter walks home
 	"path_side": 7.2,             # m a leftover sits off the centre path once the hunter walks home
 }
@@ -325,7 +325,7 @@ const COOKING: Dictionary = {
 	"deposit_arc": 0.22,          # m the pour rises. More height projects onto the path
 	"deposit_floor": 0.85,        # m a poured steak stays above the snow
 	"deposit_bow": 0.12,          # m the pour bows toward the fire
-	"deposit_front": 0.10,        # m the pour bows toward the camera, without circling the hunter
+	"deposit_front": 0.02,        # m the pour bows toward the camera, without circling the hunter
 	"deposit_pool": 16,
 	"rack_shown": 40,
 	"rack_piece_scale": 0.58,
@@ -338,7 +338,7 @@ const COOKING: Dictionary = {
 	"standin_keep": 8,            # raw pieces that stay on the tray between trips
 	"standin_cook": 3.0,          # s per extra raw piece until F4.1 cooking
 	"flame_y": 0.72,
-	"flame_height": 0.78,
+	"flame_height": 0.52,
 	"flame_radius": 0.08,
 	"flame_flicker": 0.14,
 	"flame_speed": 11.0,

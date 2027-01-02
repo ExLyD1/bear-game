@@ -51,7 +51,7 @@ ARM_LEN = 0.44
 # The stack rests on this shelf. Config.CARRY stack_base / stack_back mirror it.
 SHELF_Y, SHELF_Z = 0.40, 1.30
 GRIP = Vector((0.40, -0.10, 0.80))
-REACH = 1.46  # grip to blade tip; long enough to meet a bear the hunter stands beside
+REACH = 1.48  # grip to blade tip; long enough to meet a bear the hunter stands beside
 
 blob("torso", (0, 0.0, 1.00), (0.29, 0.22, 0.30), "spine", PARKA, parts)
 blob("hips", (0, 0.02, 0.78), (0.22, 0.17, 0.09), "spine", PARKA, parts)
@@ -161,20 +161,20 @@ def idle(t: float) -> None:
     rot = body(lean=0.03 * sine(t), lift=0.0)
     turn(pose["head"], rz(0.12 * sine(t)))
     arm_to("arm_l", (-0.3, -0.1 + 0.06 * sine(t), -1), rot)
-    hold(rot, heading(62, 8), heading(78, 6))
+    hold(rot, heading(32, 36), heading(24, 44))
 
 
 def stride(t: float, lean: float):
     s = sine(t)
-    rot = body(lean=lean, twist=0.62 * s, lift=0.36 * abs(sine(t + 0.25)))
-    legs(3.4 * s, -3.4 * s)
+    rot = body(lean=lean, twist=0.95 * s, lift=0.58 * abs(sine(t + 0.25)))
+    legs(5.4 * s, -5.4 * s)
     return rot, s
 
 
 def run(t: float) -> None:
     rot, s = stride(t, 0.22)
     arm_to("arm_l", (-0.55, 1.25 * s, -0.55), rot)
-    hold(rot, heading(58, 10), heading(74, 8 + 3 * s))
+    hold(rot, heading(28, 38), heading(22, 46 + 4 * s))
 
 
 # t, lean, twist, lunge, lift, hand yaw, hand pitch, spear yaw, spear pitch, slide, stride
@@ -184,8 +184,8 @@ KEYS = [
     (0.00, 0.00, 0.00, 0.00, 0.00, 135, -60, 25, 30, 0.00, 0.00),
     (0.14, -0.10, 0.55, -0.05, 0.06, 80, 42, 115, 62, -0.05, -0.32),   # windup, spear high and out
     (0.22, -0.10, 0.58, -0.06, 0.06, 84, 44, 118, 64, -0.05, -0.34),   # hold
-    (0.36, 0.12, -0.24, 0.30, 0.02, -18, 8, -50, 42, 0.32, 0.42),    # contact, blade across the bear at chest height
-    (0.50, 0.12, -0.24, 0.30, 0.02, -18, 8, -50, 42, 0.32, 0.42),    # hold the blade on the bear
+    (0.36, 0.12, -0.24, 0.30, 0.02, -18, 8, -50, 54, 0.32, 0.42),    # contact, blade across the bear at chest height
+    (0.50, 0.12, -0.24, 0.30, 0.02, -18, 8, -50, 54, 0.32, 0.42),    # hold the blade on the bear
     (0.62, 0.08, -0.16, 0.08, 0.00, -16, 8, -46, 28, 0.04, 0.36),     # follow-through
     (0.74, 0.06, -0.22, 0.06, 0.00, -16, 2, -64, 16, 0.00, 0.36),      # hold
     (0.88, 0.04, -0.08, 0.03, 0.00, 40, -28, 5, 20, 0.00, 0.15),
@@ -217,7 +217,7 @@ def carry_idle(t: float) -> None:
     rot = body(lean=0.06)
     turn(pose["head"], rz(0.08 * sine(t)))
     arm_to("arm_l", (-0.45, -0.5, -0.7), rot)
-    hold(rot, heading(60, 8), heading(76, 6))
+    hold(rot, heading(30, 36), heading(22, 44))
 
 
 def carry_run(t: float) -> None:
@@ -225,13 +225,13 @@ def carry_run(t: float) -> None:
     rot = body(lean=0.08, twist=0.36 * s, lift=0.16 * abs(s))
     legs(1.70 * s, -1.70 * s)
     arm_to("arm_l", (-0.5, 0.9 * s - 0.15, -0.6), rot)
-    hold(rot, heading(58, 8), heading(74, 6 + 2 * s))
+    hold(rot, heading(28, 38), heading(22, 46 + 2 * s))
 
 
 def hire_wave(t: float) -> None:
     rot = body()
     arm_to("arm_l", (-0.6 + 0.35 * sine(t * 2), -0.1, 0.8), rot)
-    hold(rot, heading(62, 8), heading(78, 6))
+    hold(rot, heading(32, 36), heading(24, 44))
 
 
 add_clip(rig, "idle", 48, idle)

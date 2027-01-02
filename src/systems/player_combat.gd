@@ -143,6 +143,9 @@ func _pack_still_closing(target: Node3D) -> bool:
 		others += 1
 		if dist <= radius:
 			ready += 1
+	# A bear already inside the strike does not wait for one that is still outside it.
+	if _player.global_position.distance_to(target.global_position) <= radius:
+		return false
 	return others > 0 and ready < 1
 
 

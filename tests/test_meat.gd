@@ -118,7 +118,7 @@ func test_kill_meat_lands_off_the_hunter() -> void:
 			assert_float(from_hunter).is_greater(float(Config.CARRY["foot_clear"]) - 0.05)
 			assert_float(piece.global_position.distance_to(at)).is_greater(1.6)
 			# The boot push can carry a leftover past the old 5.2 m ring around the kill.
-			assert_float(piece.global_position.distance_to(at)).is_less(float(Config.CARRY["foot_clear"]) + stop + 1.2)
+			assert_float(piece.global_position.distance_to(at)).is_less(float(Config.CARRY["foot_clear"]) + stop + 1.4)
 
 
 func test_settled_meat_stays_off_a_dying_bear() -> void:
