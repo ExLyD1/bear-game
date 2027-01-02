@@ -105,7 +105,7 @@ func test_a_landing_squashes_the_stack() -> void:
 
 
 func test_stacked_steaks_stand_taller_than_one_cut() -> void:
-	# meat.glb is 0.34 m thick. A tighter gap turns the tower into one striped column.
+	# meat.glb is 0.32 m thick. A tighter gap turns the tower into one striped column.
 	assert_float(float(Config.CARRY["stack_piece_h"])).is_greater(0.40)
 
 

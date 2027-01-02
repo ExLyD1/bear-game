@@ -19,7 +19,7 @@ MEAT = material("meat", (0.72, 0.16, 0.20))
 RIM = material("rim", (0.78, 0.58, 0.54))
 parts: list = []
 SIDES = 8
-HEIGHT = 0.18
+HEIGHT = 0.32
 
 
 def slab(name, rings, mat):

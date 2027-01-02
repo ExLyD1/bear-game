@@ -209,6 +209,11 @@ func test_a_fighting_bear_stands_beside_the_hunter() -> void:
 	player.global_position = Vector3(0.0, 0.0, mid)
 	var bear: Node3D = field.bears[0]
 	bear.global_position = Vector3(0.0, 0.0, mid - 3.0)
+	# The rest of the pack stays out of the way, so this checks the beside step alone.
+	for other: Node3D in field.bears:
+		if other != bear:
+			other.global_position = Vector3(6.5, 0.0, float(Config.MAP["field_a_min_z"]) + 0.5)
+			other.set_physics_process(false)
 	for _i: int in 120:
 		bear.step(1.0 / 60.0, field.bears)
 	var dx: float = absf(bear.global_position.x - player.global_position.x)

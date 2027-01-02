@@ -79,7 +79,12 @@ func test_the_pool_does_not_grow_past_its_limit() -> void:
 func test_meat_lands_quickly_and_close_to_the_kill() -> void:
 	var main: Node = await _open()
 	var pool: Node = main.get_node("MeatPool")
+	var field: Node = main.get_node("BearField")
 	var at := Vector3(0.0, 0.0, (float(Config.MAP["field_a_min_z"]) + float(Config.MAP["field_a_max_z"])) * 0.5)
+	# Open snow. A bear standing near the kill shoves the steak past the landing radius.
+	for bear: Node3D in field.bears:
+		bear.global_position = Vector3(6.5, 0.0, float(Config.MAP["field_a_min_z"]) + 0.6)
+		bear.set_physics_process(false)
 	Events.bear_died.emit(at)
 	for _step: int in 72:
 		pool.step(1.0 / 60.0)
@@ -94,10 +99,14 @@ func test_kill_meat_lands_off_the_hunter() -> void:
 	var main: Node = await _open()
 	var player: Node3D = main.get_node("Player") as Node3D
 	var pool: Node = main.get_node("MeatPool")
+	var field: Node = main.get_node("BearField")
 	var mid: float = (float(Config.MAP["field_a_min_z"]) + float(Config.MAP["field_a_max_z"])) * 0.5
 	var stop: float = float(Config.BEARS["approach_stop"])
 	player.global_position = Vector3(0.0, 0.0, mid + stop)
 	var at := Vector3(0.0, 0.0, mid)
+	for bear: Node3D in field.bears:
+		bear.global_position = Vector3(6.5, 0.0, float(Config.MAP["field_a_min_z"]) + 0.6)
+		bear.set_physics_process(false)
 	pool.call("begin_pickups", player.global_position, 0)
 	Events.bear_died.emit(at)
 	for _step: int in 72:
@@ -194,6 +203,10 @@ func test_pickup_flight_rises_and_bows_off_the_hunter() -> void:
 	var pool: Node = main.get_node("MeatPool")
 	var mid: float = (float(Config.MAP["field_a_min_z"]) + float(Config.MAP["field_a_max_z"])) * 0.5
 	player.global_position = Vector3(0.0, 0.0, mid)
+	var field: Node = main.get_node("BearField")
+	for bear: Node3D in field.bears:
+		bear.global_position = Vector3(6.5, 0.0, float(Config.MAP["field_a_min_z"]) + 0.6)
+		bear.set_physics_process(false)
 	Events.bear_died.emit(player.global_position + Vector3(1.1, 0.0, 0.0))
 	for _step: int in 80:
 		pool.step(1.0 / 60.0)
