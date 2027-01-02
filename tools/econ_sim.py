@@ -58,6 +58,12 @@ def main():
                          income=round(rate, 1), trip_s=round(t), bottleneck=who))
         if stat:
             s[stat] += 1
+    if "--tables" in sys.argv:
+        print(json.dumps({
+            "capacity": CAPACITY, "damage": DAMAGE, "speed": SPEED, "price": PRICE,
+            "cook_seconds": COOK_SECONDS,
+            "pads": [{"id": pad, "cost": cost} for pad, _stat, cost in PADS],
+        })); return
     if "--json" in sys.argv:
         print(json.dumps(rows, indent=1)); return
     for r in rows:

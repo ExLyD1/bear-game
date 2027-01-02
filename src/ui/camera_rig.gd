@@ -37,6 +37,21 @@ var _follow_weight: float = 0.0
 ## False until the first _process tick has placed the camera. The first frame snaps
 ## to the exact desired transform instead of sliding in from the scene origin.
 var _placed: bool = false
+var _nudge: float = 0.0
+
+## 0 is a short stack, 1 is the tallest tower.
+var stack_ratio: float = 0.0
+
+## Giant's arena uses a wider framing than the stack zoom.
+var in_arena: bool = false
+
+var _base_offset: Vector3 = Vector3.ZERO
+var _look_height: float = 0.0
+var _look_lift: float = 0.0
+var _look: float = 0.0
+var _zoom: float = 1.0
+var _stack_zoom: float = 0.15
+var _arena_zoom: float = 1.3
 
 
 func _ready() -> void:
@@ -54,8 +69,11 @@ func _ready() -> void:
 	# another. KEEP_WIDTH pins the horizontal extent instead: taller phones simply see
 	# more vertically, which is what stretch/aspect="expand" already does for the UI.
 	keep_aspect = Camera3D.KEEP_WIDTH
+	fov = float(Config.CAMERA["fov"])
 
 	_target = _resolve_target()
+	Events.bear_hit.connect(_on_bear_hit)
+	Events.stack_changed.connect(_on_stack_changed)
 	if _target == null:
 		push_error(
 			"camera_rig.gd: no follow target. Set the 'target_path' export on '%s' "
@@ -86,8 +104,14 @@ func _cache_config() -> void:
 	var height: float = float(Config.CAMERA["height"])
 	var pitch_deg: float = float(Config.CAMERA["pitch_deg"])
 	_follow_weight = float(Config.CAMERA["follow_lerp_weight"])
+	_stack_zoom = float(Config.CAMERA["stack_zoom"])
+	_arena_zoom = float(Config.CAMERA["arena_zoom"])
 
-	_offset = Vector3(0.0, height, distance_behind)
+	_base_offset = Vector3(0.0, height, distance_behind)
+	_look_height = float(Config.CAMERA["look_height"])
+	_look_lift = float(Config.CAMERA["look_lift"])
+	_look = _look_height
+	_offset = _base_offset
 	# Negative X rotation tilts the lens downward by pitch_deg. Yaw and roll are 0
 	# and stay 0 forever — that is what makes the framing fixed.
 	_fixed_rotation = Vector3(-deg_to_rad(pitch_deg), 0.0, 0.0)
@@ -97,21 +121,48 @@ func _cache_config() -> void:
 ## on (60 Hz, see docs/02-architecture.md): the damping below is what decouples the
 ## camera from the tick rate, so it has to run on every drawn frame.
 func _process(delta: float) -> void:
+	var target_zoom: float = 1.0 + clampf(stack_ratio, 0.0, 1.0) * _stack_zoom
+	var target_look: float = _look_height
+	if in_arena:
+		target_zoom = _arena_zoom
+	else:
+		# A tall tower needs the frame to rise, or the top and FULL leave the 16:9 picture.
+		target_look += _look_lift * clampf(stack_ratio, 0.0, 1.0)
+	var t: float = 1.0 - exp(-_follow_weight * delta)
+	_zoom = lerpf(_zoom, target_zoom, t)
+	_look = lerpf(_look, target_look, t)
+	_offset = _base_offset * _zoom
 	# The offset is world-space, added to the target's position only. The target's
 	# basis is never consulted, so the player's yaw cannot reach the camera.
-	var desired: Vector3 = _target.global_position + _offset
+	var anchor: Vector3 = _target.global_position + Vector3(0.0, _look, 0.0)
+	var desired: Vector3 = anchor + _offset
 
 	if not _placed:
 		_placed = true
-		global_position = desired
+		_zoom = target_zoom
+		_look = target_look
+		_offset = _base_offset * _zoom
+		anchor = _target.global_position + Vector3(0.0, _look, 0.0)
+		global_position = anchor + _offset
 		global_rotation = _fixed_rotation
 		return
 
-	# Framerate-independent exponential damping: the same weight converges at the
-	# same real-time rate at 30, 60 or 120 fps, unlike a raw lerp(a, b, weight).
-	var t: float = 1.0 - exp(-_follow_weight * delta)
 	global_position = global_position.lerp(desired, t)
+	if _nudge > 0.0:
+		_nudge = maxf(_nudge - delta, 0.0)
+		global_position.z += float(Config.CAMERA["hit_nudge"]) * (_nudge / 0.08)
 	# Rewritten every frame rather than set once, so nothing else can drift it.
 	# No look_at: the tilt is fixed by design, and look_at would jitter frame to
 	# frame and degenerate when the camera is directly above the target.
 	global_rotation = _fixed_rotation
+
+
+func _on_bear_hit(_bear: Node3D, _pos: Vector3) -> void:
+	_nudge = 0.08
+
+
+## Zoom follows how tall the tower really is, so a small starter stack keeps the close view.
+func _on_stack_changed(count: int, _capacity: int) -> void:
+	var from: float = float(Config.CAMERA["zoom_from"])
+	var full: float = float(Config.CAMERA["zoom_full"])
+	stack_ratio = clampf((float(count) - from) / (full - from), 0.0, 1.0)

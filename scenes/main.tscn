@@ -1,57 +1,1961 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene format=3]
 
-[ext_resource type="PackedScene" uid="uid://dxypv84u6ow5l" path="res://scenes/player/player.tscn" id="1_player"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="1_choun"]
+[ext_resource type="Script" path="res://scenes/player/player.gd" id="2_ya4ey"]
+[ext_resource type="Script" path="res://src/ui/snow_fx.gd" id="3_eb6dy"]
+[ext_resource type="Script" path="res://src/systems/bear_field.gd" id="4_trceg"]
+[ext_resource type="Script" path="res://src/systems/meat_pool.gd" id="5_a8y0u"]
+[ext_resource type="Script" path="res://src/systems/carry.gd" id="6_jkv2x"]
+[ext_resource type="Script" path="res://src/systems/fire.gd" id="7_jbj1t"]
+[ext_resource type="PackedScene" path="res://assets/models/fire.glb" id="8_muem4"]
+[ext_resource type="Script" path="res://src/systems/deposit.gd" id="9_dp3eg"]
+[ext_resource type="Script" path="res://src/ui/feedback.gd" id="10_0ld40"]
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_floor"]
-size = Vector3(100, 1, 100)
+[sub_resource type="BoxShape3D" id="BoxShape3D_gqmmt"]
+size = Vector3(120, 1, 120)
 
-[sub_resource type="BoxMesh" id="BoxMesh_floor"]
-size = Vector3(100, 1, 100)
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yc10j"]
+albedo_color = Color(0.7254902, 0.8117647, 0.8784314, 1)
+roughness = 0.92
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_floor"]
-albedo_color = Color(0.909804, 0.933333, 0.949020, 1)
+[sub_resource type="BoxMesh" id="BoxMesh_jscy8"]
+material = SubResource("StandardMaterial3D_yc10j")
+size = Vector3(120, 1, 120)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pm3ni"]
+albedo_color = Color(0.6039216, 0.47843137, 0.36078432, 1)
+roughness = 0.95
+
+[sub_resource type="BoxMesh" id="BoxMesh_y6deb"]
+material = SubResource("StandardMaterial3D_pm3ni")
+size = Vector3(11.6, 0.04, 10.6)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_og1vs"]
+albedo_color = Color(0.5411765, 0.3529412, 0.20392157, 1)
 roughness = 0.9
 
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sky"]
+[sub_resource type="CylinderMesh" id="CylinderMesh_2wyq8"]
+material = SubResource("StandardMaterial3D_og1vs")
+top_radius = 0.09
+bottom_radius = 0.11
+height = 1.35
 
-[sub_resource type="Sky" id="Sky_main"]
-sky_material = SubResource("ProceduralSkyMaterial_sky")
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vxglm"]
+albedo_color = Color(0.8901961, 0.92941177, 0.95686275, 1)
 
-[sub_resource type="Environment" id="Environment_main"]
+[sub_resource type="SphereMesh" id="SphereMesh_2f3dj"]
+material = SubResource("StandardMaterial3D_vxglm")
+radius = 0.12
+height = 0.16
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_yq6so"]
+height = 1.35
+radius = 0.12
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fv21b"]
+albedo_color = Color(0.5411765, 0.3529412, 0.20392157, 1)
+roughness = 0.9
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_tel4y"]
+material = SubResource("StandardMaterial3D_fv21b")
+top_radius = 0.09
+bottom_radius = 0.11
+height = 1.35
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qkpxi"]
+albedo_color = Color(0.8901961, 0.92941177, 0.95686275, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_5q0nq"]
+material = SubResource("StandardMaterial3D_qkpxi")
+radius = 0.12
+height = 0.16
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_dgi5k"]
+height = 1.35
+radius = 0.12
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_j8jky"]
+albedo_color = Color(0.5411765, 0.3529412, 0.20392157, 1)
+roughness = 0.9
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_kmb1v"]
+material = SubResource("StandardMaterial3D_j8jky")
+top_radius = 0.09
+bottom_radius = 0.11
+height = 1.35
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fuf3a"]
+albedo_color = Color(0.8901961, 0.92941177, 0.95686275, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_pibwh"]
+material = SubResource("StandardMaterial3D_fuf3a")
+radius = 0.12
+height = 0.16
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_c6pm6"]
+height = 1.35
+radius = 0.12
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5he1u"]
+albedo_color = Color(0.5411765, 0.3529412, 0.20392157, 1)
+roughness = 0.9
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_5poiv"]
+material = SubResource("StandardMaterial3D_5he1u")
+top_radius = 0.09
+bottom_radius = 0.11
+height = 1.35
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2cjbq"]
+albedo_color = Color(0.8901961, 0.92941177, 0.95686275, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_chjal"]
+material = SubResource("StandardMaterial3D_2cjbq")
+radius = 0.12
+height = 0.16
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_cjqg0"]
+height = 1.35
+radius = 0.12
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vchkt"]
+albedo_color = Color(0.5411765, 0.3529412, 0.20392157, 1)
+roughness = 0.9
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_txyw0"]
+material = SubResource("StandardMaterial3D_vchkt")
+top_radius = 0.09
+bottom_radius = 0.11
+height = 1.35
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vc5cj"]
+albedo_color = Color(0.8901961, 0.92941177, 0.95686275, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_nvyfr"]
+material = SubResource("StandardMaterial3D_vc5cj")
+radius = 0.12
+height = 0.16
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_ty1g6"]
+height = 1.35
+radius = 0.12
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_j2jfr"]
+albedo_color = Color(0.5411765, 0.3529412, 0.20392157, 1)
+roughness = 0.9
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_bjg73"]
+material = SubResource("StandardMaterial3D_j2jfr")
+top_radius = 0.09
+bottom_radius = 0.11
+height = 1.35
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bu4jf"]
+albedo_color = Color(0.8901961, 0.92941177, 0.95686275, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_o7ddy"]
+material = SubResource("StandardMaterial3D_bu4jf")
+radius = 0.12
+height = 0.16
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_0loja"]
+height = 1.35
+radius = 0.12
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ids8r"]
+albedo_color = Color(0.5411765, 0.3529412, 0.20392157, 1)
+roughness = 0.9
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_dnhof"]
+material = SubResource("StandardMaterial3D_ids8r")
+top_radius = 0.09
+bottom_radius = 0.11
+height = 1.35
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1v6qk"]
+albedo_color = Color(0.8901961, 0.92941177, 0.95686275, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_augu2"]
+material = SubResource("StandardMaterial3D_1v6qk")
+radius = 0.12
+height = 0.16
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_tm6hj"]
+height = 1.35
+radius = 0.12
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kf5aa"]
+albedo_color = Color(0.5411765, 0.3529412, 0.20392157, 1)
+roughness = 0.9
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_t5ykj"]
+material = SubResource("StandardMaterial3D_kf5aa")
+top_radius = 0.09
+bottom_radius = 0.11
+height = 1.35
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_e755i"]
+albedo_color = Color(0.8901961, 0.92941177, 0.95686275, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_ro3en"]
+material = SubResource("StandardMaterial3D_e755i")
+radius = 0.12
+height = 0.16
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_od4ux"]
+height = 1.35
+radius = 0.12
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xhfw6"]
+albedo_color = Color(0.5411765, 0.3529412, 0.20392157, 1)
+roughness = 0.9
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_1epgm"]
+material = SubResource("StandardMaterial3D_xhfw6")
+top_radius = 0.09
+bottom_radius = 0.11
+height = 1.35
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_152kg"]
+albedo_color = Color(0.8901961, 0.92941177, 0.95686275, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_r4e17"]
+material = SubResource("StandardMaterial3D_152kg")
+radius = 0.12
+height = 0.16
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_y57op"]
+height = 1.35
+radius = 0.12
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mlv25"]
+albedo_color = Color(0.5411765, 0.3529412, 0.20392157, 1)
+roughness = 0.9
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_a82wo"]
+material = SubResource("StandardMaterial3D_mlv25")
+top_radius = 0.09
+bottom_radius = 0.11
+height = 1.35
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gdvew"]
+albedo_color = Color(0.8901961, 0.92941177, 0.95686275, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_kjtvk"]
+material = SubResource("StandardMaterial3D_gdvew")
+radius = 0.12
+height = 0.16
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_xrs0c"]
+height = 1.35
+radius = 0.12
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xljpf"]
+albedo_color = Color(0.5411765, 0.3529412, 0.20392157, 1)
+roughness = 0.9
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_j4bwh"]
+material = SubResource("StandardMaterial3D_xljpf")
+top_radius = 0.09
+bottom_radius = 0.11
+height = 1.35
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ksmap"]
+albedo_color = Color(0.8901961, 0.92941177, 0.95686275, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_ygd8o"]
+material = SubResource("StandardMaterial3D_ksmap")
+radius = 0.12
+height = 0.16
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_2s0kr"]
+height = 1.35
+radius = 0.12
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xaipn"]
+albedo_color = Color(0.5411765, 0.3529412, 0.20392157, 1)
+roughness = 0.9
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ndrjj"]
+material = SubResource("StandardMaterial3D_xaipn")
+top_radius = 0.09
+bottom_radius = 0.11
+height = 1.35
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ih3m7"]
+albedo_color = Color(0.8901961, 0.92941177, 0.95686275, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_11yus"]
+material = SubResource("StandardMaterial3D_ih3m7")
+radius = 0.12
+height = 0.16
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_b6ruc"]
+height = 1.35
+radius = 0.12
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_155or"]
+albedo_color = Color(0.5411765, 0.3529412, 0.20392157, 1)
+roughness = 0.9
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_vtx2l"]
+material = SubResource("StandardMaterial3D_155or")
+top_radius = 0.09
+bottom_radius = 0.11
+height = 1.35
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_63lxy"]
+albedo_color = Color(0.8901961, 0.92941177, 0.95686275, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_fjhjs"]
+material = SubResource("StandardMaterial3D_63lxy")
+radius = 0.12
+height = 0.16
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_bfu41"]
+height = 1.35
+radius = 0.12
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_r4ag1"]
+albedo_color = Color(0.5411765, 0.3529412, 0.20392157, 1)
+roughness = 0.9
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_v0wtd"]
+material = SubResource("StandardMaterial3D_r4ag1")
+top_radius = 0.09
+bottom_radius = 0.11
+height = 1.35
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sgvw8"]
+albedo_color = Color(0.8901961, 0.92941177, 0.95686275, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_6nfnn"]
+material = SubResource("StandardMaterial3D_sgvw8")
+radius = 0.12
+height = 0.16
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_4ue30"]
+height = 1.35
+radius = 0.12
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k42av"]
+albedo_color = Color(0.5411765, 0.3529412, 0.20392157, 1)
+roughness = 0.9
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_gr8w0"]
+material = SubResource("StandardMaterial3D_k42av")
+top_radius = 0.09
+bottom_radius = 0.11
+height = 1.35
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_673bd"]
+albedo_color = Color(0.8901961, 0.92941177, 0.95686275, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_akjxb"]
+material = SubResource("StandardMaterial3D_673bd")
+radius = 0.12
+height = 0.16
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_vrx01"]
+height = 1.35
+radius = 0.12
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1uevf"]
+albedo_color = Color(0.5411765, 0.3529412, 0.20392157, 1)
+roughness = 0.9
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_tc087"]
+material = SubResource("StandardMaterial3D_1uevf")
+top_radius = 0.09
+bottom_radius = 0.11
+height = 1.35
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_73205"]
+albedo_color = Color(0.8901961, 0.92941177, 0.95686275, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_0tljd"]
+material = SubResource("StandardMaterial3D_73205")
+radius = 0.12
+height = 0.16
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_mgpkq"]
+height = 1.35
+radius = 0.12
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xmrkg"]
+albedo_color = Color(0.5411765, 0.3529412, 0.20392157, 1)
+roughness = 0.9
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_wvlrk"]
+material = SubResource("StandardMaterial3D_xmrkg")
+top_radius = 0.09
+bottom_radius = 0.11
+height = 1.35
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_engxj"]
+albedo_color = Color(0.8901961, 0.92941177, 0.95686275, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_raiwf"]
+material = SubResource("StandardMaterial3D_engxj")
+radius = 0.12
+height = 0.16
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_roort"]
+height = 1.35
+radius = 0.12
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gm02q"]
+albedo_color = Color(0.5411765, 0.3529412, 0.20392157, 1)
+roughness = 0.9
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_07pt3"]
+material = SubResource("StandardMaterial3D_gm02q")
+top_radius = 0.09
+bottom_radius = 0.11
+height = 1.35
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_37xlc"]
+albedo_color = Color(0.8901961, 0.92941177, 0.95686275, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_83607"]
+material = SubResource("StandardMaterial3D_37xlc")
+radius = 0.12
+height = 0.16
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_vny5k"]
+height = 1.35
+radius = 0.12
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8lcmr"]
+albedo_color = Color(0.5411765, 0.3529412, 0.20392157, 1)
+roughness = 0.9
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ga3rw"]
+material = SubResource("StandardMaterial3D_8lcmr")
+top_radius = 0.09
+bottom_radius = 0.11
+height = 1.35
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_f5chs"]
+albedo_color = Color(0.8901961, 0.92941177, 0.95686275, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_eh25q"]
+material = SubResource("StandardMaterial3D_f5chs")
+radius = 0.12
+height = 0.16
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_joh2r"]
+height = 1.35
+radius = 0.12
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yton5"]
+albedo_color = Color(0.5411765, 0.3529412, 0.20392157, 1)
+roughness = 0.9
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_4ahvx"]
+material = SubResource("StandardMaterial3D_yton5")
+top_radius = 0.09
+bottom_radius = 0.11
+height = 1.35
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2cr71"]
+albedo_color = Color(0.8901961, 0.92941177, 0.95686275, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_1hbcg"]
+material = SubResource("StandardMaterial3D_2cr71")
+radius = 0.12
+height = 0.16
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_m4o51"]
+height = 1.35
+radius = 0.12
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jp61a"]
+albedo_color = Color(0.5411765, 0.3529412, 0.20392157, 1)
+roughness = 0.9
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_esrwe"]
+material = SubResource("StandardMaterial3D_jp61a")
+top_radius = 0.09
+bottom_radius = 0.11
+height = 1.35
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4b36k"]
+albedo_color = Color(0.8901961, 0.92941177, 0.95686275, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_1v8b0"]
+material = SubResource("StandardMaterial3D_4b36k")
+radius = 0.12
+height = 0.16
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_683hg"]
+height = 1.35
+radius = 0.12
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ow8of"]
+albedo_color = Color(0.5411765, 0.3529412, 0.20392157, 1)
+roughness = 0.9
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_hj4tt"]
+material = SubResource("StandardMaterial3D_ow8of")
+top_radius = 0.09
+bottom_radius = 0.11
+height = 1.35
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kqx4a"]
+albedo_color = Color(0.8901961, 0.92941177, 0.95686275, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_pfcs8"]
+material = SubResource("StandardMaterial3D_kqx4a")
+radius = 0.12
+height = 0.16
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_50d7c"]
+height = 1.35
+radius = 0.12
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ruytr"]
+albedo_color = Color(0.5411765, 0.3529412, 0.20392157, 1)
+roughness = 0.9
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_la3dr"]
+material = SubResource("StandardMaterial3D_ruytr")
+top_radius = 0.09
+bottom_radius = 0.11
+height = 1.35
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hcsi8"]
+albedo_color = Color(0.8901961, 0.92941177, 0.95686275, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_wi1le"]
+material = SubResource("StandardMaterial3D_hcsi8")
+radius = 0.12
+height = 0.16
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_o7pr5"]
+height = 1.35
+radius = 0.12
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hyj2l"]
+albedo_color = Color(0.5411765, 0.3529412, 0.20392157, 1)
+roughness = 0.9
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_vuqay"]
+material = SubResource("StandardMaterial3D_hyj2l")
+top_radius = 0.09
+bottom_radius = 0.11
+height = 1.35
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wfmv0"]
+albedo_color = Color(0.8901961, 0.92941177, 0.95686275, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_wxrqn"]
+material = SubResource("StandardMaterial3D_wfmv0")
+radius = 0.12
+height = 0.16
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_n756u"]
+height = 1.35
+radius = 0.12
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k33j2"]
+albedo_color = Color(0.5411765, 0.3529412, 0.20392157, 1)
+roughness = 0.9
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_2cjf7"]
+material = SubResource("StandardMaterial3D_k33j2")
+top_radius = 0.09
+bottom_radius = 0.11
+height = 1.35
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4e8e3"]
+albedo_color = Color(0.8901961, 0.92941177, 0.95686275, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_5gihh"]
+material = SubResource("StandardMaterial3D_4e8e3")
+radius = 0.12
+height = 0.16
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_407df"]
+height = 1.35
+radius = 0.12
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4sqen"]
+albedo_color = Color(0.5411765, 0.3529412, 0.20392157, 1)
+roughness = 0.9
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_w6a6y"]
+material = SubResource("StandardMaterial3D_4sqen")
+top_radius = 0.09
+bottom_radius = 0.11
+height = 1.35
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_knlx5"]
+albedo_color = Color(0.8901961, 0.92941177, 0.95686275, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_pes4l"]
+material = SubResource("StandardMaterial3D_knlx5")
+radius = 0.12
+height = 0.16
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_s5e0g"]
+height = 1.35
+radius = 0.12
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uya8e"]
+albedo_color = Color(0.5411765, 0.3529412, 0.20392157, 1)
+roughness = 0.9
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_2tiby"]
+material = SubResource("StandardMaterial3D_uya8e")
+top_radius = 0.09
+bottom_radius = 0.11
+height = 1.35
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1m7le"]
+albedo_color = Color(0.8901961, 0.92941177, 0.95686275, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_qqwal"]
+material = SubResource("StandardMaterial3D_1m7le")
+radius = 0.12
+height = 0.16
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_qr8e4"]
+height = 1.35
+radius = 0.12
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_d7502"]
+albedo_color = Color(0.5411765, 0.3529412, 0.20392157, 1)
+roughness = 0.9
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_avynn"]
+material = SubResource("StandardMaterial3D_d7502")
+top_radius = 0.09
+bottom_radius = 0.11
+height = 1.35
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eo1ke"]
+albedo_color = Color(0.8901961, 0.92941177, 0.95686275, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_j5vj0"]
+material = SubResource("StandardMaterial3D_eo1ke")
+radius = 0.12
+height = 0.16
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_kec7f"]
+height = 1.35
+radius = 0.12
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jgau6"]
+albedo_color = Color(0.5411765, 0.3529412, 0.20392157, 1)
+roughness = 0.9
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_6a1ct"]
+material = SubResource("StandardMaterial3D_jgau6")
+top_radius = 0.09
+bottom_radius = 0.11
+height = 1.35
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xhrfq"]
+albedo_color = Color(0.8901961, 0.92941177, 0.95686275, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_2xesh"]
+material = SubResource("StandardMaterial3D_xhrfq")
+radius = 0.12
+height = 0.16
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_jexbj"]
+height = 1.35
+radius = 0.12
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0n3pv"]
+albedo_color = Color(0.5411765, 0.3529412, 0.20392157, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_lgnnt"]
+material = SubResource("StandardMaterial3D_0n3pv")
+size = Vector3(12, 0.12, 0.12)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6r4by"]
+albedo_color = Color(0.5411765, 0.3529412, 0.20392157, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_0gito"]
+material = SubResource("StandardMaterial3D_6r4by")
+size = Vector3(0.12, 0.12, 11)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_oh722"]
+albedo_color = Color(0.5411765, 0.3529412, 0.20392157, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_m4lup"]
+material = SubResource("StandardMaterial3D_oh722")
+size = Vector3(0.12, 0.12, 11)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_redio"]
+albedo_color = Color(0.5411765, 0.3529412, 0.20392157, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_aiee3"]
+material = SubResource("StandardMaterial3D_redio")
+size = Vector3(4, 0.12, 0.12)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8ojta"]
+albedo_color = Color(0.5411765, 0.3529412, 0.20392157, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_kmcm6"]
+material = SubResource("StandardMaterial3D_8ojta")
+size = Vector3(4, 0.12, 0.12)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8jwmc"]
+size = Vector3(12, 1.1, 0.28)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ybi5g"]
+size = Vector3(0.28, 1.1, 11)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_f4wrh"]
+size = Vector3(0.28, 1.1, 11)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_smy15"]
+size = Vector3(4, 1.1, 0.28)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_d51im"]
+size = Vector3(4, 1.1, 0.28)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_og54j"]
+albedo_color = Color(0.5411765, 0.3529412, 0.20392157, 1)
+roughness = 0.9
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_404go"]
+material = SubResource("StandardMaterial3D_og54j")
+top_radius = 0.09
+bottom_radius = 0.11
+height = 1.35
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_54fa5"]
+albedo_color = Color(0.8901961, 0.92941177, 0.95686275, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_m2f0f"]
+material = SubResource("StandardMaterial3D_54fa5")
+radius = 0.12
+height = 0.16
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_41mld"]
+height = 1.35
+radius = 0.12
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_j842w"]
+albedo_color = Color(0.5411765, 0.3529412, 0.20392157, 1)
+roughness = 0.9
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_m5a64"]
+material = SubResource("StandardMaterial3D_j842w")
+top_radius = 0.09
+bottom_radius = 0.11
+height = 1.35
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_avkep"]
+albedo_color = Color(0.8901961, 0.92941177, 0.95686275, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_sxhm0"]
+material = SubResource("StandardMaterial3D_avkep")
+radius = 0.12
+height = 0.16
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_cx1dt"]
+height = 1.35
+radius = 0.12
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_y5dkp"]
+size = Vector3(88, 4, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_skhuf"]
+size = Vector3(88, 4, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gq2if"]
+size = Vector3(1, 4, 88)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lwxg6"]
+size = Vector3(1, 4, 88)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2b86i"]
+size = Vector3(23, 4, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hkub5"]
+size = Vector3(4.5, 4, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_b6g1r"]
+albedo_color = Color(0.827451, 0.88235295, 0.9254902, 1)
+roughness = 0.95
+
+[sub_resource type="SphereMesh" id="SphereMesh_hyoe7"]
+material = SubResource("StandardMaterial3D_b6g1r")
+radius = 1.0
+radial_segments = 10
+rings = 4
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_b7yds"]
+size = Vector3(4.5, 4, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mnra2"]
+albedo_color = Color(0.827451, 0.88235295, 0.9254902, 1)
+roughness = 0.95
+
+[sub_resource type="SphereMesh" id="SphereMesh_jjh0s"]
+material = SubResource("StandardMaterial3D_mnra2")
+radius = 1.0
+radial_segments = 10
+rings = 4
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_34ffc"]
+size = Vector3(1, 4, 30)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5eoch"]
+size = Vector3(1, 4, 30)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dl2iq"]
+albedo_color = Color(0.41960785, 0.26666668, 0.15686275, 1)
+roughness = 0.9
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_1nfnm"]
+top_radius = 0.12
+bottom_radius = 0.18
+height = 1.0
+radial_segments = 5
+
+[sub_resource type="MultiMesh" id="MultiMesh_mm77e"]
+transform_format = 1
+instance_count = 88
+mesh = SubResource("CylinderMesh_1nfnm")
+buffer = PackedFloat32Array(1.15, 0, 0, 14.185201, 0, 1.344, 0, 0.672, 0, 0, 1.15, -3.7623205, 0.8795685, 0, 0.7408503, 12.478418, 0, 1.824, 0, 0.912, -0.7408503, 0, 0.8795685, -0.9907102, 0.19546223, 0, 1.1332672, 11.649289, 0, 2.08, 0, 1.04, -1.1332672, 0, 0.19546223, 2.289998, -0.5805729, 0, 0.9926908, -11.3756485, 0, 1.456, 0, 0.728, -0.9926908, 0, -0.5805729, 2.0717766, -1.0835556, 0, 0.38523644, -12.478418, 0, 1.712, 0, 0.856, -0.38523644, 0, -1.0835556, -0.9907102, -1.0769252, 0, -0.40340072, -14.526426, 0, 2.192, 0, 1.096, 0.40340072, 0, -1.0769252, -3.684438, -0.5638001, 0, -1.002312, -14.2, 0, 1.344, 0, 0.672, 1.002312, 0, -0.5638001, -7, 0.21448934, 0, -1.1298205, 21.220963, 0, 1.824, 0, 0.912, 1.1298205, 0, 0.21448934, -4.6562333, 0.89190066, 0, -0.7259567, 21.499361, 0, 2.08, 0, 1.04, 0.7259567, 0, 0.89190066, -0.7121142, 1.1498374, 0, 0.019336203, 19.45333, 0, 1.456, 0, 0.728, -0.019336203, 0, 1.1498374, 2.6155057, 0.8669876, 0, 0.7555346, 16.923944, 0, 1.712, 0, 0.856, -0.7555346, 0, 0.8669876, 5.433026, 0.17638014, 0, 1.1363934, -18.345129, 0, 2.192, 0, 1.096, -1.1363934, 0, 0.17638014, 5.2335076, -0.59718156, 0, 0.982789, -19.549776, 0, 1.344, 0, 0.672, -0.982789, 0, -0.59718156, 1.5807198, -1.08988, 0, 0.3669627, -21.762936, 0, 1.824, 0, 0.912, -0.3669627, 0, -1.08988, -1.6957887, -1.06999, 0, -0.42145118, -21.65483, 0, 2.08, 0, 1.04, 0.42145118, 0, -1.06999, -5.6006074, -0.54686743, 0, -1.0116501, -20.873077, 0, 1.456, 0, 0.728, 1.0116501, 0, -0.54686743, -9.305345, 0.23345537, 0, -1.1260544, -21.163433, 0, 1.712, 0, 0.856, 1.1260544, 0, 0.23345537, -13.189637, 0.90398055, 0, -0.71085805, -19.139566, 0, 2.192, 0, 1.096, 0.71085805, 0, 0.90398055, -16.460417, 1.1493498, 0, 0.03866694, -18.052206, 0, 1.344, 0, 0.672, -0.03866694, 0, 1.1493498, -20.261894, 0.8541614, 0, 0.7700054, -14.991454, 0, 1.824, 0, 0.912, -0.7700054, 0, 0.8541614, -22.68905, 0.1572478, 0, 1.1391984, 16.195148, 0, 2.08, 0, 1.04, -1.1391984, 0, 0.1572478, -22.47505, -0.61362183, 0, 0.972609, 18.053938, 0, 1.456, 0, 0.728, -0.972609, 0, -0.61362183, -19.039326, -1.0958956, 0, 0.34858653, 19.229288, 0, 1.712, 0, 0.856, -0.34858653, 0, -1.0958956, -15.440052, -1.0627525, 0, -0.43938252, 21.42289, 0, 2.192, 0, 1.096, 0.43938252, 0, -1.0627525, -12.221333, -0.52978116, 0, -1.0207016, 21.30556, 0, 1.344, 0, 0.672, 1.0207016, 0, -0.52978116, -8.3768215, 0.25235596, 0, -1.1219698, 15.5, 0, 1.824, 0, 0.912, 1.1219698, 0, 0.25235596, -6, 0.9158058, 0, -0.69555706, -33.480263, 0, 2.08, 0, 1.04, 0.69555706, 0, 0.9158058, -11.922155, 1.1485372, 0, 0.057985652, 27.59258, 0, 1.456, 0, 0.728, -0.057985652, 0, 1.1485372, 4.0767093, 0.84109366, 0, 0.7842585, -21.414011, 0, 1.712, 0, 0.856, -0.7842585, 0, 0.84109366, -18.409779, 0.13807207, 0, 1.1416812, 28.689833, 0, 2.192, 0, 1.096, -1.1416812, 0, 0.13807207, -12.307469, -0.62988865, 0, 0.9621539, -24.72886, 0, 1.344, 0, 0.672, -0.9621539, 0, -0.62988865, -4.9772873, -1.1016022, 0, 0.3301097, 20.82178, 0, 1.824, 0, 0.912, -0.3301097, 0, -1.1016022, -26.720621, -1.0552149, 0, -0.4571886, 19.945286, 0, 2.08, 0, 1.04, 0.4571886, 0, -1.0552149, -3.316488, -0.5125431, 0, -1.0294657, -14.766765, 0, 1.456, 0, 0.728, 1.0294657, 0, -0.5125431, -10.710907, 0.27118412, 0, -1.1175684, 18.269247, 0, 1.712, 0, 0.856, 1.1175684, 0, 0.27118412, -14.440988, 0.9273709, 0, -0.68006116, -14.988008, 0, 2.192, 0, 1.096, 0.68006116, 0, 0.9273709, -2.0490987, 1.1473998, 0, 0.077290155, -23.224691, 0, 1.344, 0, 0.672, -0.077290155, 0, 1.1473998, -23.986225, 0.82778895, 0, 0.79828906, 33.883892, 0, 1.824, 0, 0.912, -0.79828906, 0, 0.82778895, -8.807478, 0.118855126, 0, 1.1438415, -10.525639, 0, 2.08, 0, 1.04, -1.1438415, 0, 0.118855126, 5.3780904, -0.6459764, 0, 0.9514276, -29.249672, 0, 1.456, 0, 0.728, -0.9514276, 0, -0.6459764, -8.710595, -1.1069968, 0, 0.31154165, 27.082836, 0, 1.712, 0, 0.856, -0.31154165, 0, -1.1069968, -26.55529, -1.0473781, 0, -0.4748675, 23.869883, 0, 2.192, 0, 1.096, 0.4748675, 0, -1.0473781, 0.54149765, -0.4951621, 0, -1.0379376, 11.818649, 0, 1.344, 0, 0.672, 1.0379376, 0, -0.4951621, -37.87977, 0.28993773, 0, -1.1128504, -18.186165, 0, 1.824, 0, 0.912, 1.1128504, 0, 0.28993773, -14.618527, 0.9386738, 0, -0.66437304, 23.651337, 0, 2.08, 0, 1.04, 0.66437304, 0, 0.9386738, -13.292239, 1.145938, 0, 0.096570626, -7.1387553, 0, 1.456, 0, 0.728, -0.096570626, 0, 1.145938, -39.242115, 0.8142487, 0, 0.8120955, 12.636433, 0, 1.712, 0, 0.856, -0.8120955, 0, 0.8142487, 2.9761114, 0.09960458, 0, 1.1456783, -19.970476, 0, 2.192, 0, 1.096, -1.1456783, 0, 0.09960458, -3.5108805, -0.6618816, 0, 0.9404322, 16.04197, 0, 1.344, 0, 0.672, -0.9404322, 0, -0.6618816, -24.84722, -1.1120782, 0, 0.29288554, -23.865366, 0, 1.824, 0, 0.912, -0.29288554, 0, -1.1120782, -30.216612, -1.039246, 0, -0.49241006, 15.479789, 0, 2.08, 0, 1.04, 0.49241006, 0, -1.039246, -5.208704, -0.4776391, 0, -1.0461171, -33.134274, 0, 1.456, 0, 0.728, 1.0461171, 0, -0.4776391, -13.623646, 0.3086094, 0, -1.1078178, 27.042171, 0, 1.712, 0, 0.856, 1.1078178, 0, 0.3086094, 5.472208, 0.9497113, 0, -0.64849705, -32.04903, 0, 2.192, 0, 1.096, 0.64849705, 0, 0.9497113, 5.351639, 1.1441524, 0, 0.11582378, -20.752552, 0, 1.344, 0, 0.672, -0.11582378, 0, 1.1441524, -19.48681, 0.80047965, 0, 0.8256708, 28.974426, 0, 1.824, 0, 0.912, -0.8256708, 0, 0.80047965, -10.83459, 0.080328055, 0, 1.147191, -15.416486, 0, 2.08, 0, 1.04, -1.147191, 0, 0.080328055, -6.262409, -0.6776032, 0, 0.92916834, 14.294352, 0, 1.456, 0, 0.728, -0.92916834, 0, -0.6776032, -7.3706946, -1.1168454, 0, 0.27414662, -14.870734, 0, 1.712, 0, 0.856, -0.27414662, 0, -1.1168454, -8.99539, -1.0308201, 0, -0.5098134, 14.364931, 0, 2.192, 0, 1.096, 0.5098134, 0, -1.0308201, -10.068395, -0.4599831, 0, -1.0539998, -14.245042, 0, 1.344, 0, 0.672, 1.0539998, 0, -0.4599831, -12.822771, 0.32719165, 0, -1.1024725, 15.228989, 0, 1.824, 0, 0.912, 1.1024725, 0, 0.32719165, -13.606208, 0.9604827, 0, -0.63243407, -14.030096, 0, 2.08, 0, 1.04, 0.63243407, 0, 0.9604827, -17.692781, 1.1420434, 0, 0.1350442, 15.523582, 0, 1.456, 0, 0.728, -0.1350442, 0, 1.1420434, -17.488485, 0.7864844, 0, 0.8390126, -15.4077835, 0, 1.712, 0, 0.856, -0.8390126, 0, 0.7864844, -19.195524, 0.061028816, 0, 1.1483794, 14.535783, 0, 2.192, 0, 1.096, -1.1483794, 0, 0.061028816, -20.203575, -0.69312966, 0, 0.9176444, -14.500217, 0, 1.344, 0, 0.672, -0.9176444, 0, -0.69312966, -23.092916, -1.1212977, 0, 0.25532588, 15.6115465, 0, 1.824, 0, 0.912, -0.25532588, 0, -1.1212977, -24.307863, -1.0221028, 0, -0.5270727, -14.437837, 0, 2.08, 0, 1.04, 0.5270727, 0, -1.0221028, -27.590677, -0.44219702, 0, -1.0615845, 13.7131, 0, 1.456, 0, 0.728, 1.0615845, 0, -0.44219702, -27.83721, 0.34568143, 0, -1.0968155, -13.73182, 0, 1.712, 0, 0.856, 1.0968155, 0, 0.34568143, -31.1541, 0.97098017, 0, -0.6161959, 15.366291, 0, 2.192, 0, 1.096, 0.6161959, 0, 0.97098017, -31.214603, 1.1396109, 0, 0.1542308, -14.3722925, 0, 1.344, 0, 0.672, -0.1542308, 0, 1.1396109, -34.1603, 0.7722668, 0, 0.8521173, 15.528174, 0, 1.824, 0, 0.912, -0.8521173, 0, 0.7722668, -33.610157, 0.04171233, 0, 1.1492432, -16.477266, 0, 2.08, 0, 1.04, -1.1492432, 0, 0.04171233, -35.619648, -0.70846015, 0, 0.905861, -10.654822, 0, 1.456, 0, 0.728, -0.905861, 0, -0.70846015, -34.58676, -1.1254321, 0, 0.23643728, -6.250181, 0, 1.712, 0, 0.856, -0.23643728, 0, -1.1254321, -35.5274, -1.0130945, 0, -0.54418683, -2.1606424, 0, 2.192, 0, 1.096, 0.54418683, 0, -1.0130945, -35.34697, -0.42428595, 0, -1.0688692, 2.3583913, 0, 1.344, 0, 0.672, 1.0688692, 0, -0.42428595, -35.25505, 0.36407346, 0, -1.0908484, 6.7058306, 0, 1.824, 0, 0.912, 1.0908484, 0, 0.36407346, -34.575993, 0.9812031, 0, -0.59978366, 11.566871, 0, 2.08, 0, 1.04, 0.59978366, 0, 0.9812031, -35.11734, 1.1368566, 0, 0.17336944, -13.732459, 0, 1.456, 0, 0.728, -0.17336944, 0, 1.1368566, -39.519234, 0.75782764, 0, 0.864984, -8.464926, 0, 1.712, 0, 0.856, -0.864984, 0, 0.75782764, -38.303707, 0.022384046, 0, 1.1497822, -3.9833, 0, 2.192, 0, 1.096, -1.1497822, 0, 0.022384046, -39.933445, -0.7235904, 0, 0.8938215, -0.57522285, 0, 1.344, 0, 0.672, -0.8938215, 0, -0.7235904, -39.54709, -1.1292483, 0, 0.2174818, 2.887913, 0, 1.824, 0, 0.912, -0.2174818, 0, -1.1292483, -38.564014, -1.003802, 0, -0.5611432, 8.013232, 0, 2.08, 0, 1.04, 0.5611432, 0, -1.003802, -38.76369, -0.40625086, 0, -1.0758532, 12.2502775, 0, 1.456, 0, 0.728, 1.0758532, 0, -0.40625086, -39.334652)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2yqmv"]
+albedo_color = Color(0.18431373, 0.3647059, 0.32156864, 1)
+roughness = 0.9
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_7x15c"]
+top_radius = 0.04
+bottom_radius = 1.0
+height = 1.0
+radial_segments = 6
+
+[sub_resource type="MultiMesh" id="MultiMesh_888ul"]
+transform_format = 1
+instance_count = 88
+mesh = SubResource("CylinderMesh_7x15c")
+buffer = PackedFloat32Array(1.25, 0, 0, 14.185201, 0, 2.016, 0, 2.016, 0, 0, 1.25, -3.7623205, 1.1702086, 0, 0.98565304, 12.478418, 0, 2.736, 0, 2.736, -0.98565304, 0, 1.1702086, -0.9907102, 0.30764055, 0, 1.783664, 11.649289, 0, 3.12, 0, 3.12, -1.783664, 0, 0.30764055, 2.289998, -0.63105756, 0, 1.0790118, -11.3756485, 0, 2.184, 0, 2.184, -1.0790118, 0, -0.63105756, 2.0717766, -1.4416001, 0, 0.51253194, -12.478418, 0, 2.568, 0, 2.568, -0.51253194, 0, -1.4416001, -0.9907102, -1.6949866, 0, -0.6349176, -14.526426, 0, 3.288, 0, 3.288, 0.6349176, 0, -1.6949866, -3.684438, -0.6128262, 0, -1.0894696, -14.2, 0, 2.016, 0, 2.016, 1.0894696, 0, -0.6128262, -7, 0.28536406, 0, -1.5031524, 21.220963, 0, 2.736, 0, 2.736, 1.5031524, 0, 0.28536406, -4.6562333, 1.403774, 0, -1.1425927, 21.499361, 0, 3.12, 0, 3.12, 1.1425927, 0, 1.403774, -0.7121142, 1.2498233, 0, 0.021017613, 19.45333, 0, 2.184, 0, 2.184, -0.021017613, 0, 1.2498233, 2.6155057, 1.1534704, 0, 1.0051894, 16.923944, 0, 2.568, 0, 2.568, -1.0051894, 0, 1.1534704, 5.433026, 0.27760702, 0, 1.7885844, -18.345129, 0, 3.288, 0, 3.288, -1.7885844, 0, 0.27760702, 5.2335076, -0.6491104, 0, 1.0682489, -19.549776, 0, 2.016, 0, 2.016, -1.0682489, 0, -0.6491104, 1.5807198, -1.4500142, 0, 0.48821992, -21.762936, 0, 2.736, 0, 2.736, -0.48821992, 0, -1.4500142, -1.6957887, -1.6840713, 0, -0.6633275, -21.65483, 0, 3.12, 0, 3.12, 0.6633275, 0, -1.6840713, -5.6006074, -0.59442115, 0, -1.0996197, -20.873077, 0, 2.184, 0, 2.184, 1.0996197, 0, -0.59442115, -9.305345, 0.31059715, 0, -1.498142, -21.163433, 0, 2.568, 0, 2.568, 1.498142, 0, 0.31059715, -13.189637, 1.4227867, 0, -1.1188287, -19.139566, 0, 3.288, 0, 3.288, 1.1188287, 0, 1.4227867, -16.460417, 1.2492932, 0, 0.042029284, -18.052206, 0, 2.016, 0, 2.016, -0.042029284, 0, 1.2492932, -20.261894, 1.136406, 0, 1.024442, -14.991454, 0, 2.736, 0, 2.736, -1.024442, 0, 1.136406, -22.68905, 0.24749434, 0, 1.7929993, 16.195148, 0, 3.12, 0, 3.12, -1.7929993, 0, 0.24749434, -22.47505, -0.66698027, 0, 1.0571836, 18.053938, 0, 2.184, 0, 2.184, -1.0571836, 0, -0.66698027, -19.039326, -1.4580177, 0, 0.46377167, 19.229288, 0, 2.568, 0, 2.568, -0.46377167, 0, -1.4580177, -15.440052, -1.67268, 0, -0.6915499, 21.42289, 0, 3.288, 0, 3.288, 0.6915499, 0, -1.67268, -12.221333, -0.57584906, 0, -1.1094583, 21.30556, 0, 2.016, 0, 2.016, 1.1094583, 0, -0.57584906, -8.3768215, 0.33574316, 0, -1.4927077, 15.5, 0, 2.736, 0, 2.736, 1.4927077, 0, 0.33574316, -6, 1.4413987, 0, -1.0947464, -33.480263, 0, 3.12, 0, 3.12, 1.0947464, 0, 1.4413987, -11.922155, 1.24841, 0, 0.06302788, 27.59258, 0, 2.184, 0, 2.184, -0.06302788, 0, 1.24841, 4.0767093, 1.1190203, 0, 1.0434048, -21.414011, 0, 2.568, 0, 2.568, -1.0434048, 0, 1.1190203, -18.409779, 0.21731342, 0, 1.796907, 28.689833, 0, 3.288, 0, 3.288, -1.796907, 0, 0.21731342, -12.307469, -0.68466157, 0, 1.0458195, -24.72886, 0, 2.016, 0, 2.016, -1.0458195, 0, -0.68466157, -4.9772873, -1.4656099, 0, 0.43918943, 20.82178, 0, 2.736, 0, 2.736, -0.43918943, 0, -1.4656099, -26.720621, -1.6608166, 0, -0.7195751, 19.945286, 0, 3.12, 0, 3.12, 0.7195751, 0, -1.6608166, -3.316488, -0.55711204, 0, -1.1189845, -14.766765, 0, 2.184, 0, 2.184, 1.1189845, 0, -0.55711204, -10.710907, 0.3607928, 0, -1.4868518, 18.269247, 0, 2.568, 0, 2.568, 1.4868518, 0, 0.3607928, -14.440988, 1.4596012, 0, -1.0703571, -14.988008, 0, 3.288, 0, 3.288, 1.0703571, 0, 1.4596012, -2.0490987, 1.2471737, 0, 0.08401104, -23.224691, 0, 2.016, 0, 2.016, -0.08401104, 0, 1.2471737, -23.986225, 1.1013192, 0, 1.0620716, 33.883892, 0, 2.736, 0, 2.736, -1.0620716, 0, 1.1013192, -8.807478, 0.18706763, 0, 1.800307, -10.525639, 0, 3.12, 0, 3.12, -1.800307, 0, 0.18706763, 5.3780904, -0.7021483, 0, 1.0341604, -29.249672, 0, 2.184, 0, 2.184, -1.0341604, 0, -0.7021483, -8.710595, -1.472787, 0, 0.41448584, 27.082836, 0, 2.568, 0, 2.568, -0.41448584, 0, -1.472787, -26.55529, -1.648482, 0, -0.7474001, 23.869883, 0, 3.288, 0, 3.288, 0.7474001, 0, -1.648482, 0.54149765, -0.5382197, 0, -1.128193, 11.818649, 0, 2.016, 0, 2.016, 1.128193, 0, -0.5382197, -37.87977, 0.38574326, 0, -1.4805748, -18.186165, 0, 2.736, 0, 2.736, 1.4805748, 0, 0.38574326, -14.618527, 1.4773909, 0, -1.0456654, 23.651337, 0, 3.12, 0, 3.12, 1.0456654, 0, 1.4773909, -13.292239, 1.2455848, 0, 0.10496807, -7.1387553, 0, 2.184, 0, 2.184, -0.10496807, 0, 1.2455848, -39.242115, 1.0833048, 0, 1.0804402, 12.636433, 0, 2.568, 0, 2.568, -1.0804402, 0, 1.0833048, 2.9761114, 0.15676895, 0, 1.8031981, -19.970476, 0, 3.288, 0, 3.288, -1.8031981, 0, 0.15676895, -3.5108805, -0.7194365, 0, 1.0222089, 16.04197, 0, 2.016, 0, 2.016, -1.0222089, 0, -0.7194365, -24.84722, -1.4795475, 0, 0.3896651, -23.865366, 0, 2.736, 0, 2.736, -0.3896651, 0, -1.4795475, -30.216612, -1.6356828, 0, -0.7750106, 15.479789, 0, 3.12, 0, 3.12, 0.7750106, 0, -1.6356828, -5.208704, -0.51917297, 0, -1.1370838, -33.134274, 0, 2.184, 0, 2.184, 1.1370838, 0, -0.51917297, -13.623646, 0.41058466, 0, -1.4738793, 27.042171, 0, 2.568, 0, 2.568, 1.4738793, 0, 0.41058466, 5.472208, 1.494763, 0, -1.0206779, -32.04903, 0, 3.288, 0, 3.288, 1.0206779, 0, 1.494763, 5.351639, 1.243644, 0, 0.12589543, -20.752552, 0, 2.016, 0, 2.016, -0.12589543, 0, 1.243644, -19.48681, 1.064986, 0, 1.0985011, 28.974426, 0, 2.736, 0, 2.736, -1.0985011, 0, 1.064986, -10.83459, 0.12642936, 0, 1.805579, -15.416486, 0, 3.12, 0, 3.12, -1.805579, 0, 0.12642936, -6.262409, -0.7365252, 0, 1.0099657, 14.294352, 0, 2.184, 0, 2.184, -1.0099657, 0, -0.7365252, -7.3706946, -1.4858899, 0, 0.36473417, -14.870734, 0, 2.568, 0, 2.568, -0.36473417, 0, -1.4858899, -8.99539, -1.6224213, 0, -0.802402, 14.364931, 0, 3.288, 0, 3.288, 0.802402, 0, -1.6224213, -10.068395, -0.49998164, 0, -1.1456519, -14.245042, 0, 2.016, 0, 2.016, 1.1456519, 0, -0.49998164, -12.822771, 0.43530715, 0, -1.4667678, 15.228989, 0, 2.736, 0, 2.736, 1.4667678, 0, 0.43530715, -13.606208, 1.5117162, 0, -0.9953962, -14.030096, 0, 3.12, 0, 3.12, 0.9953962, 0, 1.5117162, -17.692781, 1.2413515, 0, 0.14678718, 15.523582, 0, 2.184, 0, 2.184, -0.14678718, 0, 1.2413515, -17.488485, 1.0463662, 0, 1.1162516, -15.4077835, 0, 2.568, 0, 2.568, -1.1162516, 0, 1.0463662, -19.195524, 0.09605405, 0, 1.8074495, 14.535783, 0, 3.288, 0, 3.288, -1.8074495, 0, 0.09605405, -20.203575, -0.7534018, 0, 0.99743956, -14.500217, 0, 2.016, 0, 2.016, -0.99743956, 0, -0.7534018, -23.092916, -1.4918134, 0, 0.33969444, 15.6115465, 0, 2.736, 0, 2.736, -0.33969444, 0, -1.4918134, -24.307863, -1.608701, 0, -0.8295666, -14.437837, 0, 3.12, 0, 3.12, 0.8295666, 0, -1.608701, -27.590677, -0.48064893, 0, -1.1538962, 13.7131, 0, 2.184, 0, 2.184, 1.1538962, 0, -0.48064893, -27.83721, 0.45990658, 0, -1.4592415, -13.73182, 0, 2.568, 0, 2.568, 1.4592415, 0, 0.45990658, -31.1541, 1.5282383, 0, -0.9698388, 15.366291, 0, 3.288, 0, 3.288, 0.9698388, 0, 1.5282383, -31.214603, 1.2387074, 0, 0.16764218, -14.3722925, 0, 2.016, 0, 2.016, -0.16764218, 0, 1.2387074, -34.1603, 1.0274507, 0, 1.1336864, 15.528174, 0, 2.736, 0, 2.736, -1.1336864, 0, 1.0274507, -33.610157, 0.06565158, 0, 1.8088089, -16.477266, 0, 3.12, 0, 3.12, -1.8088089, 0, 0.06565158, -35.619648, -0.7700654, 0, 0.98463154, -10.654822, 0, 2.184, 0, 2.184, -0.98463154, 0, -0.7700654, -34.58676, -1.497314, 0, 0.31456438, -6.250181, 0, 2.568, 0, 2.568, -0.31456438, 0, -1.497314, -35.5274, -1.5945227, 0, -0.8565028, -2.1606424, 0, 3.288, 0, 3.288, 0.8565028, 0, -1.5945227, -35.34697, -0.4611804, 0, -1.1618145, 2.3583913, 0, 2.016, 0, 2.016, 1.1618145, 0, -0.4611804, -35.25505, 0.484376, 0, -1.4513028, 6.7058306, 0, 2.736, 0, 2.736, 1.4513028, 0, 0.484376, -34.575993, 1.5443283, 0, -0.9440073, 11.566871, 0, 3.12, 0, 3.12, 0.9440073, 0, 1.5443283, -35.11734, 1.2357137, 0, 0.18844503, -13.732459, 0, 2.184, 0, 2.184, -0.18844503, 0, 1.2357137, -39.519234, 1.0082402, 0, 1.1508048, -8.464926, 0, 2.568, 0, 2.568, -1.1508048, 0, 1.0082402, -38.303707, 0.035230543, 0, 1.8096571, -3.9833, 0, 3.288, 0, 3.288, -1.8096571, 0, 0.035230543, -39.933445, -0.7865113, 0, 0.9715451, -0.57522285, 0, 2.016, 0, 2.016, -0.9715451, 0, -0.7865113, -39.54709, -1.5023911, 0, 0.28934535, 2.887913, 0, 2.736, 0, 2.736, -0.28934535, 0, -1.5023911, -38.564014, -1.5798968, 0, -0.8831906, 8.013232, 0, 3.12, 0, 3.12, 0.8831906, 0, -1.5798968, -38.76369, -0.44157702, 0, -1.1694057, 12.2502775, 0, 2.184, 0, 2.184, 1.1694057, 0, -0.44157702, -39.334652)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_46lrq"]
+albedo_color = Color(0.24705882, 0.43529412, 0.3882353, 1)
+roughness = 0.9
+
+[sub_resource type="MultiMesh" id="MultiMesh_v41q3"]
+transform_format = 1
+instance_count = 88
+mesh = SubResource("CylinderMesh_7x15c")
+buffer = PackedFloat32Array(0.9, 0, 0, 14.185201, 0, 1.596, 0, 3.108, 0, 0, 0.9, -3.7623205, 0.8425502, 0, 0.70967025, 12.478418, 0, 2.166, 0, 4.218, -0.70967025, 0, 0.8425502, -0.9907102, 0.2215012, 0, 1.2842381, 11.649289, 0, 2.47, 0, 4.81, -1.2842381, 0, 0.2215012, 2.289998, -0.4543614, 0, 0.7768885, -11.3756485, 0, 1.729, 0, 3.367, -0.7768885, 0, -0.4543614, 2.0717766, -1.0379522, 0, 0.36902303, -12.478418, 0, 2.033, 0, 3.959, -0.36902303, 0, -1.0379522, -0.9907102, -1.2203903, 0, -0.4571407, -14.526426, 0, 2.603, 0, 5.069, 0.4571407, 0, -1.2203903, -3.684438, -0.4412349, 0, -0.78441805, -14.2, 0, 1.596, 0, 3.108, 0.78441805, 0, -0.4412349, -7, 0.20546214, 0, -1.0822698, 21.220963, 0, 2.166, 0, 4.218, 1.0822698, 0, 0.20546214, -4.6562333, 1.0107174, 0, -0.82266676, 21.499361, 0, 2.47, 0, 4.81, 0.82266676, 0, 1.0107174, -0.7121142, 0.8998727, 0, 0.015132681, 19.45333, 0, 1.729, 0, 3.367, -0.015132681, 0, 0.8998727, 2.6155057, 0.83049875, 0, 0.72373646, 16.923944, 0, 2.033, 0, 3.959, -0.72373646, 0, 0.83049875, 5.433026, 0.19987705, 0, 1.2877808, -18.345129, 0, 2.603, 0, 5.069, -1.2877808, 0, 0.19987705, 5.2335076, -0.46735945, 0, 0.7691392, -19.549776, 0, 1.596, 0, 3.108, -0.7691392, 0, -0.46735945, 1.5807198, -1.0440103, 0, 0.35151836, -21.762936, 0, 2.166, 0, 4.218, -0.35151836, 0, -1.0440103, -1.6957887, -1.2125314, 0, -0.47759584, -21.65483, 0, 2.47, 0, 4.81, 0.47759584, 0, -1.2125314, -5.6006074, -0.42798322, 0, -0.7917262, -20.873077, 0, 1.729, 0, 3.367, 0.7917262, 0, -0.42798322, -9.305345, 0.22362995, 0, -1.0786623, -21.163433, 0, 2.033, 0, 3.959, 1.0786623, 0, 0.22362995, -13.189637, 1.0244064, 0, -0.8055567, -19.139566, 0, 2.603, 0, 5.069, 0.8055567, 0, 1.0244064, -16.460417, 0.89949113, 0, 0.030261084, -18.052206, 0, 1.596, 0, 3.108, -0.030261084, 0, 0.89949113, -20.261894, 0.8182124, 0, 0.73759824, -14.991454, 0, 2.166, 0, 4.218, -0.73759824, 0, 0.8182124, -22.68905, 0.17819594, 0, 1.2909596, 16.195148, 0, 2.47, 0, 4.81, -1.2909596, 0, 0.17819594, -22.47505, -0.4802258, 0, 0.76117224, 18.053938, 0, 1.729, 0, 3.367, -0.76117224, 0, -0.4802258, -19.039326, -1.0497729, 0, 0.33391562, 19.229288, 0, 2.033, 0, 3.959, -0.33391562, 0, -1.0497729, -15.440052, -1.2043296, 0, -0.49791592, 21.42289, 0, 2.603, 0, 5.069, 0.49791592, 0, -1.2043296, -12.221333, -0.41461134, 0, -0.79881, 21.30556, 0, 1.596, 0, 3.108, 0.79881, 0, -0.41461134, -8.3768215, 0.24173509, 0, -1.0747496, 15.5, 0, 2.166, 0, 4.218, 1.0747496, 0, 0.24173509, -6, 1.0378071, 0, -0.78821737, -33.480263, 0, 2.47, 0, 4.81, 0.78821737, 0, 1.0378071, -11.922155, 0.89885515, 0, 0.045380075, 27.59258, 0, 1.729, 0, 3.367, -0.045380075, 0, 0.89885515, 4.0767093, 0.80569464, 0, 0.7512515, -21.414011, 0, 2.033, 0, 3.959, -0.7512515, 0, 0.80569464, -18.409779, 0.15646568, 0, 1.293773, 28.689833, 0, 2.603, 0, 5.069, -1.293773, 0, 0.15646568, -12.307469, -0.4929563, 0, 0.75299, -24.72886, 0, 1.596, 0, 3.108, -0.75299, 0, -0.4929563, -4.9772873, -1.0552392, 0, 0.3162164, 20.82178, 0, 2.166, 0, 4.218, -0.3162164, 0, -1.0552392, -26.720621, -1.1957879, 0, -0.5180941, 19.945286, 0, 2.47, 0, 4.81, 0.5180941, 0, -1.1957879, -3.316488, -0.40112066, 0, -0.8056688, -14.766765, 0, 1.729, 0, 3.367, 0.8056688, 0, -0.40112066, -10.710907, 0.2597708, 0, -1.0705334, 18.269247, 0, 2.033, 0, 3.959, 1.0705334, 0, 0.2597708, -14.440988, 1.0509129, 0, -0.7706571, -14.988008, 0, 2.603, 0, 5.069, 0.7706571, 0, 1.0509129, -2.0490987, 0.897965, 0, 0.06048795, -23.224691, 0, 1.596, 0, 3.108, -0.06048795, 0, 0.897965, -23.986225, 0.7929499, 0, 0.76469153, 33.883892, 0, 2.166, 0, 4.218, -0.76469153, 0, 0.7929499, -8.807478, 0.1346887, 0, 1.2962211, -10.525639, 0, 2.47, 0, 4.81, -1.2962211, 0, 0.1346887, 5.3780904, -0.50554675, 0, 0.74459547, -29.249672, 0, 1.729, 0, 3.367, -0.74459547, 0, -0.50554675, -8.710595, -1.0604067, 0, 0.29842985, 27.082836, 0, 2.033, 0, 3.959, -0.29842985, 0, -1.0604067, -26.55529, -1.186907, 0, -0.5381281, 23.869883, 0, 2.603, 0, 5.069, 0.5381281, 0, -1.186907, 0.54149765, -0.38751817, 0, -0.812299, 11.818649, 0, 1.596, 0, 3.108, 0.812299, 0, -0.38751817, -37.87977, 0.27773517, 0, -1.0660139, -18.186165, 0, 2.166, 0, 4.218, 1.0660139, 0, 0.27773517, -14.618527, 1.0637215, 0, -0.7528791, 23.651337, 0, 2.47, 0, 4.81, 0.7528791, 0, 1.0637215, -13.292239, 0.8968211, 0, 0.07557701, -7.1387553, 0, 1.729, 0, 3.367, -0.07557701, 0, 0.8968211, -39.242115, 0.77997947, 0, 0.7779169, 12.636433, 0, 2.033, 0, 3.959, -0.7779169, 0, 0.77997947, 2.9761114, 0.11287364, 0, 1.2983027, -19.970476, 0, 2.603, 0, 5.069, -1.2983027, 0, 0.11287364, -3.5108805, -0.5179943, 0, 0.7359904, 16.04197, 0, 1.596, 0, 3.108, -0.7359904, 0, -0.5179943, -24.84722, -1.0652744, 0, 0.28055888, -23.865366, 0, 2.166, 0, 4.218, -0.28055888, 0, -1.0652744, -30.216612, -1.1776917, 0, -0.55800766, 15.479789, 0, 2.47, 0, 4.81, 0.55800766, 0, -1.1776917, -5.208704, -0.3738045, 0, -0.8187003, -33.134274, 0, 1.729, 0, 3.367, 0.8187003, 0, -0.3738045, -13.623646, 0.29562098, 0, -1.0611932, 27.042171, 0, 2.033, 0, 3.959, 1.0611932, 0, 0.29562098, 5.472208, 1.0762295, 0, -0.73488814, -32.04903, 0, 2.603, 0, 5.069, 0.73488814, 0, 1.0762295, 5.351639, 0.89542365, 0, 0.0906447, -20.752552, 0, 1.596, 0, 3.108, -0.0906447, 0, 0.89542365, -19.48681, 0.76679, 0, 0.79092085, 28.974426, 0, 2.166, 0, 4.218, -0.79092085, 0, 0.76679, -10.83459, 0.09102915, 0, 1.3000169, -15.416486, 0, 2.47, 0, 4.81, -1.3000169, 0, 0.09102915, -6.262409, -0.5302981, 0, 0.72717524, 14.294352, 0, 1.729, 0, 3.367, -0.72717524, 0, -0.5302981, -7.3706946, -1.0698408, 0, 0.26260862, -14.870734, 0, 2.033, 0, 3.959, -0.26260862, 0, -1.0698408, -8.99539, -1.1681433, 0, -0.57772946, 14.364931, 0, 2.603, 0, 5.069, 0.57772946, 0, -1.1681433, -10.068395, -0.35998678, 0, -0.8248694, -14.245042, 0, 1.596, 0, 3.108, 0.8248694, 0, -0.35998678, -12.822771, 0.31342116, 0, -1.0560728, 15.228989, 0, 2.166, 0, 4.218, 1.0560728, 0, 0.31342116, -13.606208, 1.0884358, 0, -0.7166853, -14.030096, 0, 2.47, 0, 4.81, 0.7166853, 0, 1.0884358, -17.692781, 0.8937731, 0, 0.10568677, 15.523582, 0, 1.729, 0, 3.367, -0.10568677, 0, 0.8937731, -17.488485, 0.75338376, 0, 0.8037012, -15.4077835, 0, 2.033, 0, 3.959, -0.8037012, 0, 0.75338376, -19.195524, 0.06915892, 0, 1.3013637, 14.535783, 0, 2.603, 0, 5.069, -1.3013637, 0, 0.06915892, -20.203575, -0.5424493, 0, 0.71815646, -14.500217, 0, 1.596, 0, 3.108, -0.71815646, 0, -0.5424493, -23.092916, -1.0741057, 0, 0.24458002, 15.6115465, 0, 2.166, 0, 4.218, -0.24458002, 0, -1.0741057, -24.307863, -1.1582648, 0, -0.59728795, -14.437837, 0, 2.47, 0, 4.81, 0.59728795, 0, -1.1582648, -27.590677, -0.34606722, 0, -0.83080524, 13.7131, 0, 1.729, 0, 3.367, 0.83080524, 0, -0.34606722, -27.83721, 0.33113277, 0, -1.0506539, -13.73182, 0, 2.033, 0, 3.959, 1.0506539, 0, 0.33113277, -31.1541, 1.1003317, 0, -0.698284, 15.366291, 0, 2.603, 0, 5.069, 0.698284, 0, 1.1003317, -31.214603, 0.89186937, 0, 0.12070236, -14.3722925, 0, 1.596, 0, 3.108, -0.12070236, 0, 0.89186937, -34.1603, 0.7397645, 0, 0.8162543, 15.528174, 0, 2.166, 0, 4.218, -0.8162543, 0, 0.7397645, -33.610157, 0.047269136, 0, 1.3023424, -16.477266, 0, 2.47, 0, 4.81, -1.3023424, 0, 0.047269136, -35.619648, -0.55444705, 0, 0.7089347, -10.654822, 0, 1.729, 0, 3.367, -0.7089347, 0, -0.55444705, -34.58676, -1.0780661, 0, 0.22648637, -6.250181, 0, 2.033, 0, 3.959, -0.22648637, 0, -1.0780661, -35.5274, -1.1480564, 0, -0.616682, -2.1606424, 0, 2.603, 0, 5.069, 0.616682, 0, -1.1480564, -35.34697, -0.33204988, 0, -0.83650637, 2.3583913, 0, 1.596, 0, 3.108, 0.83650637, 0, -0.33204988, -35.25505, 0.34875074, 0, -1.0449381, 6.7058306, 0, 2.166, 0, 4.218, 1.0449381, 0, 0.34875074, -34.575993, 1.1119164, 0, -0.6796853, 11.566871, 0, 2.47, 0, 4.81, 0.6796853, 0, 1.1119164, -35.11734, 0.8897139, 0, 0.13568042, -13.732459, 0, 1.729, 0, 3.367, -0.13568042, 0, 0.8897139, -39.519234, 0.725933, 0, 0.8285795, -8.464926, 0, 2.033, 0, 3.959, -0.8285795, 0, 0.725933, -38.303707, 0.025365992, 0, 1.3029531, -3.9833, 0, 2.603, 0, 5.069, -1.3029531, 0, 0.025365992, -39.933445, -0.5662881, 0, 0.6995125, -0.57522285, 0, 1.596, 0, 3.108, -0.6995125, 0, -0.5662881, -39.54709, -1.0817217, 0, 0.20832866, 2.887913, 0, 2.166, 0, 4.218, -0.20832866, 0, -1.0817217, -38.564014, -1.1375258, 0, -0.6358973, 8.013232, 0, 2.47, 0, 4.81, 0.6358973, 0, -1.1375258, -38.76369, -0.31793544, 0, -0.8419721, 12.2502775, 0, 1.729, 0, 3.367, 0.8419721, 0, -0.31793544, -39.334652)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tfpxa"]
+albedo_color = Color(0.8901961, 0.92941177, 0.95686275, 1)
+roughness = 0.9
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_svame"]
+top_radius = 0.02
+bottom_radius = 0.7
+height = 1.0
+radial_segments = 6
+
+[sub_resource type="MultiMesh" id="MultiMesh_wfuae"]
+transform_format = 1
+instance_count = 88
+mesh = SubResource("CylinderMesh_svame")
+buffer = PackedFloat32Array(0.525, 0, 0, 14.185201, 0, 0.672, 0, 4.032, 0, 0, 0.525, -3.7623205, 0.4914876, 0, 0.4139743, 12.478418, 0, 0.912, 0, 5.472, -0.4139743, 0, 0.4914876, -0.9907102, 0.12920904, 0, 0.7491389, 11.649289, 0, 1.04, 0, 6.24, -0.7491389, 0, 0.12920904, 2.289998, -0.26504415, 0, 0.45318493, -11.3756485, 0, 0.728, 0, 4.368, -0.45318493, 0, -0.26504415, 2.0717766, -0.605472, 0, 0.21526343, -12.478418, 0, 0.856, 0, 5.136, -0.21526343, 0, -0.605472, -0.9907102, -0.7118944, 0, -0.26666543, -14.526426, 0, 1.096, 0, 6.576, 0.26666543, 0, -0.7118944, -3.684438, -0.257387, 0, -0.4575772, -14.2, 0, 0.672, 0, 4.032, 0.4575772, 0, -0.257387, -7, 0.119852915, 0, -0.631324, 21.220963, 0, 0.912, 0, 5.472, 0.631324, 0, 0.119852915, -4.6562333, 0.5895851, 0, -0.47988898, 21.499361, 0, 1.04, 0, 6.24, 0.47988898, 0, 0.5895851, -0.7121142, 0.52492577, 0, 0.008827397, 19.45333, 0, 0.728, 0, 4.368, -0.008827397, 0, 0.52492577, 2.6155057, 0.48445758, 0, 0.42217958, 16.923944, 0, 0.856, 0, 5.136, -0.42217958, 0, 0.48445758, 5.433026, 0.116594955, 0, 0.75120544, -18.345129, 0, 1.096, 0, 6.576, -0.75120544, 0, 0.116594955, 5.2335076, -0.27262634, 0, 0.44866452, -19.549776, 0, 0.672, 0, 4.032, -0.44866452, 0, -0.27262634, 1.5807198, -0.609006, 0, 0.20505238, -21.762936, 0, 0.912, 0, 5.472, -0.20505238, 0, -0.609006, -1.6957887, -0.70731, 0, -0.27859756, -21.65483, 0, 1.04, 0, 6.24, 0.27859756, 0, -0.70731, -5.6006074, -0.24965687, 0, -0.46184027, -20.873077, 0, 0.728, 0, 4.368, 0.46184027, 0, -0.24965687, -9.305345, 0.1304508, 0, -0.62921965, -21.163433, 0, 0.856, 0, 5.136, 0.62921965, 0, 0.1304508, -13.189637, 0.5975705, 0, -0.4699081, -19.139566, 0, 1.096, 0, 6.576, 0.4699081, 0, 0.5975705, -16.460417, 0.52470315, 0, 0.0176523, -18.052206, 0, 0.672, 0, 4.032, -0.0176523, 0, 0.52470315, -20.261894, 0.47729054, 0, 0.43026564, -14.991454, 0, 0.912, 0, 5.472, -0.43026564, 0, 0.47729054, -22.68905, 0.10394763, 0, 0.75305974, 16.195148, 0, 1.04, 0, 6.24, -0.75305974, 0, 0.10394763, -22.47505, -0.2801317, 0, 0.4440171, 18.053938, 0, 0.728, 0, 4.368, -0.4440171, 0, -0.2801317, -19.039326, -0.61236745, 0, 0.1947841, 19.229288, 0, 0.856, 0, 5.136, -0.1947841, 0, -0.61236745, -15.440052, -0.7025257, 0, -0.29045096, 21.42289, 0, 1.096, 0, 6.576, 0.29045096, 0, -0.7025257, -12.221333, -0.2418566, 0, -0.46597248, 21.30556, 0, 0.672, 0, 4.032, 0.46597248, 0, -0.2418566, -8.3768215, 0.14101212, 0, -0.62693727, 15.5, 0, 0.912, 0, 5.472, 0.62693727, 0, 0.14101212, -6, 0.6053875, 0, -0.45979348, -33.480263, 0, 1.04, 0, 6.24, 0.45979348, 0, 0.6053875, -11.922155, 0.52433217, 0, 0.02647171, 27.59258, 0, 0.728, 0, 4.368, -0.02647171, 0, 0.52433217, 4.0767093, 0.46998852, 0, 0.43823, -21.414011, 0, 0.856, 0, 5.136, -0.43823, 0, 0.46998852, -18.409779, 0.09127165, 0, 0.75470096, 28.689833, 0, 1.096, 0, 6.576, -0.75470096, 0, 0.09127165, -12.307469, -0.28755784, 0, 0.43924418, -24.72886, 0, 0.672, 0, 4.032, -0.43924418, 0, -0.28755784, -4.9772873, -0.6155562, 0, 0.18445957, 20.82178, 0, 0.912, 0, 5.472, -0.18445957, 0, -0.6155562, -26.720621, -0.69754297, 0, -0.30222157, 19.945286, 0, 1.04, 0, 6.24, 0.30222157, 0, -0.69754297, -3.316488, -0.23398705, 0, -0.46997344, -14.766765, 0, 0.728, 0, 4.368, 0.46997344, 0, -0.23398705, -10.710907, 0.15153296, 0, -0.6244778, 18.269247, 0, 0.856, 0, 5.136, 0.6244778, 0, 0.15153296, -14.440988, 0.6130325, 0, -0.44955, -14.988008, 0, 1.096, 0, 6.576, 0.44955, 0, 0.6130325, -2.0490987, 0.52381295, 0, 0.035284635, -23.224691, 0, 0.672, 0, 4.032, -0.035284635, 0, 0.52381295, -23.986225, 0.4625541, 0, 0.44607005, 33.883892, 0, 0.912, 0, 5.472, -0.44607005, 0, 0.4625541, -8.807478, 0.078568414, 0, 0.756129, -10.525639, 0, 1.04, 0, 6.24, -0.756129, 0, 0.078568414, 5.3780904, -0.29490227, 0, 0.43434736, -29.249672, 0, 0.728, 0, 4.368, -0.43434736, 0, -0.29490227, -8.710595, -0.61857057, 0, 0.17408407, 27.082836, 0, 0.856, 0, 5.136, -0.17408407, 0, -0.61857057, -26.55529, -0.6923625, 0, -0.31390807, 23.869883, 0, 1.096, 0, 6.576, 0.31390807, 0, -0.6923625, 0.54149765, -0.22605227, 0, -0.47384107, 11.818649, 0, 0.672, 0, 4.032, 0.47384107, 0, -0.22605227, -37.87977, 0.16201217, 0, -0.62184143, -18.186165, 0, 0.912, 0, 5.472, 0.62184143, 0, 0.16201217, -14.618527, 0.6205042, 0, -0.43917948, 23.651337, 0, 1.04, 0, 6.24, 0.43917948, 0, 0.6205042, -13.292239, 0.5231456, 0, 0.04408659, -7.1387553, 0, 0.728, 0, 4.368, -0.04408659, 0, 0.5231456, -39.242115, 0.454988, 0, 0.45378485, 12.636433, 0, 0.856, 0, 5.136, -0.45378485, 0, 0.454988, 2.9761114, 0.065842964, 0, 0.75734323, -19.970476, 0, 1.096, 0, 6.576, -0.75734323, 0, 0.065842964, -3.5108805, -0.30216333, 0, 0.42932773, 16.04197, 0, 0.672, 0, 4.032, -0.42932773, 0, -0.30216333, -24.84722, -0.62141, 0, 0.16365935, -23.865366, 0, 0.912, 0, 5.472, -0.16365935, 0, -0.62141, -30.216612, -0.6869868, 0, -0.32550448, 15.479789, 0, 1.04, 0, 6.24, 0.32550448, 0, -0.6869868, -5.208704, -0.21805263, 0, -0.47757515, -33.134274, 0, 0.728, 0, 4.368, 0.47757515, 0, -0.21805263, -13.623646, 0.17244557, 0, -0.61902934, 27.042171, 0, 0.856, 0, 5.136, 0.61902934, 0, 0.17244557, 5.472208, 0.6278005, 0, -0.42868477, -32.04903, 0, 1.096, 0, 6.576, 0.42868477, 0, 0.6278005, 5.351639, 0.52233046, 0, 0.052876074, -20.752552, 0, 0.672, 0, 4.032, -0.052876074, 0, 0.52233046, -19.48681, 0.44729415, 0, 0.46137047, 28.974426, 0, 0.912, 0, 5.472, -0.46137047, 0, 0.44729415, -10.83459, 0.053100336, 0, 0.7583432, -15.416486, 0, 1.04, 0, 6.24, -0.7583432, 0, 0.053100336, -6.262409, -0.30934057, 0, 0.42418554, 14.294352, 0, 0.728, 0, 4.368, -0.42418554, 0, -0.30934057, -7.3706946, -0.62407374, 0, 0.15318836, -14.870734, 0, 0.856, 0, 5.136, -0.15318836, 0, -0.62407374, -8.99539, -0.6814169, 0, -0.33700886, 14.364931, 0, 1.096, 0, 6.576, 0.33700886, 0, -0.6814169, -10.068395, -0.20999227, 0, -0.48117378, -14.245042, 0, 0.672, 0, 4.032, 0.48117378, 0, -0.20999227, -12.822771, 0.18282901, 0, -0.6160425, 15.228989, 0, 0.912, 0, 5.472, 0.6160425, 0, 0.18282901, -13.606208, 0.6349209, 0, -0.41806644, -14.030096, 0, 1.04, 0, 6.24, 0.41806644, 0, 0.6349209, -17.692781, 0.5213676, 0, 0.061650615, 15.523582, 0, 0.728, 0, 4.368, -0.061650615, 0, 0.5213676, -17.488485, 0.43947384, 0, 0.4688257, -15.4077835, 0, 0.856, 0, 5.136, -0.4688257, 0, 0.43947384, -19.195524, 0.040342703, 0, 0.7591288, 14.535783, 0, 1.096, 0, 6.576, -0.7591288, 0, 0.040342703, -20.203575, -0.31642875, 0, 0.4189246, -14.500217, 0, 0.672, 0, 4.032, -0.4189246, 0, -0.31642875, -23.092916, -0.6265617, 0, 0.14267167, 15.6115465, 0, 0.912, 0, 5.472, -0.14267167, 0, -0.6265617, -24.307863, -0.6756545, 0, -0.348418, -14.437837, 0, 1.04, 0, 6.24, 0.348418, 0, -0.6756545, -27.590677, -0.20187254, 0, -0.4846364, 13.7131, 0, 0.728, 0, 4.368, 0.4846364, 0, -0.20187254, -27.83721, 0.19316077, 0, -0.6128814, -13.73182, 0, 0.856, 0, 5.136, 0.6128814, 0, 0.19316077, -31.1541, 0.6418601, 0, -0.40733233, 15.366291, 0, 1.096, 0, 6.576, 0.40733233, 0, 0.6418601, -31.214603, 0.5202571, 0, 0.070409715, -14.3722925, 0, 0.672, 0, 4.032, -0.070409715, 0, 0.5202571, -34.1603, 0.43152928, 0, 0.47614834, 15.528174, 0, 0.912, 0, 5.472, -0.47614834, 0, 0.43152928, -33.610157, 0.027573664, 0, 0.75969976, -16.477266, 0, 1.04, 0, 6.24, -0.75969976, 0, 0.027573664, -35.619648, -0.32342747, 0, 0.41354522, -10.654822, 0, 0.728, 0, 4.368, -0.41354522, 0, -0.32342747, -34.58676, -0.6288719, 0, 0.13211705, -6.250181, 0, 0.856, 0, 5.136, -0.13211705, 0, -0.6288719, -35.5274, -0.6696996, 0, -0.35973117, -2.1606424, 0, 1.096, 0, 6.576, 0.35973117, 0, -0.6696996, -35.34697, -0.19369575, 0, -0.48796204, 2.3583913, 0, 0.672, 0, 4.032, 0.48796204, 0, -0.19369575, -35.25505, 0.20343792, 0, -0.6095472, 6.7058306, 0, 0.912, 0, 5.472, 0.6095472, 0, 0.20343792, -34.575993, 0.6486179, 0, -0.3964831, 11.566871, 0, 1.04, 0, 6.24, 0.3964831, 0, 0.6486179, -35.11734, 0.51899976, 0, 0.079146914, -13.732459, 0, 0.728, 0, 4.368, -0.079146914, 0, 0.51899976, -39.519234, 0.4234609, 0, 0.48333803, -8.464926, 0, 0.856, 0, 5.136, -0.48333803, 0, 0.4234609, -38.303707, 0.014796829, 0, 0.760056, -3.9833, 0, 1.096, 0, 6.576, -0.760056, 0, 0.014796829, -39.933445, -0.33033472, 0, 0.40804893, -0.57522285, 0, 0.672, 0, 4.032, -0.40804893, 0, -0.33033472, -39.54709, -0.6310043, 0, 0.12152505, 2.887913, 0, 0.912, 0, 5.472, -0.12152505, 0, -0.6310043, -38.564014, -0.6635567, 0, -0.3709401, 8.013232, 0, 1.04, 0, 6.24, 0.3709401, 0, -0.6635567, -38.76369, -0.18546234, 0, -0.49115038, 12.2502775, 0, 0.728, 0, 4.368, 0.49115038, 0, -0.18546234, -39.334652)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0bdy2"]
+albedo_color = Color(0.49019608, 0.5254902, 0.56078434, 1)
+roughness = 0.9
+
+[sub_resource type="SphereMesh" id="SphereMesh_jppe7"]
+radius = 1.15
+height = 1.45
+radial_segments = 6
+rings = 3
+
+[sub_resource type="MultiMesh" id="MultiMesh_3lxtv"]
+transform_format = 1
+instance_count = 18
+mesh = SubResource("SphereMesh_jppe7")
+buffer = PackedFloat32Array(1.5525, 0, 0, -14.785375, 0, 0.8625, 0, 0.437, 0, 0, 1.15, -11, 1.9305, 0, 0, 15.220075, 0, 1.0725, 0, 0.5434, 0, 0, 1.43, -10.4, 2.3085, 0, 0, -17.5, 0, 1.2825, 0, 0.6498, 0, 0, 1.71, 1.5, 2.6865, 0, 0, 17, 0, 1.4925, 0, 0.7562, 0, 0, 1.99, 3.2, 1.5525, 0, 0, -14.785375, 0, 0.8625, 0, 0.437, 0, 0, 1.15, -20.5, 1.9305, 0, 0, 15.220075, 0, 1.0725, 0, 0.5434, 0, 0, 1.43, -21.8, 2.3085, 0, 0, -20.5, 0, 1.2825, 0, 0.6498, 0, 0, 1.71, -7, 2.6865, 0, 0, 20.2, 0, 1.4925, 0, 0.7562, 0, 0, 1.99, -5.5, 1.5525, 0, 0, -16, 0, 0.8625, 0, 0.437, 0, 0, 1.15, 8.5, 1.9305, 0, 0, 16.5, 0, 1.0725, 0, 0.5434, 0, 0, 1.43, 9, 2.3085, 0, 0, -22, 0, 1.2825, 0, 0.6498, 0, 0, 1.71, -16, 2.6865, 0, 0, 22.5, 0, 1.4925, 0, 0.7562, 0, 0, 1.99, -14, 1.5525, 0, 0, -14.785375, 0, 0.8625, 0, 0.437, 0, 0, 1.15, -24, 1.9305, 0, 0, 15.220075, 0, 1.0725, 0, 0.5434, 0, 0, 1.43, -25.5, 2.3085, 0, 0, -19, 0, 1.2825, 0, 0.6498, 0, 0, 1.71, 14, 2.6865, 0, 0, 19.5, 0, 1.4925, 0, 0.7562, 0, 0, 1.99, 13.5, 1.5525, 0, 0, -24, 0, 0.8625, 0, 0.437, 0, 0, 1.15, 2, 1.9305, 0, 0, 24, 0, 1.0725, 0, 0.5434, 0, 0, 1.43, -1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_blcq7"]
+albedo_color = Color(0.8901961, 0.92941177, 0.95686275, 1)
+roughness = 0.9
+
+[sub_resource type="SphereMesh" id="SphereMesh_mpoam"]
+radius = 0.55
+height = 0.35
+radial_segments = 6
+rings = 2
+
+[sub_resource type="MultiMesh" id="MultiMesh_uhwqu"]
+transform_format = 1
+instance_count = 18
+mesh = SubResource("SphereMesh_mpoam")
+buffer = PackedFloat32Array(1.035, 0, 0, -14.785375, 0, 0.805, 0, 0.9775, 0, 0, 1.035, -11, 1.287, 0, 0, 15.220075, 0, 1.001, 0, 1.2155, 0, 0, 1.287, -10.4, 1.539, 0, 0, -17.5, 0, 1.197, 0, 1.4535, 0, 0, 1.539, 1.5, 1.791, 0, 0, 17, 0, 1.393, 0, 1.6915, 0, 0, 1.791, 3.2, 1.035, 0, 0, -14.785375, 0, 0.805, 0, 0.9775, 0, 0, 1.035, -20.5, 1.287, 0, 0, 15.220075, 0, 1.001, 0, 1.2155, 0, 0, 1.287, -21.8, 1.539, 0, 0, -20.5, 0, 1.197, 0, 1.4535, 0, 0, 1.539, -7, 1.791, 0, 0, 20.2, 0, 1.393, 0, 1.6915, 0, 0, 1.791, -5.5, 1.035, 0, 0, -16, 0, 0.805, 0, 0.9775, 0, 0, 1.035, 8.5, 1.287, 0, 0, 16.5, 0, 1.001, 0, 1.2155, 0, 0, 1.287, 9, 1.539, 0, 0, -22, 0, 1.197, 0, 1.4535, 0, 0, 1.539, -16, 1.791, 0, 0, 22.5, 0, 1.393, 0, 1.6915, 0, 0, 1.791, -14, 1.035, 0, 0, -14.785375, 0, 0.805, 0, 0.9775, 0, 0, 1.035, -24, 1.287, 0, 0, 15.220075, 0, 1.001, 0, 1.2155, 0, 0, 1.287, -25.5, 1.539, 0, 0, -19, 0, 1.197, 0, 1.4535, 0, 0, 1.539, 14, 1.791, 0, 0, 19.5, 0, 1.393, 0, 1.6915, 0, 0, 1.791, 13.5, 1.035, 0, 0, -24, 0, 0.805, 0, 0.9775, 0, 0, 1.035, 2, 1.287, 0, 0, 24, 0, 1.001, 0, 1.2155, 0, 0, 1.287, -1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fqh02"]
+albedo_color = Color(0.61960787, 0.7058824, 0.7764706, 1)
+roughness = 0.95
+
+[sub_resource type="SphereMesh" id="SphereMesh_3myto"]
+material = SubResource("StandardMaterial3D_fqh02")
+radius = 13.5
+height = 12.0
+radial_segments = 8
+rings = 4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_210f5"]
+albedo_color = Color(0.61960787, 0.7058824, 0.7764706, 1)
+roughness = 0.95
+
+[sub_resource type="SphereMesh" id="SphereMesh_dysyi"]
+material = SubResource("StandardMaterial3D_210f5")
+radius = 15.3
+height = 14.4
+radial_segments = 8
+rings = 4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8eaj3"]
+albedo_color = Color(0.61960787, 0.7058824, 0.7764706, 1)
+roughness = 0.95
+
+[sub_resource type="SphereMesh" id="SphereMesh_lxrvm"]
+material = SubResource("StandardMaterial3D_8eaj3")
+radius = 17.1
+height = 12.0
+radial_segments = 8
+rings = 4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_isevc"]
+albedo_color = Color(0.61960787, 0.7058824, 0.7764706, 1)
+roughness = 0.95
+
+[sub_resource type="SphereMesh" id="SphereMesh_br3j2"]
+material = SubResource("StandardMaterial3D_isevc")
+radius = 13.5
+height = 14.4
+radial_segments = 8
+rings = 4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8am62"]
+albedo_color = Color(0.61960787, 0.7058824, 0.7764706, 1)
+roughness = 0.95
+
+[sub_resource type="SphereMesh" id="SphereMesh_f6wdi"]
+material = SubResource("StandardMaterial3D_8am62")
+radius = 15.3
+height = 12.0
+radial_segments = 8
+rings = 4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ktd2c"]
+albedo_color = Color(0.61960787, 0.7058824, 0.7764706, 1)
+roughness = 0.95
+
+[sub_resource type="SphereMesh" id="SphereMesh_7ds85"]
+material = SubResource("StandardMaterial3D_ktd2c")
+radius = 17.1
+height = 14.4
+radial_segments = 8
+rings = 4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_afhs4"]
+albedo_color = Color(0.61960787, 0.7058824, 0.7764706, 1)
+roughness = 0.95
+
+[sub_resource type="SphereMesh" id="SphereMesh_sm1xq"]
+material = SubResource("StandardMaterial3D_afhs4")
+radius = 13.5
+height = 12.0
+radial_segments = 8
+rings = 4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_07rpa"]
+albedo_color = Color(0.61960787, 0.7058824, 0.7764706, 1)
+roughness = 0.95
+
+[sub_resource type="SphereMesh" id="SphereMesh_any81"]
+material = SubResource("StandardMaterial3D_07rpa")
+radius = 15.3
+height = 14.4
+radial_segments = 8
+rings = 4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lrmhe"]
+albedo_color = Color(0.61960787, 0.7058824, 0.7764706, 1)
+roughness = 0.95
+
+[sub_resource type="SphereMesh" id="SphereMesh_560xf"]
+material = SubResource("StandardMaterial3D_lrmhe")
+radius = 17.1
+height = 12.0
+radial_segments = 8
+rings = 4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_55ysd"]
+albedo_color = Color(0.61960787, 0.7058824, 0.7764706, 1)
+roughness = 0.95
+
+[sub_resource type="SphereMesh" id="SphereMesh_iu153"]
+material = SubResource("StandardMaterial3D_55ysd")
+radius = 13.5
+height = 14.4
+radial_segments = 8
+rings = 4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ha2sn"]
+albedo_color = Color(0.61960787, 0.7058824, 0.7764706, 1)
+roughness = 0.95
+
+[sub_resource type="SphereMesh" id="SphereMesh_lqu4k"]
+material = SubResource("StandardMaterial3D_ha2sn")
+radius = 15.3
+height = 12.0
+radial_segments = 8
+rings = 4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3etyj"]
+albedo_color = Color(0.61960787, 0.7058824, 0.7764706, 1)
+roughness = 0.95
+
+[sub_resource type="SphereMesh" id="SphereMesh_tx27h"]
+material = SubResource("StandardMaterial3D_3etyj")
+radius = 17.1
+height = 14.4
+radial_segments = 8
+rings = 4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5wtio"]
+albedo_color = Color(0.61960787, 0.7058824, 0.7764706, 1)
+roughness = 0.95
+
+[sub_resource type="SphereMesh" id="SphereMesh_da4gd"]
+material = SubResource("StandardMaterial3D_5wtio")
+radius = 13.5
+height = 12.0
+radial_segments = 8
+rings = 4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_161pj"]
+albedo_color = Color(0.61960787, 0.7058824, 0.7764706, 1)
+roughness = 0.95
+
+[sub_resource type="SphereMesh" id="SphereMesh_qb0w6"]
+material = SubResource("StandardMaterial3D_161pj")
+radius = 15.3
+height = 14.4
+radial_segments = 8
+rings = 4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8jvms"]
+albedo_color = Color(0.61960787, 0.7058824, 0.7764706, 1)
+roughness = 0.95
+
+[sub_resource type="SphereMesh" id="SphereMesh_0n0fd"]
+material = SubResource("StandardMaterial3D_8jvms")
+radius = 17.1
+height = 12.0
+radial_segments = 8
+rings = 4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dqs37"]
+albedo_color = Color(0.61960787, 0.7058824, 0.7764706, 1)
+roughness = 0.95
+
+[sub_resource type="SphereMesh" id="SphereMesh_ufjt2"]
+material = SubResource("StandardMaterial3D_dqs37")
+radius = 13.5
+height = 14.4
+radial_segments = 8
+rings = 4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bljxb"]
+albedo_color = Color(0.7607843, 0.8392157, 0.8980392, 1)
+roughness = 0.9
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_3lvpp"]
+top_radius = 1.0
+bottom_radius = 1.0
+height = 1.0
+radial_segments = 9
+rings = 1
+
+[sub_resource type="MultiMesh" id="MultiMesh_x1tj8"]
+transform_format = 1
+instance_count = 47
+mesh = SubResource("CylinderMesh_3lvpp")
+buffer = PackedFloat32Array(1.6618688, 0, -0.10286483, -4.036334, 0, 0.01, 0, 0.012, 0.23144588, 0, 0.7386083, 10.130348, 2.6589274, 0, -0.41937935, -13.161648, 0, 0.01, 0, 0.012, 0.9436036, 0, 1.1817455, 0.30997086, 2.1817417, 0, -0.23058416, 16.167751, 0, 0.01, 0, 0.012, 0.5188144, 0, 0.96966296, 7.5729637, 1.2697893, 0, -0.18286587, -1.2985802, 0, 0.01, 0, 0.012, 0.4114482, 0, 0.5643508, -21.957737, 2.9002032, 0, 0.14482847, -10.476454, 0, 0.01, 0, 0.012, -0.32586402, 0, 1.2889793, -16.892744, 3.0299985, 0, 0.26220772, 0.3635311, 0, 0.01, 0, 0.012, -0.5899674, 0, 1.346666, 14.117813, 1.2844427, 0, 0.12163134, 8.001938, 0, 0.01, 0, 0.012, -0.27367052, 0, 0.5708634, -15.399642, 2.6983025, 0, -0.5001916, 12.073568, 0, 0.01, 0, 0.012, 1.1254312, 0, 1.1992456, -15.895972, 3.2990346, 0, 0.5726819, 16.565037, 0, 0.01, 0, 0.012, -1.2885343, 0, 1.4662375, -26.426748, 3.1516228, 0, 0.2500264, -0.5737572, 0, 0.01, 0, 0.012, -0.5625594, 0, 1.4007212, -24.81017, 1.4751841, 0, 0.104474254, 12.243879, 0, 0.01, 0, 0.012, -0.23506707, 0, 0.6556374, 1.1078396, 1.4749311, 0, -0.2663927, 0.2904358, 0, 0.01, 0, 0.012, 0.59938365, 0, 0.6555249, -12.364519, 1.3336394, 0, 0.19328186, -2.7593203, 0, 0.01, 0, 0.012, -0.43488422, 0, 0.5927286, 14.048225, 3.088607, 0, 0.49046716, 8.131634, 0, 0.01, 0, 0.012, -1.1035511, 0, 1.3727143, -12.483734, 1.2015526, 0, -0.19730982, 0.42119026, 0, 0.01, 0, 0.012, 0.44394714, 0, 0.53402334, 13.557117, 2.0743165, 0, 0.11080495, -15.589091, 0, 0.01, 0, 0.012, -0.24931113, 0, 0.92191845, -8.474434, 1.2900095, 0, -0.074185185, 7.8525295, 0, 0.01, 0, 0.012, 0.16691668, 0, 0.5733375, 11.845524, 2.9165173, 0, -0.28838795, -15.981455, 0, 0.01, 0, 0.012, 0.6488729, 0, 1.29623, 12.762707, 2.8577008, 0, 0.24118659, -11.788168, 0, 0.01, 0, 0.012, -0.54266983, 0, 1.2700893, 11.452858, 1.8525224, 0, -0.07666089, 8.884691, 0, 0.01, 0, 0.012, 0.172487, 0, 0.8233433, -27.58101, 2.4337873, 0, -0.19827434, 14.072987, 0, 0.01, 0, 0.012, 0.44611725, 0, 1.0816833, 15.9156, 2.4622562, 0, 0.41058642, -16.43768, 0, 0.01, 0, 0.012, -0.9238194, 0, 1.0943362, -0.15138626, 3.3980434, 0, -0.51113725, -10.620681, 0, 0.01, 0, 0.012, 1.1500587, 0, 1.5102414, -15.408684, 1.342585, 0, 0.22100346, 8.641941, 0, 0.01, 0, 0.012, -0.4972578, 0, 0.5967044, -22.262527, 2.453465, 0, -0.21428107, -12.6064005, 0, 0.01, 0, 0.012, 0.48213243, 0, 1.0904288, 9.76841, 2.550959, 0, 0.26249078, -3.4064493, 0, 0.01, 0, 0.012, -0.5906042, 0, 1.1337597, -20.622627, 3.2632232, 0, 0.48396468, -8.806299, 0, 0.01, 0, 0.012, -1.0889205, 0, 1.4503214, -25.291822, 2.505361, 0, -0.2652188, 0.28360748, 0, 0.01, 0, 0.012, 0.5967423, 0, 1.1134938, -23.919724, 2.2757132, 0, 0.18510021, 11.475597, 0, 0.01, 0, 0.012, -0.41647547, 0, 1.0114281, -25.13317, 2.0363994, 0, 0.25631818, -4.32792, 0, 0.01, 0, 0.012, -0.57671595, 0, 0.90506643, -12.345467, 2.8819857, 0, 0.38361466, -4.576928, 0, 0.01, 0, 0.012, -0.86313295, 0, 1.2808825, 14.643684, 2.2441566, 0, -0.15828106, 9.544014, 0, 0.01, 0, 0.012, 0.35613236, 0, 0.9974029, -1.1821022, 2.256156, 0, -0.36595234, 13.602324, 0, 0.01, 0, 0.012, 0.8233928, 0, 1.002736, 2.611969, 1.6750736, 0, -0.11228873, 16.20008, 0, 0.01, 0, 0.012, 0.25264964, 0, 0.74447715, -27.608124, 1.3999407, 0, 0.15327467, 12.736849, 0, 0.01, 0, 0.012, -0.34486803, 0, 0.62219584, -9.875393, 1.5388774, 0, -0.05743094, -10.499879, 0, 0.01, 0, 0.012, 0.1292196, 0, 0.68394554, 15.869434, 2.287492, 0, 0.0042328443, 11.653858, 0, 0.01, 0, 0.012, -0.0095239, 0, 1.0166631, -10.565626, 2.0746975, 0, -0.32809827, -11.640052, 0, 0.01, 0, 0.012, 0.73822105, 0, 0.9220878, -3.3037834, 1.8094085, 0, 0.23512298, 15.313324, 0, 0.01, 0, 0.012, -0.5290267, 0, 0.80418164, -2.9624996, 2.4971693, 0, -0.21169718, -7.652025, 0, 0.01, 0, 0.012, 0.47631866, 0, 1.109853, -23.157932, 1.3898666, 0, 0.07915348, 15.2992935, 0, 0.01, 0, 0.012, -0.17809533, 0, 0.61771846, 1.5225372, 3.0603888, 0, 0.17353533, 11.274258, 0, 0.01, 0, 0.012, -0.39045447, 0, 1.3601729, 15.554691, 2.635106, 0, -0.3001531, 0.21719742, 0, 0.01, 0, 0.012, 0.67534447, 0, 1.1711583, -18.288263, 2.3666234, 0, -0.35310313, -16.056593, 0, 0.01, 0, 0.012, 0.794482, 0, 1.0518327, 6.148861, 3.5352938, 0, 0.2630969, 5.22851, 0, 0.01, 0, 0.012, -0.59196806, 0, 1.5712416, -26.016172, 2.1882396, 0, -8.99672e-05, -12.050493, 0, 0.01, 0, 0.012, 0.00020242618, 0, 0.972551, 11.859524, 2.5463939, 0, -0.4542699, 11.488115, 0, 0.01, 0, 0.012, 1.0221074, 0, 1.1317306, -27.84637)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6k82l"]
+albedo_color = Color(0.6862745, 0.7764706, 0.8509804, 1)
+roughness = 0.9
+
+[sub_resource type="MultiMesh" id="MultiMesh_s00ya"]
+transform_format = 1
+instance_count = 46
+mesh = SubResource("CylinderMesh_3lvpp")
+buffer = PackedFloat32Array(2.9137402, 0, -0.3479282, 11.719133, 0, 0.01, 0, 0.006, 0.78283846, 0, 1.2949955, 5.3315926, 3.1052377, 0, -0.26224938, 11.606718, 0, 0.01, 0, 0.006, 0.5900611, 0, 1.3801056, 6.943287, 1.6342787, 0, -0.056321114, 12.867626, 0, 0.01, 0, 0.006, 0.1267225, 0, 0.72634614, 1.6319218, 3.28986, 0, -0.37270343, -10.659328, 0, 0.01, 0, 0.006, 0.83858275, 0, 1.46216, 7.2553215, 1.2614527, 0, -0.15773731, 10.497889, 0, 0.01, 0, 0.006, 0.35490897, 0, 0.56064564, 13.065758, 2.685183, 0, 0.2202247, -4.6188555, 0, 0.01, 0, 0.006, -0.49550557, 0, 1.1934147, -23.787622, 3.0827236, 0, 0.5791417, -14.5388565, 0, 0.01, 0, 0.006, -1.3030688, 0, 1.3700993, -17.468836, 3.3836007, 0, -0.3525197, 5.7571373, 0, 0.01, 0, 0.006, 0.79316926, 0, 1.5038226, -22.567768, 1.2703059, 0, -0.1592832, -16.805635, 0, 0.01, 0, 0.006, 0.35838723, 0, 0.5645804, 8.933159, 1.3422526, 0, -0.14365713, -0.1128006, 0, 0.01, 0, 0.006, 0.32322854, 0, 0.5965568, -27.44726, 3.2992034, 0, 0.1332266, 0.6460495, 0, 0.01, 0, 0.006, -0.29975984, 0, 1.4663126, -14.211611, 3.371871, 0, -0.4272087, 12.737894, 0, 0.01, 0, 0.006, 0.9612196, 0, 1.4986093, -0.85549545, 3.0351682, 0, 0.16455688, 15.396339, 0, 0.01, 0, 0.006, -0.37025297, 0, 1.3489637, -3.2851048, 1.8937705, 0, 0.26569617, -17.11529, 0, 0.01, 0, 0.006, -0.5978164, 0, 0.84167576, 15.993927, 1.5085284, 0, 0.07714483, 14.664059, 0, 0.01, 0, 0.006, -0.17357588, 0, 0.670457, -21.146202, 1.8127728, 0, -0.33699322, -17.324162, 0, 0.01, 0, 0.006, 0.75823474, 0, 0.80567676, -18.820663, 2.657769, 0, -0.27288932, -13.105381, 0, 0.01, 0, 0.006, 0.6140009, 0, 1.1812307, 1.8997669, 3.3084867, 0, 0.33425274, -7.853958, 0, 0.01, 0, 0.006, -0.75206864, 0, 1.4704386, 12.276707, 2.0417569, 0, 0.264444, -14.124855, 0, 0.01, 0, 0.006, -0.59499896, 0, 0.9074475, -10.104479, 2.5312502, 0, -0.43704182, 5.4117107, 0, 0.01, 0, 0.006, 0.983344, 0, 1.1250002, -26.362213, 3.3631105, 0, -0.16668731, 9.506668, 0, 0.01, 0, 0.006, 0.37504646, 0, 1.4947158, -10.444351, 2.57183, 0, 0.11127455, 12.319044, 0, 0.01, 0, 0.006, -0.25036773, 0, 1.1430357, -20.734539, 2.730177, 0, 0.46682757, 0.80286026, 0, 0.01, 0, 0.006, -1.0503621, 0, 1.2134119, -16.28552, 1.3232877, 0, -0.22069338, 0.52363014, 0, 0.01, 0, 0.006, 0.49656013, 0, 0.58812785, -22.921608, 1.7636864, 0, 0.0035077508, 0.8003483, 0, 0.01, 0, 0.006, -0.00789244, 0, 0.78386056, -17.992588, 2.5129213, 0, 0.001085885, -4.3343353, 0, 0.01, 0, 0.006, -0.0024432412, 0, 1.116854, -11.111498, 1.8617665, 0, -0.021002386, 6.3198147, 0, 0.01, 0, 0.006, 0.04725537, 0, 0.82745177, -10.444445, 2.1893735, 0, -0.40584716, 11.016335, 0, 0.01, 0, 0.006, 0.9131562, 0, 0.9730548, -12.646458, 2.4670763, 0, 0.18220124, 12.405691, 0, 0.01, 0, 0.006, -0.40995282, 0, 1.0964783, 8.615807, 2.9662588, 0, 0.041781478, 2.470293, 0, 0.01, 0, 0.006, -0.09400833, 0, 1.3183372, -21.404226, 3.1233268, 0, 0.0043237526, -8.727365, 0, 0.01, 0, 0.006, -0.009728444, 0, 1.3881452, -9.128611, 3.1347318, 0, -0.31075478, 6.9774227, 0, 0.01, 0, 0.006, 0.69919825, 0, 1.3932141, -17.87812, 1.9255157, 0, -0.34544992, -8.793556, 0, 0.01, 0, 0.006, 0.77726233, 0, 0.8557847, -22.147285, 1.2995597, 0, -0.1606922, -11.278354, 0, 0.01, 0, 0.006, 0.36155742, 0, 0.5775821, 9.913345, 3.1742272, 0, 0.10736386, -2.9047909, 0, 0.01, 0, 0.006, -0.24156868, 0, 1.4107677, -23.27813, 1.6055512, 0, -0.21951681, -3.1236715, 0, 0.01, 0, 0.006, 0.49391282, 0, 0.71357834, -24.512304, 2.7989953, 0, 0.48293796, 2.692791, 0, 0.01, 0, 0.006, -1.0866104, 0, 1.2439978, -11.851809, 2.4571385, 0, -0.27968386, -16.92816, 0, 0.01, 0, 0.006, 0.6292887, 0, 1.0920615, 5.0646553, 2.5976455, 0, -0.34289825, 14.586636, 0, 0.01, 0, 0.006, 0.7715211, 0, 1.1545091, 8.41787, 3.3554082, 0, -0.23898627, 1.6657505, 0, 0.01, 0, 0.006, 0.53771913, 0, 1.4912926, -12.003183, 3.0528793, 0, -0.10844008, 5.6702003, 0, 0.01, 0, 0.006, 0.24399018, 0, 1.3568351, -10.706095, 3.03548, 0, 0.19852927, -12.441248, 0, 0.01, 0, 0.006, -0.44669086, 0, 1.3491023, -8.380499, 3.1656961, 0, 0.56083006, -10.145354, 0, 0.01, 0, 0.006, -1.2618678, 0, 1.406976, -16.41725, 1.6450626, 0, -0.034072928, 4.1238136, 0, 0.01, 0, 0.006, 0.07666408, 0, 0.73113894, 15.777069, 3.5003355, 0, 0.27861664, 12.245495, 0, 0.01, 0, 0.006, -0.6268874, 0, 1.5557047, 2.896103, 1.9212135, 0, 0.14946383, 13.501217, 0, 0.01, 0, 0.006, -0.33629364, 0, 0.8538727, 7.566696)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4edil"]
+albedo_color = Color(0.7372549, 0.76862746, 0.8117647, 1)
+roughness = 0.9
+
+[sub_resource type="MultiMesh" id="MultiMesh_ye8wj"]
+transform_format = 1
+instance_count = 13
+mesh = SubResource("CylinderMesh_3lvpp")
+buffer = PackedFloat32Array(1, 0, 0, 0, 0, 0.01, 0, 0.02, 0, 0, 0.9, -5, 1, 0, 0, -0.07842482, 0, 0.01, 0, 0.02, 0, 0, 0.9, -5.35, 1, 0, 0, -0.15490824, 0, 0.01, 0, 0.02, 0, 0, 0.9, -5.7, 0.9875, 0, 0, -0.2275569, 0, 0.01, 0, 0.02, 0, 0, 0.9, -6.05, 0.9, 0, 0, -0.29457238, 0, 0.01, 0, 0.02, 0, 0, 0.9, -6.4, 0.8125, 0, 0, -0.35429573, 0, 0.01, 0, 0.02, 0, 0, 0.9, -6.75, 0.725, 0, 0, -0.40524846, 0, 0.01, 0, 0.02, 0, 0, 0.9, -7.1, 0.6375, 0, 0, -0.4461693, 0, 0.01, 0, 0.02, 0, 0, 0.9, -7.45, 0.55, 0, 0, -0.47604516, 0, 0.01, 0, 0.02, 0, 0, 0.9, -7.8, 0.4625, 0, 0, -0.49413654, 0, 0.01, 0, 0.02, 0, 0, 0.9, -8.15, 0.375, 0, 0, -0.4999956, 0, 0.01, 0, 0.02, 0, 0, 0.9, -8.5, 0.3, 0, 0, -0.49347723, 0, 0.01, 0, 0.02, 0, 0, 0.9, -8.85, 0.3, 0, 0, -0.4747428, 0, 0.01, 0, 0.02, 0, 0, 0.9, -9.2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nif2r"]
+albedo_color = Color(0.5411765, 0.5764706, 0.6117647, 1)
+roughness = 0.9
+
+[sub_resource type="SphereMesh" id="SphereMesh_r841w"]
+radius = 1.0
+radial_segments = 6
+rings = 2
+
+[sub_resource type="MultiMesh" id="MultiMesh_ltqj1"]
+transform_format = 1
+instance_count = 13
+mesh = SubResource("SphereMesh_r841w")
+buffer = PackedFloat32Array(0.09502766, 0, -0.10391987, -6.097618, 0, 0.15246464, 0, 0, 0.13509582, 0, 0.073098205, -23.02988, 0.15938024, 0, -0.13346037, -11.025961, 0, 0.21746993, 0, 0, 0.1734985, 0, 0.12260019, -7.592848, 0.2917384, 0, -0.11849475, -5.505936, 0, 0.3045323, 0, 0, 0.15404318, 0, 0.22441414, -9.496857, -0.31574327, 0, 0.03439099, 2.9476776, 0, 0.2943626, 0, 0, -0.04470829, 0, -0.24287942, -7.313177, -0.23175363, 0, -0.048290703, 11.261621, 0, 0.22163615, 0, 0, 0.062777914, 0, -0.17827202, 7.407898, 0.28847045, 0, 0.125247, 9.254414, 0, 0.3057683, 0, 0, -0.16282111, 0, 0.22190034, -6.416641, -0.26497078, 0, -0.12823868, -11.108596, 0, 0.28897148, 0, 0, 0.16671029, 0, -0.20382369, -14.99963, 0.15353231, 0, 0.08713792, -8.262377, 0, 0.17612243, 0, 0, -0.113279305, 0, 0.11810178, 1.3626575, 0.11478269, 0, 0.11385477, 6.058918, 0, 0.172895, 0, 0, -0.14801121, 0, 0.08829437, -19.991795, -0.100610875, 0, 0.09412846, 8.017424, 0, 0.1462319, 0, 0, -0.12236699, 0, -0.07739298, -8.038654, 0.26408848, 0, 0.12196713, -8.248016, 0, 0.28433636, 0, 0, -0.15855728, 0, 0.20314497, 11.05542, -0.13737398, 0, 0.11637736, -6.9774847, 0, 0.18863422, 0, 0, -0.15129057, 0, -0.10567229, 10.963886, 0.19262615, 0, 0.051407307, 1.8696699, 0, 0.18820588, 0, 0, -0.0668295, 0, 0.14817396, -8.1539345)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hmkid"]
+albedo_color = Color(0.49803922, 0.6039216, 0.5254902, 1)
+roughness = 0.9
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_g0f8r"]
+top_radius = 0.0
+bottom_radius = 1.0
+height = 1.0
+radial_segments = 4
+rings = 1
+
+[sub_resource type="MultiMesh" id="MultiMesh_t0576"]
+transform_format = 1
+instance_count = 63
+mesh = SubResource("CylinderMesh_g0f8r")
+buffer = PackedFloat32Array(0.055263657, -0.116825506, 0, -10.20304, 0.023365099, 0.2763183, 0, 0.12, 0, 0, 0.06, -17.52724, 0.06, 0, 0, -10.07304, 0, 0.4, 0, 0.12, 0, 0, 0.06, -17.493395, 0.055263657, 0.116825506, 0, -9.94304, -0.023365099, 0.2763183, 0, 0.12, 0, 0, 0.06, -17.589212, 0.055263657, -0.116825506, 0, -0.5989522, 0.023365099, 0.2763183, 0, 0.12, 0, 0, 0.06, -20.51634, 0.06, 0, 0, -0.46895218, 0, 0.4, 0, 0.12, 0, 0, 0.06, -20.504198, 0.055263657, 0.116825506, 0, -0.33895218, -0.023365099, 0.2763183, 0, 0.12, 0, 0, 0.06, -20.509054, 0.055263657, -0.116825506, 0, -7.003588, 0.023365099, 0.2763183, 0, 0.12, 0, 0, 0.06, -4.465998, 0.06, 0, 0, -6.873588, 0, 0.4, 0, 0.12, 0, 0, 0.06, -4.5771484, 0.055263657, 0.116825506, 0, -6.743588, -0.023365099, 0.2763183, 0, 0.12, 0, 0, 0.06, -4.5077157, 0.055263657, -0.116825506, 0, 8.788205, 0.023365099, 0.2763183, 0, 0.12, 0, 0, 0.06, -13.353623, 0.06, 0, 0, 8.918205, 0, 0.4, 0, 0.12, 0, 0, 0.06, -13.359166, 0.055263657, 0.116825506, 0, 9.048205, -0.023365099, 0.2763183, 0, 0.12, 0, 0, 0.06, -13.258736, 0.055263657, -0.116825506, 0, -2.2774897, 0.023365099, 0.2763183, 0, 0.12, 0, 0, 0.06, -21.513205, 0.06, 0, 0, -2.1474895, 0, 0.4, 0, 0.12, 0, 0, 0.06, -21.596334, 0.055263657, 0.116825506, 0, -2.0174894, -0.023365099, 0.2763183, 0, 0.12, 0, 0, 0.06, -21.59714, 0.055263657, -0.116825506, 0, -6.9723735, 0.023365099, 0.2763183, 0, 0.12, 0, 0, 0.06, -2.5965848, 0.06, 0, 0, -6.8423734, 0, 0.4, 0, 0.12, 0, 0, 0.06, -2.7344444, 0.055263657, 0.116825506, 0, -6.7123733, -0.023365099, 0.2763183, 0, 0.12, 0, 0, 0.06, -2.6043375, 0.055263657, -0.116825506, 0, 8.204766, 0.023365099, 0.2763183, 0, 0.12, 0, 0, 0.06, 4.3050075, 0.06, 0, 0, 8.334766, 0, 0.4, 0, 0.12, 0, 0, 0.06, 4.355921, 0.055263657, 0.116825506, 0, 8.4647665, -0.023365099, 0.2763183, 0, 0.12, 0, 0, 0.06, 4.4347224, 0.055263657, -0.116825506, 0, 9.157176, 0.023365099, 0.2763183, 0, 0.12, 0, 0, 0.06, 7.868961, 0.06, 0, 0, 9.287176, 0, 0.4, 0, 0.12, 0, 0, 0.06, 7.822913, 0.055263657, 0.116825506, 0, 9.417176, -0.023365099, 0.2763183, 0, 0.12, 0, 0, 0.06, 7.8997684, 0.055263657, -0.116825506, 0, 4.238446, 0.023365099, 0.2763183, 0, 0.12, 0, 0, 0.06, -16.765429, 0.06, 0, 0, 4.3684464, 0, 0.4, 0, 0.12, 0, 0, 0.06, -16.727709, 0.055263657, 0.116825506, 0, 4.4984465, -0.023365099, 0.2763183, 0, 0.12, 0, 0, 0.06, -16.73462, 0.055263657, -0.116825506, 0, 9.401103, 0.023365099, 0.2763183, 0, 0.12, 0, 0, 0.06, -3.7248757, 0.06, 0, 0, 9.531103, 0, 0.4, 0, 0.12, 0, 0, 0.06, -3.756271, 0.055263657, 0.116825506, 0, 9.661103, -0.023365099, 0.2763183, 0, 0.12, 0, 0, 0.06, -3.7167015, 0.055263657, -0.116825506, 0, -5.939468, 0.023365099, 0.2763183, 0, 0.12, 0, 0, 0.06, 11.858484, 0.06, 0, 0, -5.809468, 0, 0.4, 0, 0.12, 0, 0, 0.06, 11.852753, 0.055263657, 0.116825506, 0, -5.6794677, -0.023365099, 0.2763183, 0, 0.12, 0, 0, 0.06, 11.7698765, 0.055263657, -0.116825506, 0, 12.549802, 0.023365099, 0.2763183, 0, 0.12, 0, 0, 0.06, -24.986729, 0.06, 0, 0, 12.679802, 0, 0.4, 0, 0.12, 0, 0, 0.06, -24.857548, 0.055263657, 0.116825506, 0, 12.809802, -0.023365099, 0.2763183, 0, 0.12, 0, 0, 0.06, -24.99145, 0.055263657, -0.116825506, 0, -9.454923, 0.023365099, 0.2763183, 0, 0.12, 0, 0, 0.06, 1.2208332, 0.06, 0, 0, -9.324923, 0, 0.4, 0, 0.12, 0, 0, 0.06, 1.2632384, 0.055263657, 0.116825506, 0, -9.194922, -0.023365099, 0.2763183, 0, 0.12, 0, 0, 0.06, 1.1512796, 0.055263657, -0.116825506, 0, -7.5055017, 0.023365099, 0.2763183, 0, 0.12, 0, 0, 0.06, -21.107363, 0.06, 0, 0, -7.3755016, 0, 0.4, 0, 0.12, 0, 0, 0.06, -21.036411, 0.055263657, 0.116825506, 0, -7.2455015, -0.023365099, 0.2763183, 0, 0.12, 0, 0, 0.06, -21.064234, 0.055263657, -0.116825506, 0, 7.3544855, 0.023365099, 0.2763183, 0, 0.12, 0, 0, 0.06, -11.254813, 0.06, 0, 0, 7.4844856, 0, 0.4, 0, 0.12, 0, 0, 0.06, -11.259111, 0.055263657, 0.116825506, 0, 7.6144857, -0.023365099, 0.2763183, 0, 0.12, 0, 0, 0.06, -11.3069, 0.055263657, -0.116825506, 0, -7.50858, 0.023365099, 0.2763183, 0, 0.12, 0, 0, 0.06, 7.5872245, 0.06, 0, 0, -7.37858, 0, 0.4, 0, 0.12, 0, 0, 0.06, 7.4735966, 0.055263657, 0.116825506, 0, -7.24858, -0.023365099, 0.2763183, 0, 0.12, 0, 0, 0.06, 7.5534997, 0.055263657, -0.116825506, 0, 11.8010645, 0.023365099, 0.2763183, 0, 0.12, 0, 0, 0.06, -14.372074, 0.06, 0, 0, 11.931065, 0, 0.4, 0, 0.12, 0, 0, 0.06, -14.398853, 0.055263657, 0.116825506, 0, 12.061065, -0.023365099, 0.2763183, 0, 0.12, 0, 0, 0.06, -14.279641, 0.055263657, -0.116825506, 0, 1.782013, 0.023365099, 0.2763183, 0, 0.12, 0, 0, 0.06, -8.257339, 0.06, 0, 0, 1.912013, 0, 0.4, 0, 0.12, 0, 0, 0.06, -8.166498, 0.055263657, 0.116825506, 0, 2.0420132, -0.023365099, 0.2763183, 0, 0.12, 0, 0, 0.06, -8.133544, 0.055263657, -0.116825506, 0, -12.432389, 0.023365099, 0.2763183, 0, 0.12, 0, 0, 0.06, 7.6311345, 0.06, 0, 0, -12.302389, 0, 0.4, 0, 0.12, 0, 0, 0.06, 7.7023525, 0.055263657, 0.116825506, 0, -12.172389, -0.023365099, 0.2763183, 0, 0.12, 0, 0, 0.06, 7.737593, 0.055263657, -0.116825506, 0, -11.695039, 0.023365099, 0.2763183, 0, 0.12, 0, 0, 0.06, 0.6048747, 0.06, 0, 0, -11.565039, 0, 0.4, 0, 0.12, 0, 0, 0.06, 0.5285668, 0.055263657, 0.116825506, 0, -11.435039, -0.023365099, 0.2763183, 0, 0.12, 0, 0, 0.06, 0.4890021, 0.055263657, -0.116825506, 0, -12.103616, 0.023365099, 0.2763183, 0, 0.12, 0, 0, 0.06, -17.524822, 0.06, 0, 0, -11.973616, 0, 0.4, 0, 0.12, 0, 0, 0.06, -17.566174, 0.055263657, 0.116825506, 0, -11.843616, -0.023365099, 0.2763183, 0, 0.12, 0, 0, 0.06, -17.492996)
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_x4qew"]
+sky_top_color = Color(0.6627451, 0.78431374, 0.8784314, 1)
+sky_horizon_color = Color(0.77254903, 0.84705883, 0.91764706, 1)
+ground_bottom_color = Color(0.7254902, 0.8117647, 0.8784314, 1)
+ground_horizon_color = Color(0.77254903, 0.84705883, 0.91764706, 1)
+
+[sub_resource type="Sky" id="Sky_w84py"]
+sky_material = SubResource("ProceduralSkyMaterial_x4qew")
+
+[sub_resource type="Environment" id="Environment_elvmg"]
 background_mode = 2
-sky = SubResource("Sky_main")
-ambient_light_source = 3
-reflected_light_source = 2
+sky = SubResource("Sky_w84py")
+ambient_light_source = 2
+ambient_light_color = Color(0.6627451, 0.78431374, 0.9411765, 1)
+ambient_light_energy = 0.4
+fog_enabled = true
+fog_light_color = Color(0.77254903, 0.84705883, 0.91764706, 1)
+fog_density = 0.006
+fog_aerial_perspective = 0.35
 
-[node name="Main" type="Node3D"]
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_v8ptf"]
+height = 1.0
+radius = 0.7
 
-[node name="Floor" type="StaticBody3D" parent="."]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_anp4f"]
+shading_mode = 0
+albedo_color = Color(0.9490196, 0.9019608, 0.78431374, 1)
+
+[sub_resource type="TorusMesh" id="TorusMesh_cwv0j"]
+material = SubResource("StandardMaterial3D_anp4f")
+inner_radius = 1.34
+outer_radius = 1.5
+rings = 32
+ring_segments = 4
+
+[node name="Main" type="Node3D" unique_id=1882231157]
+
+[node name="Floor" type="StaticBody3D" parent="." unique_id=829606630]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor"]
-shape = SubResource("BoxShape3D_floor")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=527959200]
+shape = SubResource("BoxShape3D_gqmmt")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor"]
-mesh = SubResource("BoxMesh_floor")
-surface_material_override/0 = SubResource("StandardMaterial3D_floor")
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor" unique_id=920538485]
+mesh = SubResource("BoxMesh_jscy8")
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
-transform = Transform3D(0.866025, 0.383022, -0.321394, 0, 0.642788, 0.766044, 0.5, -0.663414, 0.556670, 0, 20, 0)
+[node name="CampEarth" type="MeshInstance3D" parent="." unique_id=353423792]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0.5)
+mesh = SubResource("BoxMesh_y6deb")
+
+[node name="Fence" type="Node3D" parent="." unique_id=106690851]
+
+[node name="Post_0" type="StaticBody3D" parent="Fence" unique_id=214760036]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -5)
+
+[node name="Mesh" type="MeshInstance3D" parent="Fence/Post_0" unique_id=313694723]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
+mesh = SubResource("CylinderMesh_2wyq8")
+
+[node name="Snow" type="MeshInstance3D" parent="Fence/Post_0" unique_id=2010004285]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.37, 0)
+mesh = SubResource("SphereMesh_2f3dj")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence/Post_0" unique_id=583150822]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
+shape = SubResource("CylinderShape3D_yq6so")
+
+[node name="Post_1" type="StaticBody3D" parent="Fence" unique_id=737803813]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 6)
+
+[node name="Mesh" type="MeshInstance3D" parent="Fence/Post_1" unique_id=2007702202]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
+mesh = SubResource("CylinderMesh_tel4y")
+
+[node name="Snow" type="MeshInstance3D" parent="Fence/Post_1" unique_id=742945263]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.37, 0)
+mesh = SubResource("SphereMesh_5q0nq")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence/Post_1" unique_id=1752507774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
+shape = SubResource("CylinderShape3D_dgi5k")
+
+[node name="Post_2" type="StaticBody3D" parent="Fence" unique_id=739243360]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0, -5)
+
+[node name="Mesh" type="MeshInstance3D" parent="Fence/Post_2" unique_id=1822171679]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
+mesh = SubResource("CylinderMesh_kmb1v")
+
+[node name="Snow" type="MeshInstance3D" parent="Fence/Post_2" unique_id=170337830]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.37, 0)
+mesh = SubResource("SphereMesh_pibwh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence/Post_2" unique_id=2049425224]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
+shape = SubResource("CylinderShape3D_c6pm6")
+
+[node name="Post_3" type="StaticBody3D" parent="Fence" unique_id=135909692]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0, 6)
+
+[node name="Mesh" type="MeshInstance3D" parent="Fence/Post_3" unique_id=1293847230]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
+mesh = SubResource("CylinderMesh_5poiv")
+
+[node name="Snow" type="MeshInstance3D" parent="Fence/Post_3" unique_id=1622722967]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.37, 0)
+mesh = SubResource("SphereMesh_chjal")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence/Post_3" unique_id=1792845070]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
+shape = SubResource("CylinderShape3D_cjqg0")
+
+[node name="Post_4" type="StaticBody3D" parent="Fence" unique_id=47330389]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -5)
+
+[node name="Mesh" type="MeshInstance3D" parent="Fence/Post_4" unique_id=1789935936]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
+mesh = SubResource("CylinderMesh_txyw0")
+
+[node name="Snow" type="MeshInstance3D" parent="Fence/Post_4" unique_id=1561798209]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.37, 0)
+mesh = SubResource("SphereMesh_nvyfr")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence/Post_4" unique_id=1311001362]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
+shape = SubResource("CylinderShape3D_ty1g6")
+
+[node name="Post_5" type="StaticBody3D" parent="Fence" unique_id=705609024]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, 6)
+
+[node name="Mesh" type="MeshInstance3D" parent="Fence/Post_5" unique_id=2053488970]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
+mesh = SubResource("CylinderMesh_bjg73")
+
+[node name="Snow" type="MeshInstance3D" parent="Fence/Post_5" unique_id=1100287490]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.37, 0)
+mesh = SubResource("SphereMesh_o7ddy")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence/Post_5" unique_id=579572982]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
+shape = SubResource("CylinderShape3D_0loja")
+
+[node name="Post_6" type="StaticBody3D" parent="Fence" unique_id=1008738552]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 6)
+
+[node name="Mesh" type="MeshInstance3D" parent="Fence/Post_6" unique_id=381151367]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
+mesh = SubResource("CylinderMesh_dnhof")
+
+[node name="Snow" type="MeshInstance3D" parent="Fence/Post_6" unique_id=1734325401]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.37, 0)
+mesh = SubResource("SphereMesh_augu2")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence/Post_6" unique_id=744829525]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
+shape = SubResource("CylinderShape3D_tm6hj")
+
+[node name="Post_7" type="StaticBody3D" parent="Fence" unique_id=1637031287]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 6)
+
+[node name="Mesh" type="MeshInstance3D" parent="Fence/Post_7" unique_id=258043829]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
+mesh = SubResource("CylinderMesh_t5ykj")
+
+[node name="Snow" type="MeshInstance3D" parent="Fence/Post_7" unique_id=1263693939]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.37, 0)
+mesh = SubResource("SphereMesh_ro3en")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence/Post_7" unique_id=794296151]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
+shape = SubResource("CylinderShape3D_od4ux")
+
+[node name="Post_8" type="StaticBody3D" parent="Fence" unique_id=793150077]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, 6)
+
+[node name="Mesh" type="MeshInstance3D" parent="Fence/Post_8" unique_id=665685909]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
+mesh = SubResource("CylinderMesh_1epgm")
+
+[node name="Snow" type="MeshInstance3D" parent="Fence/Post_8" unique_id=580195754]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.37, 0)
+mesh = SubResource("SphereMesh_r4e17")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence/Post_8" unique_id=1813586463]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
+shape = SubResource("CylinderShape3D_y57op")
+
+[node name="Post_9" type="StaticBody3D" parent="Fence" unique_id=1237804680]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -5)
+
+[node name="Mesh" type="MeshInstance3D" parent="Fence/Post_9" unique_id=970995162]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
+mesh = SubResource("CylinderMesh_a82wo")
+
+[node name="Snow" type="MeshInstance3D" parent="Fence/Post_9" unique_id=1681226198]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.37, 0)
+mesh = SubResource("SphereMesh_kjtvk")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence/Post_9" unique_id=477947538]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
+shape = SubResource("CylinderShape3D_xrs0c")
+
+[node name="Post_10" type="StaticBody3D" parent="Fence" unique_id=1511511009]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 6)
+
+[node name="Mesh" type="MeshInstance3D" parent="Fence/Post_10" unique_id=1865377586]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
+mesh = SubResource("CylinderMesh_j4bwh")
+
+[node name="Snow" type="MeshInstance3D" parent="Fence/Post_10" unique_id=1918833763]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.37, 0)
+mesh = SubResource("SphereMesh_ygd8o")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence/Post_10" unique_id=1722671099]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
+shape = SubResource("CylinderShape3D_2s0kr")
+
+[node name="Post_11" type="StaticBody3D" parent="Fence" unique_id=221409737]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0, -5)
+
+[node name="Mesh" type="MeshInstance3D" parent="Fence/Post_11" unique_id=1714631239]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
+mesh = SubResource("CylinderMesh_ndrjj")
+
+[node name="Snow" type="MeshInstance3D" parent="Fence/Post_11" unique_id=781707102]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.37, 0)
+mesh = SubResource("SphereMesh_11yus")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence/Post_11" unique_id=881266044]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
+shape = SubResource("CylinderShape3D_b6ruc")
+
+[node name="Post_12" type="StaticBody3D" parent="Fence" unique_id=281560965]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0, 6)
+
+[node name="Mesh" type="MeshInstance3D" parent="Fence/Post_12" unique_id=906073531]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
+mesh = SubResource("CylinderMesh_vtx2l")
+
+[node name="Snow" type="MeshInstance3D" parent="Fence/Post_12" unique_id=998293179]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.37, 0)
+mesh = SubResource("SphereMesh_fjhjs")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence/Post_12" unique_id=1460977163]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
+shape = SubResource("CylinderShape3D_bfu41")
+
+[node name="Post_13" type="StaticBody3D" parent="Fence" unique_id=148934499]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -5)
+
+[node name="Mesh" type="MeshInstance3D" parent="Fence/Post_13" unique_id=1823186752]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
+mesh = SubResource("CylinderMesh_v0wtd")
+
+[node name="Snow" type="MeshInstance3D" parent="Fence/Post_13" unique_id=714347050]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.37, 0)
+mesh = SubResource("SphereMesh_6nfnn")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence/Post_13" unique_id=1014055176]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
+shape = SubResource("CylinderShape3D_4ue30")
+
+[node name="Post_14" type="StaticBody3D" parent="Fence" unique_id=1205048638]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 6)
+
+[node name="Mesh" type="MeshInstance3D" parent="Fence/Post_14" unique_id=829390079]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
+mesh = SubResource("CylinderMesh_gr8w0")
+
+[node name="Snow" type="MeshInstance3D" parent="Fence/Post_14" unique_id=1570591331]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.37, 0)
+mesh = SubResource("SphereMesh_akjxb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence/Post_14" unique_id=1357734365]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
+shape = SubResource("CylinderShape3D_vrx01")
+
+[node name="Post_15" type="StaticBody3D" parent="Fence" unique_id=439718688]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -3.5)
+
+[node name="Mesh" type="MeshInstance3D" parent="Fence/Post_15" unique_id=168589521]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
+mesh = SubResource("CylinderMesh_tc087")
+
+[node name="Snow" type="MeshInstance3D" parent="Fence/Post_15" unique_id=1447247342]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.37, 0)
+mesh = SubResource("SphereMesh_0tljd")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence/Post_15" unique_id=1545650445]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
+shape = SubResource("CylinderShape3D_mgpkq")
+
+[node name="Post_16" type="StaticBody3D" parent="Fence" unique_id=664393746]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -3.5)
+
+[node name="Mesh" type="MeshInstance3D" parent="Fence/Post_16" unique_id=662545069]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
+mesh = SubResource("CylinderMesh_wvlrk")
+
+[node name="Snow" type="MeshInstance3D" parent="Fence/Post_16" unique_id=133758805]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.37, 0)
+mesh = SubResource("SphereMesh_raiwf")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence/Post_16" unique_id=1590017280]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
+shape = SubResource("CylinderShape3D_roort")
+
+[node name="Post_17" type="StaticBody3D" parent="Fence" unique_id=539596434]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -2)
+
+[node name="Mesh" type="MeshInstance3D" parent="Fence/Post_17" unique_id=200948425]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
+mesh = SubResource("CylinderMesh_07pt3")
+
+[node name="Snow" type="MeshInstance3D" parent="Fence/Post_17" unique_id=1284757565]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.37, 0)
+mesh = SubResource("SphereMesh_83607")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence/Post_17" unique_id=772784347]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
+shape = SubResource("CylinderShape3D_vny5k")
+
+[node name="Post_18" type="StaticBody3D" parent="Fence" unique_id=1825913423]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -2)
+
+[node name="Mesh" type="MeshInstance3D" parent="Fence/Post_18" unique_id=668293452]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
+mesh = SubResource("CylinderMesh_ga3rw")
+
+[node name="Snow" type="MeshInstance3D" parent="Fence/Post_18" unique_id=370082575]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.37, 0)
+mesh = SubResource("SphereMesh_eh25q")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence/Post_18" unique_id=1213092875]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
+shape = SubResource("CylinderShape3D_joh2r")
+
+[node name="Post_19" type="StaticBody3D" parent="Fence" unique_id=1826410209]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -0.5)
+
+[node name="Mesh" type="MeshInstance3D" parent="Fence/Post_19" unique_id=972752575]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
+mesh = SubResource("CylinderMesh_4ahvx")
+
+[node name="Snow" type="MeshInstance3D" parent="Fence/Post_19" unique_id=1299154743]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.37, 0)
+mesh = SubResource("SphereMesh_1hbcg")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence/Post_19" unique_id=1797783119]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
+shape = SubResource("CylinderShape3D_m4o51")
+
+[node name="Post_20" type="StaticBody3D" parent="Fence" unique_id=1422178615]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -0.5)
+
+[node name="Mesh" type="MeshInstance3D" parent="Fence/Post_20" unique_id=407143173]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
+mesh = SubResource("CylinderMesh_esrwe")
+
+[node name="Snow" type="MeshInstance3D" parent="Fence/Post_20" unique_id=276135587]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.37, 0)
+mesh = SubResource("SphereMesh_1v8b0")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence/Post_20" unique_id=846498558]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
+shape = SubResource("CylinderShape3D_683hg")
+
+[node name="Post_21" type="StaticBody3D" parent="Fence" unique_id=609421614]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 1)
+
+[node name="Mesh" type="MeshInstance3D" parent="Fence/Post_21" unique_id=596252815]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
+mesh = SubResource("CylinderMesh_hj4tt")
+
+[node name="Snow" type="MeshInstance3D" parent="Fence/Post_21" unique_id=1971936490]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.37, 0)
+mesh = SubResource("SphereMesh_pfcs8")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence/Post_21" unique_id=1962101850]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
+shape = SubResource("CylinderShape3D_50d7c")
+
+[node name="Post_22" type="StaticBody3D" parent="Fence" unique_id=2123607022]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 1)
+
+[node name="Mesh" type="MeshInstance3D" parent="Fence/Post_22" unique_id=655960405]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
+mesh = SubResource("CylinderMesh_la3dr")
+
+[node name="Snow" type="MeshInstance3D" parent="Fence/Post_22" unique_id=511774509]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.37, 0)
+mesh = SubResource("SphereMesh_wi1le")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence/Post_22" unique_id=432047439]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
+shape = SubResource("CylinderShape3D_o7pr5")
+
+[node name="Post_23" type="StaticBody3D" parent="Fence" unique_id=2129383662]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 2.5)
+
+[node name="Mesh" type="MeshInstance3D" parent="Fence/Post_23" unique_id=1123155624]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
+mesh = SubResource("CylinderMesh_vuqay")
+
+[node name="Snow" type="MeshInstance3D" parent="Fence/Post_23" unique_id=535306934]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.37, 0)
+mesh = SubResource("SphereMesh_wxrqn")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence/Post_23" unique_id=2021810619]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
+shape = SubResource("CylinderShape3D_n756u")
+
+[node name="Post_24" type="StaticBody3D" parent="Fence" unique_id=327019693]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 2.5)
+
+[node name="Mesh" type="MeshInstance3D" parent="Fence/Post_24" unique_id=1816223019]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
+mesh = SubResource("CylinderMesh_2cjf7")
+
+[node name="Snow" type="MeshInstance3D" parent="Fence/Post_24" unique_id=1048168012]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.37, 0)
+mesh = SubResource("SphereMesh_5gihh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence/Post_24" unique_id=1685158030]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
+shape = SubResource("CylinderShape3D_407df")
+
+[node name="Post_25" type="StaticBody3D" parent="Fence" unique_id=875795741]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 4)
+
+[node name="Mesh" type="MeshInstance3D" parent="Fence/Post_25" unique_id=1384145755]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
+mesh = SubResource("CylinderMesh_w6a6y")
+
+[node name="Snow" type="MeshInstance3D" parent="Fence/Post_25" unique_id=993707165]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.37, 0)
+mesh = SubResource("SphereMesh_pes4l")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence/Post_25" unique_id=645123350]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
+shape = SubResource("CylinderShape3D_s5e0g")
+
+[node name="Post_26" type="StaticBody3D" parent="Fence" unique_id=251905786]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 4)
+
+[node name="Mesh" type="MeshInstance3D" parent="Fence/Post_26" unique_id=306436526]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
+mesh = SubResource("CylinderMesh_2tiby")
+
+[node name="Snow" type="MeshInstance3D" parent="Fence/Post_26" unique_id=207488400]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.37, 0)
+mesh = SubResource("SphereMesh_qqwal")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence/Post_26" unique_id=384960403]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
+shape = SubResource("CylinderShape3D_qr8e4")
+
+[node name="Post_27" type="StaticBody3D" parent="Fence" unique_id=1207304585]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 5.5)
+
+[node name="Mesh" type="MeshInstance3D" parent="Fence/Post_27" unique_id=497210195]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
+mesh = SubResource("CylinderMesh_avynn")
+
+[node name="Snow" type="MeshInstance3D" parent="Fence/Post_27" unique_id=1258037320]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.37, 0)
+mesh = SubResource("SphereMesh_j5vj0")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence/Post_27" unique_id=1618126963]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
+shape = SubResource("CylinderShape3D_kec7f")
+
+[node name="Post_28" type="StaticBody3D" parent="Fence" unique_id=1205914524]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 5.5)
+
+[node name="Mesh" type="MeshInstance3D" parent="Fence/Post_28" unique_id=890764949]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
+mesh = SubResource("CylinderMesh_6a1ct")
+
+[node name="Snow" type="MeshInstance3D" parent="Fence/Post_28" unique_id=1399776693]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.37, 0)
+mesh = SubResource("SphereMesh_2xesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence/Post_28" unique_id=661226224]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
+shape = SubResource("CylinderShape3D_jexbj")
+
+[node name="RailSouth" type="MeshInstance3D" parent="Fence" unique_id=2034026579]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 6)
+mesh = SubResource("BoxMesh_lgnnt")
+
+[node name="RailWest" type="MeshInstance3D" parent="Fence" unique_id=293507513]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.7, 0.5)
+mesh = SubResource("BoxMesh_0gito")
+
+[node name="RailEast" type="MeshInstance3D" parent="Fence" unique_id=1962115540]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.7, 0.5)
+mesh = SubResource("BoxMesh_m4lup")
+
+[node name="RailNorthL" type="MeshInstance3D" parent="Fence" unique_id=514794887]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.7, -5)
+mesh = SubResource("BoxMesh_aiee3")
+
+[node name="RailNorthR" type="MeshInstance3D" parent="Fence" unique_id=2069653332]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.7, -5)
+mesh = SubResource("BoxMesh_kmcm6")
+
+[node name="BlockSouth" type="StaticBody3D" parent="Fence" unique_id=463669462]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 6)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence/BlockSouth" unique_id=1513722662]
+shape = SubResource("BoxShape3D_8jwmc")
+
+[node name="BlockWest" type="StaticBody3D" parent="Fence" unique_id=88698309]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.55, 0.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence/BlockWest" unique_id=486893019]
+shape = SubResource("BoxShape3D_ybi5g")
+
+[node name="BlockEast" type="StaticBody3D" parent="Fence" unique_id=1778604075]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.55, 0.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence/BlockEast" unique_id=1366953239]
+shape = SubResource("BoxShape3D_f4wrh")
+
+[node name="BlockNorthL" type="StaticBody3D" parent="Fence" unique_id=424445247]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.55, -5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence/BlockNorthL" unique_id=22498235]
+shape = SubResource("BoxShape3D_smy15")
+
+[node name="BlockNorthR" type="StaticBody3D" parent="Fence" unique_id=607688467]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.55, -5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Fence/BlockNorthR" unique_id=1020369823]
+shape = SubResource("BoxShape3D_d51im")
+
+[node name="Gate" type="Node3D" parent="." unique_id=1109472507]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -5)
+
+[node name="GateL" type="StaticBody3D" parent="Gate" unique_id=626036590]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Gate/GateL" unique_id=1916206929]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
+mesh = SubResource("CylinderMesh_404go")
+
+[node name="Snow" type="MeshInstance3D" parent="Gate/GateL" unique_id=718995549]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.37, 0)
+mesh = SubResource("SphereMesh_m2f0f")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Gate/GateL" unique_id=850165080]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
+shape = SubResource("CylinderShape3D_41mld")
+
+[node name="GateR" type="StaticBody3D" parent="Gate" unique_id=1680728063]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Gate/GateR" unique_id=1822463786]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
+mesh = SubResource("CylinderMesh_m5a64")
+
+[node name="Snow" type="MeshInstance3D" parent="Gate/GateR" unique_id=207048775]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.37, 0)
+mesh = SubResource("SphereMesh_sxhm0")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Gate/GateR" unique_id=680254595]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
+shape = SubResource("CylinderShape3D_cx1dt")
+
+[node name="Border" type="Node3D" parent="." unique_id=347528226]
+
+[node name="WallN" type="StaticBody3D" parent="Border" unique_id=1108662341]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -44)
+
+[node name="@CollisionShape3D@2" type="CollisionShape3D" parent="Border/WallN" unique_id=676336859]
+shape = SubResource("BoxShape3D_y5dkp")
+
+[node name="WallS" type="StaticBody3D" parent="Border" unique_id=183080980]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 44)
+
+[node name="@CollisionShape3D@3" type="CollisionShape3D" parent="Border/WallS" unique_id=1753861954]
+shape = SubResource("BoxShape3D_skhuf")
+
+[node name="WallW" type="StaticBody3D" parent="Border" unique_id=1108430541]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44, 2, 0)
+
+[node name="@CollisionShape3D@4" type="CollisionShape3D" parent="Border/WallW" unique_id=343732734]
+shape = SubResource("BoxShape3D_gq2if")
+
+[node name="WallE" type="StaticBody3D" parent="Border" unique_id=1528961904]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44, 2, 0)
+
+[node name="@CollisionShape3D@5" type="CollisionShape3D" parent="Border/WallE" unique_id=186221727]
+shape = SubResource("BoxShape3D_lwxg6")
+
+[node name="EdgeN" type="StaticBody3D" parent="Border" unique_id=1538630960]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -33.5)
+
+[node name="@CollisionShape3D@6" type="CollisionShape3D" parent="Border/EdgeN" unique_id=2093173412]
+shape = SubResource("BoxShape3D_2b86i")
+
+[node name="EdgeSW" type="StaticBody3D" parent="Border" unique_id=983245557]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.25, 2, -4.5)
+
+[node name="@CollisionShape3D@7" type="CollisionShape3D" parent="Border/EdgeSW" unique_id=714622784]
+shape = SubResource("BoxShape3D_hkub5")
+
+[node name="BankW" type="MeshInstance3D" parent="Border" unique_id=1391528801]
+transform = Transform3D(3.45, 0, 0, 0, 1.3, 0, 0, 0, 1.1, -9.25, 0, -4.1)
+mesh = SubResource("SphereMesh_hyoe7")
+
+[node name="EdgeSE" type="StaticBody3D" parent="Border" unique_id=1111207808]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.25, 2, -4.5)
+
+[node name="@CollisionShape3D@8" type="CollisionShape3D" parent="Border/EdgeSE" unique_id=277562711]
+shape = SubResource("BoxShape3D_b7yds")
+
+[node name="BankE" type="MeshInstance3D" parent="Border" unique_id=1660361088]
+transform = Transform3D(3.45, 0, 0, 0, 1.3, 0, 0, 0, 1.1, 9.25, 0, -4.1)
+mesh = SubResource("SphereMesh_jjh0s")
+
+[node name="EdgeW" type="StaticBody3D" parent="Border" unique_id=118428917]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 2, -19)
+
+[node name="@CollisionShape3D@9" type="CollisionShape3D" parent="Border/EdgeW" unique_id=243507972]
+shape = SubResource("BoxShape3D_34ffc")
+
+[node name="EdgeE" type="StaticBody3D" parent="Border" unique_id=802720461]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 2, -19)
+
+[node name="@CollisionShape3D@10" type="CollisionShape3D" parent="Border/EdgeE" unique_id=133415170]
+shape = SubResource("BoxShape3D_5eoch")
+
+[node name="PineTrunks" type="MultiMeshInstance3D" parent="Border" unique_id=1979234845]
+material_override = SubResource("StandardMaterial3D_dl2iq")
+multimesh = SubResource("MultiMesh_mm77e")
+
+[node name="Pines" type="MultiMeshInstance3D" parent="Border" unique_id=1966403968]
+material_override = SubResource("StandardMaterial3D_2yqmv")
+multimesh = SubResource("MultiMesh_888ul")
+
+[node name="PineCrowns" type="MultiMeshInstance3D" parent="Border" unique_id=1716412592]
+material_override = SubResource("StandardMaterial3D_46lrq")
+multimesh = SubResource("MultiMesh_v41q3")
+
+[node name="PineSnow" type="MultiMeshInstance3D" parent="Border" unique_id=1122411864]
+material_override = SubResource("StandardMaterial3D_tfpxa")
+multimesh = SubResource("MultiMesh_wfuae")
+
+[node name="Rocks" type="MultiMeshInstance3D" parent="Border" unique_id=2108515281]
+material_override = SubResource("StandardMaterial3D_0bdy2")
+multimesh = SubResource("MultiMesh_3lxtv")
+
+[node name="RockSnow" type="MultiMeshInstance3D" parent="Border" unique_id=1525929255]
+material_override = SubResource("StandardMaterial3D_blcq7")
+multimesh = SubResource("MultiMesh_uhwqu")
+
+[node name="Hills" type="Node3D" parent="Border" unique_id=1127134747]
+
+[node name="Hill_0" type="MeshInstance3D" parent="Border/Hills" unique_id=367209379]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52, -2.8, -4)
+mesh = SubResource("SphereMesh_3myto")
+
+[node name="Hill_1" type="MeshInstance3D" parent="Border/Hills" unique_id=715538145]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48.041737, -2.8, 15.899538)
+mesh = SubResource("SphereMesh_dysyi")
+
+[node name="Hill_2" type="MeshInstance3D" parent="Border/Hills" unique_id=1921839748]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.769554, -2.8, 32.769554)
+mesh = SubResource("SphereMesh_lxrvm")
+
+[node name="Hill_3" type="MeshInstance3D" parent="Border/Hills" unique_id=827807038]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.899538, -2.8, 44.041737)
+mesh = SubResource("SphereMesh_br3j2")
+
+[node name="Hill_4" type="MeshInstance3D" parent="Border/Hills" unique_id=757462194]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1840818e-15, -2.8, 48)
+mesh = SubResource("SphereMesh_f6wdi")
+
+[node name="Hill_5" type="MeshInstance3D" parent="Border/Hills" unique_id=1771895734]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.899538, -2.8, 44.041737)
+mesh = SubResource("SphereMesh_7ds85")
+
+[node name="Hill_6" type="MeshInstance3D" parent="Border/Hills" unique_id=427925510]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.769554, -2.8, 32.769554)
+mesh = SubResource("SphereMesh_sm1xq")
+
+[node name="Hill_7" type="MeshInstance3D" parent="Border/Hills" unique_id=28490045]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -48.041737, -2.8, 15.899538)
+mesh = SubResource("SphereMesh_any81")
+
+[node name="Hill_8" type="MeshInstance3D" parent="Border/Hills" unique_id=1119968357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -52, -2.8, -4)
+mesh = SubResource("SphereMesh_560xf")
+
+[node name="Hill_9" type="MeshInstance3D" parent="Border/Hills" unique_id=1084719271]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -48.041737, -2.8, -23.899538)
+mesh = SubResource("SphereMesh_iu153")
+
+[node name="Hill_10" type="MeshInstance3D" parent="Border/Hills" unique_id=510667852]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.769554, -2.8, -40.769554)
+mesh = SubResource("SphereMesh_lqu4k")
+
+[node name="Hill_11" type="MeshInstance3D" parent="Border/Hills" unique_id=1446963212]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.899538, -2.8, -52.041737)
+mesh = SubResource("SphereMesh_tx27h")
+
+[node name="Hill_12" type="MeshInstance3D" parent="Border/Hills" unique_id=798261962]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.552245e-15, -2.8, -56)
+mesh = SubResource("SphereMesh_da4gd")
+
+[node name="Hill_13" type="MeshInstance3D" parent="Border/Hills" unique_id=1151096955]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.899538, -2.8, -52.041737)
+mesh = SubResource("SphereMesh_qb0w6")
+
+[node name="Hill_14" type="MeshInstance3D" parent="Border/Hills" unique_id=761264300]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.769554, -2.8, -40.769554)
+mesh = SubResource("SphereMesh_0n0fd")
+
+[node name="Hill_15" type="MeshInstance3D" parent="Border/Hills" unique_id=343207034]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48.041737, -2.8, -23.899538)
+mesh = SubResource("SphereMesh_ufjt2")
+
+[node name="SnowDrifts" type="MultiMeshInstance3D" parent="Border" unique_id=1541475085]
+material_override = SubResource("StandardMaterial3D_bljxb")
+cast_shadow = 0
+multimesh = SubResource("MultiMesh_x1tj8")
+
+[node name="SnowPatches" type="MultiMeshInstance3D" parent="Border" unique_id=882922253]
+material_override = SubResource("StandardMaterial3D_6k82l")
+cast_shadow = 0
+multimesh = SubResource("MultiMesh_s00ya")
+
+[node name="Path" type="MultiMeshInstance3D" parent="Border" unique_id=1964787944]
+material_override = SubResource("StandardMaterial3D_4edil")
+cast_shadow = 0
+multimesh = SubResource("MultiMesh_ye8wj")
+
+[node name="Pebbles" type="MultiMeshInstance3D" parent="Border" unique_id=1293181264]
+material_override = SubResource("StandardMaterial3D_nif2r")
+cast_shadow = 0
+multimesh = SubResource("MultiMesh_ltqj1")
+
+[node name="Tufts" type="MultiMeshInstance3D" parent="Border" unique_id=2116036434]
+material_override = SubResource("StandardMaterial3D_hmkid")
+cast_shadow = 0
+multimesh = SubResource("MultiMesh_t0576")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=22551867]
+transform = Transform3D(0.81915206, 0.43938506, -0.36868784, 0, 0.64278764, 0.76604444, 0.57357645, -0.62750685, 0.5265408, 0, 0, 0)
+light_color = Color(1, 0.94509804, 0.8627451, 1)
+light_energy = 0.7
 shadow_enabled = true
+directional_shadow_max_distance = 35.0
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
-environment = SubResource("Environment_main")
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=68565802]
+environment = SubResource("Environment_elvmg")
 
-[node name="Player" parent="." instance=ExtResource("1_player")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+[node name="Player" type="CharacterBody3D" parent="." unique_id=1618830241 instance=ExtResource("1_choun")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, -4.4)
+script = ExtResource("2_ya4ey")
 
-[node name="HUD" type="CanvasLayer" parent="."]
+[node name="Snow" type="Node3D" parent="." unique_id=1463453690]
+script = ExtResource("3_eb6dy")
 
-[node name="Joystick" type="VirtualJoystick" parent="HUD"]
+[node name="BearField" type="Node3D" parent="." unique_id=781240005]
+script = ExtResource("4_trceg")
+
+[node name="MeatPool" type="Node3D" parent="." unique_id=2106000908]
+script = ExtResource("5_a8y0u")
+
+[node name="Carry" type="Node3D" parent="." unique_id=2069795935]
+script = ExtResource("6_jkv2x")
+
+[node name="Fire1" type="Node3D" parent="." unique_id=2055186417]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -2.2)
+script = ExtResource("7_jbj1t")
+
+[node name="Model" type="Node3D" parent="Fire1" unique_id=1099568156 instance=ExtResource("8_muem4")]
+
+[node name="Block" type="StaticBody3D" parent="Fire1" unique_id=762587377]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Fire1/Block" unique_id=1640581115]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("CylinderShape3D_v8ptf")
+
+[node name="Deposit" type="Node3D" parent="." unique_id=1891935678]
+script = ExtResource("9_dp3eg")
+
+[node name="DropMark" type="MeshInstance3D" parent="Deposit" unique_id=554672130]
+transform = Transform3D(1, 0, 0, 0, 0.2, 0, 0, 0, 1, 0, 0.05, 0)
+cast_shadow = 0
+mesh = SubResource("TorusMesh_cwv0j")
+
+[node name="Feedback" type="Node3D" parent="." unique_id=748714662]
+script = ExtResource("10_0ld40")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1654407879]
+
+[node name="Joystick" type="VirtualJoystick" parent="HUD" unique_id=401917141]
+modulate = Color(1, 1, 1, 0.35)
 anchors_preset = -1
-anchor_top = 1.0
+anchor_top = 0.4
+anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 60.0
-offset_top = -320.0
-offset_right = 340.0
-offset_bottom = -60.0
+joystick_mode = 1
+joystick_size = 260.0
+tip_size = 120.0
+clampzone_ratio = 0.7
+action_left = &"move_left"
+action_right = &"move_right"
+action_up = &"move_up"
+action_down = &"move_down"
+visibility_mode = 1

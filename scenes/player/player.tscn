@@ -1,29 +1,27 @@
-[gd_scene format=3 uid="uid://dxypv84u6ow5l"]
+[gd_scene format=3]
 
-[ext_resource type="Script" uid="uid://c363mkj3opt55" path="res://scenes/player/player.gd" id="1_dovo2"]
-[ext_resource type="Script" uid="uid://bgkvf6iocrwj8" path="res://src/ui/camera_rig.gd" id="2_gmlin"]
+[ext_resource type="Script" path="res://scenes/player/player.gd" id="1_lvxji"]
+[ext_resource type="PackedScene" path="res://assets/models/hunter.glb" id="2_p47bc"]
+[ext_resource type="Script" path="res://src/systems/player_combat.gd" id="3_75vfm"]
+[ext_resource type="Script" path="res://src/ui/camera_rig.gd" id="4_0owmy"]
 
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_kikk4"]
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_qek5x"]
 radius = 0.4
 height = 1.8
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8bolu"]
-albedo_color = Color(0.36078432, 0.41960785, 0.47843137, 1)
+[node name="Player" type="CharacterBody3D" unique_id=1618830241]
+script = ExtResource("1_lvxji")
 
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_kikk4"]
-material = SubResource("StandardMaterial3D_8bolu")
-radius = 0.4
-height = 1.8
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1855562027]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_qek5x")
 
-[node name="Player" type="CharacterBody3D" unique_id=997654957]
-script = ExtResource("1_dovo2")
+[node name="Hunter" type="Node3D" parent="." unique_id=935684369 instance=ExtResource("2_p47bc")]
+transform = Transform3D(1.6, 0, 0, 0, 1.6, 0, 0, 0, 1.6, 0, 0, 0)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=38174290]
-shape = SubResource("CapsuleShape3D_kikk4")
+[node name="Combat" type="Node" parent="." unique_id=920236843]
+script = ExtResource("3_75vfm")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=659833556]
-mesh = SubResource("CapsuleMesh_kikk4")
-
-[node name="CameraRig" type="Camera3D" parent="." unique_id=56662366]
+[node name="CameraRig" type="Camera3D" parent="." unique_id=20489872]
 current = true
-script = ExtResource("2_gmlin")
+script = ExtResource("4_0owmy")
